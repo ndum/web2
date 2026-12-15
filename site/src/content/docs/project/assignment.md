@@ -3,6 +3,9 @@ title: Projektauftrag
 description: Eine eigene Single Page Application mit Mindestumfang, Ablauf, Dokumentation, Screencast und Bewertungsraster.
 sidebar:
   order: 1
+  badge:
+    text: Abgabe
+    variant: tip
 ---
 
 Im zweiten Teil des Moduls baust du eine eigene Single Page Application. Die Idee wählst du selbst und das Framework auch. Wie das Projekt in die Modulnote eingeht, steht unter [Leistungsbeurteilung](../../assessment/).

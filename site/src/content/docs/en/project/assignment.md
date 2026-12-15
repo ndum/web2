@@ -3,6 +3,9 @@ title: Project assignment
 description: A single page application of your own, with minimum scope, process, documentation, screencast and grading rubric.
 sidebar:
   order: 1
+  badge:
+    text: Hand-in
+    variant: tip
 ---
 
 In the second part of the module you build a single page application of your own. You choose the idea and the framework. The [assessment](../../assessment/) page explains how the project counts toward the module grade.
