@@ -31,7 +31,7 @@ export default defineConfig({
 
   integrations: [
     starlight({
-      title: 'WEB2',
+      title: 'HFI - Single Page Applications (WEB2)',
       description: 'Single Page Applications mit Vue, ein zweisprachiger Kurs für die höhere Fachschule.',
       defaultLocale: 'root',
       locales: {

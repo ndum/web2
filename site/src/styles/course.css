@@ -768,3 +768,21 @@ lt-quiz {
     max-width: 52rem;
   }
 }
+
+/* The title and the tagline of the start pages break into lines of similar length, so no single word
+   ends up alone on the last line of a narrow screen */
+.hero h1,
+.hero .tagline {
+  text-wrap: balance;
+}
+
+/* The name of the course is wider than the header of a phone or a tablet, so the title there wraps
+   onto two balanced lines in a smaller size instead of being cut off */
+@media (max-width: 64rem) {
+  .site-title {
+    font-size: var(--sl-text-base);
+    line-height: 1.2;
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
