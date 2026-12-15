@@ -57,7 +57,8 @@ function listFiles(dir, base = dir) {
 export function sourceFolders(dir = ROOT) {
   const found = [];
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    if (!entry.isDirectory() || SKIPPED_DIRS.has(entry.name)) continue;
+    // Hidden folders hold settings of tools and local files, never a source folder
+    if (!entry.isDirectory() || entry.name.startsWith('.') || SKIPPED_DIRS.has(entry.name)) continue;
     const path = join(dir, entry.name);
     if (entry.name === '_source') found.push(path);
     else found.push(...sourceFolders(path));
