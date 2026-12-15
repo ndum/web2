@@ -60,7 +60,8 @@ export function draw(lang) {
   const t = TEXT[lang];
   const id = `j4-object-${lang}`;
   const left = { x: 16, w: 248 };
-  const right = { x: 312, w: WIDTH - 16 - 312 };
+  // The gap between the bands is wide enough for the label of the arrow in both languages
+  const right = { x: 344, w: WIDTH - 16 - 344 };
   const rows = [0, 1, 2, 3].map((row) => TOP + 40 + row * (CARD_H + GAP));
   const target = rows[2] + CARD_H / 2;
   const objectH = 136;
@@ -82,7 +83,9 @@ export function draw(lang) {
   const from = left.x + left.w - 16;
   const to = right.x + 16;
   body.push(arrow(id, [[from, target], [to - 4, target]], { accent: true }));
-  body.push(fitted((from + to) / 2, target - 10, t.into, to - from - 8, 'middle'));
+  // The label stays between the borders of the two bands
+  const gap = right.x - (left.x + left.w);
+  body.push(fitted((from + to) / 2, target - 10, t.into, gap - 8, 'middle'));
   body.push(strip(16, TOP + BAND_H + 16, WIDTH - 32, 30, t.note));
   return figure({ id, width: WIDTH, height: TOP + BAND_H + 16 + 30 + 16, title: t.title, desc: t.desc, body });
 }

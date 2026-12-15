@@ -89,7 +89,8 @@ export function draw(lang) {
     const centre = y + TILE_H / 2;
     // A passed check leads down to the next one, a failed one throws across into catch
     body.push(arrow(id, [[down, y + TILE_H], [down, rowY(index + 1) - 4]], { accent: true }));
-    body.push(fitted(down + 8, y + TILE_H + ROW_GAP / 2 + 4, t.yes, leftW / 2 - 16));
+    // The head of the short arrow is level with the label, so the label keeps more distance from it
+    body.push(fitted(down + 12, y + TILE_H + ROW_GAP / 2 + 4, t.yes, leftW / 2 - 20));
     body.push(arrow(id, [[leftX + leftW, centre], [rightX - 4, centre]], { tone: 'violet' }));
     body.push(fitted((leftX + leftW + rightX) / 2, centre - 8, 'throw', rightX - leftX - leftW - 8, 'middle', { code: true }));
     body.push(tile(leftX, y, leftW, TILE_H, title, code, { code: true, icon }));

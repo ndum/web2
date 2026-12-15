@@ -10,7 +10,7 @@
 <text class="d-label d-label-violet" x="400" y="40" text-anchor="start">CATCH</text>
 <text class="d-meta" x="456.044" y="40" text-anchor="start">declined with a reason</text>
 <path class="d-arrow d-arrow-accent" d="M 176 100 L 176 124" marker-end="url(#j7-check-en-head-accent)"/>
-<text class="d-sub" x="184" y="118" text-anchor="start">yes</text>
+<text class="d-sub" x="188" y="118" text-anchor="start">yes</text>
 <path class="d-arrow d-arrow-violet" d="M 320 78 L 396 78" marker-end="url(#j7-check-en-head-violet)"/>
 <text class="d-code" x="360" y="70" text-anchor="middle">throw</text>
 <rect class="d-shadow" x="32" y="57.5" width="288" height="44" rx="10"/>
@@ -24,7 +24,7 @@
 <text class="d-title d-title-violet" x="440" y="75" text-anchor="start">Drill</text>
 <text class="d-code" x="440" y="91" text-anchor="start">2026-11-09 to 2026-11-11</text>
 <path class="d-arrow d-arrow-accent" d="M 176 172 L 176 196" marker-end="url(#j7-check-en-head-accent)"/>
-<text class="d-sub" x="184" y="190" text-anchor="start">yes</text>
+<text class="d-sub" x="188" y="190" text-anchor="start">yes</text>
 <path class="d-arrow d-arrow-violet" d="M 320 150 L 396 150" marker-end="url(#j7-check-en-head-violet)"/>
 <text class="d-code" x="360" y="142" text-anchor="middle">throw</text>
 <rect class="d-shadow" x="32" y="129.5" width="288" height="44" rx="10"/>
@@ -38,7 +38,7 @@
 <text class="d-title d-title-violet" x="440" y="147" text-anchor="start">Raclette oven</text>
 <text class="d-code" x="440" y="163" text-anchor="start">2026-11-07 to 2026-11-18</text>
 <path class="d-arrow d-arrow-accent" d="M 176 244 L 176 268" marker-end="url(#j7-check-en-head-accent)"/>
-<text class="d-sub" x="184" y="262" text-anchor="start">yes</text>
+<text class="d-sub" x="188" y="262" text-anchor="start">yes</text>
 <path class="d-arrow d-arrow-violet" d="M 320 222 L 396 222" marker-end="url(#j7-check-en-head-violet)"/>
 <text class="d-code" x="360" y="214" text-anchor="middle">throw</text>
 <rect class="d-shadow" x="32" y="201.5" width="288" height="44" rx="10"/>

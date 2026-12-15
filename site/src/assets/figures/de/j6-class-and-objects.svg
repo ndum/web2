@@ -9,10 +9,10 @@
 <rect class="d-band d-band-2" x="336" y="16" width="328" height="300" rx="12"/>
 <text class="d-label d-label-blue" x="352" y="40" text-anchor="start">OBJEKTE</text>
 <text class="d-meta" x="425.6616" y="40" text-anchor="start">mit new erzeugt</text>
-<path class="d-arrow d-arrow-accent" d="M 264 178 L 308 178 L 308 113 L 348 113" marker-end="url(#j6-objects-de-head-accent)"/>
-<text class="d-code" x="314" y="105" text-anchor="start">new</text>
-<path class="d-arrow d-arrow-accent" d="M 264 178 L 308 178 L 308 243 L 348 243" marker-end="url(#j6-objects-de-head-accent)"/>
-<text class="d-code" x="314" y="235" text-anchor="start">new</text>
+<path class="d-arrow d-arrow-accent" d="M 264 178 L 296 178 L 296 113 L 348 113" marker-end="url(#j6-objects-de-head-accent)"/>
+<text class="d-code" x="302" y="105" text-anchor="start">new</text>
+<path class="d-arrow d-arrow-accent" d="M 264 178 L 296 178 L 296 243 L 348 243" marker-end="url(#j6-objects-de-head-accent)"/>
+<text class="d-code" x="302" y="235" text-anchor="start">new</text>
 <rect class="d-shadow" x="32" y="131.5" width="232" height="96" rx="10"/>
 <rect class="d-tile d-tile-accent" x="32" y="130" width="232" height="96" rx="10"/>
 <text class="d-code" x="48" y="155" text-anchor="start">class Reservation</text>

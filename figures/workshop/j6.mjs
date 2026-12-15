@@ -69,7 +69,8 @@ export function draw(lang) {
   const classRight = left.x + left.w - 16;
   const objectX = right.x + 16;
   const objectW = right.w - 32;
-  const elbow = (classRight + objectX) / 2;
+  // The arrows split close to the left band, so new has room between the split and the right band
+  const elbow = left.x + left.w + 16;
   const body = [
     band(left.x, TOP, left.w, BAND_H, 1),
     label(left.x + 16, TOP + 24, t.blueprint[0]),
@@ -83,7 +84,7 @@ export function draw(lang) {
     const y = TOP + 40 + index * (OBJECT_H + GAP);
     const centre = y + OBJECT_H / 2;
     body.push(arrow(id, [[classRight, classY + classH / 2], [elbow, classY + classH / 2], [elbow, centre], [objectX - 4, centre]], { accent: true }));
-    body.push(fitted(elbow + 6, centre - 8, 'new', objectX - elbow - 10, 'start', { code: true }));
+    body.push(fitted(elbow + 6, centre - 8, 'new', right.x - elbow - 10, 'start', { code: true }));
   });
   body.push(codeCard(left.x + 16, classY, left.w - 32, CLASS_LINES, { accent: true }));
   OBJECTS.forEach((object, index) => {
