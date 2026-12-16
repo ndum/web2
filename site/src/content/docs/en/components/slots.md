@@ -51,17 +51,17 @@ The dialog for the request is a general building block, which is why it is calle
 
 ::playground{dir="examples/04-components/dialog"}
 
-So that a screen reader recognizes the dialog, it carries `role="dialog"` and `aria-modal="true"`. `aria-labelledby` points to the id of the title, and a screen reader reads it out when the dialog opens. The id comes from `useId()`, a function from Vue 3.5 that returns a unique id in every component. That way two dialogs don't get in each other's way.
+So that a screen reader recognizes the dialog, it carries `role="dialog"` and `aria-modal="true"`. `aria-labelledby` points to the id of the title, and a screen reader reads it out as soon as the focus is in the dialog. The id comes from `useId()`, a function from Vue 3.5 that returns a unique id in every component. That way two dialogs don't get in each other's way.
 
-Two things are still missing from the dialog. The focus doesn't move into it when it opens, and the Escape key doesn't close it. That needs access to elements of the DOM, which part 5 shows with template refs. The HTML element `<dialog>` with its method `showModal()` handles both by itself and is an alternative that also needs a template ref.
+The dialog still lacks two features. The focus doesn't move into it when it opens, and the Escape key doesn't close it. That needs access to elements of the DOM, which part 5 shows with template refs. The HTML element `<dialog>` with its method `showModal()` handles both by itself and is an alternative that also needs a template ref.
 
 ## Scoped slots
 
-Sometimes the component knows the data, but the parent should decide how they look. `ItemList` knows the things and builds the list, but the catalog wants to show cards in it, and a short overview only names. For that, the component passes data to the slot, `<slot name="item" :item="item">`. The parent receives them with `<template #item="{ item }">`.
+Sometimes the component knows the data, but the parent should decide how they look. `ItemList` knows the things and builds the list. In the catalog the list should show cards, in a short overview only the names. For that, the component passes data to the slot, `<slot name="item" :item="item">`. The parent receives them with `<template #item="{ item }">`.
 
 ::playground{dir="examples/04-components/scoped-slot"}
 
-The first list shapes its entries itself, the second shows the fallback content with the name. Because the data come per entry, this form is called a scoped slot, a slot with a scope of its own.
+In the first list, `App` shapes the entries, and the second shows the fallback content with the name. Because the content of the slot receives data from the scope of the component, this form is called a scoped slot.
 
 ## In code
 

@@ -21,7 +21,7 @@ Use this grid to judge whether you are ready for part 5. Read each row and solve
 | build an accessible dialog | Name the attributes by which a screen reader recognizes a dialog and its title. | [Slots](../slots/#a-dialog-with-slots) |
 | pass values through the tree with `provide` and `inject` | Provide a value in `App` and get it three levels down without props in between. | [Provide and inject](../provide-and-inject/#provide-and-inject) |
 | design components by the rules | Sort five components of the app into presentational and container components. | [Provide and inject](../provide-and-inject/#rules-for-components) |
-| move content with `Teleport` | Explain why a dialog inside a card with `overflow: hidden` gets clipped and what `Teleport` changes about it. | [Provide and inject](../provide-and-inject/#teleport) |
+| move content with `Teleport` | Explain why a dialog inside a card with `transform` and `overflow: hidden` gets clipped and what `Teleport` changes about it. | [Provide and inject](../provide-and-inject/#teleport) |
 
 For part 5 you mainly need `ref`, `computed`, props and events, because it is about how Vue notices changes.
 

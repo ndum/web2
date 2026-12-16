@@ -44,11 +44,11 @@ A ref can hold any value, numbers, strings, arrays and objects. With arrays and 
 
 ## reactive
 
-`reactive` makes an object itself reactive. Its fields need no `.value`. Behind it is a proxy, like the ones you met in the deep dive [Proxies and getters](../../javascript/proxies/) in part 1. Read the example and work out what the last line shows after a click on the button that searches for "saw".
+`reactive` makes an object itself reactive. Its fields need no `.value`. Behind it is a proxy, like the ones the deep dive [Proxies and getters](../../javascript/proxies/) in part 1 shows. Read the example and work out what the last line shows after a click on the button that searches for "saw".
 
 ::playground{dir="examples/03-vue/reactive-filters"}
 
-The last line stays empty. `const { query } = filters` copies the value `query` has at that moment, and the copy doesn't follow the object. The same happens when you assign a new object to the variable. The template then keeps showing the old one, which is why `reset` changes the fields one by one. Also, `reactive` works only with objects, not with numbers or strings.
+The last line keeps showing `""`, the empty string from the start. `const { query } = filters` copies the value `query` has at that moment, and the copy doesn't follow the object. The same happens when you assign a new object to the variable. The template then keeps showing the old one, which is why `reset` changes the fields one by one. Also, `reactive` works only with objects, not with numbers or strings.
 
 The Vue documentation recommends `ref` as the first choice, because it works the same way for every value and avoids these traps. This course follows that advice. `reactive` fits a group of fields that belong together, such as the fields of a form.
 
@@ -60,7 +60,7 @@ Many values can be calculated from others, such as the number of things that are
 
 The search field is bound to the ref `query` with `v-model`. `v-model` keeps field and ref in step in both directions, and the chapter on forms shows what's behind it. When someone types into the search field, `query` changes. Vue recalculates `visibleItems` and renders the list. `availableCount` only depends on `items` and stays as it is.
 
-![Dependencies of the computed values in the catalog. On the left are the data items and the refs query and onlyAvailable. The computed value visibleItems reads all three, availableCount reads only items. The template shows the list from visibleItems and the number from availableCount. When query changes, Vue recalculates only visibleItems and updates the list.](../../../../assets/figures/en/p3c4-computed.svg)
+![Dependencies of the computed values in the catalog. On the left are the data items and the refs query and onlyAvailable. The computed value visibleItems reads all three, availableCount reads only items. The template shows the list from visibleItems and the number from availableCount. When query changes, Vue recalculates only visibleItems and renders the list again.](../../../../assets/figures/en/p3c4-computed.svg)
 
 A computed value is a ref you only read. In the script you write `visibleItems.value`, in the template `visibleItems`. The function inside should only calculate and return a value. Loading data, changing other refs or waiting for something doesn't belong there, that's what event handlers and `watch` from part 5 are for.
 

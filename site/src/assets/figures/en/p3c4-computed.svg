@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 382" role="img" aria-labelledby="p3c4-computed-en-title p3c4-computed-en-desc">
 <title id="p3c4-computed-en-title">Dependencies of the computed values in the catalog</title>
-<desc id="p3c4-computed-en-desc">On the left are the data items and the refs query and onlyAvailable. The computed value visibleItems reads all three, availableCount reads only items. The template shows the list from visibleItems and the number from availableCount. When query changes, Vue recalculates only visibleItems and updates the list.</desc>
+<desc id="p3c4-computed-en-desc">On the left are the data items and the refs query and onlyAvailable. The computed value visibleItems reads all three, availableCount reads only items. The template shows the list from visibleItems and the number from availableCount. When query changes, Vue recalculates only visibleItems and renders the list again.</desc>
 <defs><marker id="p3c4-computed-en-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p3c4-computed-en-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-accent" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p3c4-computed-en-head-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-violet" d="M 0 1 L 9 5 L 0 9 z"/></marker></defs>
 <rect class="d-ground" x="0" y="0" width="680" height="382" rx="14"/>
 <rect class="d-band d-band-1" x="16" y="16" width="192" height="296" rx="12"/>
@@ -26,7 +26,7 @@
 <rect class="d-shadow" x="32" y="177.5" width="160" height="48" rx="10"/>
 <rect class="d-tile" x="32" y="176" width="160" height="48" rx="10"/>
 <text class="d-title" x="112" y="197" text-anchor="middle">items</text>
-<text class="d-sub" x="112" y="213" text-anchor="middle">the things of the catalog</text>
+<text class="d-sub" x="112" y="213" text-anchor="middle">all items in the catalog</text>
 <rect class="d-shadow" x="240" y="57.5" width="144" height="168" rx="10"/>
 <rect class="d-tile d-tile-accent" x="240" y="56" width="144" height="168" rx="10"/>
 <text class="d-title" x="312" y="137" text-anchor="middle">visibleItems</text>

@@ -21,7 +21,7 @@ Mit diesem Raster schätzt du ein, ob du für Teil 5 bereit bist. Lies jede Zeil
 | einen zugänglichen Dialog bauen | Nenne die Attribute, an denen ein Screenreader einen Dialog und seinen Titel erkennt. | [Slots](../slots/#ein-dialog-mit-slots) |
 | Werte mit `provide` und `inject` durch den Baum geben | Stell in `App` einen Wert bereit und hol ihn drei Ebenen tiefer, ohne Props dazwischen. | [Provide und Inject](../provide-and-inject/#provide-und-inject) |
 | Komponenten nach den Regeln für den Entwurf bauen | Ordne fünf Komponenten der App den Präsentations- und den Containerkomponenten zu. | [Provide und Inject](../provide-and-inject/#regeln-für-komponenten) |
-| Inhalte mit `Teleport` verschieben | Erkläre, warum ein Dialog in einer Karte mit `overflow: hidden` abgeschnitten wird und was `Teleport` daran ändert. | [Provide und Inject](../provide-and-inject/#teleport) |
+| Inhalte mit `Teleport` verschieben | Erkläre, warum ein Dialog in einer Karte mit `transform` und `overflow: hidden` abgeschnitten wird und was `Teleport` daran ändert. | [Provide und Inject](../provide-and-inject/#teleport) |
 
 Für Teil 5 brauchst du vor allem `ref`, `computed`, Props und Events, denn dort geht es darum, wie Vue Änderungen bemerkt.
 

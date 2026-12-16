@@ -1,7 +1,7 @@
 <script setup>
 import { provide, readonly, ref } from 'vue'
 
-import ItemPage from './ItemPage.vue'
+import ItemView from './ItemView.vue'
 import { memberKey } from './keys.js'
 
 const member = ref({ number: 'M-117', name: 'Martina Hostettler' })
@@ -11,5 +11,5 @@ provide(memberKey, readonly(member))
 </script>
 
 <template>
-  <ItemPage />
+  <ItemView />
 </template>

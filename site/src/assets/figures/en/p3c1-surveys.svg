@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" role="img" aria-labelledby="p3c1-surveys-en-title p3c1-surveys-en-desc">
-<title id="p3c1-surveys-en-title">Usage and satisfaction of React, Vue and Angular</title>
-<desc id="p3c1-surveys-en-desc">Two bar charts on a scale from 0 to 100%. At the top the Stack Overflow survey of 2026 with the share of the answers on web frameworks that use the framework, React 41.5, Vue.js 17.2 and Angular 16.0%. At the bottom State of JS 2025 with the share of the users who would use the framework again, React 72, Vue.js 84 and Angular 48%.</desc>
+<title id="p3c1-surveys-en-title">Usage and retention of React, Vue and Angular</title>
+<desc id="p3c1-surveys-en-desc">Two bar charts on a scale from 0 to 100%. At the top the Stack Overflow survey of 2026 with the share of the 10,281 respondents who worked extensively with the framework over the past year, React 41.5, Vue.js 17.2 and Angular 16.0%. At the bottom State of JS 2025 with the share of the users who would use the framework again, React 72, Vue.js 84 and Angular 48%.</desc>
 <defs><marker id="p3c1-surveys-en-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p3c1-surveys-en-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-accent" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p3c1-surveys-en-head-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-violet" d="M 0 1 L 9 5 L 0 9 z"/></marker></defs>
 <rect class="d-ground" x="0" y="0" width="680" height="340" rx="14"/>
 <rect class="d-band d-band-1" x="16" y="16" width="648" height="146" rx="12"/>
 <text class="d-label" x="32" y="40" text-anchor="start">STACK OVERFLOW 2026</text>
-<text class="d-meta" x="197.9404" y="40" text-anchor="start">Share of the 10,281 answers on web frameworks that use the framework</text>
+<text class="d-meta" x="197.9404" y="40" text-anchor="start">Share of the 10,281 respondents who worked extensively with it over the past year</text>
 <path class="d-axis" d="M 96 50 V 132 H 576"/>
 <path class="d-axis" d="M 96 132 V 136"/>
 <text class="d-meta" x="96" y="148" text-anchor="middle">0%</text>

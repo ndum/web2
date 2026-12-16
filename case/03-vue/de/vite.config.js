@@ -14,7 +14,7 @@ export default defineConfig({
     },
   },
   server: {
-    // Vite forwards requests to /items to the small server, so app and catalog share one address
+    // Vite forwards requests to /items to the small server, so app and catalog share one origin
     proxy: {
       '/items': 'http://localhost:3000',
     },

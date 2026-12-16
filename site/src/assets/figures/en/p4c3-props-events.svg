@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 282" role="img" aria-labelledby="p4c3-events-en-title p4c3-events-en-desc">
 <title id="p4c3-events-en-title">Props down, events up</title>
-<desc id="p4c3-events-en-desc">App is at the top. Below it on the left is ItemCard, App gives it the name and the availability through props, and the card reports the id back with the event reserve. Below it on the right is SearchBar, App gives it the value modelValue, and the search field reports changes with the event update:modelValue. v-model connects both.</desc>
+<desc id="p4c3-events-en-desc">App is at the top. Below it on the left is ItemCard, App gives it the id and the name through props, and the card reports the id back with the event reserve. Below it on the right is SearchBar, App gives it the value modelValue, and the search field reports changes with the event update:modelValue. v-model connects both.</desc>
 <defs><marker id="p4c3-events-en-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p4c3-events-en-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-accent" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p4c3-events-en-head-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-violet" d="M 0 1 L 9 5 L 0 9 z"/></marker></defs>
 <rect class="d-ground" x="0" y="0" width="680" height="282" rx="14"/>
 <path class="d-arrow d-arrow-accent" d="M 37 69.5 L 37 156" marker-end="url(#p4c3-events-en-head-accent)"/>
 <text class="d-title-small" x="56" y="111" text-anchor="start">Props</text>
-<text class="d-code" x="56" y="127" text-anchor="start">:name, :available</text>
+<text class="d-code" x="56" y="127" text-anchor="start">:id, :name</text>
 <path class="d-arrow d-arrow-violet" d="M 192 160 L 192 73.5" marker-end="url(#p4c3-events-en-head-violet)"/>
 <text class="d-title-small" x="202" y="111" text-anchor="start">Events</text>
 <text class="d-code" x="202" y="127" text-anchor="start">@reserve(id)</text>

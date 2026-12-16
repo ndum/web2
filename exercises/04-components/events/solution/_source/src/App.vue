@@ -7,7 +7,7 @@ import items from '../data/items.json'
 
 const query = ref('')
 const message = ref('')
-// The ids of the favourite things, App owns them and the cards only show them
+// The ids of the favorite things, App owns them and the cards only show them
 const favorites = ref([])
 
 const visibleItems = computed(() => {

@@ -38,7 +38,7 @@ const currentItem = computed(() => items.value.find((item) => item.id === route.
 const query = ref('')
 const category = ref('')
 
-// The ids of the favourite things, in memory until part 5 remembers them
+// The ids of the favorite things, in memory until part 5 remembers them
 const favorites = ref([])
 
 function toggleFavorite(id) {

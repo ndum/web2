@@ -41,15 +41,15 @@ const TEXT = {
     // German sets a no-break space before the percent sign, as the course pages do
     percent: (value, digits = 0) => `${value.toFixed(digits).replace('.', ',')} %`,
     surveys: {
-      title: 'Verbreitung und Zufriedenheit von React, Vue und Angular',
+      title: 'Verbreitung und Wiederverwendung von React, Vue und Angular',
       desc:
         'Zwei Balkendiagramme mit einer Skala von 0 bis 100 %. ' +
-        'Oben die Umfrage von Stack Overflow 2026 mit dem Anteil der Antworten zu Web-Frameworks, die das Framework verwenden, ' +
+        'Oben die Umfrage von Stack Overflow 2026 mit dem Anteil der 10’281 Befragten, die im letzten Jahr ausgiebig mit dem Framework arbeiteten, ' +
         'React 41,5, Vue.js 17,2 und Angular 16,0 %. ' +
         'Unten State of JS 2025 mit dem Anteil der Nutzenden, die das Framework wieder verwenden würden, ' +
         'React 72, Vue.js 84 und Angular 48 %.',
       panels: [
-        ['Stack Overflow 2026', "Anteil der 10'281 Antworten zu Web-Frameworks, die das Framework verwenden"],
+        ['Stack Overflow 2026', 'Anteil der 10’281 Befragten, die im letzten Jahr ausgiebig damit arbeiteten'],
         ['State of JS 2025', 'Anteil der Nutzenden, die das Framework wieder verwenden würden'],
       ],
     },
@@ -84,7 +84,7 @@ const TEXT = {
         'prevent ein Modifikator und reserve der Wert, ein JavaScript-Ausdruck. ' +
         'Darunter die Kurzformen, @click.prevent="reserve" ist gleich v-on:click.prevent="reserve", ' +
         'und :href="link" ist gleich v-bind:href="link".',
-      parts: ['Direktive', 'Argument', 'Modifikator', 'Wert, ein JavaScript-Ausdruck'],
+      parts: ['Name', 'Argument', 'Modifikator', 'Wert, ein JavaScript-Ausdruck'],
       short: 'Kurzformen',
       same: 'ist gleich',
     },
@@ -94,30 +94,30 @@ const TEXT = {
         'Links stehen die Daten items und die Refs query und onlyAvailable. ' +
         'Der berechnete Wert visibleItems liest alle drei, availableCount liest nur items. ' +
         'Das Template zeigt die Liste aus visibleItems und die Zahl aus availableCount. ' +
-        'Ändert sich query, rechnet Vue nur visibleItems neu und aktualisiert die Liste.',
+        'Ändert sich query, rechnet Vue nur visibleItems neu und rendert die Liste neu.',
       columns: ['Daten und Refs', 'Berechnete Werte', 'Template'],
       sources: [
         ['query', 'ref, Text im Suchfeld'],
-        ['onlyAvailable', 'ref, nur verfügbare'],
+        ['onlyAvailable', 'ref, nur verfügbare Dinge'],
         ['items', 'die Dinge des Katalogs'],
       ],
       list: ['Liste', 'v-for="item in visibleItems"'],
       count: ['Zahl', '{{ availableCount }} von …'],
-      note: 'Ändert sich query, rechnet Vue nur visibleItems neu und zeichnet die Liste neu.',
+      note: 'Ändert sich query, rechnet Vue nur visibleItems neu und rendert die Liste neu.',
     },
   },
   en: {
     percent: (value, digits = 0) => `${value.toFixed(digits)}%`,
     surveys: {
-      title: 'Usage and satisfaction of React, Vue and Angular',
+      title: 'Usage and retention of React, Vue and Angular',
       desc:
         'Two bar charts on a scale from 0 to 100%. ' +
-        'At the top the Stack Overflow survey of 2026 with the share of the answers on web frameworks that use the framework, ' +
+        'At the top the Stack Overflow survey of 2026 with the share of the 10,281 respondents who worked extensively with the framework over the past year, ' +
         'React 41.5, Vue.js 17.2 and Angular 16.0%. ' +
         'At the bottom State of JS 2025 with the share of the users who would use the framework again, ' +
         'React 72, Vue.js 84 and Angular 48%.',
       panels: [
-        ['Stack Overflow 2026', 'Share of the 10,281 answers on web frameworks that use the framework'],
+        ['Stack Overflow 2026', 'Share of the 10,281 respondents who worked extensively with it over the past year'],
         ['State of JS 2025', 'Share of the users who would use the framework again'],
       ],
     },
@@ -152,7 +152,7 @@ const TEXT = {
         'prevent a modifier and reserve the value, a JavaScript expression. ' +
         'Below, the shorthands, @click.prevent="reserve" equals v-on:click.prevent="reserve", ' +
         'and :href="link" equals v-bind:href="link".',
-      parts: ['directive', 'argument', 'modifier', 'value, a JavaScript expression'],
+      parts: ['name', 'argument', 'modifier', 'value, a JavaScript expression'],
       short: 'Shorthands',
       same: 'equals',
     },
@@ -162,12 +162,12 @@ const TEXT = {
         'On the left are the data items and the refs query and onlyAvailable. ' +
         'The computed value visibleItems reads all three, availableCount reads only items. ' +
         'The template shows the list from visibleItems and the number from availableCount. ' +
-        'When query changes, Vue recalculates only visibleItems and updates the list.',
+        'When query changes, Vue recalculates only visibleItems and renders the list again.',
       columns: ['Data and refs', 'Computed values', 'Template'],
       sources: [
         ['query', 'ref, text in the search field'],
         ['onlyAvailable', 'ref, only available ones'],
-        ['items', 'the things of the catalog'],
+        ['items', 'all items in the catalog'],
       ],
       list: ['List', 'v-for="item in visibleItems"'],
       count: ['Number', '{{ availableCount }} of …'],

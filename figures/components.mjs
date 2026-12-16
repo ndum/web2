@@ -31,7 +31,7 @@ const TEXT = {
       desc:
         'Links ein Entwurf der Seite mit dem Katalog. Der Kopf heisst AppHeader, das Suchfeld SearchBar, ' +
         'die Auswahl der Kategorie CategoryFilter, die Liste ItemList mit einer ItemCard für jedes Ding und der Fuss AppFooter. ' +
-        'Rechts der Baum der ganzen App. App enthält AppHeader, CatalogView, ItemView und AppFooter. ' +
+        'Rechts der geplante Baum der App. App enthält AppHeader, CatalogView, ItemView und AppFooter. ' +
         'CatalogView enthält SearchBar, CategoryFilter und ItemList mit ItemCard, ItemView enthält ReservationForm und BaseDialog, ' +
         'AppFooter enthält OpeningHours. App besitzt Katalog, Favoriten, Suchtext und Kategorie, ReservationForm die Anfrage.',
       wireframe: 'Entwurf des Katalogs',
@@ -39,7 +39,7 @@ const TEXT = {
       brand: 'Lorraine Commons',
       search: 'Suchen',
       category: 'Kategorie',
-      items: ['Bohrmaschine', 'Zelt für vier', 'Raclette-Ofen'],
+      items: ['Bohrmaschine', 'Zelt für vier Personen', 'Raclette-Ofen'],
       footer: 'Öffnungszeiten',
       owns: 'besitzt Katalog, Favoriten, Suchtext und Kategorie',
       formOwns: 'besitzt die Anfrage',
@@ -53,7 +53,7 @@ const TEXT = {
       owns: 'besitzt die Daten',
       cards: [
         ['Bohrmaschine', 'Werkzeug'],
-        ['Zelt für vier', 'Camping'],
+        ['Schlafsack', 'Camping'],
         ['Raclette-Ofen', 'Küche'],
       ],
       rule: 'Props fliessen nur nach unten, nie zurück nach oben.',
@@ -61,7 +61,7 @@ const TEXT = {
     events: {
       title: 'Props nach unten, Events nach oben',
       desc:
-        'Oben steht App. Links darunter ItemCard, App gibt ihr mit Props den Namen und die Verfügbarkeit, ' +
+        'Oben steht App. Links darunter ItemCard, App gibt ihr mit Props die id und den Namen, ' +
         'die Karte meldet mit dem Event reserve die id zurück. Rechts darunter SearchBar, App gibt ihr den Wert modelValue, ' +
         'das Suchfeld meldet Änderungen mit dem Event update:modelValue. v-model verbindet beides.',
       owns: 'besitzt die Daten',
@@ -99,8 +99,8 @@ const TEXT = {
       title: 'The tree of components drawn from a wireframe',
       desc:
         'On the left a wireframe of the catalog page. The header is AppHeader, the search field SearchBar, ' +
-        'the category select CategoryFilter, the list ItemList with an ItemCard for every thing and the footer AppFooter. ' +
-        'On the right the tree of the whole app. App contains AppHeader, CatalogView, ItemView and AppFooter. ' +
+        'the category select CategoryFilter, the list ItemList with an ItemCard for every item and the footer AppFooter. ' +
+        'On the right the planned tree of the app. App contains AppHeader, CatalogView, ItemView and AppFooter. ' +
         'CatalogView contains SearchBar, CategoryFilter and ItemList with ItemCard, ItemView contains ReservationForm and BaseDialog, ' +
         'AppFooter contains OpeningHours. App owns catalog, favorites, search text and category, ReservationForm the request.',
       wireframe: 'Catalog wireframe',
@@ -122,7 +122,7 @@ const TEXT = {
       owns: 'owns the data',
       cards: [
         ['Drill', 'Tools'],
-        ['Tent for four', 'Camping'],
+        ['Sleeping bag', 'Camping'],
         ['Raclette oven', 'Kitchen'],
       ],
       rule: 'Props flow only downward, never back up.',
@@ -130,7 +130,7 @@ const TEXT = {
     events: {
       title: 'Props down, events up',
       desc:
-        'App is at the top. Below it on the left is ItemCard, App gives it the name and the availability through props, ' +
+        'App is at the top. Below it on the left is ItemCard, App gives it the id and the name through props, ' +
         'and the card reports the id back with the event reserve. ' +
         'Below it on the right is SearchBar, App gives it the value modelValue, ' +
         'and the search field reports changes with the event update:modelValue. v-model connects both.',
@@ -154,12 +154,12 @@ const TEXT = {
       button: 'Confirm',
     },
     provide: {
-      title: 'Passing props down or provide and inject',
+      title: 'Prop drilling or provide and inject',
       desc:
         'On the left, App passes the member as a prop to ItemView, and ItemView passes it on to ReservationForm, ' +
         'although ItemView does not need it itself. ' +
         'On the right, App provides the member with provide, and ReservationForm gets it with inject, without ItemView knowing about it.',
-      drilling: 'Passing props down',
+      drilling: 'Prop drilling',
       injecting: 'provide and inject',
       notNeeded: 'does not need member',
     },
@@ -312,7 +312,7 @@ function propsEvents(lang) {
   const cardW = 316;
   const cardH = 52;
   const children = [
-    { x: 16, name: 'ItemCard.vue', sub: '', icon: 'box', down: ':name, :available', up: '@reserve(id)' },
+    { x: 16, name: 'ItemCard.vue', sub: '', icon: 'box', down: ':id, :name', up: '@reserve(id)' },
     { x: WIDTH - 16 - cardW, name: 'SearchBar.vue', sub: t.model, icon: 'search', down: 'modelValue', up: 'update:modelValue' },
   ];
   const mid = (parent.y + parent.h + childY) / 2;

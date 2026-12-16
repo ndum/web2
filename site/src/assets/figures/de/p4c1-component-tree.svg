@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 542" role="img" aria-labelledby="p4c1-tree-de-title p4c1-tree-de-desc">
 <title id="p4c1-tree-de-title">Der Baum der Komponenten aus dem Entwurf</title>
-<desc id="p4c1-tree-de-desc">Links ein Entwurf der Seite mit dem Katalog. Der Kopf heisst AppHeader, das Suchfeld SearchBar, die Auswahl der Kategorie CategoryFilter, die Liste ItemList mit einer ItemCard für jedes Ding und der Fuss AppFooter. Rechts der Baum der ganzen App. App enthält AppHeader, CatalogView, ItemView und AppFooter. CatalogView enthält SearchBar, CategoryFilter und ItemList mit ItemCard, ItemView enthält ReservationForm und BaseDialog, AppFooter enthält OpeningHours. App besitzt Katalog, Favoriten, Suchtext und Kategorie, ReservationForm die Anfrage.</desc>
+<desc id="p4c1-tree-de-desc">Links ein Entwurf der Seite mit dem Katalog. Der Kopf heisst AppHeader, das Suchfeld SearchBar, die Auswahl der Kategorie CategoryFilter, die Liste ItemList mit einer ItemCard für jedes Ding und der Fuss AppFooter. Rechts der geplante Baum der App. App enthält AppHeader, CatalogView, ItemView und AppFooter. CatalogView enthält SearchBar, CategoryFilter und ItemList mit ItemCard, ItemView enthält ReservationForm und BaseDialog, AppFooter enthält OpeningHours. App besitzt Katalog, Favoriten, Suchtext und Kategorie, ReservationForm die Anfrage.</desc>
 <defs><marker id="p4c1-tree-de-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p4c1-tree-de-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-accent" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p4c1-tree-de-head-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-violet" d="M 0 1 L 9 5 L 0 9 z"/></marker></defs>
 <rect class="d-ground" x="0" y="0" width="680" height="542" rx="14"/>
 <rect class="d-band d-band-1" x="16" y="16" width="264" height="510" rx="12"/>
@@ -27,7 +27,7 @@
 <text class="d-code" x="148" y="273" text-anchor="middle">ItemCard</text>
 <rect class="d-shadow" x="44" y="301.5" width="208" height="56" rx="10"/>
 <rect class="d-tile" x="44" y="300" width="208" height="56" rx="10"/>
-<text class="d-title" x="148" y="325" text-anchor="middle">Zelt für vier</text>
+<text class="d-title" x="148" y="325" text-anchor="middle">Zelt für vier Personen</text>
 <text class="d-code" x="148" y="341" text-anchor="middle">ItemCard</text>
 <rect class="d-shadow" x="44" y="369.5" width="208" height="56" rx="10"/>
 <rect class="d-tile" x="44" y="368" width="208" height="56" rx="10"/>

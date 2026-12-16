@@ -56,7 +56,7 @@ When something changes, React runs the whole component function again and compar
 
 Surveys among developers and download counts show how widespread a framework is.
 
-![Usage and satisfaction of React, Vue and Angular. Two bar charts on a scale from 0 to 100%. At the top the Stack Overflow survey of 2026 with the share of the answers on web frameworks that use the framework, React 41.5, Vue.js 17.2 and Angular 16.0%. At the bottom State of JS 2025 with the share of the users who would use the framework again, React 72, Vue.js 84 and Angular 48%.](../../../../assets/figures/en/p3c1-surveys.svg)
+![Usage and retention of React, Vue and Angular. Two bar charts on a scale from 0 to 100%. At the top the Stack Overflow survey of 2026 with the share of the 10,281 respondents who worked extensively with the framework over the past year, React 41.5, Vue.js 17.2 and Angular 16.0%. At the bottom State of JS 2025 with the share of the users who would use the framework again, React 72, Vue.js 84 and Angular 48%.](../../../../assets/figures/en/p3c1-surveys.svg)
 
 In the [2026 Developer Survey by Stack Overflow](https://survey.stackoverflow.co/2026/technology/data), 10,281 people answered the question on web frameworks. 41.5% had done extensive development work in React over the past year, 17.2% in Vue and 16.0% in Angular. In the [2025 survey](https://survey.stackoverflow.co/2025/technology), React also led among professional developers, with 46.9% compared to 19.8% for Angular and 18.4% for Vue.
 
@@ -96,8 +96,8 @@ For the project at the end of the module, you choose the framework yourself, as 
 | Downloads are read as the number of people using a framework. | Downloads count installations, automated ones included. They show a direction, not a head count. |
 | One framework is considered the best. | Base the criteria on the task and the team, not on a ranking. |
 | People claim that Vue teaches you nothing about React or Angular. | Components, props, events, state and routing exist everywhere, only the names change. |
-| An AI assistant produces examples for Vue 2, for instance with `new Vue()` or the Options API. | Insist on Vue 3 with `<script setup>`. Vue 2 has not been maintained since the end of 2023. |
-| An AI assistant quotes numbers on how widespread frameworks are. | Check the numbers at the source. An assistant only knows the state of its training data. |
+| An AI assistant produces examples for Vue 2, for instance with `new Vue()`, `Vue.component()` or filters such as `{{ deposit \| chf }}`. | Insist on Vue 3 with `<script setup>`. Vue 2 has not been maintained since the end of 2023. |
+| An AI assistant quotes numbers on how widespread frameworks are. | Check the numbers at the source. Without web search an assistant only knows the state of its training data, and even with web search it doesn't always reproduce numbers correctly. |
 
 ## Exercises
 

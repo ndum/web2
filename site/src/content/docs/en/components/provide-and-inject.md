@@ -34,9 +34,9 @@ After this chapter you can
 
 ::playground{dir="examples/04-components/prop-drilling"}
 
-`ItemPage` declares the prop `member` only to pass it on. With two levels that's still fine. With five levels, five components depend on a value only the last one needs, and a change to the member runs through all the files. This passing down is called prop drilling.
+`ItemView` declares the prop `member` only to pass it on. With two levels that's still fine. With five levels, five components depend on a value only the last one needs, and a change to the member runs through all the files. This passing down is called prop drilling.
 
-![Passing props down or provide and inject. On the left, App passes the member as a prop to ItemView, and ItemView passes it on to ReservationForm, although ItemView does not need it itself. On the right, App provides the member with provide, and ReservationForm gets it with inject, without ItemView knowing about it.](../../../../assets/figures/en/p4c5-provide-inject.svg)
+![Prop drilling or provide and inject. On the left, App passes the member as a prop to ItemView, and ItemView passes it on to ReservationForm, although ItemView does not need it itself. On the right, App provides the member with provide, and ReservationForm gets it with inject, without ItemView knowing about it.](../../../../assets/figures/en/p4c5-provide-inject.svg)
 
 ## provide and inject
 
@@ -59,7 +59,7 @@ With props, events, slots and `provide`, you now know all the ways in which comp
 
 ## Teleport
 
-The dialog sits in the template of the form, so in the DOM it sits in the middle of the page. If an ancestor has `overflow: hidden` or `transform`, it clips the dialog or traps it, even with `position: fixed`. `<Teleport to="body">` renders the content at the end of `body` instead. For Vue it stays part of the component, and props, events and `inject` work as before.
+The dialog sits in the template of a component, so in the DOM it sits in the middle of the page. If an ancestor has `transform`, even an element with `position: fixed` is placed relative to that ancestor instead of the window. If the same ancestor has `overflow: hidden`, it clips the dialog. `<Teleport to="body">` renders the content at the end of `body` instead. For Vue it stays part of the component, and props, events and `inject` work as before.
 
 ::playground{dir="examples/04-components/teleport"}
 
@@ -99,12 +99,12 @@ In `App.vue`, provide the member with `provide` and the key `memberKey`, read-on
 
 ::code{file="exercises/04-components/provide-inject/solution/{lang}/src/components/AppHeader.vue"}
 
-In the template Vue unwraps the ref, so `member.name` is enough. Without `App` above it, in a test for example, `inject` returns the default value `null`, and `v-if` leaves out the line.
+In the template Vue unwraps the ref, so `member.name` is enough. Without `App` above it, in a test for example, `inject` returns the default value `null`, and `v-if` leaves out the line. For the header alone a prop would be clearer, since `App` includes it directly. But the form deep in the tree needs the member too, so `App` provides it once for everyone.
 :::
 ::::
 
 ::::exercise[Going further]
-`ReservationForm` also gets the member with `inject` and fills in the field for the member number with it. Without a member, the field stays empty. `ItemPage` gets no prop for the member.
+`ReservationForm` also gets the member with `inject` and fills in the field for the member number with it. Without a member, the field stays empty. `ItemView` gets no prop for the member.
 
 :::solution[Solution]
 ::code{file="exercises/04-components/provide-inject/solution/{lang}/src/components/ReservationForm.vue" lines="9-11"}

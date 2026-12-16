@@ -1,9 +1,9 @@
 <script setup>
-import ItemPage from './ItemPage.vue'
+import ItemView from './ItemView.vue'
 
 const member = { number: 'M-117', name: 'Martina Hostettler' }
 </script>
 
 <template>
-  <ItemPage :member="member" />
+  <ItemView :member="member" />
 </template>

@@ -20,7 +20,7 @@ const state = computed(() => {
   <article class="card">
     <h2>{{ name }}</h2>
     <p class="category">{{ category }}</p>
-    <p>[%Pfand|Deposit%]: CHF {{ deposit.toFixed(2) }}</p>
+    <p>[%Pfand|Deposit%] CHF {{ deposit.toFixed(2) }}</p>
     <p class="state" :class="{ lent: availableFrom !== null }">{{ state }}</p>
   </article>
 </template>

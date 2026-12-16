@@ -2,8 +2,8 @@
 import { provide, readonly, ref } from 'vue'
 
 import AppHeader from '@/components/AppHeader.vue'
-import ItemPage from '@/components/ItemPage.vue'
 import { memberKey } from '@/keys.js'
+import ItemView from '@/views/ItemView.vue'
 import items from '../data/items.json'
 
 // The test member until the login of part 6
@@ -16,6 +16,6 @@ provide(memberKey, readonly(member))
 <template>
   <AppHeader />
   <main>
-    <ItemPage :item="items[0]" />
+    <ItemView :item="items[0]" />
   </main>
 </template>

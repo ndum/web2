@@ -1,7 +1,7 @@
 <script setup>
 import ReservationForm from './ReservationForm.vue'
 
-// ItemPage does not use member itself, it only passes it on
+// ItemView does not use member itself, it only passes it on
 defineProps({ member: { type: Object, required: true } })
 </script>
 

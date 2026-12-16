@@ -56,11 +56,11 @@ React führt bei einer Änderung die ganze Komponentenfunktion erneut aus und ve
 
 Wie verbreitet ein Framework ist, zeigen Umfragen unter Entwicklerinnen und Entwicklern und die Zahl der Downloads.
 
-![Verbreitung und Zufriedenheit von React, Vue und Angular. Zwei Balkendiagramme mit einer Skala von 0 bis 100 %. Oben die Umfrage von Stack Overflow 2026 mit dem Anteil der Antworten zu Web-Frameworks, die das Framework verwenden, React 41,5, Vue.js 17,2 und Angular 16,0 %. Unten State of JS 2025 mit dem Anteil der Nutzenden, die das Framework wieder verwenden würden, React 72, Vue.js 84 und Angular 48 %.](../../../assets/figures/de/p3c1-surveys.svg)
+![Verbreitung und Wiederverwendung von React, Vue und Angular. Zwei Balkendiagramme mit einer Skala von 0 bis 100 %. Oben die Umfrage von Stack Overflow 2026 mit dem Anteil der 10’281 Befragten, die im letzten Jahr ausgiebig mit dem Framework arbeiteten, React 41,5, Vue.js 17,2 und Angular 16,0 %. Unten State of JS 2025 mit dem Anteil der Nutzenden, die das Framework wieder verwenden würden, React 72, Vue.js 84 und Angular 48 %.](../../../assets/figures/de/p3c1-surveys.svg)
 
-Im [Developer Survey 2026 von Stack Overflow](https://survey.stackoverflow.co/2026/technology/data) beantworteten 10'281 Personen die Frage nach Web-Frameworks. 41,5 % arbeiteten im letzten Jahr ausgiebig mit React, 17,2 % mit Vue und 16,0 % mit Angular. In der [Umfrage von 2025](https://survey.stackoverflow.co/2025/technology) lag React auch bei den Berufsleuten vorn, mit 46,9 % gegenüber 19,8 % für Angular und 18,4 % für Vue.
+Im [Developer Survey 2026 von Stack Overflow](https://survey.stackoverflow.co/2026/technology/data) beantworteten 10’281 Personen die Frage nach Web-Frameworks. 41,5 % arbeiteten im letzten Jahr ausgiebig mit React, 17,2 % mit Vue und 16,0 % mit Angular. In der [Umfrage von 2025](https://survey.stackoverflow.co/2025/technology) lag React auch bei den Berufsleuten vorn, mit 46,9 % gegenüber 19,8 % für Angular und 18,4 % für Vue.
 
-[State of JS 2025](https://2025.stateofjs.com/en-US/libraries/front-end-frameworks/) mit 13'002 Antworten fragt zusätzlich, ob jemand ein Framework wieder verwenden würde. Von denen, die ein Framework schon verwendet haben, würden 84 % Vue wieder verwenden, 72 % React und 48 % Angular. Bei npm, dem Verzeichnis der JavaScript-Pakete, wurde in der Woche ab dem 29. September 2026 das Paket `react` rund 224 Millionen Mal heruntergeladen, `vue` rund 20 Millionen und `@angular/core` rund 7 Millionen Mal.
+[State of JS 2025](https://2025.stateofjs.com/en-US/libraries/front-end-frameworks/) mit 13’002 Antworten fragt zusätzlich, ob jemand ein Framework wieder verwenden würde. Von denen, die ein Framework schon verwendet haben, würden 84 % Vue wieder verwenden, 72 % React und 48 % Angular. Bei npm, dem Verzeichnis der JavaScript-Pakete, wurde in der Woche ab dem 29. September 2026 das Paket `react` rund 224 Millionen Mal heruntergeladen, `vue` rund 20 Millionen und `@angular/core` rund 7 Millionen Mal.
 
 Solche Zahlen haben Grenzen. An Umfragen nehmen nur Menschen teil, die davon erfahren und Lust dazu haben, und jede Umfrage erreicht ein anderes Publikum. State of JS fragt, ob jemand ein Framework schon verwendet hat, Stack Overflow, womit jemand im letzten Jahr ausgiebig gearbeitet hat. Downloads zählen jede Installation, auch die automatischen auf Build-Servern und die als Abhängigkeit anderer Pakete. Für die Wahl taugen die Zahlen darum als Richtung, nicht als genaues Mass. Die Richtung ist deutlich. React ist mit Abstand am weitesten verbreitet, Vue und Angular liegen ungefähr gleichauf, und wer Vue verwendet, bleibt eher dabei.
 
@@ -96,8 +96,8 @@ Im Projekt am Ende des Moduls wählst du das Framework selbst, solange daraus ei
 | Downloads werden als Zahl der Menschen gelesen, die ein Framework nutzen. | Downloads zählen Installationen, auch automatische. Sie zeigen eine Richtung, keine Köpfe. |
 | Ein Framework gilt als das beste. | Kriterien an der Aufgabe und am Team ausrichten, nicht an einer Rangliste. |
 | Es heisst, mit Vue lerne man nichts für React oder Angular. | Komponenten, Props, Events, Zustand und Routing gibt es überall, nur die Namen ändern sich. |
-| Ein KI-Assistent liefert Beispiele für Vue 2, etwa mit `new Vue()` oder der Options API. | Auf Vue 3 mit `<script setup>` bestehen. Vue 2 wird seit Ende 2023 nicht mehr gepflegt. |
-| Ein KI-Assistent nennt Zahlen zur Verbreitung. | Die Zahlen in der Quelle nachprüfen. Ein Assistent kennt nur den Stand seiner Trainingsdaten. |
+| Ein KI-Assistent liefert Beispiele für Vue 2, etwa mit `new Vue()`, `Vue.component()` oder Filtern wie `{{ deposit \| chf }}`. | Auf Vue 3 mit `<script setup>` bestehen. Vue 2 wird seit Ende 2023 nicht mehr gepflegt. |
+| Ein KI-Assistent nennt Zahlen zur Verbreitung. | Die Zahlen in der Quelle nachprüfen. Ohne Websuche kennt ein Assistent nur den Stand seiner Trainingsdaten, und auch mit Websuche gibt er Zahlen nicht immer richtig wieder. |
 
 ## Aufgaben
 

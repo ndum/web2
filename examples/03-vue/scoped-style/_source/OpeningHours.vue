@@ -7,7 +7,7 @@
 </template>
 
 <style scoped>
-/* Applies only to the h2 of this component, the h2 in App.vue keeps its colour */
+/* Applies only to the h2 of this component, the h2 in App.vue keeps its color */
 h2 {
   color: #a3341f;
 }

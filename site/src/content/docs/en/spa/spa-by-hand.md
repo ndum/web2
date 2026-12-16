@@ -38,7 +38,7 @@ An SPA rests on an idea that Vue uses as well. Everything the page shows lives i
 
 The click on the button doesn't change the paragraph, it changes `state.reservations`. Then `render` draws the page anew. Since `render` replaces the button with a new one every time, the listener doesn't sit on the button but on the container. A click rises up through the DOM, and `data-action` says what to do. This pattern is called event delegation, and the unit [J8 The DOM and events](../../js/dom-and-events/) shows it in more detail.
 
-![The cycle of the SPA by hand. Four cards form a cycle. The state is an object with status, items and route. The function render reads the state and writes the page from it. On the page, clicks, input and hashchange fire events. The event handlers change the state, and the cycle starts again. The handlers never change the page directly.](../../../../assets/figures/en/p2c2-render-loop.svg)
+![The cycle of an SPA without a framework. Four cards form a cycle. The state is an object with status, items and route. The function render reads the state and writes the page from it. On the page, clicks, input and hashchange fire events. The event handlers change the state, and the cycle starts again. The handlers never change the page directly.](../../../../assets/figures/en/p2c2-render-loop.svg)
 
 The cycle has an advantage. What the page shows depends only on the state. Whoever wants to know why something appears on the page looks at the state, not at a long series of changes to the DOM.
 
@@ -52,7 +52,7 @@ The third thing has a name that looks like HTML. Without care, `innerHTML` would
 
 ## A router on the hash
 
-An SPA shows different views under different addresses. The simplest way to do this is the hash, the part of the address after the `#` sign. When only the hash changes, the browser doesn't load a new page. It adds the new address to the list for the "Back" button and fires the event `hashchange`.
+An SPA shows different views under different addresses. The simplest way to do this is the hash, the part of the address after the `#` sign. A router that works with the hash runs in hash mode. When only the hash changes, the browser doesn't load a new page. It adds the new address to the list for the "Back" button and fires the event `hashchange`.
 
 ::code{file="examples/02-spa/spa-by-hand/{lang}/router.html"}
 
@@ -70,13 +70,13 @@ Besides the things, the state holds `status` and `error` from the chapter [Async
 
 ## The SPA in the browser
 
-The SPA consists of ES modules, and the browser loads modules only over HTTP. That's why the small server from part 1 now delivers the files of the app as well. At `http://localhost:3000/` the page comes from the folder `app`, and at `/items` the catalog, as before. Page and data share one address, which saves trouble that part 7 explains.
+The SPA consists of ES modules, and the browser loads modules only over HTTP. That's why the small server from part 1 now delivers the files of the app as well. At `http://localhost:3000/` the page comes from the folder `app`, and at `/items` the catalog, as before. Page and data therefore come from the same origin, since scheme, host and port match. That avoids the hurdles of CORS, which part 7 explains.
 
 ```bash
 npm run server
 ```
 
-Then open `http://localhost:3000/` in the browser and the "Network" area in the DevTools. On loading, the page, the modules and the request to `/items` appear. A click on a thing doesn't trigger a single request, as in the figure from the chapter [Web pages and web apps](../web-pages-and-web-apps/).
+Then open `http://localhost:3000/` and the "Network" area in the browser's developer tools. On loading, the page, the modules and the request to `/items` appear. A click on a thing doesn't trigger a single request, as in the figure from the chapter [Web pages and web apps](../web-pages-and-web-apps/).
 
 ## The limits of handwork
 
@@ -133,7 +133,7 @@ Write the function `parseRoute(hash)` in `app/router.js`. It returns `{ name: 'c
 
 ::code{file="exercises/02-spa/spa-by-hand/solution/{lang}/app/render.js" lines="21-31"}
 
-After `#/items/` the regular expression accepts digits only, so `#/items/six` ends up as `notFound`. For deposit and date, `renderDetail` uses the functions from `app/format.js`, the date in UTC as in the chapter on [props](../../components/props/). You don't have to change the app itself, since `render` in `app.js` already calls the functions. The last test opens the app directly with the address of the projector.
+After `#/items/` the regular expression accepts digits only, so `#/items/six` ends up as `notFound`. For deposit and date, `renderDetail` uses the functions from `app/format.js`, the date in UTC as in the unit [J10 Formatting numbers and dates](../../js/formatting/). You don't have to change the app itself, since `render` in `app.js` already calls the functions. The last test opens the app directly with the address of the projector.
 :::
 ::::
 

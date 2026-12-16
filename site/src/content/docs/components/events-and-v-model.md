@@ -38,7 +38,7 @@ Props tragen Daten von der Elternkomponente zum Kind. Für den Weg zurück löst
 
 `emit('reserve', id)` löst das Event `reserve` aus und gibt die id als Daten mit. `App` hört mit `@reserve="reserve"` zu, wie bei einem Klick auf ein HTML-Element, und die Funktion `reserve` bekommt die id als Argument. Anders als Events im DOM steigen die Events einer Komponente nicht weiter nach oben. Nur die direkte Elternkomponente kann zuhören.
 
-![Props nach unten, Events nach oben. Oben steht App. Links darunter ItemCard, App gibt ihr mit Props den Namen und die Verfügbarkeit, die Karte meldet mit dem Event reserve die id zurück. Rechts darunter SearchBar, App gibt ihr den Wert modelValue, das Suchfeld meldet Änderungen mit dem Event update\:modelValue. v-model verbindet beides.](../../../assets/figures/de/p4c3-props-events.svg)
+![Props nach unten, Events nach oben. Oben steht App. Links darunter ItemCard, App gibt ihr mit Props die id und den Namen, die Karte meldet mit dem Event reserve die id zurück. Rechts darunter SearchBar, App gibt ihr den Wert modelValue, das Suchfeld meldet Änderungen mit dem Event update\:modelValue. v-model verbindet beides.](../../../assets/figures/de/p4c3-props-events.svg)
 
 Ein Event heisst nach dem, was passiert ist, etwa `reserve` oder `toggleFavorite`, nicht nach dem, was die Elternkomponente damit tun soll. Im Script schreibst du die Namen in camelCase, im Template der Elternkomponente meist in kebab-case, `@toggle-favorite`. Vue setzt beide Schreibweisen gleich, wie bei Props.
 
@@ -71,7 +71,7 @@ Eine Komponente kann mehrere Werte binden. Jedes Model bekommt dann einen Namen,
 
 ::playground{dir="examples/04-components/several-models"}
 
-Die Fallbeispiel-App nutzt das für die Seite mit dem Katalog. `App` besitzt Suchtext und Kategorie, damit beides einen Besuch auf der Seite eines Dings übersteht, und `CatalogView` bindet sie mit zwei Models an `SearchBar` und `CategoryFilter`.
+Die Fallbeispiel-App nutzt das für die Seite mit dem Katalog. `App` besitzt Suchtext und Kategorie, damit beides einen Besuch auf der Seite eines Dings übersteht. `CatalogView` bekommt sie über zwei Models und gibt sie mit `v-model` an `SearchBar` und `CategoryFilter` weiter.
 
 ## Favoriten
 
@@ -98,7 +98,7 @@ npm test
 ```
 
 ::::exercise[Einstieg]
-Ergänze in `ItemCard` einen Knopf «Reservieren» mit der Klasse `reserve`. Ein Klick löst das Event `reserve` mit der id des Dings aus, deklariert mit `defineEmits`. `App` zeigt danach in einem Element mit der Klasse `message` zum Beispiel «Reservation für Bohrmaschine angefragt.».
+Ergänze in `ItemCard` einen Knopf «Reservieren» mit der Klasse `reserve`. Ein Klick löst das Event `reserve` mit der id des Dings aus. Deklariere das Event mit `defineEmits`. `App` zeigt danach in einem Element mit der Klasse `message` zum Beispiel «Reservation für Bohrmaschine angefragt.».
 
 :::solution[Lösung]
 `ItemCard` deklariert das Event und löst es beim Klick aus.

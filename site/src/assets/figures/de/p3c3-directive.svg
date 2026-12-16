@@ -6,7 +6,7 @@
 <rect class="d-shadow" x="16" y="17.5" width="112" height="48" rx="10"/>
 <rect class="d-tile" x="16" y="16" width="112" height="48" rx="10"/>
 <text class="d-title" x="72" y="37" text-anchor="middle">v-on</text>
-<text class="d-sub" x="72" y="53" text-anchor="middle">Direktive</text>
+<text class="d-sub" x="72" y="53" text-anchor="middle">Name</text>
 <text class="d-title-small" x="142" y="37" text-anchor="middle">:</text>
 <rect class="d-shadow" x="156" y="17.5" width="112" height="48" rx="10"/>
 <rect class="d-tile" x="156" y="16" width="112" height="48" rx="10"/>

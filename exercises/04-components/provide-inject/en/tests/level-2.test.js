@@ -4,9 +4,9 @@ import { ref } from 'vue'
 
 import items from '../data/items.json'
 import App from '../src/App.vue'
-import ItemPage from '../src/components/ItemPage.vue'
 import ReservationForm from '../src/components/ReservationForm.vue'
 import { memberKey } from '../src/keys.js'
+import ItemView from '../src/views/ItemView.vue'
 
 const member = ref({ number: 'M-204', name: 'member M-204' })
 
@@ -18,8 +18,8 @@ describe('Going further, the member number deep in the tree', () => {
     expect(mount(ReservationForm, { props: { item: items[0] } }).find('#member').element.value).toBe('')
   })
 
-  it('does not pass the member through ItemPage as a prop', () => {
-    expect(ItemPage.props?.member).toBeUndefined()
+  it('does not pass the member through ItemView as a prop', () => {
+    expect(ItemView.props?.member).toBeUndefined()
     expect(mount(App).find('#member').element.value).toBe('M-117')
   })
 })

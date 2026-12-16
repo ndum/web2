@@ -55,7 +55,7 @@ Für Klassen hat `:class` eine eigene Schreibweise. Du übergibst ein Objekt, de
 
 ## Bedingungen
 
-`v-if` rendert ein Element nur, wenn der Ausdruck wahr ist. Mit `v-else-if` und `v-else` direkt dahinter entsteht eine Kette, von der Vue genau einen Teil anzeigt. Das passt zu den Zuständen beim Laden, die du aus Teil 2 kennst.
+`v-if` rendert ein Element nur, wenn der Ausdruck wahr ist. Mit `v-else-if` und `v-else` direkt dahinter entsteht eine Kette, von der Vue höchstens einen Teil anzeigt. Das passt zu den Zuständen beim Laden, die du aus Teil 2 kennst.
 
 ::playground{dir="examples/03-vue/conditions"}
 
@@ -75,7 +75,7 @@ Setze `v-if` und `v-for` nie an dasselbe Element. Vue wertet `v-if` zuerst aus, 
 
 `v-on` reagiert auf Events, meist in der Kurzform mit `@`. `@click="reserve"` ruft bei einem Klick die Funktion `reserve` auf. Steht ein Ausdruck da, führt Vue ihn aus, etwa `@click="count = 0"` oder `@click="toggle(item.id)"`. Das Event selbst steht dabei unter `$event` bereit.
 
-Die Beispiele brauchen einen Wert, der sich ändern kann. Dafür steht `ref`, ein Wert, dem das Template folgt. Im Script liest und schreibst du ihn über `.value`, im Template ohne. Das nächste Kapitel erklärt, was dahintersteckt.
+Die Beispiele brauchen einen Wert, der sich ändern kann. Dafür gibt es `ref`, einen reaktiven Behälter für einen Wert, dem das Template folgt. Im Script liest und schreibst du ihn über `.value`, im Template ohne. Das nächste Kapitel erklärt, was dahintersteckt.
 
 ::playground{dir="examples/03-vue/events"}
 
@@ -87,7 +87,7 @@ Arbeite mit dem Beispiel zur Liste. Lies den Code und schreib auf, was du erwart
 
 1. Was zeigt die Liste, wenn du beim Raclette-Ofen `availableFrom` auf `'2026-11-20'` setzt?
 2. Setz an das Element `li` zusätzlich `v-if="item.availableFrom === null"`. Was meldet der Playground, und warum?
-3. Löse das Problem aus Frage 2 mit einem `<template v-for="item in items" :key="item.id">` um das Element `li`, das nur noch `v-if` trägt.
+3. Löse das Problem aus Frage 2 mit einem `<template v-for="(item, index) in items" :key="item.id">` um das Element `li`, das nur noch `v-if` trägt.
 4. Ändere `:key="item.id"` in `:key="index"`. Was siehst du, und warum fällt der Unterschied in diesem Beispiel nicht auf?
 
 ## Aufgaben

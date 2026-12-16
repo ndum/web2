@@ -32,9 +32,9 @@ Nach diesem Kapitel kannst du
 
 Bei einer klassischen Website gehört zu jeder Adresse eine eigene Seite. Klickt jemand auf einen Link, fragt der Browser beim Server die nächste Seite an, bekommt ein vollständiges HTML-Dokument und baut die Anzeige neu auf. Weil eine solche Website aus vielen Seiten besteht, heisst sie auf Englisch Multi-Page Application, kurz MPA.
 
-Die Seiten können als Dateien auf dem Server liegen oder bei jeder Anfrage entstehen, etwa mit PHP, Java oder Node. Vieles erledigt der Browser von selbst. Er führt die Liste für den Knopf «Zurück», springt beim Laden an den Anfang der Seite und liest den Titel vor. Eine MPA funktioniert auch ohne JavaScript, und jede Seite hat eine Adresse, die Suchmaschinen und Vorschauen in Chats lesen können.
+Die Seiten können als Dateien auf dem Server liegen oder bei jeder Anfrage entstehen, etwa mit PHP, Java oder Node. Vieles erledigt der Browser von selbst. Er führt die Liste für den Knopf «Zurück», springt beim Laden an den Anfang der Seite und meldet einem Screenreader die neue Seite mit ihrem Titel. Eine MPA funktioniert auch ohne JavaScript, und jede Seite hat eine Adresse, die Suchmaschinen und Vorschauen in Chats lesen können.
 
-![Anfragen einer mehrseitigen Website und einer SPA. Links eine mehrseitige Website, rechts eine Single Page Application, jeweils in drei Schritten. Beim Öffnen des Katalogs lädt die mehrseitige Website eine ganze Seite, die SPA eine fast leere Seite, ihr JavaScript und die Daten als JSON. Beim Klick auf den Beamer und beim Zurück zum Katalog lädt die mehrseitige Website jedes Mal eine ganze Seite, die SPA schickt keine Anfrage, ihr JavaScript zeigt das Ding und den Katalog selbst an.](../../../assets/figures/de/p2c1-requests.svg)
+![Anfragen einer mehrseitigen Website und einer SPA. Links eine mehrseitige Website, rechts eine Single Page Application, jeweils in drei Schritten. Beim Öffnen des Katalogs lädt die mehrseitige Website eine ganze Seite, die SPA eine fast leere Seite, ihr JavaScript und die Daten als JSON. Beim Klick auf den Beamer und bei der Rückkehr zum Katalog lädt die mehrseitige Website jedes Mal eine ganze Seite, die SPA schickt keine Anfrage an den Server, ihr JavaScript zeigt den Beamer und den Katalog selbst an.](../../../assets/figures/de/p2c1-requests.svg)
 
 ## Die Single Page Application
 
@@ -69,7 +69,7 @@ Für Lorraine Commons trifft beides zu. Der Katalog mit Suche, Filter, Reservati
 | Fehler | Was hilft |
 |---|---|
 | Eine SPA gilt als schneller als jede Website. | Nach dem ersten Laden ja, beim ersten Laden meist nicht. Beides messen, etwa im Netzwerk-Panel aus Kapitel «Werkzeuge». |
-| Es heisst, Suchmaschinen sähen eine SPA genau wie eine gewöhnliche Seite. | Nur Google führt JavaScript zuverlässig aus. Für Inhalte, die gefunden werden müssen, SSR oder statische Seiten wählen. |
+| Es heisst, Suchmaschinen sähen eine SPA genau wie eine gewöhnliche Seite. | Google führt JavaScript aus, aber verzögert, viele andere Suchmaschinen und die Vorschauen in Chats tun es nicht. Für Inhalte, die gefunden werden müssen, SSR oder statische Seiten wählen. |
 | Eine SPA scheint ohne Framework nicht möglich. | Das nächste Kapitel baut eine von Hand. Ein Framework macht die Arbeit leichter, nicht erst möglich. |
 | SSR wird so verstanden, dass im Browser kein JavaScript mehr läuft. | Bei SSR kommt die erste Seite fertig vom Server, danach übernimmt JavaScript wie bei einer SPA. |
 | Es heisst, eine SPA brauche keinen Server. | Die Dateien der SPA liegen auf einem Server, und die Daten kommen von einer API, auch wenn kein Server Seiten erzeugt. |
@@ -91,14 +91,14 @@ Schreib die Antwort an den Vorstand von Lorraine Commons, fünf bis acht Sätze 
 :::solution[Lösung]
 Zum Beispiel diese Antwort.
 
-> Eine gewöhnliche Website lädt bei jedem Klick eine neue Seite vom Server. Eine App lädt einmal alles Nötige und zeigt danach jede Ansicht sofort an. Für den Katalog spricht vieles für eine App, denn Mitglieder suchen und filtern, reservieren Dinge, und die Freiwilligen am Tresen arbeiten den ganzen Nachmittag damit. Eine App hat aber auch Nachteile. Das erste Öffnen dauert etwas länger, und Suchmaschinen finden ihre Inhalte schlechter. Darum schlage ich zwei Teile vor. Die Informationen über den Verein bleiben eine gewöhnliche Website, die man über Suchmaschinen findet. Der Katalog wird eine App für Mitglieder und Freiwillige.
+> Eine gewöhnliche Website lädt bei jedem Klick eine neue Seite vom Server. Eine App lädt einmal alles Nötige und zeigt danach jede Ansicht sofort an. Das hilft beim Katalog, denn Mitglieder suchen, filtern und reservieren Dinge, und die Freiwilligen am Tresen arbeiten während der ganzen Öffnungszeit damit. Ausserdem kann eine halb ausgefüllte Reservation erhalten bleiben, während jemand im Katalog nachschaut. Eine App hat aber auch zwei Nachteile. Das erste Öffnen dauert etwas länger, und Suchmaschinen finden ihre Inhalte schlechter. Darum schlage ich zwei Teile vor. Die Informationen über den Verein bleiben eine gewöhnliche Website, die man über Suchmaschinen findet, und der Katalog wird eine App für Mitglieder und Freiwillige.
 
-Die Antwort erklärt den Unterschied mit einem Bild aus dem Alltag, nennt die Vorteile für die Menschen, die die App benutzen, und verschweigt die Kosten nicht.
+Die Antwort kommt ohne Fachbegriffe aus, nennt zwei Vorteile und zwei Nachteile und leitet die Empfehlung daraus ab.
 :::
 ::::
 
 ::::exercise[Knobelei]
-Die Mitglieder sollen Links auf einzelne Dinge in Chats teilen können, und Menschen mit einem Screenreader sollen den Katalog ohne Hürden benutzen. Was muss die SPA dafür selbst erledigen, das bei einer mehrseitigen Website der Browser übernimmt? Nenne mindestens vier Punkte.
+Die Mitglieder sollen Links auf einzelne Dinge in Chats teilen können, und Menschen mit einem Screenreader sollen den Katalog ohne Hürden benutzen. Welche Aufgaben muss die SPA dafür selbst übernehmen, die bei einer mehrseitigen Website der Browser oder der Server erledigt? Nenne mindestens vier.
 
 :::solution[Lösung]
 1. Jede Ansicht braucht eine eigene Adresse, damit ein Link direkt zum Ding führt und der Knopf «Zurück» funktioniert.

@@ -36,13 +36,13 @@ At the end of part 3, `App.vue` contains the catalog, the search, the filter, th
 
 The easiest way is to start from a wireframe of the page, a sketch on paper or a screenshot. You draw frames around the areas that belong together. Every frame becomes a component, and frames inside another frame become its children. The result is a tree with `App` at the top.
 
-![The tree of components drawn from a wireframe. On the left a wireframe of the catalog page. The header is AppHeader, the search field SearchBar, the category select CategoryFilter, the list ItemList with an ItemCard for every thing and the footer AppFooter. On the right the tree of the whole app. App contains AppHeader, CatalogView, ItemView and AppFooter. CatalogView contains SearchBar, CategoryFilter and ItemList with ItemCard, ItemView contains ReservationForm and BaseDialog, AppFooter contains OpeningHours. App owns catalog, favorites, search text and category, ReservationForm the request.](../../../../assets/figures/en/p4c1-component-tree.svg)
+![The tree of components drawn from a wireframe. On the left a wireframe of the catalog page. The header is AppHeader, the search field SearchBar, the category select CategoryFilter, the list ItemList with an ItemCard for every item and the footer AppFooter. On the right the planned tree of the app. App contains AppHeader, CatalogView, ItemView and AppFooter. CatalogView contains SearchBar, CategoryFilter and ItemList with ItemCard, ItemView contains ReservationForm and BaseDialog, AppFooter contains OpeningHours. App owns catalog, favorites, search text and category, ReservationForm the request.](../../../../assets/figures/en/p4c1-component-tree.svg)
 
-`CatalogView` and `ItemView` are the two pages of the app. They put the building blocks below them together. In part 6, Vue Router takes over switching between them. `BaseDialog` only joins later in part 4, and the tree already shows the goal.
+`CatalogView` and `ItemView` are the two pages of the app. They put the building blocks below them together. In part 6, Vue Router takes over switching between them. `BaseDialog` only joins later in part 4, and the tree already shows it. `PageLayout`, a frame around all pages that the chapter on slots builds, also comes later.
 
 ## One task per component
 
-A good component can be described in one sentence without an "and". `ItemCard` shows a thing. `SearchBar` takes a search text. `ReservationForm` collects a request and checks it. If a component needs an "and", such as "shows the catalog and the form", it holds more than one task.
+A good component can be described in one sentence without an "and". `ItemCard` shows a thing. `SearchBar` takes a search text. `ReservationForm` takes a reservation request. If a component needs an "and", such as "shows the catalog and the form", it holds more than one task.
 
 Too small isn't good either. A component for a single paragraph adds a file but no benefit. Good candidates are parts that repeat, like the card of a thing, and parts with logic of their own, like the form or the opening hours.
 
@@ -129,7 +129,7 @@ Below the hours, `OpeningHours` should say in an element with the class `today` 
 :::solution[Solution]
 ::code{file="exercises/04-components/breaking-down/solution/{lang}/src/components/OpeningHours.vue"}
 
-The opening days live once in an array, and `v-for` creates the lines with the hours from it. `find` looks for today, and if none matches, for the next opening day in the same week. After Saturday no such day is left, so `??` falls back to Wednesday. `getDay` uses the time zone of the device here, because it is about today for the person who opens the page. All the logic sits in `OpeningHours`, and neither `AppFooter` nor `App` needs to know about it.
+The opening days live once in an array, and `v-for` creates the lines with the hours from it. `find` looks for today, and if none matches, for the next opening day in the same week. Since the week of `getDay` starts on Sunday, `find` finds a later opening day for every closed day. `??` only guards against a change of the opening days. `getDay` uses the time zone of the device here, because it is about today for the person who opens the page. All the logic sits in `OpeningHours`, and neither `AppFooter` nor `App` needs to know about it.
 :::
 ::::
 

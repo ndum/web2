@@ -34,7 +34,7 @@ Nach diesem Kapitel kannst du
 
 ::playground{dir="examples/04-components/prop-drilling"}
 
-`ItemPage` deklariert die Prop `member` nur, um sie weiterzureichen. Bei zwei Ebenen geht das noch. Bei fünf Ebenen hängen fünf Komponenten an einem Wert, den nur die letzte braucht, und eine Änderung am Mitglied zieht sich durch alle Dateien. Dieses Durchreichen heisst auf Englisch Prop Drilling.
+`ItemView` deklariert die Prop `member` nur, um sie weiterzureichen. Bei zwei Ebenen geht das noch. Bei fünf Ebenen hängen fünf Komponenten an einem Wert, den nur die letzte braucht, und eine Änderung am Mitglied zieht sich durch alle Dateien. Dieses Durchreichen heisst auf Englisch Prop Drilling.
 
 ![Props durchreichen oder provide und inject. Links reicht App das Mitglied als Prop an ItemView weiter und ItemView an ReservationForm, obwohl ItemView es selbst nicht braucht. Rechts stellt App das Mitglied mit provide bereit, und ReservationForm holt es mit inject, ohne dass ItemView davon weiss.](../../../assets/figures/de/p4c5-provide-inject.svg)
 
@@ -59,7 +59,7 @@ Mit Props, Events, Slots und `provide` hast du alle Wege, auf denen Komponenten 
 
 ## Teleport
 
-Der Dialog steht im Template des Formulars, also im DOM mitten in der Seite. Hat ein Vorfahre `overflow: hidden` oder `transform`, schneidet er den Dialog ab oder hält ihn gefangen, auch mit `position: fixed`. `<Teleport to="body">` rendert den Inhalt stattdessen am Ende von `body`. Für Vue bleibt er ein Teil der Komponente, Props, Events und `inject` funktionieren wie vorher.
+Der Dialog steht im Template einer Komponente und damit im DOM mitten in der Seite. Hat ein Vorfahre `transform`, richtet sich auch ein Element mit `position: fixed` nach ihm statt nach dem Fenster. Hat derselbe Vorfahre `overflow: hidden`, schneidet er den Dialog ab. `<Teleport to="body">` rendert den Inhalt stattdessen am Ende von `body`. Für Vue bleibt er ein Teil der Komponente, Props, Events und `inject` funktionieren wie vorher.
 
 ::playground{dir="examples/04-components/teleport"}
 
@@ -99,12 +99,12 @@ Stell in `App.vue` das Mitglied mit `provide` und dem Schlüssel `memberKey` ber
 
 ::code{file="exercises/04-components/provide-inject/solution/{lang}/src/components/AppHeader.vue"}
 
-Im Template packt Vue das Ref aus, darum genügt `member.name`. Ohne `App` darüber, etwa in einem Test, liefert `inject` den Standardwert `null`, und `v-if` lässt die Zeile weg.
+Im Template packt Vue das Ref aus, darum genügt `member.name`. Ohne `App` darüber, etwa in einem Test, liefert `inject` den Standardwert `null`, und `v-if` lässt die Zeile weg. Für den Kopf allein wäre eine Prop deutlicher, denn `App` bindet ihn direkt ein. `App` stellt das Mitglied aber einmal für alle bereit, weil auch das Formular tief im Baum die Mitgliedernummer braucht.
 :::
 ::::
 
 ::::exercise[Vertiefung]
-`ReservationForm` holt das Mitglied ebenfalls mit `inject` und füllt das Feld der Mitgliedernummer damit aus. Ohne Mitglied bleibt das Feld leer. `ItemPage` bekommt keine Prop für das Mitglied.
+`ReservationForm` holt das Mitglied ebenfalls mit `inject` und füllt das Feld der Mitgliedernummer damit aus. Ohne Mitglied bleibt das Feld leer. `ItemView` bekommt keine Prop für das Mitglied.
 
 :::solution[Lösung]
 ::code{file="exercises/04-components/provide-inject/solution/{lang}/src/components/ReservationForm.vue" lines="9-11"}

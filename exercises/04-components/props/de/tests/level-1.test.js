@@ -10,6 +10,6 @@ describe('Einstieg, das Pfand auf der Karte', () => {
 
   it('zeigt das Pfand mit zwei Stellen nach dem Punkt', () => {
     const wrapper = mount(ItemCard, { props: { name: 'Leiter', category: 'Werkzeug', deposit: 20 } })
-    expect(wrapper.text()).toContain('Pfand: CHF 20.00')
+    expect(wrapper.text()).toContain('Pfand CHF 20.00')
   })
 })

@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::assignment
-Martina Hostettler hat nach der Vorstandssitzung geschrieben. Am Tresen fragen Mitglieder immer wieder, ob die Bohrmaschine gerade da ist, und seit der Katalog aus Karten besteht, zeigt jede Karte dasselbe Ding.
+Martina Hostettler hat nach der Vorstandssitzung geschrieben. Am Tresen fragen Mitglieder immer wieder, ob die Bohrmaschine gerade da ist. Die neue Karte zeigt aber noch für jedes Ding dasselbe.
 
 > Als Mitglied möchte ich im Katalog jedes Ding als Karte mit Name, Kategorie und Verfügbarkeit sehen, damit ich auf einen Blick weiss, was ich ausleihen kann.
 
@@ -31,7 +31,7 @@ Du brauchst dafür die Template-Syntax aus Teil 3 und das Kapitel «Oberfläche 
 
 ## Eine Karte für alle Dinge
 
-Im letzten Kapitel hast du die Karte eines Dings in die Komponente `ItemCard` ausgelagert. Der Katalog bindet sie dreimal ein. Schau dir die beiden Dateien an und überleg dir, was die Vorschau zeigt, bevor du das Beispiel im Playground öffnest.
+Am Ende des letzten Kapitels ist die Karte eines Dings in die Komponente `ItemCard` umgezogen, und der Katalog bindet sie dreimal ein. Schau dir die beiden Dateien noch einmal an und überleg dir, warum die Vorschau dreimal dasselbe zeigt, bevor du das Beispiel im Playground öffnest.
 
 ::playground{dir="examples/04-components/props-start"}
 
@@ -98,12 +98,12 @@ Props sind eine Einbahnstrasse. Die Elternkomponente besitzt die Daten und gibt 
 const props = defineProps({ available: Boolean })
 
 function reserve() {
-  props.available = false // blocked, Vue warns that props are readonly
+  props.available = false // blocked during development, Vue warns that props are readonly
 }
 </script>
 ```
 
-Vue blockiert diese Zuweisung und warnt in der Konsole, dass die Prop schreibgeschützt ist. Der Grund ist die Nachvollziehbarkeit. Könnte jede Karte die Daten des Katalogs ändern, wüsste bald niemand mehr, woher ein Wert kommt. So gibt es für jeden Wert genau eine Komponente, die ihn besitzt und ändert.
+Während der Entwicklung blockiert Vue diese Zuweisung und warnt in der Konsole, dass die Prop schreibgeschützt ist. Im Build fehlt die Sperre, die Regel gilt trotzdem. Der Grund ist die Nachvollziehbarkeit. Könnte jede Karte die Daten des Katalogs ändern, wüsste bald niemand mehr, woher ein Wert kommt. So gibt es für jeden Wert genau eine Komponente, die ihn besitzt und ändert.
 
 Braucht die Karte einen Wert, den sie selbst verändert, etwa die gewünschte Anzahl Tage, legt sie dafür einen eigenen Zustand mit `ref` an. Muss sie der Elternkomponente etwas mitteilen, etwa dass jemand auf «Reservieren» geklickt hat, löst sie ein Event aus. Das ist das Thema des nächsten Kapitels.
 
@@ -123,7 +123,7 @@ Beide Wege sind verbreitet, und beide haben Vor- und Nachteile.
 | Schreibaufwand | grösser, bei vielen Feldern unübersichtlich | kleiner |
 | Falle | keine besondere | Felder des Objekts lassen sich ohne Warnung ändern |
 
-Vue schützt nur die Prop selbst. `props.item = ...` blockiert Vue, `props.item.available = false` dagegen nicht, denn das Objekt bleibt dasselbe, auf das auch `App.vue` zeigt. Die Änderung landet ohne Warnung in den Daten der Elternkomponente. Wer ein Objekt übergibt, ändert dessen Felder deshalb nie in der Kindkomponente.
+Vue schützt nur die Prop selbst. `props.item = ...` blockiert Vue während der Entwicklung, `props.item.available = false` dagegen nicht, denn das Objekt bleibt dasselbe, auf das auch `App.vue` zeigt. Die Änderung landet ohne Warnung in den Daten der Elternkomponente. Wer ein Objekt übergibt, ändert dessen Felder deshalb nie in der Kindkomponente.
 
 Für kleine Komponenten, die nur etwas anzeigen, wie die Karte, sind einzelne Props meist die bessere Wahl. Für Komponenten, die mit einem ganzen Datensatz arbeiten, etwa ein Formular zum Bearbeiten eines Dings, passt ein Objekt besser.
 
@@ -152,7 +152,7 @@ npm test
 Mit `npm run dev` siehst du den Katalog im Browser. Die Tests im Ordner `tests` zeigen dir, welche Aufgaben erfüllt sind. Zu Beginn schlagen fast alle fehl, das ist so gewollt.
 
 ::::exercise[Einstieg]
-Für jedes Ding verlangt Lorraine Commons ein Pfand. Gib `ItemCard` eine Pflicht-Prop `deposit` vom Typ `Number` und zeig das Pfand unter der Kategorie an, zum Beispiel `Pfand: CHF 20.00`. Mit `toFixed(2)` bekommt eine Zahl zwei Stellen nach dem Punkt. Ergänze in `App.vue` die Übergabe. Die Tests in `level-1.test.js` prüfen beides.
+Für jedes Ding verlangt Lorraine Commons ein Pfand. Gib `ItemCard` eine Pflicht-Prop `deposit` vom Typ `Number` und zeig das Pfand unter der Kategorie an, zum Beispiel «Pfand CHF 20.00». Mit `toFixed(2)` bekommt eine Zahl zwei Stellen nach dem Punkt. Ergänze in `App.vue` die Übergabe. Die Tests in `level-1.test.js` prüfen beides.
 
 :::solution[Lösung]
 In `ItemCard.vue` kommt die Prop dazu, und das Template zeigt sie an.
@@ -166,7 +166,7 @@ In `App.vue` braucht die Übergabe einen Doppelpunkt, `:deposit="item.deposit"`.
 ::::
 
 ::::exercise[Vertiefung]
-Ein Ding, das gerade ausgeliehen ist, hat im Datensatz ein Datum in `availableFrom`, sonst steht dort `null`. Gib der Karte eine Prop `availableFrom` vom Typ `String` mit dem Standardwert `null`. Die Karte zeigt «Verfügbar», solange kein Datum da ist, und sonst zum Beispiel «Wieder verfügbar ab 12.11.2026». Berechne diesen Text mit `computed` aus Teil 3. Damit `computed` an die Prop kommt, brauchst du `const props = defineProps(...)`. Das Datum formatierst du mit `new Date(props.availableFrom).toLocaleDateString('de-CH', { timeZone: 'UTC' })`.
+Ein Ding, das gerade ausgeliehen ist, hat im Datensatz ein Datum in `availableFrom`, sonst steht dort `null`. Gib der Karte eine Prop `availableFrom` vom Typ `String` mit dem Standardwert `null`. Die Karte zeigt «Verfügbar», solange kein Datum da ist, und sonst zum Beispiel «Wieder verfügbar ab 12.11.2026». Berechne diesen Text mit `computed` aus Teil 3. Damit du die Prop im Script lesen kannst, schreibst du `const props = defineProps(...)`. Das Datum formatierst du mit `new Date(props.availableFrom).toLocaleDateString('de-CH', { timeZone: 'UTC' })`.
 
 :::solution[Lösung]
 ::code{file="exercises/04-components/props/solution/{lang}/src/components/ItemCard.vue" lines="1-17"}
@@ -183,7 +183,7 @@ Lege eine neue Komponente `ItemList.vue` an. Sie bekommt das Array der Dinge als
 
 ::code{file="exercises/04-components/props/solution/{lang}/src/App.vue"}
 
-Im Template schreibt `ItemList` die Prop als `available-from`. Vue setzt diese Schreibweise mit `availableFrom` gleich, in Templates sind beide erlaubt. Weil die Karte nur einzelne Werte kennt, kann die Favoritenseite sie mit Daten aus einer anderen Quelle füttern, etwa aus einer Liste von Reservationen, ohne dass diese Daten genau wie der Katalog aufgebaut sein müssen.
+Im Template schreibt `ItemList` die Prop als `available-from`. Vue setzt diese Schreibweise mit `availableFrom` gleich, in Templates sind beide erlaubt. Weil die Karte nur einzelne Werte kennt, kann die Favoritenseite sie mit Daten aus einer anderen Quelle füttern, etwa aus einer gespeicherten Liste der Favoriten, ohne dass diese Daten genau wie der Katalog aufgebaut sein müssen.
 :::
 ::::
 
@@ -211,7 +211,7 @@ Im Template schreibt `ItemList` die Prop als `available-from`. Vue setzt diese S
 1. Ohne Doppelpunkt kommt der Text «false» an, und der gilt in JavaScript als wahr. Mit Doppelpunkt wertet Vue den Ausdruck aus und übergibt den Wahrheitswert `false`.
 2. Während der Entwicklung rendert Vue die Komponente und warnt in der Konsole. Im fertigen Build prüft Vue die Props nicht mehr, an der Stelle der fehlenden Prop bleibt die Karte einfach leer.
 3. Sonst teilen sich alle Instanzen der Komponente dasselbe Array, und eine Änderung an einer Stelle wäre überall zu sehen.
-4. Alle Komponenten, die dasselbe Objekt verwenden, also `App.vue` und jede andere Stelle, die dieses Ding zeigt. Vue schützt nur die Prop selbst vor einer neuen Zuweisung, nicht die Felder des Objekts dahinter.
+4. Alle Komponenten, die dasselbe Objekt verwenden, also `App.vue` und jede andere Stelle, die dieses Ding zeigt. Vue schützt während der Entwicklung nur die Prop selbst vor einer neuen Zuweisung, nie die Felder des Objekts dahinter.
 :::
 ::::
 

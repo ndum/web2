@@ -44,11 +44,11 @@ Ein Ref kann jeden Wert halten, Zahlen, Texte, Arrays und Objekte. Bei Arrays un
 
 ## reactive
 
-`reactive` macht ein Objekt selbst reaktiv. Seine Felder brauchen kein `.value`. Dahinter steckt ein Proxy, wie du ihn im Exkurs [Proxy und Getter](../../javascript/proxies/) aus Teil 1 kennengelernt hast. Lies das Beispiel und überleg dir, was die letzte Zeile nach einem Klick auf «Nach «säge» suchen» zeigt.
+`reactive` macht ein Objekt selbst reaktiv. Seine Felder brauchen kein `.value`. Dahinter steckt ein Proxy, wie ihn der Exkurs [Proxy und Getter](../../javascript/proxies/) aus Teil 1 zeigt. Lies das Beispiel und überleg dir, was die letzte Zeile nach einem Klick auf «Nach ‹säge› suchen» zeigt.
 
 ::playground{dir="examples/03-vue/reactive-filters"}
 
-Die letzte Zeile bleibt leer. `const { query } = filters` kopiert den Wert, den `query` in diesem Moment hat, und die Kopie folgt dem Objekt nicht. Dasselbe passiert, wenn du der Variablen ein neues Objekt zuweist. Das Template zeigt dann weiter das alte, darum ändert `reset` die Felder einzeln. `reactive` funktioniert ausserdem nur mit Objekten, nicht mit Zahlen oder Texten.
+In der letzten Zeile steht weiter `""`, der leere Text vom Anfang. `const { query } = filters` kopiert den Wert, den `query` in diesem Moment hat, und die Kopie folgt dem Objekt nicht. Dasselbe passiert, wenn du der Variablen ein neues Objekt zuweist. Das Template zeigt dann weiter das alte, darum ändert `reset` die Felder einzeln. `reactive` funktioniert ausserdem nur mit Objekten, nicht mit Zahlen oder Texten.
 
 Die Dokumentation von Vue empfiehlt `ref` als erste Wahl, weil es für alle Werte gleich funktioniert und diese Fallen nicht kennt. Der Kurs folgt dem. `reactive` passt für eine Gruppe von Feldern, die zusammengehören, etwa die Felder eines Formulars.
 
@@ -60,7 +60,7 @@ Viele Werte lassen sich aus anderen berechnen, die Zahl der Dinge, die da sind, 
 
 Das Suchfeld ist mit `v-model` an das Ref `query` gebunden. `v-model` hält Feld und Ref in beide Richtungen im Takt, das Kapitel «Formulare» zeigt, was dahintersteckt. Tippt jemand ins Suchfeld, ändert sich `query`. Vue rechnet `visibleItems` neu und rendert die Liste. `availableCount` hängt nur von `items` ab und bleibt, wie es ist.
 
-![Abhängigkeiten der berechneten Werte im Katalog. Links stehen die Daten items und die Refs query und onlyAvailable. Der berechnete Wert visibleItems liest alle drei, availableCount liest nur items. Das Template zeigt die Liste aus visibleItems und die Zahl aus availableCount. Ändert sich query, rechnet Vue nur visibleItems neu und aktualisiert die Liste.](../../../assets/figures/de/p3c4-computed.svg)
+![Abhängigkeiten der berechneten Werte im Katalog. Links stehen die Daten items und die Refs query und onlyAvailable. Der berechnete Wert visibleItems liest alle drei, availableCount liest nur items. Das Template zeigt die Liste aus visibleItems und die Zahl aus availableCount. Ändert sich query, rechnet Vue nur visibleItems neu und rendert die Liste neu.](../../../assets/figures/de/p3c4-computed.svg)
 
 Ein berechneter Wert ist ein Ref, den du nur liest. Im Script schreibst du `visibleItems.value`, im Template `visibleItems`. Die Funktion darin soll nur rechnen und einen Wert zurückgeben. Daten laden, andere Refs ändern oder auf etwas warten gehört nicht hinein, dafür gibt es Funktionen für Events und `watch` aus Teil 5.
 

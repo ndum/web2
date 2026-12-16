@@ -12,23 +12,23 @@ const TEXT = {
       desc:
         'Links eine mehrseitige Website, rechts eine Single Page Application, jeweils in drei Schritten. ' +
         'Beim Öffnen des Katalogs lädt die mehrseitige Website eine ganze Seite, die SPA eine fast leere Seite, ihr JavaScript und die Daten als JSON. ' +
-        'Beim Klick auf den Beamer und beim Zurück zum Katalog lädt die mehrseitige Website jedes Mal eine ganze Seite, ' +
-        'die SPA schickt keine Anfrage, ihr JavaScript zeigt das Ding und den Katalog selbst an.',
+        'Beim Klick auf den Beamer und bei der Rückkehr zum Katalog lädt die mehrseitige Website jedes Mal eine ganze Seite, ' +
+        'die SPA schickt keine Anfrage an den Server, ihr JavaScript zeigt den Beamer und den Katalog selbst an.',
       columns: ['Mehrseitige Website (MPA)', 'Single Page Application (SPA)'],
       steps: ['Katalog öffnen', 'Klick auf den Beamer', 'Zurück zum Katalog'],
-      mpa: [[['Ganze Seite', 'GET /katalog']], [['Ganze Seite', 'GET /dinge/6']], [['Ganze Seite', 'GET /katalog']]],
+      mpa: [[['Ganze Seite', 'GET /katalog']], [['Ganze Seite', 'GET /katalog/6']], [['Ganze Seite', 'GET /katalog']]],
       spa: [
         [
           ['Fast leere Seite', 'GET /'],
           ['JavaScript', 'GET /main.js'],
           ['Daten als JSON', 'GET /items'],
         ],
-        'keine Anfrage, JavaScript zeigt das Ding',
-        'keine Anfrage, JavaScript zeigt den Katalog',
+        'keine neue Seite, JavaScript zeigt den Beamer',
+        'keine neue Seite, JavaScript zeigt den Katalog',
       ],
     },
     loop: {
-      title: 'Der Kreislauf der SPA von Hand',
+      title: 'Der Kreislauf einer SPA ohne Framework',
       desc:
         'Vier Karten bilden einen Kreislauf. Der Zustand ist ein Objekt mit status, items und route. ' +
         'Die Funktion render liest den Zustand und schreibt daraus die Seite. Auf der Seite lösen Klicks, Eingaben und hashchange Events aus. ' +
@@ -50,23 +50,23 @@ const TEXT = {
       desc:
         'On the left a multi-page website, on the right a single page application, each in three steps. ' +
         'When the catalog opens, the multi-page website loads a whole page, the SPA an almost empty page, its JavaScript and the data as JSON. ' +
-        'On a click on the projector and on going back to the catalog, the multi-page website loads a whole page each time, ' +
-        'while the SPA sends no request and its JavaScript shows the thing and the catalog by itself.',
+        'When someone clicks the projector or goes back to the catalog, the multi-page website loads a whole page each time, ' +
+        'while the SPA sends no request to the server and its JavaScript shows the projector and the catalog by itself.',
       columns: ['Multi-page website (MPA)', 'Single page application (SPA)'],
       steps: ['Open the catalog', 'Click the projector', 'Back to the catalog'],
-      mpa: [[['Whole page', 'GET /catalog']], [['Whole page', 'GET /things/6']], [['Whole page', 'GET /catalog']]],
+      mpa: [[['Whole page', 'GET /catalog']], [['Whole page', 'GET /catalog/6']], [['Whole page', 'GET /catalog']]],
       spa: [
         [
           ['Almost empty page', 'GET /'],
           ['JavaScript', 'GET /main.js'],
           ['Data as JSON', 'GET /items'],
         ],
-        'no request, JavaScript shows the thing',
-        'no request, JavaScript shows the catalog',
+        'no new page, JavaScript shows the projector',
+        'no new page, JavaScript shows the catalog',
       ],
     },
     loop: {
-      title: 'The cycle of the SPA by hand',
+      title: 'The cycle of an SPA without a framework',
       desc:
         'Four cards form a cycle. The state is an object with status, items and route. ' +
         'The function render reads the state and writes the page from it. On the page, clicks, input and hashchange fire events. ' +

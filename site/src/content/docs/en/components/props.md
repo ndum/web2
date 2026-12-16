@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::assignment
-Martina Hostettler wrote after the board meeting. Members at the counter keep asking whether the drill is in, and since the catalog is made of cards, every card shows the same thing.
+Martina Hostettler wrote after the board meeting. Members at the counter keep asking whether the drill is in. The new card, however, still shows the same for each thing.
 
 > As a member, I want to see every thing in the catalog as a card with its name, category and availability, so that I can tell at a glance what I can borrow.
 
@@ -31,7 +31,7 @@ You need the template syntax from part 3 and the chapter on breaking down an int
 
 ## One card for every thing
 
-In the last chapter you moved the card of a thing into its own component, `ItemCard`. The catalog uses it three times. Look at both files and predict what the preview shows before you open the example in the playground.
+At the end of the last chapter, the card of a thing moved into its own component, `ItemCard`, and the catalog uses it three times. Look at both files once more and work out why the preview shows the same card three times before you open the example in the playground.
 
 ::playground{dir="examples/04-components/props-start"}
 
@@ -98,12 +98,12 @@ Props are a one-way street. The parent owns the data and passes them down, the c
 const props = defineProps({ available: Boolean })
 
 function reserve() {
-  props.available = false // blocked, Vue warns that props are readonly
+  props.available = false // blocked during development, Vue warns that props are readonly
 }
 </script>
 ```
 
-Vue blocks this assignment and warns in the console that the prop is readonly. The reason is traceability. If every card could change the catalog's data, soon nobody would know where a value came from. This way exactly one component owns and changes each value.
+During development, Vue blocks this assignment and warns in the console that the prop is readonly. The build leaves out this lock, but the rule still applies. The reason is traceability. If every card could change the catalog's data, soon nobody would know where a value came from. This way exactly one component owns and changes each value.
 
 If the card needs a value of its own that it changes, such as the number of days someone wants to borrow a thing, it keeps its own state with `ref`. If it needs to tell the parent something, such as that someone clicked "Reserve", it emits an event. That is the subject of the next chapter.
 
@@ -123,7 +123,7 @@ Both ways are common, and each has its strengths and weaknesses.
 | Typing | more, hard to read with many fields | less |
 | Pitfall | none in particular | fields of the object can be changed without a warning |
 
-Vue only protects the prop itself. It blocks `props.item = ...`, but not `props.item.available = false`, because the object stays the same one that `App.vue` points to. The change ends up in the parent's data without any warning. So if you pass an object, never change its fields in the child.
+Vue only protects the prop itself. During development it blocks `props.item = ...`, but not `props.item.available = false`, because the object stays the same one that `App.vue` points to. The change ends up in the parent's data without any warning. So if you pass an object, never change its fields in the child.
 
 For small components that only display something, like the card, single props are usually the better choice. Components that work with a whole record, such as a form for editing a thing, are better served by an object.
 
@@ -152,7 +152,7 @@ npm test
 `npm run dev` shows the catalog in the browser. The tests in the folder `tests` tell you which exercises are done. At the start almost all of them fail, and that is intended.
 
 ::::exercise[Getting started]
-Lorraine Commons asks for a deposit for every thing. Give `ItemCard` a required prop `deposit` of type `Number` and show the deposit below the category, for example `Deposit: CHF 20.00`. `toFixed(2)` gives a number two decimal places. Then pass the value in `App.vue`. The tests in `level-1.test.js` check both.
+Lorraine Commons asks for a deposit for every thing. Give `ItemCard` a required prop `deposit` of type `Number` and show the deposit below the category, for example "Deposit CHF 20.00". `toFixed(2)` gives a number two decimal places. Then pass the value in `App.vue`. The tests in `level-1.test.js` check both.
 
 :::solution[Solution]
 `ItemCard.vue` gets the new prop, and the template shows it.
@@ -166,7 +166,7 @@ In `App.vue` the value needs a colon, `:deposit="item.deposit"`. Without it the 
 ::::
 
 ::::exercise[Going further]
-A thing that is on loan has a date in `availableFrom` in its record, otherwise the field is `null`. Give the card a prop `availableFrom` of type `String` with the default `null`. The card shows "Available" as long as there is no date and otherwise, for example, "Available again from 11/12/2026". Compute this text with `computed` from part 3. For `computed` to reach the prop you need `const props = defineProps(...)`. You format the date with `new Date(props.availableFrom).toLocaleDateString('en-US', { timeZone: 'UTC' })`.
+A thing that is on loan has a date in `availableFrom` in its record, otherwise the field is `null`. Give the card a prop `availableFrom` of type `String` with the default `null`. The card shows "Available" as long as there is no date and otherwise, for example, "Available again from 11/12/2026". Compute this text with `computed` from part 3. To read the prop in the script, you write `const props = defineProps(...)`. You format the date with `new Date(props.availableFrom).toLocaleDateString('en-US', { timeZone: 'UTC' })`.
 
 :::solution[Solution]
 ::code{file="exercises/04-components/props/solution/{lang}/src/components/ItemCard.vue" lines="1-17"}
@@ -183,7 +183,7 @@ Create a new component `ItemList.vue`. It receives the array of things as the re
 
 ::code{file="exercises/04-components/props/solution/{lang}/src/App.vue"}
 
-In its template `ItemList` writes the prop as `available-from`. Vue treats it as the same prop as `availableFrom`, templates accept both. Because the card only knows single values, the favorites page can feed it with data from another source, such as a list of reservations, without that data having the same shape as the catalog.
+In its template `ItemList` writes the prop as `available-from`. Vue treats it as the same prop as `availableFrom`, templates accept both. Because the card only knows single values, the favorites page can feed it with data from another source, such as a stored list of favorites, without that data having the same shape as the catalog.
 :::
 ::::
 
@@ -211,7 +211,7 @@ In its template `ItemList` writes the prop as `available-from`. Vue treats it as
 1. Without the colon the card receives the text "false", which counts as true in JavaScript. With the colon Vue evaluates the expression and passes the boolean `false`.
 2. During development Vue renders the component and warns in the console. A production build no longer checks props, the card simply stays empty where the missing prop would go.
 3. Otherwise all instances of the component would share the same array, and a change in one place would show up everywhere.
-4. Every component that uses the same object, so `App.vue` and every other place that shows this thing. Vue only protects the prop itself from being reassigned, not the fields of the object behind it.
+4. Every component that uses the same object, so `App.vue` and every other place that shows this thing. During development, Vue only protects the prop itself from being reassigned, never the fields of the object behind it.
 :::
 ::::
 

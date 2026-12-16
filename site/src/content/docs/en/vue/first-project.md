@@ -38,7 +38,7 @@ create-vue is the official tool for new Vue projects. It sets up a Vite project 
 npm create vue@latest
 ```
 
-The tool asks a few questions. For this course you answer them as follows, based on create-vue 3.24.0 from fall 2026.
+The tool asks a few questions. For this course you answer them as follows, based on create-vue 3.20261210.1 from December 10, 2026.
 
 1. Enter `lorraine-commons` as the name.
 2. For "Use TypeScript?" choose No. The course uses JavaScript, and create-vue suggests TypeScript by default.
@@ -78,7 +78,7 @@ In the exercise projects of this part, the Vite configuration looks like this. C
 
 ::code{file="exercises/03-vue/first-project/{lang}/vite.config.js"}
 
-`vue()` teaches Vite to translate files ending in `.vue`. `vueDevTools()` adds the DevTools to the page during development. Under `resolve.alias` it says that `@` stands for the folder `src`.
+`vue()` teaches Vite to translate files ending in `.vue`. `vueDevTools()` adds the DevTools to the page during development. `resolve.alias` sets `@` to stand for the folder `src`.
 
 ## Single file components
 
@@ -156,7 +156,7 @@ The script imports the data with `import items from '../data/items.json'`. The t
 
 ::code{file="exercises/03-vue/first-project/solution/{lang}/src/App.vue" lines="11-15"}
 
-Vite loads the JSON file as an ordinary array on import. `{{ items.length }}` is in the template so the number comes from the data and adjusts when the catalog grows.
+On import, Vite turns the JSON file into an ordinary array. `{{ items.length }}` is in the template so the number comes from the data and adjusts when the catalog grows.
 :::
 ::::
 
@@ -171,7 +171,7 @@ Create the component `src/components/OpeningHours.vue`. It shows the heading "Op
 ::::
 
 ::::exercise[Challenge]
-Add a `footer` to `App.vue` that names the version of Vue and the mode in which Vite runs the app, for example "Built with Vue 3.5.44, mode development". The version comes from `import { version } from 'vue'`, and you know the mode from the chapter "Tools". What does the footer show after `npm run build` and `npm run preview`, and what in the tests?
+Add a `footer` to `App.vue` that names the version of Vue and the mode in which Vite runs the app, for example "Built with Vue 3.5.47, mode development". The version comes from `import { version } from 'vue'`, and you know the mode from the chapter "Tools". What does the footer show after `npm run build` and `npm run preview`, and what in the tests?
 
 :::solution[Solution]
 ::code{file="exercises/03-vue/first-project/solution/{lang}/src/App.vue"}

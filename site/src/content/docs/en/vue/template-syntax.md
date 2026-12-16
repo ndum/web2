@@ -55,7 +55,7 @@ For attributes that are simply on or off, such as `disabled`, Vue removes the at
 
 ## Conditions
 
-`v-if` renders an element only if the expression is true. With `v-else-if` and `v-else` right after it, you get a chain of which Vue shows exactly one part. That fits the loading states you know from part 2.
+`v-if` renders an element only if the expression is true. With `v-else-if` and `v-else` right after it, you get a chain of which Vue shows at most one part. That fits the loading states you know from part 2.
 
 ::playground{dir="examples/03-vue/conditions"}
 
@@ -75,7 +75,7 @@ Never put `v-if` and `v-for` on the same element. Vue evaluates `v-if` first, an
 
 `v-on` reacts to events, usually in its short form with `@`. `@click="reserve"` calls the function `reserve` on a click. If there is an expression, Vue runs it, for example `@click="count = 0"` or `@click="toggle(item.id)"`. The event itself is available as `$event`.
 
-The examples need a value that can change. That's what `ref` is for, a value the template follows. In the script you read and write it through `.value`, in the template without it. The next chapter explains what's behind this.
+The examples need a value that can change. That's what `ref` is for, a reactive container for a value that the template follows. In the script you read and write it through `.value`, in the template without it. The next chapter explains what's behind this.
 
 ::playground{dir="examples/03-vue/events"}
 
@@ -87,7 +87,7 @@ Work with the example on the list. Read the code and write down what you expect 
 
 1. What does the list show if you set `availableFrom` of the raclette oven to `'2026-11-20'`?
 2. Add `v-if="item.availableFrom === null"` to the `li` element as well. What does the playground report, and why?
-3. Fix the problem from question 2 with a `<template v-for="item in items" :key="item.id">` around the `li` element, which now carries only `v-if`.
+3. Fix the problem from question 2 with a `<template v-for="(item, index) in items" :key="item.id">` around the `li` element, which now carries only `v-if`.
 4. Change `:key="item.id"` to `:key="index"`. What do you see, and why doesn't the difference show in this example?
 
 ## Exercises

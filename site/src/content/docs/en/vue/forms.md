@@ -14,7 +14,7 @@ The acceptance criteria are:
 
 1. The form asks for the member number, the first day and the last day.
 2. Things can only be picked up and brought back on Wednesday or Saturday, and a loan lasts at most seven days.
-3. Errors appear next to the field as soon as someone leaves it or sends the form, and a screen reader reads them out.
+3. Errors appear next to the field as soon as someone leaves it or sends the form, and a screen reader reads them out once the focus is in the field.
 4. After sending, the app sums up the request.
 :::
 
@@ -30,7 +30,7 @@ After this chapter you can
 
 ## v-model
 
-In the last chapter, `v-model` connected the search field to a ref. For a text field it is short for two things you already know. The two lines do the same.
+In the last chapter, `v-model` connected the search field to a ref. For a text field it is short for two bindings you already know. The two lines do the same.
 
 ```vue
 <input :value="query" @input="query = $event.target.value">
@@ -73,7 +73,7 @@ So that everyone notices the messages, they appear as text next to the field and
 
 The `novalidate` attribute on the form switches off the browser's own messages. They look different in every browser and appear in the browser's language, not the app's. Attributes such as `min` and `max` are still worth it, because a number field then shows matching arrows and a date field a matching calendar.
 
-Dates need no arithmetic for comparing. Strings such as `2026-11-18` can be compared directly, because the order of the characters matches the order of the days. `new Date('2026-11-18').getUTCDay()` returns the weekday, 0 for Sunday up to 6 for Saturday. JavaScript reads a date without a time as midnight in UTC, as you know from the [JS workshop](../../js/formatting/). That's why `getUTCDay` applies, not `getDay`.
+To compare two dates, you don't need any arithmetic. Strings such as `2026-11-18` can be compared directly, because the order of the characters matches the order of the days. `new Date('2026-11-18').getUTCDay()` returns the weekday, 0 for Sunday up to 6 for Saturday. JavaScript reads a date without a time as midnight in UTC, as you know from the [JS workshop](../../js/formatting/). That's why you need `getUTCDay`, not `getDay`.
 
 ## In code
 

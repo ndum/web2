@@ -7,7 +7,7 @@ const OPENING_DAYS = [
 
 const weekday = new Date().getDay()
 const today = OPENING_DAYS.find((entry) => entry.day === weekday)
-// After Saturday, Wednesday comes next again
+// The week of getDay starts on Sunday, so ?? only matters if the opening days change
 const next = OPENING_DAYS.find((entry) => entry.day > weekday) ?? OPENING_DAYS[0]
 
 const status = today

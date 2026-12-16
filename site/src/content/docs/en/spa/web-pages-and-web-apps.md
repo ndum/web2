@@ -32,9 +32,9 @@ After this chapter you can
 
 On a classic website, every address has a page of its own. When someone clicks a link, the browser requests the next page from the server, receives a complete HTML document and builds the display anew. Since such a website consists of many pages, it is called a multi-page application, MPA for short.
 
-The pages can sit on the server as files or be created on every request, for example with PHP, Java or Node. The browser takes care of a lot by itself. It keeps the list for the "Back" button, jumps to the top of the page when it loads and announces the title. An MPA also works without JavaScript, and every page has an address that search engines and previews in chats can read.
+The pages can sit on the server as files or be created on every request, for example with PHP, Java or Node. The browser takes care of a lot by itself. It keeps the list for the "Back" button, jumps to the top of the page when it loads and tells a screen reader about the new page and its title. An MPA also works without JavaScript, and every page has an address that search engines and previews in chats can read.
 
-![Requests of a multi-page website and of an SPA. On the left a multi-page website, on the right a single page application, each in three steps. When the catalog opens, the multi-page website loads a whole page, the SPA an almost empty page, its JavaScript and the data as JSON. On a click on the projector and on going back to the catalog, the multi-page website loads a whole page each time, while the SPA sends no request and its JavaScript shows the thing and the catalog by itself.](../../../../assets/figures/en/p2c1-requests.svg)
+![Requests of a multi-page website and of an SPA. On the left a multi-page website, on the right a single page application, each in three steps. When the catalog opens, the multi-page website loads a whole page, the SPA an almost empty page, its JavaScript and the data as JSON. When someone clicks the projector or goes back to the catalog, the multi-page website loads a whole page each time, while the SPA sends no request to the server and its JavaScript shows the projector and the catalog by itself.](../../../../assets/figures/en/p2c1-requests.svg)
 
 ## The single page application
 
@@ -69,8 +69,8 @@ For Lorraine Commons both apply. The catalog with search, filters, reservations 
 | Mistake | What helps |
 |---|---|
 | An SPA is assumed to be faster than any website. | After the first load yes, on the first load usually not. Measure both, for example in the network panel from the chapter "Tools". |
-| Search engines are said to see an SPA exactly like an ordinary page. | Only Google runs JavaScript reliably. For content that must be found, choose SSR or static pages. |
-| An SPA seems impossible without a framework. | The next chapter builds one by hand. A framework makes the work easier, it doesn't make it possible. |
+| Search engines are said to see an SPA exactly like an ordinary page. | Google runs JavaScript, but with a delay, and many other search engines and the previews in chats don't. For content that must be found, choose SSR or static pages. |
+| An SPA seems impossible without a framework. | The next chapter builds one by hand. A framework makes the work easier, it isn't what makes it possible. |
 | SSR is understood to mean that no JavaScript runs in the browser anymore. | With SSR the first page comes finished from the server, then JavaScript takes over as in an SPA. |
 | An SPA is said to need no server. | The files of the SPA sit on a server, and the data come from an API, even if no server creates pages. |
 | An AI assistant suggests an SPA framework for every website. | First clarify whether people mainly read the content or work with it. |
@@ -91,14 +91,14 @@ Write the answer to the board of Lorraine Commons, five to eight sentences witho
 :::solution[Solution]
 For example this answer.
 
-> An ordinary website loads a new page from the server on every click. An app loads everything it needs once and then shows every view right away. A lot speaks for an app for the catalog, since members search and filter, reserve things, and the volunteers at the counter work with it all afternoon. An app has disadvantages too. Opening it the first time takes a bit longer, and search engines find its content less well. So I suggest two parts. The information about the association stays an ordinary website that people find through search engines. The catalog becomes an app for members and volunteers.
+> An ordinary website loads a new page from the server on every click. An app loads everything it needs once and then shows every view right away. That helps the catalog, since members search, filter and reserve things, and the volunteers at the counter work with it throughout the opening hours. On top of that, a half-filled reservation can stay where it is while someone looks something up in the catalog. An app has two disadvantages, though. Opening it the first time takes a bit longer, and search engines find its content less well. So I suggest two parts. The information about the association stays an ordinary website that people find through search engines, and the catalog becomes an app for members and volunteers.
 
-The answer explains the difference with a picture from everyday life, names the advantages for the people who use the app and doesn't hide the costs.
+The answer does without technical terms, names two advantages and two disadvantages and derives the recommendation from them.
 :::
 ::::
 
 ::::exercise[Challenge]
-Members should be able to share links to single things in chats, and people with a screen reader should be able to use the catalog without obstacles. What does the SPA have to take care of itself that the browser handles for a multi-page website? Name at least four points.
+Members should be able to share links to single things in chats, and people with a screen reader should be able to use the catalog without obstacles. Which tasks does the SPA have to take on itself that the browser or the server handles for a multi-page website? Name at least four.
 
 :::solution[Solution]
 1. Every view needs an address of its own, so that a link leads straight to the thing and the "Back" button works.

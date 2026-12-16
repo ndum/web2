@@ -10,6 +10,6 @@ describe('[%Einstieg, das Pfand auf der Karte|Getting started, the deposit on th
 
   it('[%zeigt das Pfand mit zwei Stellen nach dem Punkt|shows the deposit with two decimals%]', () => {
     const wrapper = mount(ItemCard, { props: { name: '[%Leiter|Ladder%]', category: '[%Werkzeug|Tools%]', deposit: 20 } })
-    expect(wrapper.text()).toContain('[%Pfand: CHF 20.00|Deposit: CHF 20.00%]')
+    expect(wrapper.text()).toContain('[%Pfand CHF 20.00|Deposit CHF 20.00%]')
   })
 })

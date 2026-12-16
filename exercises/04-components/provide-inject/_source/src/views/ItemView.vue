@@ -1,5 +1,5 @@
 <script setup>
-import ReservationForm from './ReservationForm.vue'
+import ReservationForm from '@/components/ReservationForm.vue'
 
 defineProps({ item: { type: Object, required: true } })
 </script>

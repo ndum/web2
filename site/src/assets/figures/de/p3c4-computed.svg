@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 382" role="img" aria-labelledby="p3c4-computed-de-title p3c4-computed-de-desc">
 <title id="p3c4-computed-de-title">Abhängigkeiten der berechneten Werte im Katalog</title>
-<desc id="p3c4-computed-de-desc">Links stehen die Daten items und die Refs query und onlyAvailable. Der berechnete Wert visibleItems liest alle drei, availableCount liest nur items. Das Template zeigt die Liste aus visibleItems und die Zahl aus availableCount. Ändert sich query, rechnet Vue nur visibleItems neu und aktualisiert die Liste.</desc>
+<desc id="p3c4-computed-de-desc">Links stehen die Daten items und die Refs query und onlyAvailable. Der berechnete Wert visibleItems liest alle drei, availableCount liest nur items. Das Template zeigt die Liste aus visibleItems und die Zahl aus availableCount. Ändert sich query, rechnet Vue nur visibleItems neu und rendert die Liste neu.</desc>
 <defs><marker id="p3c4-computed-de-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p3c4-computed-de-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-accent" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p3c4-computed-de-head-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-violet" d="M 0 1 L 9 5 L 0 9 z"/></marker></defs>
 <rect class="d-ground" x="0" y="0" width="680" height="382" rx="14"/>
 <rect class="d-band d-band-1" x="16" y="16" width="192" height="296" rx="12"/>
@@ -22,7 +22,7 @@
 <rect class="d-shadow" x="32" y="117.5" width="160" height="48" rx="10"/>
 <rect class="d-tile" x="32" y="116" width="160" height="48" rx="10"/>
 <text class="d-title" x="112" y="137" text-anchor="middle">onlyAvailable</text>
-<text class="d-sub" x="112" y="153" text-anchor="middle">ref, nur verfügbare</text>
+<text class="d-sub" x="112" y="153" text-anchor="middle">ref, nur verfügbare Dinge</text>
 <rect class="d-shadow" x="32" y="177.5" width="160" height="48" rx="10"/>
 <rect class="d-tile" x="32" y="176" width="160" height="48" rx="10"/>
 <text class="d-title" x="112" y="197" text-anchor="middle">items</text>
@@ -44,5 +44,5 @@
 <text class="d-title" x="540" y="269" text-anchor="middle">Zahl</text>
 <text class="d-code" x="540" y="285" text-anchor="middle">{{ availableCount }} von …</text>
 <rect class="d-strip" x="16" y="336" width="648" height="30" rx="8"/>
-<text class="d-sub" x="340" y="355" text-anchor="middle">Ändert sich query, rechnet Vue nur visibleItems neu und zeichnet die Liste neu.</text>
+<text class="d-sub" x="340" y="355" text-anchor="middle">Ändert sich query, rechnet Vue nur visibleItems neu und rendert die Liste neu.</text>
 </svg>

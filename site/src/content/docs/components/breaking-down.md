@@ -36,13 +36,13 @@ Du brauchst dafür Single File Components aus dem Kapitel «Das erste Projekt».
 
 Am einfachsten geht das mit einem Entwurf der Seite, einer Skizze auf Papier oder einem Bildschirmfoto. Du zeichnest Rahmen um die Bereiche, die zusammengehören. Jeder Rahmen wird eine Komponente, und Rahmen in einem anderen Rahmen werden ihre Kinder. So entsteht ein Baum mit `App` an der Spitze.
 
-![Der Baum der Komponenten aus dem Entwurf. Links ein Entwurf der Seite mit dem Katalog. Der Kopf heisst AppHeader, das Suchfeld SearchBar, die Auswahl der Kategorie CategoryFilter, die Liste ItemList mit einer ItemCard für jedes Ding und der Fuss AppFooter. Rechts der Baum der ganzen App. App enthält AppHeader, CatalogView, ItemView und AppFooter. CatalogView enthält SearchBar, CategoryFilter und ItemList mit ItemCard, ItemView enthält ReservationForm und BaseDialog, AppFooter enthält OpeningHours. App besitzt Katalog, Favoriten, Suchtext und Kategorie, ReservationForm die Anfrage.](../../../assets/figures/de/p4c1-component-tree.svg)
+![Der Baum der Komponenten aus dem Entwurf. Links ein Entwurf der Seite mit dem Katalog. Der Kopf heisst AppHeader, das Suchfeld SearchBar, die Auswahl der Kategorie CategoryFilter, die Liste ItemList mit einer ItemCard für jedes Ding und der Fuss AppFooter. Rechts der geplante Baum der App. App enthält AppHeader, CatalogView, ItemView und AppFooter. CatalogView enthält SearchBar, CategoryFilter und ItemList mit ItemCard, ItemView enthält ReservationForm und BaseDialog, AppFooter enthält OpeningHours. App besitzt Katalog, Favoriten, Suchtext und Kategorie, ReservationForm die Anfrage.](../../../assets/figures/de/p4c1-component-tree.svg)
 
-`CatalogView` und `ItemView` sind die beiden Seiten der App. Sie setzen die Bausteine darunter zusammen. In Teil 6 übernimmt Vue Router den Wechsel zwischen ihnen. `BaseDialog` kommt in Teil 4 erst später dazu, der Baum zeigt schon das Ziel.
+`CatalogView` und `ItemView` sind die beiden Seiten der App. Sie setzen die Bausteine darunter zusammen. In Teil 6 übernimmt Vue Router den Wechsel zwischen ihnen. `BaseDialog` kommt in Teil 4 erst später dazu, der Baum zeigt ihn schon. Ebenfalls später folgt `PageLayout`, ein Rahmen um alle Seiten, den das Kapitel «Slots» baut.
 
 ## Eine Aufgabe pro Komponente
 
-Eine gute Komponente lässt sich in einem Satz ohne «und» beschreiben. `ItemCard` zeigt ein Ding. `SearchBar` nimmt einen Suchtext entgegen. `ReservationForm` sammelt eine Anfrage und prüft sie. Brauchst du für eine Komponente ein «und», etwa «zeigt den Katalog und das Formular», steckt darin mehr als eine Aufgabe.
+Eine gute Komponente lässt sich in einem Satz ohne «und» beschreiben. `ItemCard` zeigt ein Ding. `SearchBar` nimmt einen Suchtext entgegen. `ReservationForm` nimmt eine Reservationsanfrage entgegen. Brauchst du für eine Komponente ein «und», etwa «zeigt den Katalog und das Formular», steckt darin mehr als eine Aufgabe.
 
 Zu klein ist auch nicht gut. Eine Komponente für einen einzelnen Absatz bringt eine Datei mehr, aber keinen Gewinn. Gute Kandidaten sind Teile, die sich wiederholen, wie die Karte eines Dings, und Teile mit eigener Logik, wie das Formular oder die Öffnungszeiten.
 
@@ -129,7 +129,7 @@ Lagere den Fuss in die Komponente `AppFooter.vue` aus. Die Öffnungszeiten darin
 :::solution[Lösung]
 ::code{file="exercises/04-components/breaking-down/solution/{lang}/src/components/OpeningHours.vue"}
 
-Die Öffnungstage stehen einmal in einem Array, und die Zeilen mit den Zeiten entstehen mit `v-for` daraus. `find` sucht den heutigen Tag, und wenn keiner passt, den nächsten Öffnungstag in derselben Woche. Nach Samstag gibt es keinen solchen Tag mehr, darum folgt mit `??` wieder der Mittwoch. Hier gilt `getDay` mit der Zeitzone des Geräts, denn es geht um den heutigen Tag der Person, die die Seite öffnet. Die ganze Logik steckt in `OpeningHours`, und weder `AppFooter` noch `App` müssen davon wissen.
+Die Öffnungstage stehen einmal in einem Array, und die Zeilen mit den Zeiten entstehen mit `v-for` daraus. `find` sucht den heutigen Tag, und wenn keiner passt, den nächsten Öffnungstag in derselben Woche. Weil die Woche bei `getDay` mit dem Sonntag beginnt, findet `find` für jeden geschlossenen Tag einen späteren Öffnungstag. `??` sichert nur ab, falls sich die Öffnungstage ändern. Hier gilt `getDay` mit der Zeitzone des Geräts, denn es geht um den heutigen Tag der Person, die die Seite öffnet. Die ganze Logik steckt in `OpeningHours`, und weder `AppFooter` noch `App` müssen davon wissen.
 :::
 ::::
 

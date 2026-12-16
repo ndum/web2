@@ -25,7 +25,7 @@ After this chapter you can
 - explain what the development server and hot module replacement do,
 - forward requests with a proxy and move addresses into environment variables,
 - build an app, check the folder `dist` with `npm run preview` and set the base path for a subfolder,
-- examine requests in the network panel of the DevTools.
+- examine requests in the network panel of the browser's developer tools.
 :::
 
 ## Setting up Vite
@@ -44,13 +44,13 @@ The page `index.html` now sits in the main folder of the project, and Vite reads
 
 `npm run dev` starts Vite at `http://localhost:5173/`. The server delivers the modules of the app one by one, as they are in the folder `src`, and transforms them where the browser wouldn't understand them otherwise. An import such as `import './style.css'` becomes CSS on the page that way, and an import of a package such as `import { ref } from 'vue'` finds the package in `node_modules`.
 
-When you save a file, Vite notices right away. With CSS it swaps only the rules, and the page stays as it is, with the text in the search field and the scroll position. This is called hot module replacement, HMR for short. With a module of JavaScript without a framework, Vite reloads the page by itself, because it doesn't know how to swap the module while the app runs. A changed Vue component, on the other hand, Vite swaps without reloading the whole page. Part 3 shows this.
+When you save a file, Vite notices right away. With CSS it swaps only the rules, and the page stays as it is, with the text in the search field and the scroll position. This is called hot module replacement, HMR for short. With a module of JavaScript without a framework, Vite reloads the page by itself, because it doesn't know how to swap the module while the app runs. A changed Vue component, on the other hand, Vite swaps without reloading the whole page.
 
 ## The proxy
 
 The app requests the catalog at `/items`. At this address, however, Vite now answers, not the small server on port 3000. A proxy solves this. Vite forwards requests for certain addresses to another server and returns its answer. In `vite.config.js`, the rule `proxy: { '/items': 'http://localhost:3000' }` goes under `server` for this.
 
-To the browser, the app and the catalog share one address, and the app doesn't have to know anything about it. `npm run preview` uses the same rules as long as it doesn't get rules of its own. The proxy runs only during development and in the preview. For publishing, the catalog needs an address that is reachable everywhere. Part 7 connects the app to the API of the course, which has an address of its own.
+To the browser, the app and the catalog come from the same origin, and the app doesn't have to know anything about it. `npm run preview` uses the same rules as long as it doesn't get rules of its own. The proxy runs only during development and in the preview. For publishing, the catalog needs an address that is reachable everywhere. Part 7 connects the app to the API of the course, which has an address of its own.
 
 ## Environment variables
 
@@ -65,7 +65,7 @@ So a secret such as a password or an API key has no business in such a variable.
 
 ::code{file="exercises/02-spa/vite/solution/{lang}/.env.example"}
 
-In the code, the app reads the value and takes `/items` if it is missing, `loadItems(import.meta.env.VITE_CATALOG_URL ?? '/items')`. Next to this, Vite provides values of its own, such as `import.meta.env.DEV`, which is `true` during development, and `import.meta.env.BASE_URL` for the base path further down.
+In the code, the value is available as `import.meta.env.VITE_CATALOG_URL`. If the variable is missing, it is `undefined`. Next to this, Vite provides values of its own. `import.meta.env.MODE` names the mode, `development` with `npm run dev` and `production` in the build. `import.meta.env.DEV` is `true` during development, and `import.meta.env.BASE_URL` holds the base path from the section further down.
 
 ## Build and dist
 
@@ -86,7 +86,7 @@ The option `base` in `vite.config.js` sets the base path. With `base: '/lorraine
 
 ## The network panel
 
-In the network panel of the DevTools you see every request of the page with address, status, type, size and time. Load the app once with `npm run dev` and once with `npm run preview` and compare. During development many single modules appear, in the build only a few files. In both cases the request to `/items` goes to Vite, which forwards it.
+In the network panel of the browser's developer tools you see every request of the page with address, status, type, size and time. Load the app once with `npm run dev` and once with `npm run preview` and compare. During development many single modules appear, in the build only a few files. In both cases the request to `/items` goes to Vite, which forwards it.
 
 Two settings help when checking. With "Disable cache", the browser loads everything anew, as on a first visit. With throttling you simulate a slow mobile connection and see the loading message that otherwise hardly shows. The filter for requests made with `fetch` hides everything else.
 
@@ -95,7 +95,7 @@ Two settings help when checking. With "Disable cache", the browser loads everyth
 Work with the exercise project after you have solved the exercises. Each time, predict what will happen before you try it.
 
 1. Change a color in `src/style.css` while the app runs with `npm run dev` and the search field contains text. What happens to the text? Then change something in `src/render.js`.
-2. Create a file `.env.local` with `VITE_CATALOG_URL=/items?delay=3000` and restart `npm run dev`. What does the app show for three seconds? And with `?status=503`?
+2. Create a file `.env.local` with `VITE_CATALOG_URL=/items?delay=3000` and watch the terminal. What does the app show for three seconds? And with `?status=503`?
 3. Stop the small server. What does the app show, and what does Vite report in the terminal?
 4. Build the app once without `base` and once with `base: './'` and compare the paths in `dist/index.html`.
 
@@ -126,7 +126,7 @@ Change `src/app.js` so that the app reads the address of the catalog from `impor
 :::solution[Solution]
 ::code{file="exercises/02-spa/vite/solution/{lang}/src/app.js" lines="47-56"}
 
-`??` applies when the variable is missing, so the app also runs without a file `.env.local`. The file `.env.example` is shown earlier in the chapter. After changing an `.env` file you have to restart `npm run dev`, since Vite reads it only on start.
+`??` applies when the variable is missing, so the app also runs without a file `.env.local`. The file `.env.example` is shown earlier in the chapter. When you create or change a file such as `.env.local`, Vite restarts the server by itself, since it reads the values only on start.
 :::
 ::::
 
@@ -148,7 +148,7 @@ The solution of the first exercise contains the line `base: './'`. After that, t
 | An API key sits in a variable with `VITE_`. | Never put secrets into code that runs in the browser, they belong on a server. |
 | The app requests `/items`, and Vite reports a proxy error in the terminal. | The small server isn't running. Start it with `npm run server`. |
 | On GitHub Pages the built app doesn't find its files. | Set `base` and build again. |
-| An AI assistant suggests Create React App, the Vue CLI or webpack for a new project. | These tools are hardly developed anymore. New projects start with Vite. |
+| An AI assistant suggests Create React App or the Vue CLI for a new project. | Create React App is deprecated, and the Vue CLI is only maintained. New Vue projects start with create-vue, which builds on Vite. |
 
 ## Self-check
 

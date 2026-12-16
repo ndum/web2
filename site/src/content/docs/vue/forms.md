@@ -13,8 +13,8 @@ Jetzt kommt der Teil der App, auf den der Vorstand am meisten wartet.
 Die Akzeptanzkriterien lauten:
 
 1. Das Formular fragt nach der Mitgliedernummer, dem ersten und dem letzten Tag.
-2. Abholen und zurückbringen geht nur am Mittwoch oder am Samstag, und eine Ausleihe dauert höchstens sieben Tage.
-3. Fehler erscheinen beim Feld, sobald jemand es verlässt oder das Formular sendet, und ein Screenreader liest sie vor.
+2. Abholen und Zurückbringen sind nur am Mittwoch oder am Samstag möglich, und eine Ausleihe dauert höchstens sieben Tage.
+3. Fehler erscheinen beim Feld, sobald jemand es verlässt oder das Formular sendet, und ein Screenreader liest sie vor, wenn der Fokus im Feld steht.
 4. Nach dem Senden fasst die App die Anfrage zusammen.
 :::
 
@@ -30,7 +30,7 @@ Nach diesem Kapitel kannst du
 
 ## v-model
 
-Im letzten Kapitel hat `v-model` das Suchfeld mit einem Ref verbunden. Bei einem Textfeld ist es eine Kurzform für zwei Dinge, die du schon kennst. Die beiden Zeilen tun dasselbe.
+Im letzten Kapitel hat `v-model` das Suchfeld mit einem Ref verbunden. Bei einem Textfeld ist es eine Kurzform für zwei Bindungen, die du schon kennst. Die beiden Zeilen tun dasselbe.
 
 ```vue
 <input :value="query" @input="query = $event.target.value">
@@ -73,7 +73,7 @@ Damit alle die Meldungen wahrnehmen, stehen sie als Text beim Feld und nicht nur
 
 Das Attribut `novalidate` am Formular schaltet die Meldungen des Browsers aus. Sie sehen in jedem Browser anders aus und erscheinen in der Sprache des Browsers, nicht in der der App. Attribute wie `min` und `max` lohnen sich trotzdem, ein Zahlenfeld zeigt dann passende Pfeile und ein Datumsfeld einen passenden Kalender.
 
-Für Daten musst du nicht rechnen. Texte wie `2026-11-18` lassen sich direkt vergleichen, weil die Reihenfolge der Zeichen der Reihenfolge der Tage entspricht. `new Date('2026-11-18').getUTCDay()` liefert den Wochentag, 0 für Sonntag bis 6 für Samstag. Ein Datum ohne Uhrzeit liest JavaScript als Mitternacht in UTC, wie du aus der [JS-Werkstatt](../../js/formatting/) weisst. Darum gilt `getUTCDay` und nicht `getDay`.
+Um zwei Datumswerte zu vergleichen, musst du nicht rechnen. Texte wie `2026-11-18` lassen sich direkt vergleichen, weil die Reihenfolge der Zeichen der Reihenfolge der Tage entspricht. `new Date('2026-11-18').getUTCDay()` liefert den Wochentag, 0 für Sonntag bis 6 für Samstag. Ein Datum ohne Uhrzeit liest JavaScript als Mitternacht in UTC, wie du aus der [JS-Werkstatt](../../js/formatting/) weisst. Darum brauchst du `getUTCDay` und nicht `getDay`.
 
 ## Im Code
 
@@ -139,7 +139,7 @@ In der Vertiefung genügt als Bedingung `submitted && errors.member` statt `show
 ::::
 
 ::::exercise[Knobelei]
-Abholen und zurückbringen geht nur an den Öffnungstagen. Ergänze für den ersten Tag die Meldung «Abholen kannst du am Mittwoch oder am Samstag.» und für den letzten Tag «Zurückbringen kannst du am Mittwoch oder am Samstag.». Ausserdem soll die Meldung zu einem Feld schon erscheinen, sobald jemand das Feld verlässt. `new Date(date).getUTCDay()` liefert 3 für Mittwoch und 6 für Samstag.
+Abholen und Zurückbringen sind nur am Mittwoch oder am Samstag möglich. Ergänze für den ersten Tag die Meldung «Abholen kannst du am Mittwoch oder am Samstag.» und für den letzten Tag «Zurückbringen kannst du am Mittwoch oder am Samstag.». Ausserdem soll die Meldung zu einem Feld schon erscheinen, sobald jemand das Feld verlässt. `new Date(date).getUTCDay()` liefert 3 für Mittwoch und 6 für Samstag.
 
 :::solution[Lösung]
 ::code{file="exercises/03-vue/forms/solution/{lang}/src/App.vue"}

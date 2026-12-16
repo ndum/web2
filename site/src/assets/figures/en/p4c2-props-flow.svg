@@ -7,7 +7,7 @@
 <text class="d-code" x="56" y="121" text-anchor="start">name="Drill"</text>
 <text class="d-code" x="56" y="137" text-anchor="start">category="Tools"</text>
 <path class="d-arrow d-arrow-accent" d="M 340 69.5 L 340 92 L 261 92 L 261 152" marker-end="url(#p4c2-flow-en-head-accent)"/>
-<text class="d-code" x="280" y="121" text-anchor="start">name="Tent for four"</text>
+<text class="d-code" x="280" y="121" text-anchor="start">name="Sleeping bag"</text>
 <text class="d-code" x="280" y="137" text-anchor="start">category="Camping"</text>
 <path class="d-arrow d-arrow-accent" d="M 340 69.5 L 340 92 L 485 92 L 485 152" marker-end="url(#p4c2-flow-en-head-accent)"/>
 <text class="d-code" x="504" y="121" text-anchor="start">name="Raclette oven"</text>
@@ -26,7 +26,7 @@
 <rect class="d-tile" x="240" y="156" width="200" height="52" rx="10"/>
 <g class="d-icon" transform="translate(252 173) scale(0.75)"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></g>
 <text class="d-title" x="280" y="179" text-anchor="start">ItemCard.vue</text>
-<text class="d-sub" x="280" y="195" text-anchor="start">Tent for four, Camping</text>
+<text class="d-sub" x="280" y="195" text-anchor="start">Sleeping bag, Camping</text>
 <rect class="d-shadow" x="464" y="157.5" width="200" height="52" rx="10"/>
 <rect class="d-tile" x="464" y="156" width="200" height="52" rx="10"/>
 <g class="d-icon" transform="translate(476 173) scale(0.75)"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></g>

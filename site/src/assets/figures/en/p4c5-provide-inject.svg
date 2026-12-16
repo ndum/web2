@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 324" role="img" aria-labelledby="p4c5-provide-en-title p4c5-provide-en-desc">
-<title id="p4c5-provide-en-title">Passing props down or provide and inject</title>
+<title id="p4c5-provide-en-title">Prop drilling or provide and inject</title>
 <desc id="p4c5-provide-en-desc">On the left, App passes the member as a prop to ItemView, and ItemView passes it on to ReservationForm, although ItemView does not need it itself. On the right, App provides the member with provide, and ReservationForm gets it with inject, without ItemView knowing about it.</desc>
 <defs><marker id="p4c5-provide-en-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p4c5-provide-en-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-accent" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p4c5-provide-en-head-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-violet" d="M 0 1 L 9 5 L 0 9 z"/></marker></defs>
 <rect class="d-ground" x="0" y="0" width="680" height="324" rx="14"/>
 <rect class="d-band d-band-1" x="16" y="16" width="316" height="292" rx="12"/>
-<text class="d-label" x="32" y="40" text-anchor="start">PASSING PROPS DOWN</text>
+<text class="d-label" x="32" y="40" text-anchor="start">PROP DRILLING</text>
 <path class="d-arrow" d="M 150 109.5 L 150 144" marker-end="url(#p4c5-provide-en-head)"/>
 <text class="d-code" x="160" y="132" text-anchor="start">:member</text>
 <path class="d-arrow" d="M 150 201.5 L 150 236" marker-end="url(#p4c5-provide-en-head)"/>

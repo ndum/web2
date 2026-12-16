@@ -10,6 +10,6 @@ describe('Getting started, the deposit on the card', () => {
 
   it('shows the deposit with two decimals', () => {
     const wrapper = mount(ItemCard, { props: { name: 'Ladder', category: 'Tools', deposit: 20 } })
-    expect(wrapper.text()).toContain('Deposit: CHF 20.00')
+    expect(wrapper.text()).toContain('Deposit CHF 20.00')
   })
 })

@@ -38,7 +38,7 @@ Eine SPA beruht auf einem Gedanken, den auch Vue verwendet. Alles, was die Seite
 
 Der Klick auf den Knopf ändert nicht den Absatz, sondern `state.reservations`. Danach zeichnet `render` die Seite neu. Weil `render` den Knopf jedes Mal durch einen neuen ersetzt, hängt der Listener nicht am Knopf, sondern am Container. Ein Klick steigt im DOM nach oben, und `data-action` sagt, was zu tun ist. Dieses Muster heisst Event-Delegation, die Einheit [J8 DOM und Events](../../js/dom-and-events/) zeigt es genauer.
 
-![Der Kreislauf der SPA von Hand. Vier Karten bilden einen Kreislauf. Der Zustand ist ein Objekt mit status, items und route. Die Funktion render liest den Zustand und schreibt daraus die Seite. Auf der Seite lösen Klicks, Eingaben und hashchange Events aus. Die Handler der Events ändern den Zustand, und der Kreislauf beginnt von vorn. Die Handler ändern die Seite nie direkt.](../../../assets/figures/de/p2c2-render-loop.svg)
+![Der Kreislauf einer SPA ohne Framework. Vier Karten bilden einen Kreislauf. Der Zustand ist ein Objekt mit status, items und route. Die Funktion render liest den Zustand und schreibt daraus die Seite. Auf der Seite lösen Klicks, Eingaben und hashchange Events aus. Die Handler der Events ändern den Zustand, und der Kreislauf beginnt von vorn. Die Handler ändern die Seite nie direkt.](../../../assets/figures/de/p2c2-render-loop.svg)
 
 Der Kreislauf hat einen Vorteil. Was die Seite zeigt, hängt nur vom Zustand ab. Wer wissen will, warum etwas auf der Seite steht, schaut in den Zustand, nicht in eine lange Reihe von Änderungen am DOM.
 
@@ -52,11 +52,11 @@ Das dritte Ding hat einen Namen, der wie HTML aussieht. Ohne Vorsicht würde `in
 
 ## Ein Router mit dem Hash
 
-Eine SPA zeigt verschiedene Ansichten unter verschiedenen Adressen. Am einfachsten geht das mit dem Hash, dem Teil der Adresse nach dem Zeichen `#`. Ändert sich nur der Hash, lädt der Browser keine neue Seite. Er trägt die neue Adresse in die Liste für den Knopf «Zurück» ein und löst das Event `hashchange` aus.
+Eine SPA zeigt verschiedene Ansichten unter verschiedenen Adressen. Am einfachsten geht das mit dem Hash, dem Teil der Adresse nach dem Zeichen `#`. Ein Router, der mit dem Hash arbeitet, läuft im Hash-Modus. Ändert sich nur der Hash, lädt der Browser keine neue Seite. Er trägt die neue Adresse in die Liste für den Knopf «Zurück» ein und löst das Event `hashchange` aus.
 
 ::code{file="examples/02-spa/spa-by-hand/{lang}/router.html"}
 
-`parseRoute` übersetzt den Hash in eine Route, ein Objekt mit einem Namen und, wenn nötig, der Nummer des Dings. Ein regulärer Ausdruck erkennt Adressen wie `#/items/6`, `Number` macht aus dem Text eine Zahl, damit der Vergleich mit `===` klappt. `render` wählt je nach Route die Ansicht. Die Links sind gewöhnliche Links auf einen Hash, `<a href="#/items/6">`. Ein Klick ändert die Adresse, `hashchange` ruft `render` auf, und der Knopf «Zurück» funktioniert von selbst.
+`parseRoute` übersetzt den Hash in eine Route, ein Objekt mit einem Namen und, wenn nötig, der Nummer des Dings. Ein regulärer Ausdruck erkennt Adressen wie `#/items/6`, `Number` macht aus dem Text eine Zahl, damit der Vergleich mit `===` stimmt. `render` wählt je nach Route die Ansicht. Die Links sind gewöhnliche Links auf einen Hash, `<a href="#/items/6">`. Ein Klick ändert die Adresse, `hashchange` ruft `render` auf, und der Knopf «Zurück» funktioniert von selbst.
 
 Den Hash schickt der Browser nie an den Server. Für den Server gibt es nur eine Seite, egal welches Ding gerade angezeigt wird. Darum funktioniert ein Link wie `http://localhost:3000/#/items/6` auch als erste Adresse, die jemand öffnet. Schönere Adressen ohne `#` sind mit der History API möglich, die Teil 6 mit Vue Router verwendet.
 
@@ -70,13 +70,13 @@ Der Zustand hält neben den Dingen auch `status` und `error` aus dem Kapitel [As
 
 ## Die SPA im Browser
 
-Die SPA besteht aus ES-Modulen, und der Browser lädt Module nur über HTTP. Darum liefert der kleine Server aus Teil 1 jetzt auch die Dateien der App aus. Unter `http://localhost:3000/` kommt die Seite aus dem Ordner `app`, unter `/items` wie bisher der Katalog. Seite und Daten haben dieselbe Adresse, das spart Ärger, den Teil 7 erklärt.
+Die SPA besteht aus ES-Modulen, und der Browser lädt Module nur über HTTP. Darum liefert der kleine Server aus Teil 1 jetzt auch die Dateien der App aus. Unter `http://localhost:3000/` kommt die Seite aus dem Ordner `app`, unter `/items` wie bisher der Katalog. Seite und Daten kommen damit von derselben Origin, denn Protokoll, Host und Port stimmen überein. Das erspart die Hürden mit CORS, die Teil 7 erklärt.
 
 ```bash
 npm run server
 ```
 
-Öffne danach `http://localhost:3000/` im Browser und in den DevTools den Bereich «Netzwerk». Beim Laden erscheinen die Seite, die Module und die Anfrage an `/items`. Ein Klick auf ein Ding löst keine einzige Anfrage aus, wie in der Abbildung aus dem Kapitel [Webseiten und Webapps](../web-pages-and-web-apps/).
+Öffne danach `http://localhost:3000/` und in den Entwicklertools des Browsers den Bereich «Netzwerk». Beim Laden erscheinen die Seite, die Module und die Anfrage an `/items`. Ein Klick auf ein Ding löst keine einzige Anfrage aus, wie in der Abbildung aus dem Kapitel [Webseiten und Webapps](../web-pages-and-web-apps/).
 
 ## Die Grenzen der Handarbeit
 
@@ -133,7 +133,7 @@ Schreib in `app/router.js` die Funktion `parseRoute(hash)`. Sie liefert `{ name:
 
 ::code{file="exercises/02-spa/spa-by-hand/solution/{lang}/app/render.js" lines="21-31"}
 
-Der reguläre Ausdruck verlangt nach `#/items/` nur Ziffern, `#/items/sechs` landet deshalb bei `notFound`. Für Pfand und Datum verwendet `renderDetail` die Funktionen aus `app/format.js`, das Datum in UTC wie im Kapitel [Props](../../components/props/). Die App selbst musst du nicht ändern, `render` in `app.js` ruft die Funktionen schon auf. Der letzte Test öffnet die App direkt mit der Adresse des Beamers.
+Der reguläre Ausdruck verlangt nach `#/items/` nur Ziffern, `#/items/sechs` landet deshalb bei `notFound`. Für Pfand und Datum verwendet `renderDetail` die Funktionen aus `app/format.js`, das Datum in UTC wie in der Einheit [J10 Zahlen und Daten formatieren](../../js/formatting/). Die App selbst musst du nicht ändern, `render` in `app.js` ruft die Funktionen schon auf. Der letzte Test öffnet die App direkt mit der Adresse des Beamers.
 :::
 ::::
 

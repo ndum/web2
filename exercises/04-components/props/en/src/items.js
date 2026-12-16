@@ -1,4 +1,4 @@
-// Things in the catalogue of the library of things, availableFrom is null while a thing is in the shop
+// Things in the catalog of the library of things, availableFrom is null while a thing is in the shop
 export const items = [
   { id: 1, name: 'Drill', category: 'Tools', deposit: 20, availableFrom: null },
   { id: 2, name: 'Tent for four', category: 'Camping', deposit: 50, availableFrom: '2026-11-12' },

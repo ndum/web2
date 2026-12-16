@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" role="img" aria-labelledby="p3c1-surveys-de-title p3c1-surveys-de-desc">
-<title id="p3c1-surveys-de-title">Verbreitung und Zufriedenheit von React, Vue und Angular</title>
-<desc id="p3c1-surveys-de-desc">Zwei Balkendiagramme mit einer Skala von 0 bis 100 %. Oben die Umfrage von Stack Overflow 2026 mit dem Anteil der Antworten zu Web-Frameworks, die das Framework verwenden, React 41,5, Vue.js 17,2 und Angular 16,0 %. Unten State of JS 2025 mit dem Anteil der Nutzenden, die das Framework wieder verwenden würden, React 72, Vue.js 84 und Angular 48 %.</desc>
+<title id="p3c1-surveys-de-title">Verbreitung und Wiederverwendung von React, Vue und Angular</title>
+<desc id="p3c1-surveys-de-desc">Zwei Balkendiagramme mit einer Skala von 0 bis 100 %. Oben die Umfrage von Stack Overflow 2026 mit dem Anteil der 10’281 Befragten, die im letzten Jahr ausgiebig mit dem Framework arbeiteten, React 41,5, Vue.js 17,2 und Angular 16,0 %. Unten State of JS 2025 mit dem Anteil der Nutzenden, die das Framework wieder verwenden würden, React 72, Vue.js 84 und Angular 48 %.</desc>
 <defs><marker id="p3c1-surveys-de-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p3c1-surveys-de-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-accent" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p3c1-surveys-de-head-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-violet" d="M 0 1 L 9 5 L 0 9 z"/></marker></defs>
 <rect class="d-ground" x="0" y="0" width="680" height="340" rx="14"/>
 <rect class="d-band d-band-1" x="16" y="16" width="648" height="146" rx="12"/>
 <text class="d-label" x="32" y="40" text-anchor="start">STACK OVERFLOW 2026</text>
-<text class="d-meta" x="197.9404" y="40" text-anchor="start">Anteil der 10'281 Antworten zu Web-Frameworks, die das Framework verwenden</text>
+<text class="d-meta" x="197.9404" y="40" text-anchor="start">Anteil der 10’281 Befragten, die im letzten Jahr ausgiebig damit arbeiteten</text>
 <path class="d-axis" d="M 96 50 V 132 H 576"/>
 <path class="d-axis" d="M 96 132 V 136"/>
 <text class="d-meta" x="96" y="148" text-anchor="middle">0 %</text>

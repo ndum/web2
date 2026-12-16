@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::assignment
-Martina Hostettler möchte nichts mehr verschicken, das sie nicht noch einmal gesehen hat.
+Martina Hostettler möchte nichts mehr verschicken, was sie nicht noch einmal gesehen hat.
 
 > Als Mitglied möchte ich meine Anfrage vor dem Senden noch einmal sehen und bestätigen, damit ich keine falschen Angaben schicke.
 
@@ -51,17 +51,17 @@ Der Dialog für die Anfrage ist ein allgemeiner Baustein, darum heisst er `BaseD
 
 ::playground{dir="examples/04-components/dialog"}
 
-Damit ein Screenreader den Dialog erkennt, trägt er `role="dialog"` und `aria-modal="true"`. `aria-labelledby` verweist auf die id des Titels, und ein Screenreader liest ihn beim Öffnen vor. Die id stammt von `useId()`, einer Funktion von Vue 3.5, die in jeder Komponente eine eindeutige id liefert. Zwei Dialoge kommen sich so nicht in die Quere.
+Damit ein Screenreader den Dialog erkennt, trägt er `role="dialog"` und `aria-modal="true"`. `aria-labelledby` verweist auf die id des Titels, und ein Screenreader liest ihn vor, sobald der Fokus im Dialog steht. Die id stammt von `useId()`, einer Funktion von Vue 3.5, die in jeder Komponente eine eindeutige id liefert. Zwei Dialoge kommen sich so nicht in die Quere.
 
-Zwei Dinge fehlen dem Dialog noch. Der Fokus springt beim Öffnen nicht hinein, und die Taste Escape schliesst ihn nicht. Dafür braucht es Zugriff auf Elemente des DOM, den Teil 5 mit Template-Refs zeigt. Das HTML-Element `<dialog>` mit seiner Methode `showModal()` erledigt beides von selbst und ist eine Alternative, die ebenfalls ein Template-Ref braucht.
+Dem Dialog fehlen noch zwei Funktionen. Der Fokus springt beim Öffnen nicht hinein, und die Taste Escape schliesst ihn nicht. Dafür braucht es Zugriff auf Elemente des DOM, den Teil 5 mit Template-Refs zeigt. Das HTML-Element `<dialog>` mit seiner Methode `showModal()` erledigt beides von selbst und ist eine Alternative, die ebenfalls ein Template-Ref braucht.
 
 ## Scoped Slots
 
-Manchmal kennt die Komponente die Daten, aber die Elternkomponente soll entscheiden, wie sie aussehen. `ItemList` kennt die Dinge und baut die Liste, der Katalog möchte darin aber Karten zeigen und eine kurze Übersicht nur Namen. Dafür gibt die Komponente dem Slot Daten mit, `<slot name="item" :item="item">`. Die Elternkomponente nimmt sie mit `<template #item="{ item }">` entgegen.
+Manchmal kennt die Komponente die Daten, aber die Elternkomponente soll entscheiden, wie sie aussehen. `ItemList` kennt die Dinge und baut die Liste. Im Katalog soll die Liste Karten zeigen, in einer kurzen Übersicht nur die Namen. Dafür gibt die Komponente dem Slot Daten mit, `<slot name="item" :item="item">`. Die Elternkomponente nimmt sie mit `<template #item="{ item }">` entgegen.
 
 ::playground{dir="examples/04-components/scoped-slot"}
 
-Die erste Liste gestaltet ihre Einträge selbst, die zweite zeigt den Ersatzinhalt mit dem Namen. Weil die Daten pro Eintrag kommen, heisst diese Form Scoped Slot, ein Slot mit eigenem Gültigkeitsbereich.
+Bei der ersten Liste gestaltet `App` die Einträge, die zweite zeigt den Ersatzinhalt mit dem Namen. Weil der Inhalt des Slots Daten aus dem Gültigkeitsbereich der Komponente bekommt, heisst diese Form Scoped Slot.
 
 ## Im Code
 

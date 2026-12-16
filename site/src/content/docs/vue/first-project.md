@@ -38,7 +38,7 @@ create-vue ist das offizielle Werkzeug für neue Vue-Projekte. Es legt ein Proje
 npm create vue@latest
 ```
 
-Das Werkzeug stellt einige Fragen. Für den Kurs beantwortest du sie so, der Stand ist create-vue 3.24.0 vom Herbst 2026.
+Das Werkzeug stellt einige Fragen. Für den Kurs beantwortest du sie so, der Stand ist create-vue 3.20261210.1 vom 10.12.2026.
 
 1. Als Namen gibst du `lorraine-commons` ein.
 2. Bei «Use TypeScript?» wählst du No. Der Kurs verwendet JavaScript, und create-vue schlägt TypeScript als Standard vor.
@@ -78,7 +78,7 @@ Die Konfiguration von Vite sieht in den Übungsprojekten dieses Teils so aus. Ge
 
 ::code{file="exercises/03-vue/first-project/{lang}/vite.config.js"}
 
-`vue()` bringt Vite bei, Dateien mit der Endung `.vue` zu übersetzen. `vueDevTools()` fügt während der Entwicklung die DevTools in die Seite ein. Unter `resolve.alias` steht, dass `@` für den Ordner `src` steht.
+`vue()` bringt Vite bei, Dateien mit der Endung `.vue` zu übersetzen. `vueDevTools()` fügt während der Entwicklung die DevTools in die Seite ein. Unter `resolve.alias` ist festgelegt, dass `@` für den Ordner `src` steht.
 
 ## Single File Components
 
@@ -156,7 +156,7 @@ Im Script steht der Import der Daten, `import items from '../data/items.json'`. 
 
 ::code{file="exercises/03-vue/first-project/solution/{lang}/src/App.vue" lines="11-15"}
 
-Vite lädt die Datei JSON beim Import als gewöhnliches Array. `{{ items.length }}` steht im Template, damit die Zahl aus den Daten kommt und sich anpasst, wenn der Katalog wächst.
+Vite macht beim Import aus der JSON-Datei ein gewöhnliches Array. `{{ items.length }}` steht im Template, damit die Zahl aus den Daten kommt und sich anpasst, wenn der Katalog wächst.
 :::
 ::::
 
@@ -171,7 +171,7 @@ In `App.vue` kommt der Import `import OpeningHours from '@/components/OpeningHou
 ::::
 
 ::::exercise[Knobelei]
-Ergänze in `App.vue` eine Fusszeile `footer`, die die Version von Vue und den Modus nennt, in dem Vite die App ausführt, etwa «Gebaut mit Vue 3.5.44, Modus development». Die Version liefert `import { version } from 'vue'`, den Modus kennst du aus dem Kapitel «Werkzeuge». Was zeigt die Fusszeile nach `npm run build` und `npm run preview`, und was in den Tests?
+Ergänze in `App.vue` eine Fusszeile `footer`, die die Version von Vue und den Modus nennt, in dem Vite die App ausführt, etwa «Gebaut mit Vue 3.5.47, Modus development». Die Version liefert `import { version } from 'vue'`, den Modus kennst du aus dem Kapitel «Werkzeuge». Was zeigt die Fusszeile nach `npm run build` und `npm run preview`, und was in den Tests?
 
 :::solution[Lösung]
 ::code{file="exercises/03-vue/first-project/solution/{lang}/src/App.vue"}
