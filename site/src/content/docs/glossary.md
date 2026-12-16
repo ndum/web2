@@ -23,6 +23,7 @@ Das Glossar erklärt die Fachbegriffe des Kurses kurz und verweist auf das Kapit
 | Composable | Eine Funktion, die Zustand und Logik mit der Composition API bündelt, damit mehrere Komponenten sie verwenden. Ihr Name beginnt mit `use`. | [5.4](../reactivity/composables/) |
 | `computed` | Ein Wert, den Vue aus anderen reaktiven Werten berechnet und erst dann neu berechnet, wenn sich einer davon ändert. | [3.4](../vue/reactive-state/) |
 | CORS | Ein Verfahren, mit dem der Server einer Origin einer Seite von einer anderen Origin erlaubt, seine Antworten zu lesen. Ohne diese Erlaubnis blockiert der Browser die Antwort. CORS steht für Cross-Origin Resource Sharing. | [7.3](../state/data-from-an-api/) |
+| CSRF | Ein Angriff, bei dem eine fremde Seite im Namen einer angemeldeten Person Anfragen an eine andere Site auslöst. Der Browser schickt dabei die Cookies dieser Site mit, ein Cookie mit `SameSite=Strict` lässt er bei solchen Anfragen aber weg. CSRF steht für Cross-Site Request Forgery. | [7.4](../state/persistence/) |
 | Dependency Injection | Ein Entwurfsmuster, bei dem ein Teil des Codes seine Abhängigkeiten von aussen bekommt, statt sie selbst zu erzeugen, etwa ein Store die API. In Vue übergeben `provide` und `inject` sie. | [8.2](../architecture/design-patterns/) |
 | Deployment | Das Veröffentlichen der gebauten App auf einem Server, im Kurs auf GitHub Pages. | [8.6](../architecture/build-and-deployment/) |
 | Direktive | Ein Attribut im Template wie `v-if`, `v-for` oder `v-on`, das Vue sagt, was es mit einem Element tun soll. | [3.3](../vue/template-syntax/) |
@@ -65,7 +66,10 @@ Das Glossar erklärt die Fachbegriffe des Kurses kurz und verweist auf das Kapit
 | Route | Die Zuordnung eines Pfads zu einer Seite der App. | [6.1](../routing/vue-router/) |
 | Router | Der Teil der App, der die Adresse liest und die passende Seite zeigt. In Vue ist das Vue Router. | [6.1](../routing/vue-router/) |
 | Schicht | Ein Teil einer App mit einer eigenen Aufgabe, etwa die Features, die gemeinsamen Bausteine oder die Schicht für die API. Die Imports zeigen nur von einer Schicht zu den Schichten darunter. | [8.1](../architecture/structure-and-layers/) |
+| Scrollposition | Die Stelle, bis zu der jemand eine Seite gescrollt hat. Nach Zurück und Vorwärts stellt Vue Router sie mit `scrollBehavior` und `savedPosition` wieder her. | [6.5](../routing/lazy-loading-and-404/) |
 | Server State | Daten, die dem Server gehören und die eine App nur zwischenspeichert, etwa der Katalog. | [7.5](../state/server-state/) |
+| Session-Cookie | Ein Cookie ohne Ablaufdatum, das endet, wenn der Browser schliesst. Die Kurs-API hält die Anmeldung in einem solchen Cookie mit `HttpOnly`. | [7.4](../state/persistence/) |
+| Session-ID | Eine zufällige Kennung, an der ein Server eine Sitzung wiedererkennt, etwa die Anmeldung einer Person. Sie gehört nie in den Speicher des Browsers. Die Kurs-API schickt sie in einem Session-Cookie. | [7.4](../state/persistence/) |
 | `sessionStorage` | Ein Speicher des Browsers, der Text nur behält, bis der Tab geschlossen wird. | [7.4](../state/persistence/) |
 | Single File Component | Eine Datei mit der Endung `.vue`, die Template, Script und Stil einer Komponente enthält. | [3.2](../vue/first-project/) |
 | Single Page Application | Eine Webapp, die einmal lädt und danach die Seiten im Browser wechselt, ohne neue HTML-Seiten vom Server zu holen. | [2.1](../spa/web-pages-and-web-apps/) |

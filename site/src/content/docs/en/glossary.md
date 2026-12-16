@@ -23,6 +23,7 @@ Each entry explains a term from the course in a sentence or two and links to the
 | `computed` | A value that Vue derives from other reactive values and only recalculates when one of them changes. | [3.4](../vue/reactive-state/) |
 | CORS | A mechanism by which the server of one origin allows a page from another origin to read its responses. Without that permission the browser blocks the response. CORS stands for cross-origin resource sharing. | [7.3](../state/data-from-an-api/) |
 | Coverage | The share of the code that the tests run, such as the lines that at least one test reached. It doesn't show whether a test would notice a mistake in those lines. | [8.4](../architecture/testing/) |
+| CSRF | An attack in which another site triggers requests to a different site in the name of a signed-in person. The browser sends that site's cookies along, but it leaves out a cookie marked `SameSite=Strict` on such requests. CSRF stands for cross-site request forgery. | [7.4](../state/persistence/) |
 | Dependency injection | A design pattern in which a piece of code gets its dependencies from outside instead of creating them itself, such as a store getting the API. In Vue, `provide` and `inject` pass them on. | [8.2](../architecture/design-patterns/) |
 | Deployment | Publishing the built app on a server, in the course on GitHub Pages. | [8.6](../architecture/build-and-deployment/) |
 | Design pattern | A proven solution to a problem that keeps coming up when designing software, such as an adapter or a facade. Its name lets you refer to the solution in a single word. | [8.2](../architecture/design-patterns/) |
@@ -65,7 +66,10 @@ Each entry explains a term from the course in a sentence or two and links to the
 | Render function | A function that turns state into HTML. In the course you first write one by hand. | [2.2](../spa/spa-by-hand/) |
 | Route | The mapping of a path to a page of the app. | [6.1](../routing/vue-router/) |
 | Router | The part of the app that reads the address and shows the matching page. In Vue this is Vue Router. | [6.1](../routing/vue-router/) |
+| Scroll position | The point down to which someone has scrolled a page. After back and forward, Vue Router restores it through `scrollBehavior` and `savedPosition`. | [6.5](../routing/lazy-loading-and-404/) |
 | Server state | Data that belongs to the server and that an app only keeps a copy of, such as the catalog. | [7.5](../state/server-state/) |
+| Session cookie | A cookie without an expiration date, which ends when the browser closes. The course API keeps the sign-in in a session cookie marked `HttpOnly`. | [7.4](../state/persistence/) |
+| Session ID | A random identifier by which a server recognizes a session, such as a person's sign-in. It never belongs in browser storage. The course API sends it in a session cookie. | [7.4](../state/persistence/) |
 | `sessionStorage` | Browser storage that keeps text only until the tab is closed. | [7.4](../state/persistence/) |
 | Single file component | A file ending in `.vue` that holds the template, script and styles of a component. | [3.2](../vue/first-project/) |
 | Single page application | A web app that loads once and then changes pages in the browser without fetching new HTML pages from the server. | [2.1](../spa/web-pages-and-web-apps/) |
