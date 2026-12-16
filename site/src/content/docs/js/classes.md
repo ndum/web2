@@ -1,6 +1,6 @@
 ---
 title: Klassen und this
-description: Der Tresen-Helfer hält Reservationen als Objekte einer Klasse fest und rechnet ihre Tage aus. Klassen mit Konstruktor und Methoden, Getter, Setter und toString, private Felder, statische Methoden und wovon this abhängt.
+description: Der Theken-Helfer hält Reservationen als Objekte einer Klasse fest und rechnet ihre Tage aus. Klassen mit Konstruktor und Methoden, Getter, Setter und toString, private Felder, statische Methoden und wovon this abhängt.
 sidebar:
   order: 6
 ---
@@ -13,7 +13,7 @@ Er schreibt für jedes Ding eine Zeile und findet Dinge über ihren Namen. In di
 :::
 ::::
 
-Vue-Code mit `<script setup>` kommt fast ohne Klassen und ohne `this` aus. Trotzdem begegnet dir beides, in eigenen Fehlerklassen in Schritt 7, in Bibliotheken und in älterem Vue-Code mit der Options API. Eine Klasse beschreibt, welche Daten ein Objekt hat und was es damit tun kann. Im Tresen-Helfer wird damit aus einer Reservation ein Objekt, das seine Tage selbst ausrechnet.
+Vue-Code mit `<script setup>` kommt fast ohne Klassen und ohne `this` aus. Trotzdem begegnet dir beides, in eigenen Fehlerklassen in Schritt 7, in Bibliotheken und in älterem Vue-Code mit der Options API. Eine Klasse beschreibt, welche Daten ein Objekt hat und was es damit tun kann. Im Theken-Helfer wird damit aus einer Reservation ein Objekt, das seine Tage selbst ausrechnet.
 
 :::goals
 Nach diesem Schritt kannst du
@@ -36,11 +36,11 @@ Eine Klasse ist ein Bauplan für Objekte. Der Konstruktor legt die Felder eines 
 
 ## Getter und toString
 
-Eine Reservation hält fest, wer welches Ding von wann bis wann ausleiht. Wie viele Tage das sind, muss sie nicht speichern, sie kann es aus den beiden Daten ausrechnen. Die Abbildung zeigt die Klasse `Reservation` und die zwei Objekte, die der Tresen-Helfer daraus erzeugt.
+Eine Reservation hält fest, wer welches Ding von wann bis wann ausleiht. Wie viele Tage das sind, muss sie nicht speichern, sie kann es aus den beiden Daten ausrechnen. Die Abbildung zeigt die Klasse `Reservation` und die zwei Objekte, die der Theken-Helfer daraus erzeugt.
 
 ![Eine Klasse, zwei Objekte. Links die Klasse Reservation als Bauplan mit dem Konstruktor, dem Getter days und der Methode toString. Zwei Pfeile mit new führen zu zwei Objekten. R-1 reserviert den Beamer für M-117 vom 2026-11-07 bis 2026-11-11, R-2 die Festbankgarnitur für M-117 vom 2026-11-07 bis 2026-11-14. Der Getter days liefert 4 Tage für R-1 und 7 Tage für R-2. Die Werte gehören jedem Objekt selbst, die Methoden und der Getter stehen nur einmal in der Klasse.](../../../assets/figures/de/j6-class-and-objects.svg)
 
-Im Tresen-Helfer sieht die Klasse so aus.
+Im Theken-Helfer sieht die Klasse so aus.
 
 ::code{file="examples/js/classes/{lang}/desk.mjs"}
 
@@ -56,7 +56,9 @@ Felder wie `number` oder `member` kann jeder Code ändern, der das Objekt in der
 
 ::code{file="examples/js/classes/{lang}/note.mjs"}
 
-`#note` ist ein privates Feld. Nur Code innerhalb der Klasse kann es lesen und schreiben. Steht `reservation.#note` ausserhalb der Klasse, bricht das Programm schon beim Laden mit einem `SyntaxError` ab. Von aussen führt der Weg über den Getter und den Setter `note`. Die Zuweisung `reservation.note = ...` ruft den Setter auf, der die Leerzeichen entfernt und den Text auf 200 Zeichen kürzt. `'x'.repeat(250)` baut dafür einen Text mit 250 Zeichen, gespeichert werden nur 200. `Object.keys` listet nur `number` und `member`. Das private Feld bleibt unsichtbar, und Getter und Setter gehören zur Klasse, nicht zum einzelnen Objekt.
+`#note` ist ein privates Feld. Nur Code innerhalb der Klasse kann es lesen und schreiben. Steht `reservation.#note` ausserhalb der Klasse, bricht das Programm schon beim Laden mit einem `SyntaxError` ab. So kann kein anderer Code die Regel für die Notiz umgehen.
+
+Von aussen führt der Weg über den Getter und den Setter `note`. Die Zuweisung `reservation.note = ...` ruft den Setter auf, der die Leerzeichen entfernt und den Text auf 200 Zeichen kürzt. Die zweite Zuweisung prüft das mit `'x'.repeat(250)`, einem Text aus 250 Zeichen, von dem der Setter nur 200 speichert. In der Liste von `Object.keys` stehen trotzdem nur `number` und `member`, denn das private Feld bleibt unsichtbar, und Getter und Setter gehören zur Klasse, nicht zum einzelnen Objekt.
 
 ## Der Wert von this
 
@@ -64,9 +66,13 @@ In einer Methode zeigt `this` auf das Objekt, über das die Methode aufgerufen w
 
 ::code{file="examples/js/classes/{lang}/this.mjs"}
 
-`desk.lend()` ruft die Methode über `desk` auf, `this` ist also `desk`, und von 6 Dingen bleiben 5. `const lend = desk.lend` nimmt die Funktion aus dem Objekt heraus. Beim Aufruf `lend()` steht kein Objekt davor, und `this` ist `undefined`, weil in Modulen und Klassen immer der Strict Mode gilt. Der Zugriff auf `this.inStock` wirft dann einen `TypeError`, den `try` und `catch` abfangen, mehr dazu in Schritt 7. `bind` erzeugt eine neue Funktion, deren `this` fest auf `desk` zeigt. Die Pfeilfunktion `later` ruft `lend` wieder über `desk` auf. Beide zählen richtig, am Schluss sind noch 3 Dinge da.
+`desk.lend()` ruft die Methode über `desk` auf, `this` ist also `desk`, und von 6 Dingen bleiben 5. `const lend = desk.lend` nimmt die Funktion aus dem Objekt heraus. Beim Aufruf `lend()` steht kein Objekt davor, und `this` ist `undefined`. Der Zugriff auf `this.inStock` wirft dann einen `TypeError`, den `try` und `catch` abfangen, mehr dazu in Schritt 7.
 
-Das passiert oft, wenn eine Methode als Callback weitergegeben wird, etwa an `addEventListener` in Schritt 8 oder an `setTimeout`. Die Funktion wird später ohne ihr Objekt aufgerufen. Pfeilfunktionen haben kein eigenes `this`, sie verwenden das `this` der Umgebung, in der sie stehen. Darum taugen sie als Callback innerhalb einer Methode, als Methode eines Objekts dagegen nicht, weil `this` dann nicht auf das Objekt zeigt.
+Dass `this` hier `undefined` ist, liegt am Strict Mode. Das ist eine strengere Variante von JavaScript, die in Modulen und Klassen immer gilt und sich in einem gewöhnlichen Script mit der Zeile `'use strict'` einschalten lässt. Ohne Strict Mode zeigt `this` bei einem Aufruf ohne Objekt auf das globale Objekt, und der Fehler fällt oft erst viel später auf. Im Strict Mode meldet JavaScript ihn sofort, ebenso eine Zuweisung an eine Variable, die nie angelegt wurde.
+
+Zwei Wege reparieren den Aufruf. `bind` erzeugt eine neue Funktion, deren `this` fest auf `desk` zeigt. Die Pfeilfunktion `later` ruft `lend` wieder über `desk` auf. Beide zählen richtig, am Schluss sind noch 3 Dinge da.
+
+Eine Methode verliert ihr `this` oft, wenn sie als Callback weitergegeben wird, etwa an `addEventListener` in Schritt 8 oder an `setTimeout`. Die Funktion wird dann später ohne ihr Objekt aufgerufen. Pfeilfunktionen haben kein eigenes `this`, sie verwenden das `this` der Umgebung, in der sie stehen. Darum taugen sie als Callback innerhalb einer Methode, als Methode eines Objekts dagegen nicht, weil `this` dann nicht auf das Objekt zeigt.
 
 ## Aufgaben
 
@@ -91,7 +97,7 @@ Die Ausgabe ist `false true`. ISO-Daten lassen sich als Text vergleichen, weil J
 ::::
 
 ::::exercise[Knobelei]
-M-117 hat drei Reservationen, R-1 und R-2 aus dem Tresen-Helfer und R-3 vom 11. bis 14. November. Schreib eine statische Methode `Reservation.byDays(a, b)`, mit der `toSorted` die Reservationen nach ihrer Dauer ordnet, die kürzeste zuerst. Erkläre, warum du `Reservation.byDays` ohne `bind` an `toSorted` übergeben kannst, `desk.lend` als Callback aber nicht.
+M-117 hat drei Reservationen, R-1 und R-2 aus dem Theken-Helfer und R-3 vom 11. bis 14. November. Schreib eine statische Methode `Reservation.byDays(a, b)`, mit der `toSorted` die Reservationen nach ihrer Dauer ordnet, die kürzeste zuerst. Erkläre, warum du `Reservation.byDays` ohne `bind` an `toSorted` übergeben kannst, `desk.lend` als Callback aber nicht.
 
 :::solution[Lösung]
 ::code{file="examples/js/classes/{lang}/solution-3.mjs"}
@@ -126,5 +132,5 @@ M-117 hat drei Reservationen, R-1 und R-2 aus dem Tresen-Helfer und R-3 vom 11. 
 ::::
 
 :::next
-In Schritt 7 prüft der Tresen-Helfer eine Reservationsanfrage, bevor er sie annimmt, und lehnt sie mit einem Grund ab. Weiter geht es mit [J7 Fehler behandeln](../errors/).
+Nicht jede Anfrage hält die Regeln des Vereins ein. In Schritt 7 lernt der Theken-Helfer, solche Anfragen abzulehnen. Weiter geht es mit [J7 Fehler behandeln](../errors/).
 :::

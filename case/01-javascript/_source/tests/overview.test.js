@@ -2,11 +2,11 @@ import { readFileSync } from 'node:fs'
 
 import { describe, expect, it } from 'vitest'
 
-import { availableNames, countByCategory, overviewLines } from '../src/index.js'
+import { allBack, depositByCategory, overviewLines } from '../src/index.js'
 
 const items = JSON.parse(readFileSync(new URL('../data/items.json', import.meta.url), 'utf8'))
 
-describe('[%Übersicht für den Tresen|Overview for the counter%]', () => {
+describe('[%Übersicht für die Theke|Overview for the counter%]', () => {
   it('[%nennt, wie viele Dinge da sind|says how many things are in%]', () => {
     expect(overviewLines(items)[0]).toBe('[%49 von 60 Dingen sind da.|49 of 60 things are in.%]')
   })
@@ -16,18 +16,23 @@ describe('[%Übersicht für den Tresen|Overview for the counter%]', () => {
     expect(overviewLines(items)[1].replace(/\s/g, ' ')).toBe('[%Für die 11 ausgeliehenen Dinge liegen CHF 520.00 Pfand in der Kasse.|For the 11 things on loan, the cash box holds CHF 520.00 in deposits.%]')
   })
 
-  it('[%zählt die Dinge pro Kategorie|counts the things per category%]', () => {
-    expect(countByCategory(items)).toEqual({
-      [%Werkzeug|Tools%]: 10,
-      [%Garten|Garden%]: 10,
-      [%Küche|Kitchen%]: 10,
-      Camping: 10,
-      [%Kinder|Kids%]: 10,
-      [%Feste|Parties%]: 10,
+  it('[%nennt das Pfand der ausgeliehenen Dinge pro Kategorie|states the deposits of the things on loan per category%]', () => {
+    expect(depositByCategory(items)).toEqual({
+      [%Werkzeug|Tools%]: 50,
+      [%Garten|Garden%]: 50,
+      [%Küche|Kitchen%]: 60,
+      Camping: 70,
+      [%Kinder|Kids%]: 120,
+      [%Feste|Parties%]: 170,
     })
+    // Intl puts a non-breaking space after CHF
+    const lines = overviewLines(items).map((line) => line.replace(/\s/g, ' '))
+    expect(lines).toContain('  [%Feste|Parties%] CHF 170.00')
   })
 
-  it('[%nennt das Werkzeug, das da ist, nach Namen sortiert|names the tools that are in, sorted by name%]', () => {
-    expect(availableNames(items, '[%Werkzeug|Tools%]')).toEqual([%['Bohrmaschine', 'Kreissäge', 'Leiter', 'Schleifmaschine', 'Stichsäge', 'Tacker', 'Wasserwaage', 'Werkzeugkoffer']|['Circular saw', 'Drill', 'Jigsaw', 'Ladder', 'Sander', 'Spirit level', 'Staple gun', 'Toolbox']%])
+  it('[%sagt, ob alle Dinge einer Reservation da sind|says whether all things of a reservation are in%]', () => {
+    expect(allBack(items, [1, 3])).toBe(true)
+    expect(allBack(items, [1, 2])).toBe(false)
+    expect(allBack(items, [1, 999])).toBe(false)
   })
 })

@@ -55,10 +55,11 @@ git config --global user.name "Vorname Nachname"
 git config --global user.email "name@example.com"
 ```
 
-Für das Projekt brauchst du ein Konto auf [GitHub](https://github.com/). Das Kursrepo lädst du mit Git herunter, die Übungsprojekte liegen darin im Ordner `exercises`.
+Für das Projekt brauchst du ein Konto auf [GitHub](https://github.com/). Das Kursrepo lädst du mit Git herunter. `git clone` legt dafür den Ordner `web2` an, und mit `cd` wechselst du hinein. Die Übungsprojekte liegen darin im Ordner `exercises`.
 
 ```bash
 git clone https://github.com/ndum/web2.git
+cd web2
 ```
 
 ## Ohne Installation in Codespaces
@@ -71,14 +72,15 @@ Jeder aktuelle Browser hat Entwicklerwerkzeuge eingebaut, du öffnest sie mit F1
 
 ## Das Setup-Projekt
 
-Ob alles bereit ist, prüfst du mit einem kleinen Projekt im Kursrepo. Wechsle in den Ordner `exercises/00-start/setup/de`, installiere die Pakete und starte die Tests.
+Ob alles bereit ist, prüfst du mit einem kleinen Projekt im Kursrepo. Vom Ordner `web2` aus wechselst du in den Ordner des Projekts, installierst die Pakete und startest die Tests.
 
 ```bash
+cd exercises/00-start/setup/de
 npm install
 npm test
 ```
 
-`npm install` lädt die Pakete aus der Datei `package.json` in den Ordner `node_modules`. `npm test` führt zwei Tests aus. Der erste prüft die Version von Node.js, der zweite, ob die Startseite der App erscheint. Wenn beide grün sind, startest du die App.
+`npm install` lädt die Pakete, die in der Datei `package.json` stehen, in den Ordner `node_modules`. `npm test` führt zwei Tests aus. Der erste prüft die Version von Node.js, der zweite, ob die Startseite der App erscheint. Wenn beide grün sind, startest du die App.
 
 ```bash
 npm run dev
@@ -88,7 +90,25 @@ Vite zeigt eine Adresse an, meist `http://localhost:5173/`. Öffne sie im Browse
 
 ## Aufgaben und Tests
 
-Die Übungsprojekte der Kapitel funktionieren wie das Setup-Projekt. Die Kapitel bitten dich jeweils, den Ordner des Projekts zu kopieren, bevor du die Pakete installierst. Arbeite in dieser Kopie ausserhalb des Kursrepos. So bleibt das Kursrepo unverändert, und `git pull` holt spätere Korrekturen des Kurses, ohne mit deinen Lösungen in Konflikt zu geraten.
+Die Übungsprojekte der Kapitel funktionieren wie das Setup-Projekt. Du bearbeitest sie aber in einer Kopie neben dem Kursrepo. So bleibt das Kursrepo unverändert, und `git pull` holt spätere Korrekturen des Kurses, ohne mit deinen Lösungen in Konflikt zu geraten. Steht das Terminal im Ordner `web2`, kopiert dieser Befehl das Übungsprojekt des Kapitels [Module und Pakete](../../javascript/modules/) in den Ordner `modules` neben dem Kursrepo. Er läuft in Git Bash und im Terminal von macOS und Linux.
+
+```bash
+cp -r exercises/01-javascript/modules/de ../modules
+```
+
+In der PowerShell von Windows heisst der Befehl `Copy-Item`.
+
+```powershell
+Copy-Item -Recurse exercises\01-javascript\modules\de ..\modules
+```
+
+Danach wechselst du in die Kopie und installierst dort die Pakete. Für die anderen Kapitel ersetzt du den Pfad durch den Ordner, den das Kapitel nennt, und den Namen der Kopie durch einen eigenen.
+
+```bash
+cd ../modules
+npm install
+npm test
+```
 
 Für jede Stufe gibt es im Ordner `tests` eine eigene Datei, `level-1.test.js` für den Einstieg, `level-2.test.js` für die Vertiefung und `level-3.test.js` für die Knobelei. `npm test` führt alle aus und zeigt für jeden Test ein Häkchen oder ein Kreuz. Bei einem Kreuz steht darunter, was erwartet wurde und was herauskam.
 
@@ -99,7 +119,7 @@ Willst du nur eine Stufe prüfen, gibst du die Datei an, zum Beispiel `npx vites
 | Fehler | Was hilft |
 |---|---|
 | Das Terminal kennt `node` nach der Installation nicht. | Das Terminal schliessen und neu öffnen, damit es den neuen Pfad kennt. |
-| `npm install` bricht mit einem Fehler zum Netzwerk ab. | Ein anderes Netz versuchen, etwa den Hotspot des Handys. `npm config get proxy` zeigt, ob npm einen Proxy verwendet. |
+| `npm install` bricht mit einem Fehler zum Netzwerk ab. | Ein anderes Netz versuchen, etwa den Hotspot des Handys. `npm config get proxy` zeigt, ob npm über einen Proxy-Server ins Internet geht, wie ihn manche Firmennetze verlangen. |
 | PowerShell meldet, dass `npm.ps1` nicht geladen werden kann, weil Skripte deaktiviert sind. | `npm.cmd` statt `npm` eintippen oder die Eingabeaufforderung oder Git Bash verwenden. Dort laufen die Befehle gleich. |
 | Die App läuft unter Port 5174 statt 5173. | Ein anderes Projekt belegt den Port noch, und Vite hat den nächsten freien genommen. Das alte Projekt im anderen Terminal mit Ctrl+C beenden. |
 | Ein KI-Assistent empfiehlt die Vue CLI mit `vue create`. | Die Vue CLI wird nicht mehr weiterentwickelt. Neue Projekte entstehen mit `npm create vue@latest`, wie in Teil 3. |

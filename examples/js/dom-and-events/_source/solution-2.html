@@ -1,22 +1,24 @@
 <!doctype html>
-<style>
-  .favorite { font-weight: bold; }
-</style>
-<ul id="items">
-  <li data-id="3">[%Raclette-Ofen|Raclette oven%]</li>
-  <li data-id="6">[%Beamer|Projector%]</li>
-  <li data-id="8">[%Schlafsack|Sleeping bag%]</li>
-</ul>
+<form id="request">
+  <label>[%Bemerkung|Note%] <input name="note"></label>
+  <button>[%Anfragen|Request%]</button>
+</form>
+<p id="note"></p>
 <script>
-  const list = document.querySelector('#items')
-  list.addEventListener('click', (event) => {
-    const entry = event.target.closest('li')
-    if (!entry) return
-    entry.classList.toggle('favorite')
-    console.log(entry.textContent, entry.classList.contains('favorite'))
+  const form = document.querySelector('#request')
+  const paragraph = document.querySelector('#note')
+
+  form.addEventListener('submit', (event) => {
+    // [%Ohne diese Zeile schickt der Browser das Formular ab und lädt eine neue Seite|Without this line the browser sends the form away and loads a new page%]
+    event.preventDefault()
+    const data = new FormData(form)
+    // [%textContent zeigt den Text, wie er ist, innerHTML würde daraus ein Element machen|textContent shows the text as it is, innerHTML would turn it into an element%]
+    paragraph.textContent = data.get('note').trim() || '[%keine Bemerkung|no note%]'
+    console.log(paragraph.textContent, paragraph.children.length)
   })
 
-  const projector = list.querySelector('[data-id="6"]')
-  projector.click()
-  projector.click()
+  form.elements.note.value = '<img src=x onerror=alert(1)> [%Zelt|Tent%]'
+  form.requestSubmit()
+  form.elements.note.value = '  '
+  form.requestSubmit()
 </script>

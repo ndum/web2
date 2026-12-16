@@ -9,10 +9,10 @@ const TEXT = {
     title: 'Der Raclette-Ofen als Objekt im Array',
     desc:
       'Links ein Objekt für den Raclette-Ofen mit den Schlüsseln id, name, deposit und availableFrom und ihren Werten 3, Raclette-Ofen, 30 und null. ' +
-      'Ein Pfeil führt in ein Array mit den neun Dingen vom Tresen. Das Objekt steht dort an der dritten Stelle, items[2], ' +
+      'Ein Pfeil führt in ein Array mit den neun Dingen von der Theke. Das Objekt steht dort an der dritten Stelle, items[2], ' +
       'nach der Bohrmaschine in items[0] und dem Zelt für vier Personen in items[1]. Die übrigen sechs Dinge stehen in items[3] bis items[8].',
     object: ['Objekt', 'ein Eintrag des Katalogs'],
-    array: ['Array', 'die neun Dinge vom Tresen'],
+    array: ['Array', 'die neun Dinge von der Theke'],
     fields: ['id: 3', "name: 'Raclette-Ofen'", 'deposit: 30', 'availableFrom: null'],
     into: 'ins Array',
     items: ['Bohrmaschine', 'Zelt für vier Personen', 'Raclette-Ofen'],

@@ -1,11 +1,22 @@
 <!doctype html>
-<p id="note"></p>
+<style>
+  .favorite { font-weight: bold; }
+</style>
+<ul id="items">
+  <li data-id="3">Raclette-Ofen</li>
+  <li data-id="6">Beamer</li>
+  <li data-id="8">Schlafsack</li>
+</ul>
 <script>
-  const note = '<img src=x onerror=alert(1)> Zelt'
-  const paragraph = document.querySelector('#note')
+  const list = document.querySelector('#items')
+  list.addEventListener('click', (event) => {
+    const entry = event.target.closest('li')
+    if (!entry) return
+    entry.classList.toggle('favorite')
+    console.log(entry.textContent, entry.classList.contains('favorite'))
+  })
 
-  // textContent zeigt den Text, wie er ist, innerHTML würde daraus ein Element machen
-  paragraph.textContent = note
-  console.log(paragraph.textContent)
-  console.log(paragraph.children.length)
+  const projector = list.querySelector('[data-id="6"]')
+  projector.click()
+  projector.click()
 </script>

@@ -8,14 +8,14 @@ sidebar:
 :::assignment
 Martina Hostettler is preparing the next board meeting and has written down two wishes.
 
-> As a board member, I want to know how many things we have in each category, so that we can decide where to buy new things next.
+> As a board member, I want to know how much deposit money for things on loan sits in the cash box for each category, so that we can discuss the amount of the deposits at the meeting.
 
-> As a volunteer at the counter, I want to see which tools are in right now, sorted by name, so that I can answer members on the phone quickly.
+> As a volunteer at the counter, I want to see before a pickup whether all things of a reservation are in, so that I can call a member in time if something is missing.
 
 The acceptance criteria are:
 
-1. The overview shows the number of things for every category.
-2. It names the tools that are in, sorted alphabetically, with names that start with an umlaut in the right place too.
+1. For every category with things on loan, the overview shows the deposits held in the cash box for them.
+2. A function says, for the ids of a reservation, whether all its things are in, even if an id isn't in the catalog.
 3. The catalog itself stays unchanged.
 :::
 
@@ -45,15 +45,24 @@ A function that you pass to another function so that it calls it is called a cal
 
 ::code{file="examples/01-javascript/functions-and-arrays/{lang}/map-filter.mjs"}
 
-Neither method changes the old list, both return a new one. That's why you can chain them. The last statement first filters the tools that are in and then turns the remaining things into a list of names. This chain is half of Martina Hostettler's second wish.
+Neither method changes the old list, both return a new one. That's why you can chain them. The last statement first filters the tools that are in and then turns the remaining things into a list of names. `filter` comes first because after `map` only names are left, and the category and availability can no longer be checked.
 
 ## find, some and every
 
-Sometimes you need just one element or a yes or no answer.
+Four more methods return a single element or a yes or no answer instead of a new list.
 
 ::code{file="examples/01-javascript/functions-and-arrays/{lang}/find-some.mjs"}
 
-`find` returns the first element for which the callback returns `true`, or `undefined` if none matches. `findIndex` returns the position or -1. `some` asks whether at least one element matches, `every` whether all do. All four stop as soon as the answer is clear and check no more elements than necessary.
+| Method | Returns | Stops as soon as |
+|---|---|---|
+| `find` | the first element for which the callback returns `true`, otherwise `undefined` | an element matches |
+| `findIndex` | the position of that element, otherwise -1 | an element matches |
+| `some` | `true` if at least one element matches | an element matches |
+| `every` | `true` if all elements match | an element doesn't match |
+
+The tent with the id 2 is at position 1, so `findIndex` returns 1 there. For the id 99, `find` finds no thing and returns `undefined`. The last line reports `true` twice, because the tent has a deposit above 40 francs and no thing has less than 20.
+
+An access such as `items.find((item) => item.id === 99).name` therefore throws a `TypeError`, since `undefined` has no fields. Optional chaining with `?.` from the unit [J4 Objects and arrays](../../js/objects-and-arrays/#destructuring-and-missing-values) handles this case. `items.find(...)?.name` returns `undefined` when `find` has found nothing.
 
 ## reduce
 
@@ -61,7 +70,7 @@ Sometimes you need just one element or a yes or no answer.
 
 ::code{file="examples/01-javascript/functions-and-arrays/{lang}/reduce.mjs"}
 
-The first count starts at 0 and adds up all deposits. The second starts with an empty object and counts for every category how often it occurs. `counts[item.category] ?? 0` returns 0 as long as a category is still missing. Since 2024 there is also `Object.groupBy` for grouping, which collects the things of a category in a list. For a count, `reduce` is enough.
+The first sum starts at the starting value 0, and every call of the callback adds one deposit. The second starts with an empty object and counts for every category how often it occurs. `counts[item.category] ?? 0` returns 0 as long as a category is still missing. The callback returns `counts` at the end, because its return value is the result so far for the next round. Since 2024 there is also `Object.groupBy` for grouping, which collects the things of a category in a list. For a count, `reduce` is enough.
 
 ## Sorting without side effects
 
@@ -81,45 +90,50 @@ A function can return a function that remembers its arguments. That way you get 
 
 ## In code
 
-Work with the example on `reduce`. Read the code and write down what you expect before you run it.
+With `reduce`, several things can go wrong without JavaScript reporting an error right away. Try this with the example and predict the result each time.
 
 ::code{file="examples/01-javascript/functions-and-arrays/{lang}/reduce.mjs"}
 
 1. What does the first count print if you leave out the starting value 0? And the second one without `{}`?
-2. Change the second count so that it returns the sum of the deposits for every category instead of the number of things.
-3. What does the count look like if you write it with a `for...of` loop? Which is easier to read?
+2. Add `console.log(items.reduce((max, item) => Math.max(max, item.deposit), 0))`. What appears?
+3. What does the second count look like if you write it with a `for...of` loop? Which is easier to read?
 4. What does `[].reduce((sum, item) => sum + item.deposit)` print, without a starting value and with an empty list?
 
-Without a starting value, `reduce` takes the first element as the starting value. In the first count that's an object, and the sum turns into text. In the second, `reduce` counts into the drill, changes it in the process and leaves the drill itself out of the count. With an empty list and no starting value, `reduce` reports a `TypeError`. So always give the starting value.
+:::solution[Answers]
+1. The first count prints `[object Object]502020`. Without a starting value, `reduce` takes the first element, the drill, as the starting value, and an object plus a number turns into text. The second count counts into the drill. The object gets the fields `Camping: 1` and `Tools: 2`, and since the drill itself isn't counted, one tool is missing.
+2. `50`. In every round, `Math.max` returns the larger of the two values, the largest deposit so far or the one of the next thing. At the end the deposit of the tent remains.
+3. For example `const counts = {}` followed by `for (const item of items) counts[item.category] = (counts[item.category] ?? 0) + 1`. The loop changes a variable outside of it, while `reduce` delivers the result as one expression. Both produce the same object, and many people find the loop easier to read.
+4. Nothing, the program stops with the `TypeError` `Reduce of empty array with no initial value`. Without a starting value and without an element, `reduce` has nothing to start with. So always give the starting value.
+:::
 
 ## Exercises
 
-The exercises build the reports for the board meeting. You find the project in the course repo in the folder `exercises/01-javascript/arrays/en`, with the whole catalog in `data/items.json`. Copy the folder, install the packages and run the tests.
+In the exercises you write the reports for the board meeting and for the counter. The project is in the course repo in the folder `exercises/01-javascript/arrays/en`, with the whole catalog in `data/items.json`. Copy the folder, install the packages and run the tests.
 
 ```bash
 npm install
 npm test
 ```
 
-`npm run overview` shows the overview that uses your functions. At the start it is empty.
+`npm run overview` shows the overview that uses your functions. At the start it shows no amounts, and both reservations count as incomplete.
 
 ::::exercise[Getting started]
-Write the function `availableNames(items, category)` in `src/catalog.js`. It returns the names of the things of a category that are in, sorted by the rules of the language. For the tools these are eight names, from the circular saw to the toolbox.
+Write the function `allBack(items, ids)` in `src/catalog.js`. It receives the ids of the things of a reservation and returns `true` if all these things are in. An id that isn't in the catalog counts as not in, without the function failing. For the drill and the raclette oven, `[1, 3]`, it returns `true`, but together with the tent, `[1, 2, 3]`, it returns `false`.
 
 :::solution[Solution]
-::code{file="exercises/01-javascript/arrays/solution/{lang}/src/catalog.js" lines="1-7"}
+::code{file="exercises/01-javascript/arrays/solution/{lang}/src/catalog.js" lines="1-5"}
 
-`filter` keeps the tools that are in, `map` turns them into names, and `toSorted` sorts them with `localeCompare`. Without `localeCompare`, the oil can from the second test would come before the awl, because a capital letter has a lower code than a lowercase one.
+`every` returns `true` if the callback returns `true` for every id, and it stops at the first id for which that isn't the case. For each id, `find` looks for the matching thing. If the id doesn't exist, `find` returns `undefined`, and `?.` then returns `undefined` as well instead of throwing a `TypeError`. `undefined === null` is false, so a missing id counts as not in.
 :::
 ::::
 
 ::::exercise[Going further]
-Write the function `countByCategory(items)`. It returns an object that gives the number of things for every category. In the catalog there are ten per category.
+Write the function `depositByCategory(items)`. It returns an object that adds up, for every category with things on loan, the deposits of those things. For the whole catalog that gives, for example, 50 francs for the tools and 170 francs for the parties, 520 francs across all categories.
 
 :::solution[Solution]
-::code{file="exercises/01-javascript/arrays/solution/{lang}/src/catalog.js" lines="9-15"}
+::code{file="exercises/01-javascript/arrays/solution/{lang}/src/catalog.js" lines="7-15"}
 
-The starting value is an empty object, and every round adds one to the category of the thing. The `return counts` at the end of the callback matters. Without it, the result of the next round would be `undefined`.
+`filter` keeps only the things on loan. `reduce` starts with an empty object and adds the deposit of every thing to its category, like the count per category in the section on `reduce`, only with `item.deposit` instead of 1. A category without anything on loan therefore doesn't appear in the object at all.
 :::
 ::::
 
@@ -162,5 +176,5 @@ The function takes the object with the criteria apart right in its parameter lis
 ::::
 
 :::assignment
-The reports convinced the board. Martina Hostettler has good news. From now on the catalog lives on the association's server, and the volunteers maintain it there directly. The overview should load it from there. But a server doesn't answer right away, and sometimes not at all. The next chapter shows how JavaScript deals with this kind of waiting.
+The reports convinced the board. Next, the catalog moves to the association's server, and the overview is supposed to fetch it from there.
 :::

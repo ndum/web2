@@ -1,4 +1,4 @@
-// [%Der Tresen-Helfer arbeitet an einem Samstag|The counter helper works on a Saturday%]
+// [%Der Theken-Helfer arbeitet an einem Samstag|The counter helper works on a Saturday%]
 const day = '[%Samstag|Saturday%]'
 let hours
 

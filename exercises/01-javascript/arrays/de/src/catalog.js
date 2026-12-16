@@ -1,10 +1,10 @@
-// Names of the things of one category that are in, sorted by name
-export function availableNames(items, category) {
-  return []
+// Whether all things with the given ids are in, an id that is not in the catalog counts as not in
+export function allBack(items, ids) {
+  return false
 }
 
-// How many things there are per category, as an object with the names of the categories as keys
-export function countByCategory(items) {
+// The deposits of the things on loan per category, as an object with the names of the categories as keys
+export function depositByCategory(items) {
   return {}
 }
 

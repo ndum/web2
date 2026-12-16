@@ -1,12 +1,12 @@
 ---
 title: Strings und Template Literals
-description: Der Tresen-Helfer schreibt für jedes Ding eine Zeile und findet Dinge über ihren Namen. Template Literals, Methoden für Text, Spalten mit padStart und padEnd, Suchen ohne Rücksicht auf Gross- und Kleinschreibung und Sortieren.
+description: Der Theken-Helfer schreibt für jedes Ding eine Zeile und findet Dinge über ihren Namen. Template Literals, Methoden für Text, Spalten mit padStart und padEnd, Suchen ohne Rücksicht auf Gross- und Kleinschreibung und Sortieren.
 sidebar:
   order: 5
 ---
 
 ::::step{n="5"}
-Er kennt die neun Dinge vom Tresen als Objekte in einem Array und zählt, was da ist. In diesem Schritt schreibt er für jedes Ding eine Zeile mit Nummer, Name, Pfand und Rückgabe und findet Dinge über ihren Namen.
+Er kennt die neun Dinge von der Theke als Objekte in einem Array und zählt, was da ist. In diesem Schritt schreibt er für jedes Ding eine Zeile mit Nummer, Name, Pfand und Rückgabe und findet Dinge über ihren Namen.
 
 :::details[Code bis Schritt 4]
 ::code{file="examples/js/objects-and-arrays/{lang}/desk.mjs"}
@@ -34,11 +34,11 @@ Ein Template Literal steht zwischen Backticks. Mit `${...}` setzt du einen Ausdr
 
 ## Methoden für Text
 
-Strings lassen sich nicht verändern. Jede Methode liefert einen neuen String, das Original bleibt, wie es war. Am Tresen kommt eine Mitgliedernummer oft mit Leerzeichen und kleinem m aus dem Formular.
+Strings lassen sich nicht verändern. Jede Methode liefert einen neuen String, das Original bleibt, wie es war. An der Theke kommt eine Mitgliedernummer oft mit Leerzeichen und kleinem m aus dem Formular.
 
 ::code{file="examples/js/strings/{lang}/methods.mjs"}
 
-`trim` entfernt die Leerzeichen am Anfang und am Ende, `toUpperCase` macht aus dem m ein M. Weil jede Methode wieder einen String liefert, lassen sich die Aufrufe hintereinander schreiben. `number` hat danach 5 Zeichen, `typed` immer noch 8, denn die Methoden haben `typed` nicht verändert. `slice(2)` schneidet ab der Stelle 2 bis zum Ende aus und liefert die Ziffern `'117'`. `split('-')` zerlegt ein Datum an jedem Bindestrich in ein Array.
+Damit die Nummer zu den Nummern im Katalog passt, räumt der Theken-Helfer sie zuerst auf. `trim` entfernt die Leerzeichen am Anfang und am Ende, und `toUpperCase` macht aus dem m ein M. Weil jede Methode wieder einen String liefert, stehen die beiden Aufrufe direkt hintereinander. Danach hat `number` 5 Zeichen, `typed` aber immer noch 8, denn die Methoden haben `typed` nicht verändert. Für die Ziffern allein schneidet `slice(2)` ab der Stelle 2 bis zum Ende aus, und `split('-')` zerlegt ein Datum an jedem Bindestrich in ein Array, etwa um den Monat zu lesen.
 
 | Methode | Ergebnis | Beispiel |
 |---|---|---|
@@ -54,7 +54,7 @@ Strings lassen sich nicht verändern. Jede Methode liefert einen neuen String, d
 
 ## Suchen ohne Rücksicht auf Gross- und Kleinschreibung
 
-Ein Mitglied fragt am Tresen nach einem Ding, und die Freiwilligen tippen den Namen so ein, wie er gerade kommt, klein geschrieben und manchmal mit einem Leerzeichen am Ende. `includes` vergleicht dagegen Zeichen für Zeichen.
+Ein Mitglied fragt an der Theke nach einem Ding, und die Freiwilligen tippen den Namen so ein, wie er gerade kommt, klein geschrieben und manchmal mit einem Leerzeichen am Ende. `includes` vergleicht dagegen Zeichen für Zeichen.
 
 ::code{file="examples/js/strings/{lang}/search.mjs"}
 
@@ -62,17 +62,17 @@ Der erste Vergleich scheitert am Leerzeichen hinter `zelt`. Der zweite scheitert
 
 ## Eine Zeile pro Ding
 
-In der Liste des Tresen-Helfers soll jedes Ding eine Zeile bekommen, und die Beträge sollen untereinander stehen. Das geht nur, wenn jeder Name gleich viele Zeichen belegt. `padEnd` hängt dafür Leerzeichen an, bis ein Text die gewünschte Länge hat. `padStart` füllt vorne auf und richtet so Zahlen rechtsbündig aus.
+In der Liste des Theken-Helfers soll jedes Ding eine Zeile bekommen, und die Beträge sollen untereinander stehen. Das geht nur, wenn jeder Name gleich viele Zeichen belegt. `padEnd` hängt dafür Leerzeichen an, bis ein Text die gewünschte Länge hat. `padStart` füllt vorne auf und richtet so Zahlen rechtsbündig aus.
 
-![Spalten mit padEnd. Oben drei Zeilen des Tresen-Helfers ohne Auffüllen, für die Bohrmaschine, das Zelt für vier Personen und den Beamer, je mit Nummer, Name, Pfand und dem Hinweis, ob das Ding da ist. Die Namen sind verschieden lang, darum beginnt der Betrag in jeder Zeile an einer anderen Stelle. Unten dieselben Zeilen mit padEnd. Es hängt an die Bohrmaschine 10 und an den Beamer 16 Leerzeichen an, bis jeder Name 22 Zeichen hat wie das Zelt. Jetzt stehen CHF 20, CHF 50 und CHF 80 genau untereinander.](../../../assets/figures/de/j5-columns-with-padend.svg)
+![Spalten mit padEnd. Oben drei Zeilen des Theken-Helfers ohne Auffüllen, für die Bohrmaschine, das Zelt für vier Personen und den Beamer, je mit Nummer, Name, Pfand und dem Hinweis, ob das Ding da ist. Die Namen sind verschieden lang, darum beginnt der Betrag in jeder Zeile an einer anderen Stelle. Unten dieselben Zeilen mit padEnd. Es hängt an die Bohrmaschine 10 und an den Beamer 16 Leerzeichen an, bis jeder Name 22 Zeichen hat wie das Zelt. Jetzt stehen CHF 20, CHF 50 und CHF 80 genau untereinander.](../../../assets/figures/de/j5-columns-with-padend.svg)
 
-Der Tresen-Helfer schreibt so seine Liste der neun Dinge und gibt die Treffer einer Suche im selben Format aus.
+Der Theken-Helfer schreibt so seine Liste der neun Dinge und gibt die Treffer einer Suche im selben Format aus.
 
 ::code{file="examples/js/strings/{lang}/desk.mjs"}
 
 Die Schleife vor `line` sucht den längsten Namen. Mit `Math.max` behält `width` in jeder Runde den grösseren Wert, am Schluss 22 für das Zelt für vier Personen. `line` setzt die Zeile aus einem Template Literal zusammen. Zahlen haben keine Methode `padStart`, darum macht `String(item.id)` aus der Nummer zuerst einen Text. Vor den Nummern 1 bis 9 steht nun ein Leerzeichen, so hätte auch eine 10 Platz. `padEnd(width)` füllt jeden Namen auf 22 Zeichen auf, so beginnt `CHF` in jeder Zeile an derselben Stelle. Das klappt in der Konsole, weil dort jedes Zeichen gleich breit ist.
 
-`search` bereinigt den Suchbegriff einmal und vergleicht ihn dann mit jedem Namen in Kleinbuchstaben. Die Treffer sammelt die Funktion in einem neuen Array, und der Tresen-Helfer gibt sie mit `line` aus.
+`search` bereinigt den Suchbegriff einmal und vergleicht ihn dann mit jedem Namen in Kleinbuchstaben. Die Treffer sammelt die Funktion in einem neuen Array, und der Theken-Helfer gibt sie mit `line` aus.
 
 ## Sortieren
 
@@ -92,12 +92,12 @@ Der Rasenmäher kommt als zehntes Ding dazu, mit der `id` 10 und CHF 40 Pfand. E
 :::solution[Lösung]
 ::code{file="examples/js/strings/{lang}/solution-1.mjs"}
 
-Die beiden Namen beginnen an derselben Stelle. `padStart(2)` setzt vor die 9 ein Leerzeichen, die 10 füllt beide Stellen selbst. Ohne `padStart` stünde der Rasenmäher ein Zeichen weiter rechts.
+Die beiden Namen beginnen an derselben Stelle. `padStart(2)` setzt vor die 9 ein Leerzeichen, die 10 füllt beide Stellen selbst. Ohne `padStart` würde der Name des Rasenmähers ein Zeichen weiter rechts beginnen als der des Velo-Anhängers.
 :::
 ::::
 
 ::::exercise[Vertiefung]
-Der Tresen-Helfer soll eine Quittung für das Pfand drucken. Schreib eine Funktion `receiptLine(label, amount)`, die den Text mit Punkten auf 16 Zeichen auffüllt und danach `CHF` und den Betrag mit zwei Stellen nach dem Punkt ausgibt. Die Beträge sollen rechtsbündig untereinander stehen. Prüfe sie mit dem Beamer, dem Raclette-Ofen und dem Total der beiden.
+Der Theken-Helfer soll eine Quittung für das Pfand drucken. Schreib eine Funktion `receiptLine(label, amount)`, die den Text mit Punkten auf 16 Zeichen auffüllt und danach `CHF` und den Betrag mit zwei Stellen nach dem Punkt ausgibt. Die Beträge sollen rechtsbündig untereinander stehen. Prüfe sie mit dem Beamer, dem Raclette-Ofen und dem Total der beiden.
 
 :::solution[Lösung]
 ::code{file="examples/js/strings/{lang}/solution-2.mjs"}
@@ -142,5 +142,5 @@ In der Trefferliste soll man sehen, wo der Suchbegriff im Namen steht. Schreib e
 ::::
 
 :::next
-In Schritt 6 hält der Tresen-Helfer Reservationen fest, mit Ding, Mitgliedernummer und den Tagen der Ausleihe. Weiter geht es mit [J6 Klassen und this](../classes/).
+Als Nächstes kommen die ersten Reservationen an die Theke. Weiter geht es mit [J6 Klassen und this](../classes/).
 :::

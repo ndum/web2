@@ -55,7 +55,7 @@ const DEFAULT_LABELS = {
     step: 'Schritt',
     of: 'von',
     steps: 'Die Schritte der JS-Werkstatt',
-    state: 'So weit ist der Tresen-Helfer',
+    state: 'So weit ist der Theken-Helfer',
     next: 'Nächster Schritt',
   },
   en: {

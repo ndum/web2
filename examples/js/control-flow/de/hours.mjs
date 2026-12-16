@@ -1,4 +1,4 @@
-// Der Tresen-Helfer arbeitet an einem Samstag
+// Der Theken-Helfer arbeitet an einem Samstag
 const day = 'Samstag'
 let hours
 

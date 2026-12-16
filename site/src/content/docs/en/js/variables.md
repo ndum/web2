@@ -48,7 +48,9 @@ There are also `bigint` for very large whole numbers and `symbol` for unique key
 
 ::code{file="examples/js/variables/{lang}/types.mjs"}
 
-`typeof` returns the type as a string. `available` is a boolean, since a comparison always produces `true` or `false`. For `null`, `typeof` reports `object`. That's an old bug of the language that was never fixed so that existing code keeps working. To check whether a value is `null`, use `value === null`. `pickup` hasn't received a value yet, so it's `undefined`. `null`, on the other hand, is a value someone sets on purpose. In the catalog, `availableFrom: null` means that a thing is in.
+`typeof` returns the type as a string. `available` is a boolean, since a comparison always produces `true` or `false`. For `null`, `typeof` reports `object`. That's an old bug of the language that was never fixed so that existing code keeps working. To check whether a value is `null`, use `value === null`.
+
+`undefined` and `null` both mean that a value is missing, but for different reasons. `pickup` hasn't received a value yet, so it's `undefined`. `null`, on the other hand, is a value someone sets on purpose, and in the catalog `availableFrom: null` means that a thing is in.
 
 ## Turning text into a number
 
@@ -76,7 +78,7 @@ The third line shows which values count as true or false. In a condition, JavaSc
 
 ## Defaults with `??` and `||`
 
-Often a value is missing and you want a default in its place. Two operators do that, and they differ in one point.
+Often a value is missing and you want a default in its place. Two operators do that, and they treat different values as missing.
 
 ::code{file="examples/js/variables/{lang}/fallback.mjs"}
 
@@ -142,5 +144,5 @@ The output is `41 3 8` followed by `true false`. When one side of `+` is a strin
 ::::
 
 :::next
-In step 2 the counter helper decides whether the drill is in and whether the counter is open. Continue with [J2 Control flow](../control-flow/).
+Next, the counter helper learns to make decisions of its own and to repeat work. Continue with [J2 Control flow](../control-flow/).
 :::

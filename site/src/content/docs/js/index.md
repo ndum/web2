@@ -1,14 +1,14 @@
 ---
 title: JS-Werkstatt
-description: Die Grundlagen von JavaScript, die der Kurs voraussetzt, in zehn Schritten am Tresen-Helfer, mit Beispielen zum Ausführen und Lösungen.
+description: Die Grundlagen von JavaScript, die der Kurs voraussetzt, in zehn Schritten am Theken-Helfer, mit Beispielen zum Ausführen und Lösungen.
 sidebar:
   label: Übersicht
   order: 0
 ---
 
-Die JS-Werkstatt frischt das JavaScript auf, das der Kurs voraussetzt. In zehn Schritten baust du dabei ein kleines Programm für den Tresen von Lorraine Commons, den Tresen-Helfer. Er beginnt mit einem einzigen Ding in ein paar Variablen und zeigt in Schritt 8 die neun Dinge vom Tresen auf einer Seite, auf der ein Klick ein Ding reserviert. Am Schluss schreibt er Pfand und Rückgabedaten so, wie man sie in der Schweiz liest.
+Die JS-Werkstatt frischt das JavaScript auf, das der Kurs voraussetzt. In zehn Schritten baust du dabei ein kleines Programm für die Theke von Lorraine Commons, den Theken-Helfer. Er beginnt mit einem einzigen Ding in ein paar Variablen und zeigt in Schritt 8 die neun Dinge von der Theke auf einer Seite, auf der ein Klick ein Ding reserviert. Am Schluss schreibt er Pfand und Rückgabedaten so, wie man sie in der Schweiz liest.
 
-Du kannst die Schritte der Reihe nach durcharbeiten oder nur die, die dir der [Einstiegstest](../start/entry-test/) empfiehlt. Jeder Schritt zeigt oben, was der Tresen-Helfer schon kann, und den Code bis dahin, so kannst du auch mittendrin einsteigen. Wenn ein Kapitel ein Thema voraussetzt, verweist es auf den passenden Schritt.
+Du kannst die Schritte der Reihe nach durcharbeiten oder nur die, die dir der [Einstiegstest](../start/entry-test/) empfiehlt. Jeder Schritt zeigt oben, was der Theken-Helfer schon kann, und den Code bis dahin, so kannst du auch mittendrin einsteigen. Wenn ein Kapitel ein Thema voraussetzt, verweist es auf den passenden Schritt.
 
 ## Beispiele ausführen
 
@@ -16,7 +16,7 @@ Unter jedem Beispiel steht der Knopf «Ausführen». Das Programm läuft dann di
 
 Die Beispiele des Schritts «DOM und Events» sind kleine HTML-Seiten. Sie erscheinen in einem Rahmen unter dem Code, die Ausgabe der Konsole steht darunter.
 
-Alle Beispiele liegen auch im Kursrepo unter `examples/js`, ein Schritt pro Ordner. Dort führst du sie mit Node.js aus, den Tresen-Helfer eines Schritts mit `desk.mjs`.
+Alle Beispiele liegen auch im Kursrepo unter `examples/js`, ein Schritt pro Ordner. Dort führst du sie mit Node.js aus, den Theken-Helfer eines Schritts mit `desk.mjs`.
 
 ```bash
 cd examples/js/objects-and-arrays/de
@@ -25,9 +25,9 @@ node desk.mjs
 
 ## Die zehn Schritte
 
-Jeder Schritt bringt dem Tresen-Helfer etwas Neues bei und übt dabei ein Thema von JavaScript. Die Beispiele verwenden die Dinge 1 bis 9 des Katalogs mit den Feldern, die der Kurs ab Teil 1 braucht, etwa `deposit` und `availableFrom`.
+Jeder Schritt bringt dem Theken-Helfer etwas Neues bei und übt dabei ein Thema von JavaScript. Die Beispiele verwenden die Dinge 1 bis 9 des Katalogs mit den Feldern, die der Kurs ab Teil 1 braucht, etwa `deposit` und `availableFrom`.
 
-| Schritt | Der Tresen-Helfer lernt | Inhalt | Im Kurs gebraucht |
+| Schritt | Der Theken-Helfer lernt | Inhalt | Im Kurs gebraucht |
 |---|---|---|---|
 | [J1 Variablen, Typen und Operatoren](variables/) | ein Ding in Variablen, Text aus dem Formular als Zahl | `let` und `const`, primitive Typen, Vergleiche, was als wahr und falsch gilt, `??` | überall |
 | [J2 Kontrollstrukturen](control-flow/) | da oder ausgeliehen, offen am Mittwoch und Samstag | `if` und `else`, der Bedingungsoperator, `switch`, Schleifen, `break` und `continue` | überall |
@@ -44,4 +44,4 @@ Was über diese Grundlagen hinausgeht, steht in Teil 1, etwa Module, Werte und R
 
 ## So ist ein Schritt aufgebaut
 
-Oben steht, was der Tresen-Helfer schon kann und was dieser Schritt hinzufügt, darunter der Code bis zum Schritt davor. Danach folgen die Lernziele, die Abschnitte mit Beispielen und einer Abbildung, die Aufgaben auf drei Stufen mit Lösungen, die typischen Fehler und ein Selbstcheck. Am Ende zeigt der Schritt, wie es weitergeht.
+Oben steht, was der Theken-Helfer schon kann und was dieser Schritt hinzufügt, darunter der Code bis zum Schritt davor. Danach folgen die Lernziele, die Abschnitte mit Beispielen und einer Abbildung, die Aufgaben auf drei Stufen mit Lösungen, die typischen Fehler und ein Selbstcheck mit drei Fragen. Am Ende zeigt der Schritt, wie es weitergeht. Anders als die Kapitel der Teile hat ein Schritt keinen Auftrag, keinen Abschnitt «Im Code» und keine Tests.

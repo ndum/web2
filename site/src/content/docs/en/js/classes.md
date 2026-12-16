@@ -56,7 +56,9 @@ Any code that holds an object can change fields such as `number` or `member`. If
 
 ::code{file="examples/js/classes/{lang}/note.mjs"}
 
-`#note` is a private field. Only code inside the class can read and write it. If `reservation.#note` appears outside the class, the program stops with a `SyntaxError` before it even runs. From outside, the way in leads through the getter and the setter `note`. The assignment `reservation.note = ...` calls the setter, which removes the spaces and cuts the text to 200 characters. `'x'.repeat(250)` builds a string of 250 characters to test this, and only 200 of them are stored. `Object.keys` lists only `number` and `member`. The private field stays invisible, and the getter and setter belong to the class, not to the single object.
+`#note` is a private field. Only code inside the class can read and write it. If `reservation.#note` appears outside the class, the program stops with a `SyntaxError` before it even runs. That way no other code can get around the rule for the note.
+
+From outside, the way in leads through the getter and the setter `note`. The assignment `reservation.note = ...` calls the setter, which removes the spaces and cuts the text to 200 characters. The second assignment tests this with `'x'.repeat(250)`, a string of 250 characters, of which the setter stores only 200. Even so, `Object.keys` lists only `number` and `member`, because the private field stays invisible, and the getter and setter belong to the class, not to the single object.
 
 ## The value of this
 
@@ -64,9 +66,13 @@ In a method, `this` points to the object the method was called on. What counts i
 
 ::code{file="examples/js/classes/{lang}/this.mjs"}
 
-`desk.lend()` calls the method on `desk`, so `this` is `desk`, and 6 things become 5. `const lend = desk.lend` takes the function out of the object. When `lend()` is called, there is no object in front of it, and `this` is `undefined`, because strict mode always applies in modules and classes. Accessing `this.inStock` then throws a `TypeError`, which `try` and `catch` handle here, as step 7 explains. `bind` creates a new function whose `this` always points to `desk`. The arrow function `later` calls `lend` on `desk` again. Both count correctly, and in the end 3 things are left.
+`desk.lend()` calls the method on `desk`, so `this` is `desk`, and 6 things become 5. `const lend = desk.lend` takes the function out of the object. When `lend()` is called, there is no object in front of it, and `this` is `undefined`. Accessing `this.inStock` then throws a `TypeError`, which `try` and `catch` handle here, as step 7 explains.
 
-This happens a lot when a method is passed on as a callback, for example to `addEventListener` in step 8 or to `setTimeout`. The function is called later without its object. Arrow functions have no `this` of their own and use the `this` of the code around them. That makes them a good fit for callbacks inside a method, but not for methods of an object, because `this` then doesn't point to the object.
+`this` is `undefined` here because of strict mode. Strict mode is a stricter variant of JavaScript that always applies in modules and classes and can be switched on in an ordinary script with the line `'use strict'`. Without strict mode, `this` points to the global object when a function is called without an object, and the bug often shows up only much later. In strict mode JavaScript reports it right away, and the same goes for assigning to a variable that was never declared.
+
+Two ways fix the call. `bind` creates a new function whose `this` always points to `desk`. The arrow function `later` calls `lend` on `desk` again. Both count correctly, and in the end 3 things are left.
+
+A method often loses its `this` when it is passed on as a callback, for example to `addEventListener` in step 8 or to `setTimeout`. The function is then called later without its object. Arrow functions have no `this` of their own and use the `this` of the code around them. That makes them a good fit for callbacks inside a method, but not for methods of an object, because `this` then doesn't point to the object.
 
 ## Exercises
 
@@ -126,5 +132,5 @@ M-117 has three reservations, R-1 and R-2 from the counter helper and R-3 from N
 ::::
 
 :::next
-In step 7 the counter helper checks a reservation request before it accepts it and declines it with a reason. Continue with [J7 Handling errors](../errors/).
+Not every request keeps to the rules of the association. In step 7 the counter helper learns to decline such requests. Continue with [J7 Handling errors](../errors/).
 :::

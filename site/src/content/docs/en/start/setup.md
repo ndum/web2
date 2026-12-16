@@ -55,10 +55,11 @@ git config --global user.name "First Last"
 git config --global user.email "name@example.com"
 ```
 
-For the project you need an account on [GitHub](https://github.com/). You download the course repo with Git, and the exercise projects are in its folder `exercises`.
+For the project you need an account on [GitHub](https://github.com/). You download the course repo with Git. `git clone` creates the folder `web2` for it, and `cd` takes you inside. The exercise projects are in its folder `exercises`.
 
 ```bash
 git clone https://github.com/ndum/web2.git
+cd web2
 ```
 
 ## Without installation in Codespaces
@@ -71,9 +72,10 @@ Every current browser has developer tools built in, and you open them with F12, 
 
 ## The setup project
 
-You check whether everything is ready with a small project in the course repo. Change to the folder `exercises/00-start/setup/en`, install the packages and run the tests.
+You check whether everything is ready with a small project in the course repo. From the folder `web2`, change to the project's folder, install the packages and run the tests.
 
 ```bash
+cd exercises/00-start/setup/en
 npm install
 npm test
 ```
@@ -88,7 +90,25 @@ Vite shows an address, usually `http://localhost:5173/`. Open it in the browser,
 
 ## Exercises and tests
 
-The exercise projects of the chapters work like the setup project. The chapters ask you to copy the project's folder before you install the packages. Work in this copy outside the course repo. That way the course repo stays unchanged, and `git pull` fetches later fixes of the course without clashing with your solutions.
+The exercise projects of the chapters work like the setup project, except that you work on them in a copy next to the course repo. That way the course repo stays unchanged, and `git pull` fetches later fixes of the course without clashing with your solutions. With the terminal in the folder `web2`, this command copies the exercise project of the chapter [Modules and packages](../../javascript/modules/) into a folder `modules` next to the course repo. It works in Git Bash and in the terminal on macOS and Linux.
+
+```bash
+cp -r exercises/01-javascript/modules/en ../modules
+```
+
+In Windows PowerShell the command is `Copy-Item`.
+
+```powershell
+Copy-Item -Recurse exercises\01-javascript\modules\en ..\modules
+```
+
+Then change to the copy and install the packages there. For the other chapters, use the folder the chapter names and a name of your own for the copy.
+
+```bash
+cd ../modules
+npm install
+npm test
+```
 
 Each level has its own file in the folder `tests`, `level-1.test.js` for getting started, `level-2.test.js` for going further and `level-3.test.js` for the challenge. `npm test` runs them all and shows a check mark or a cross for every test. Below a cross it says what was expected and what came out.
 
@@ -99,7 +119,7 @@ To check a single level, name its file, for example `npx vitest run tests/level-
 | Mistake | What helps |
 |---|---|
 | The terminal doesn't know `node` after the installation. | Close the terminal and open it again so that it knows the new path. |
-| `npm install` aborts with a network error. | Try another network, such as the hotspot of your phone. `npm config get proxy` shows whether npm uses a proxy. |
+| `npm install` aborts with a network error. | Try another network, such as the hotspot of your phone. `npm config get proxy` shows whether npm goes through a proxy server to reach the internet, as some company networks require. |
 | PowerShell says that `npm.ps1` cannot be loaded because running scripts is disabled. | Type `npm.cmd` instead of `npm`, or use the command prompt or Git Bash. The commands work the same there. |
 | The app runs on port 5174 instead of 5173. | Another project still holds the port, and Vite took the next free one. Stop the old project in the other terminal with Ctrl+C. |
 | An AI assistant recommends the Vue CLI with `vue create`. | The Vue CLI is no longer developed. New projects are created with `npm create vue@latest`, as in part 3. |

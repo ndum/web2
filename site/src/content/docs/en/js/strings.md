@@ -38,7 +38,7 @@ Strings can't be changed. Every method returns a new string and leaves the origi
 
 ::code{file="examples/js/strings/{lang}/methods.mjs"}
 
-`trim` removes the spaces at both ends, and `toUpperCase` turns the m into an M. Since every method returns a string again, you can chain the calls. Afterwards `number` has 5 characters while `typed` still has 8, because the methods left `typed` alone. `slice(2)` cuts from position 2 to the end and returns the digits `'117'`. `split('-')` breaks a date into an array at every hyphen.
+So that the number matches the numbers in the catalog, the counter helper tidies it up first. `trim` removes the spaces at both ends, and `toUpperCase` turns the m into an M. Since every method returns a string again, the two calls can follow each other directly. Afterwards `number` has 5 characters while `typed` still has 8, because the methods left `typed` alone. For the digits alone, `slice(2)` cuts from position 2 to the end, and `split('-')` breaks a date into an array at every hyphen, for example to read the month.
 
 | Method | Result | Example |
 |---|---|---|
@@ -142,5 +142,5 @@ The list of hits should show where the search term sits in the name. Write a fun
 ::::
 
 :::next
-In step 6 the counter helper records reservations with the thing, the member number and the days of the loan. Continue with [J6 Classes and this](../classes/).
+Next, the first reservations reach the counter. Continue with [J6 Classes and this](../classes/).
 :::

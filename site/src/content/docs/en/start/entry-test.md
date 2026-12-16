@@ -81,7 +81,7 @@ Which deposit does `first` have at the end?
 ::code{file="examples/js/entry-test/{lang}/q06.mjs" run="false"}
 
 :::solution[Solution]
-`const second = first` doesn't copy the object but the reference to it. Both variables point to the same object, so the change made through `second` is visible through `first` too. More in the unit [J4 Objects and arrays](../../js/objects-and-arrays/).
+`const second = first` doesn't copy the object but the reference to it. Both variables point to the same object, so the change made through `second` is visible through `first` too. The answer is `50`. More in the unit [J4 Objects and arrays](../../js/objects-and-arrays/).
 :::
 ::::
 
@@ -101,7 +101,7 @@ What is left of the text?
 ::code{file="examples/js/entry-test/{lang}/q08.mjs" run="false"}
 
 :::solution[Solution]
-`toUpperCase` returns a new string in capital letters. `slice(0, 4)` takes the characters at positions 0 to 3, and position 4 is no longer included. More in the unit [J5 Strings and template literals](../../js/strings/).
+`toUpperCase` returns a new string in capital letters. `slice(0, 4)` takes the characters at positions 0 to 3, and position 4 is no longer included. What remains is `RACL`. More in the unit [J5 Strings and template literals](../../js/strings/).
 :::
 ::::
 
@@ -151,7 +151,7 @@ How does `Intl.NumberFormat` show a deposit of 20 francs?
 ::code{file="examples/js/entry-test/{lang}/q13.mjs" run="false"}
 
 :::solution[Solution]
-With `style: 'currency'`, `Intl.NumberFormat` puts the currency code in front of the amount and shows two decimal places. Swiss amounts of money use a period, not a comma. More in the unit [J10 Formatting numbers and dates](../../js/formatting/).
+With `style: 'currency'`, `Intl.NumberFormat` puts the currency code in front of the amount and shows two decimal places. Swiss amounts of money use a period, not a comma. The output is `CHF 20.00`. More in the unit [J10 Formatting numbers and dates](../../js/formatting/).
 :::
 ::::
 :::::

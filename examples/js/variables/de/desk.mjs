@@ -1,4 +1,4 @@
-// Die Bohrmaschine ist das erste Ding, das der Tresen-Helfer kennt
+// Die Bohrmaschine ist das erste Ding, das der Theken-Helfer kennt
 const name = 'Bohrmaschine'
 const deposit = 20
 // Kein Datum, ab dem sie wieder da ist, also ist sie da

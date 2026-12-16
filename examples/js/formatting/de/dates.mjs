@@ -6,7 +6,7 @@ console.log(pickup.toLocaleDateString('de-CH', { timeZone: 'UTC' }))
 const long = new Intl.DateTimeFormat('de-CH', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 console.log(long.format(pickup))
 
-// Der Tresen-Helfer arbeitet am Samstag, 31. Oktober 2026
+// Der Theken-Helfer arbeitet am Samstag, 31. Oktober 2026
 const days = (Date.parse('2026-11-07') - Date.parse('2026-10-31')) / 86_400_000
 const relative = new Intl.RelativeTimeFormat('de-CH', { numeric: 'auto' })
 console.log(relative.format(days, 'day'), relative.format(1, 'week'), relative.format(1, 'day'))

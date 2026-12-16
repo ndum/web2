@@ -40,7 +40,13 @@ A `Date` stores a point in time as the number of milliseconds since January 1, 1
 
 ::code{file="examples/js/formatting/{lang}/dates.mjs"}
 
-`toLocaleDateString` returns the date in the notation of the language, for `en-US` with the month first. `Intl.DateTimeFormat` takes options for which parts to show, here the full weekday, the day, the month and the year. `Intl.RelativeTimeFormat` phrases distances in time. The pickup day is 7 days after Saturday, October 31, the day the counter helper works. With `numeric: 'auto'` it says "next week" and "tomorrow" instead of "in 1 week" and "in 1 day".
+| Tool | Returns |
+|---|---|
+| `toLocaleDateString` | the date in the notation of the language, for `en-US` with the month first |
+| `Intl.DateTimeFormat` | a date with the parts the options ask for, here weekday, day, month and year |
+| `Intl.RelativeTimeFormat` | a distance in time in words, such as "in 7 days" |
+
+The pickup day is 7 days after Saturday, October 31, the day the counter helper works. With `numeric: 'auto'`, `Intl.RelativeTimeFormat` says "next week" and "tomorrow" instead of "in 1 week" and "in 1 day". As with amounts, you create an `Intl` formatter once and use it for many dates.
 
 ## Time zones
 
@@ -50,7 +56,7 @@ JavaScript reads a date without a time, such as `'2026-11-12'`, as midnight in U
 
 ![One point in time in three time zones. On the left the value availableFrom of the tent, the text 2026-11-12 without a time. new Date reads it as midnight in UTC. On the right the same point in time in three time zones. In UTC it is midnight on November 12, in Zurich 1 a.m. on November 12, and in New York still 7 p.m. on November 11. Formatted with timeZone UTC, a date without a time shows November 12 everywhere.](../../../../assets/figures/en/j10-time-zones.svg)
 
-In UTC and in Zurich it is November 12, in New York it is still the evening of November 11. Without the option `timeZone`, the browser uses the time zone of the device. For members in Switzerland that would work, but not on a server in America or for tests on a machine with a different time zone. For plain dates such as the day a thing is available again you therefore set `timeZone: 'UTC'`, as in the chapter on [props](../../components/props/). For points in time such as the start of the opening hours, use `timeZone: 'Europe/Zurich'`. The counter opens at 10 a.m. on Saturday, which is only 9 a.m. in UTC, because Switzerland is on standard time in November.
+In UTC and in Zurich it is November 12, in New York it is still the evening of November 11. Without the option `timeZone`, the browser uses the time zone of the device. For members in Switzerland that works, but not on a server in America or for tests on a machine with a different time zone. For plain dates such as the day a thing is available again you therefore set `timeZone: 'UTC'`, as in the chapter on [props](../../components/props/). For points in time such as the start of the opening hours, use `timeZone: 'Europe/Zurich'`. The counter opens at 10 a.m. on Saturday, which is only 9 a.m. in UTC, because Switzerland is on standard time in November.
 
 ## Things on loan with date and deposit
 
@@ -118,5 +124,5 @@ The formatters work in the browser just as they do in Node. `textContent` puts t
 ::::
 
 :::next
-With this step the counter helper is done. Part 1 starts with the export the volunteers made of their whole spreadsheet with 60 things and splits the code into modules. Continue in part 1 with the chapter [Modules and packages](../../javascript/modules/).
+With this step the counter helper is done. Part 1 works with the export of the whole spreadsheet and splits the code into modules. Continue with the chapter [Modules and packages](../../javascript/modules/).
 :::

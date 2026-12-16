@@ -2,31 +2,37 @@ import { readFileSync } from 'node:fs'
 
 import { describe, expect, it } from 'vitest'
 
-import { availableNames } from '../src/catalog.js'
+import { allBack } from '../src/catalog.js'
 
 const items = JSON.parse(readFileSync(new URL('../data/items.json', import.meta.url), 'utf8'))
 
-describe('[%Einstieg, das Werkzeug, das da ist|Getting started, the tools that are in%]', () => {
-  it('[%nennt die Namen des Werkzeugs, das da ist, nach Namen sortiert|names the tools that are in, sorted by name%]', () => {
-    expect(availableNames(items, '[%Werkzeug|Tools%]')).toEqual([%['Bohrmaschine', 'Kreissäge', 'Leiter', 'Schleifmaschine', 'Stichsäge', 'Tacker', 'Wasserwaage', 'Werkzeugkoffer']|['Circular saw', 'Drill', 'Jigsaw', 'Ladder', 'Sander', 'Spirit level', 'Staple gun', 'Toolbox']%])
+describe('[%Einstieg, alle Dinge einer Reservation|Getting started, all things of a reservation%]', () => {
+  it('[%meldet, wenn alle Dinge da sind|reports when all things are in%]', () => {
+    expect(allBack(items, [1, 3])).toBe(true)
+    expect(allBack(items, [6])).toBe(true)
   })
 
-  it('[%sortiert nach den Regeln der Sprache|sorts by the rules of the language%]', () => {
+  it('[%meldet, wenn ein Ding ausgeliehen ist|reports when a thing is on loan%]', () => {
+    expect(allBack(items, [1, 2, 3])).toBe(false)
+  })
+
+  it('[%zählt eine Nummer, die es im Katalog nicht gibt, als nicht da, ohne abzubrechen|counts an id that is not in the catalog as not in, without failing%]', () => {
+    expect(allBack(items, [1, 999])).toBe(false)
+  })
+
+  it('[%prüft auch eine kleine Liste richtig|checks a small list correctly too%]', () => {
     const shelf = [
-      { name: '[%Zange|tongs%]', category: '[%Werkzeug|Tools%]', availableFrom: null },
-      { name: '[%Ölkanne|Oil can%]', category: '[%Werkzeug|Tools%]', availableFrom: null },
-      { name: '[%Bohrer|awl%]', category: '[%Werkzeug|Tools%]', availableFrom: null },
+      { id: 7, name: '[%Leiter|Ladder%]', availableFrom: null },
+      { id: 8, name: '[%Schlafsack|Sleeping bag%]', availableFrom: null },
+      { id: 9, name: '[%Velo-Anhänger|Bike trailer%]', availableFrom: '2026-11-12' },
     ]
-    expect(availableNames(shelf, '[%Werkzeug|Tools%]')).toEqual([%['Bohrer', 'Ölkanne', 'Zange']|['awl', 'Oil can', 'tongs']%])
+    expect(allBack(shelf, [7, 8])).toBe(true)
+    expect(allBack(shelf, [8, 9])).toBe(false)
   })
 
-  it('[%gibt für eine Kategorie ohne Dinge eine leere Liste zurück|returns an empty list for a category without things%]', () => {
-    expect(availableNames(items, '[%Musik|Music%]')).toEqual([])
-  })
-
-  it('[%verändert die Liste der Dinge nicht|does not change the list of things%]', () => {
+  it('[%verändert den Katalog nicht|does not change the catalog%]', () => {
     const before = structuredClone(items)
-    availableNames(items, '[%Werkzeug|Tools%]')
+    allBack(items, [1, 2, 999])
     expect(items).toEqual(before)
   })
 })

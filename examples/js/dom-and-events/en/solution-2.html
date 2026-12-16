@@ -1,22 +1,24 @@
 <!doctype html>
-<style>
-  .favorite { font-weight: bold; }
-</style>
-<ul id="items">
-  <li data-id="3">Raclette oven</li>
-  <li data-id="6">Projector</li>
-  <li data-id="8">Sleeping bag</li>
-</ul>
+<form id="request">
+  <label>Note <input name="note"></label>
+  <button>Request</button>
+</form>
+<p id="note"></p>
 <script>
-  const list = document.querySelector('#items')
-  list.addEventListener('click', (event) => {
-    const entry = event.target.closest('li')
-    if (!entry) return
-    entry.classList.toggle('favorite')
-    console.log(entry.textContent, entry.classList.contains('favorite'))
+  const form = document.querySelector('#request')
+  const paragraph = document.querySelector('#note')
+
+  form.addEventListener('submit', (event) => {
+    // Without this line the browser sends the form away and loads a new page
+    event.preventDefault()
+    const data = new FormData(form)
+    // textContent shows the text as it is, innerHTML would turn it into an element
+    paragraph.textContent = data.get('note').trim() || 'no note'
+    console.log(paragraph.textContent, paragraph.children.length)
   })
 
-  const projector = list.querySelector('[data-id="6"]')
-  projector.click()
-  projector.click()
+  form.elements.note.value = '<img src=x onerror=alert(1)> Tent'
+  form.requestSubmit()
+  form.elements.note.value = '  '
+  form.requestSubmit()
 </script>

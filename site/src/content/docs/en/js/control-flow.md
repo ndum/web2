@@ -56,17 +56,33 @@ A loop repeats code. For a list of values, `for...of` is the simplest one. It ha
 
 The condition `day === 'Wednesday' || day === 'Saturday'` appears twice in the counter helper. In step 3 a function puts it in one place. `for...in` looks similar to `for...of`, but it loops over the keys of an object and isn't meant for arrays.
 
+## for and while
+
+Besides `for...of` there are two more loops. The classic counting loop `for` counts up a counter and suits cases where you need the position of a value. A `while` loop runs as long as its condition holds and suits cases where you don't know beforehand how many passes it takes. The example shows both with the deposits of the four things a member wants to pick up on Saturday, the drill, the raclette oven, the projector and the ladder.
+
+::code{file="examples/js/control-flow/{lang}/loops.mjs"}
+
+The parentheses of `for` hold three parts. `let index = 0` creates the counter, `index < deposits.length` is the condition checked before every pass, and `index++` adds one after every pass, just like `index += 1`. This way the counting loop adds up the deposits of all four things, 150 francs. The counter starts at 0 because the first position of an array is 0, and it stops before `deposits.length` because the last position is one less than the length.
+
+`while` checks its condition before every pass. The member brought 100 francs and takes the things in order as long as the money covers the next deposit. After the drill and the raclette oven, 50 francs are left, which doesn't cover the projector's 80 francs, so the loop ends. The first part of the condition, `taken < deposits.length`, keeps the loop from reading past the end of the array. Inside the block, `cash` and `taken` change, the very values the condition looks at. Without such a change the condition stays true, and the loop never ends.
+
+| Loop | Repeats | Suits cases where |
+|---|---|---|
+| `for...of` | once for every value of a list | you need every value but not its position |
+| `for` | as long as the counter meets the condition | you need the position or know the number of passes |
+| `while` | as long as a condition holds | you don't know beforehand how many passes it takes |
+
 ## break and continue
 
 Sometimes a loop should stop early or skip a value. That's how the counter helper finds the next day the counter is open.
 
 ::code{file="examples/js/control-flow/{lang}/next-open.mjs"}
 
-`days` holds the eight days from today to the next Saturday. Since the search has to know how many days it takes to reach an open day, it uses the classic counting loop. `let ahead = 1` creates the counter, `ahead < days.length` is the condition for every pass, and `ahead++` adds one after each pass, just like `ahead += 1`. The counter starts at 1 rather than 0 because today doesn't count.
+`days` holds the eight days from today to the next Saturday. Since the search has to know how many days it takes to reach an open day, it uses the counting loop from the previous section. Its counter `ahead` starts at 1 rather than 0 because today doesn't count.
 
 The condition before `continue` is the opposite of the condition in the counter helper. If a day is neither Wednesday nor Saturday, `continue` skips the rest of the pass and the loop moves on to the next day. On Wednesday it prints the day, and `break` ends the whole loop. Without `break` it would keep going and print the Saturday in 7 days as well.
 
-A `while` loop runs as long as its condition holds. It fits when you don't know in advance how many passes it takes. In the exercise "Going further" you write the search with it. In part 1 you learn the methods `map`, `filter` and `find`, which make many loops over arrays shorter. The loops of this step stay useful anyway, for example when you want to stop early.
+The same search can be written with `while`, which you practice in the exercise "Going further". In part 1 you learn the methods `map`, `filter` and `find`, which make many loops over arrays shorter. The loops of this step stay useful anyway, for example when you want to stop early.
 
 ## Exercises
 
@@ -81,7 +97,7 @@ The `switch` sits in the block of the loop, so it runs once for every day. Here 
 ::::
 
 ::::exercise[Going further]
-Someone who picks something up on a Wednesday wants to know when the counter is open next. Write the search from the section with `while` instead of `for`, for the days from one Wednesday to the next. Print the day and the number of days until then.
+Someone who picks something up on a Wednesday wants to know when the counter is open next. Write the search from the section "break and continue" with `while` instead of `for`, for the days from one Wednesday to the next. Print the day and the number of days until then.
 
 :::solution[Solution]
 ::code{file="examples/js/control-flow/{lang}/solution-2.mjs"}
@@ -126,5 +142,5 @@ The check for `NaN` comes first. Every comparison with `NaN` gives `false`, `NaN
 ::::
 
 :::next
-In step 3 the counter helper uses functions to count the days of a loan and hand out numbers for reservations. Continue with [J3 Functions and scope](../functions/).
+The condition for the opening days now appears twice in the counter helper. In step 3 it moves into a function. Continue with [J3 Functions and scope](../functions/).
 :::

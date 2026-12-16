@@ -13,7 +13,7 @@ It knows the drill, can tell whether a thing is in and counts the days of a loan
 :::
 ::::
 
-The data of an app is almost always objects and arrays. A thing in the catalog is an object, and the catalog is an array of such objects. Vue later makes this data reactive, but the basics stay the same.
+The data of an app is almost always objects and arrays. A thing in the catalog is an object, and the catalog is an array of such objects. Vue later makes this data reactive, which means the page follows every change to it by itself. The basics stay the same.
 
 :::goals
 After this step you can
@@ -44,11 +44,20 @@ In the counter helper the nine things from the counter sit in an array, one per 
 
 `for...of` hands you the next object in every round, which is why the variable is called `item` and not `i`.
 
-Arrays come with methods that change an array or search it. The next example collects the ids of the things that are on loan.
+Arrays come with methods that change an array or search it.
+
+| Method | What it does | Changes the array |
+|---|---|---|
+| `push(value)` | adds a value at the end | yes |
+| `includes(value)` | checks whether a value is there | no |
+| `indexOf(value)` | returns the position of a value, or -1 when it is missing | no |
+| `splice(start, count)` | removes as many elements as `count` says, starting at the position `start` | yes |
+
+The next example keeps a list of the ids of the things that are on loan.
 
 ::code{file="examples/js/objects-and-arrays/{lang}/methods.mjs"}
 
-`push` adds a value at the end, and the length grows by one. `includes` checks whether a value is there. The projector with the `id` 6 is in, so `lent.includes(6)` returns `false`. `indexOf` returns the position of a value, or -1 when it is missing. `splice(start, count)` removes as many elements as `count` says, starting at the position `start`. Together with `indexOf` it takes the beer bench set off the list. `push` and `splice` change the array itself.
+When the bike trailer goes out, `push` adds its `id` 9 at the end of the list. Whether the projector is on loan, `lent.includes(6)` answers with `false`, because 6 isn't in the list. When the beer bench set comes back, `splice` needs the position of its `id`, and `indexOf` provides it. Since `push` and `splice` change the array itself, every part of the code that uses `lent` sees the new list.
 
 ## References and copies
 
@@ -127,5 +136,5 @@ A member keeps their favorites as an array of ids, `[3, 6, 8]`, and wants to tak
 ::::
 
 :::next
-In step 5 the counter helper writes a line for every thing and finds things by their name. Continue with [J5 Strings and template literals](../strings/).
+The volunteers would like to read the things as a list and search it. That's what step 5 is about, continue with [J5 Strings and template literals](../strings/).
 :::

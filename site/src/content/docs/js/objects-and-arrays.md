@@ -1,19 +1,19 @@
 ---
 title: Objekte und Arrays
-description: Der Tresen-Helfer nimmt die neun Dinge vom Tresen als Objekte in ein Array auf. Objekte und Arrays anlegen und lesen, Verweise und Kopien, Destrukturieren und optionale Verkettung.
+description: Der Theken-Helfer nimmt die neun Dinge von der Theke als Objekte in ein Array auf. Objekte und Arrays anlegen und lesen, Verweise und Kopien, Destrukturieren und optionale Verkettung.
 sidebar:
   order: 4
 ---
 
 ::::step{n="4"}
-Er kennt die Bohrmaschine, weiss, ob ein Ding da ist, und rechnet die Tage einer Ausleihe. In diesem Schritt nimmt er die neun Dinge vom Tresen als Objekte in ein Array auf und zählt, was da ist.
+Er kennt die Bohrmaschine, weiss, ob ein Ding da ist, und rechnet die Tage einer Ausleihe. In diesem Schritt nimmt er die neun Dinge von der Theke als Objekte in ein Array auf und zählt, was da ist.
 
 :::details[Code bis Schritt 3]
 ::code{file="examples/js/functions/{lang}/desk.mjs"}
 :::
 ::::
 
-Die Daten einer App sind fast immer Objekte und Arrays. Ein Ding im Katalog ist ein Objekt, der Katalog ein Array solcher Objekte. Vue macht diese Daten später reaktiv, die Grundlagen bleiben dieselben.
+Die Daten einer App sind fast immer Objekte und Arrays. Ein Ding im Katalog ist ein Objekt, der Katalog ein Array solcher Objekte. Vue macht diese Daten später reaktiv, das heisst, die Seite folgt jeder Änderung an ihnen von selbst. Die Grundlagen bleiben dieselben.
 
 :::goals
 Nach diesem Schritt kannst du
@@ -34,21 +34,30 @@ In Schritt 1 standen die Angaben zur Bohrmaschine in einzelnen Variablen, und `i
 
 ## Der Katalog als Array
 
-Ein Array ist eine geordnete Liste. Die Zählung der Stellen beginnt bei 0, `items[0]` ist das erste Ding, und `items.length` sagt, wie viele es sind. Die Abbildung zeigt, wo der Raclette-Ofen im Array der neun Dinge vom Tresen landet.
+Ein Array ist eine geordnete Liste. Die Zählung der Stellen beginnt bei 0, `items[0]` ist das erste Ding, und `items.length` sagt, wie viele es sind. Die Abbildung zeigt, wo der Raclette-Ofen im Array der neun Dinge von der Theke landet.
 
-![Der Raclette-Ofen als Objekt im Array. Links ein Objekt für den Raclette-Ofen mit den Schlüsseln id, name, deposit und availableFrom und ihren Werten 3, Raclette-Ofen, 30 und null. Ein Pfeil führt in ein Array mit den neun Dingen vom Tresen. Das Objekt steht dort an der dritten Stelle, items\[2\], nach der Bohrmaschine in items\[0\] und dem Zelt für vier Personen in items\[1\]. Die übrigen sechs Dinge stehen in items\[3\] bis items\[8\].](../../../assets/figures/de/j4-object-in-array.svg)
+![Der Raclette-Ofen als Objekt im Array. Links ein Objekt für den Raclette-Ofen mit den Schlüsseln id, name, deposit und availableFrom und ihren Werten 3, Raclette-Ofen, 30 und null. Ein Pfeil führt in ein Array mit den neun Dingen von der Theke. Das Objekt steht dort an der dritten Stelle, items\[2\], nach der Bohrmaschine in items\[0\] und dem Zelt für vier Personen in items\[1\]. Die übrigen sechs Dinge stehen in items\[3\] bis items\[8\].](../../../assets/figures/de/j4-object-in-array.svg)
 
-Im Tresen-Helfer stehen die neun Dinge vom Tresen in einem Array, eines pro Zeile. Eine Schleife aus Schritt 2 geht sie der Reihe nach durch, und `isIn` aus Schritt 3 sagt, ob ein Ding da ist. Was da ist, zählt `inStock`, das Pfand der ausgeliehenen Dinge zählt `depositOut`.
+Im Theken-Helfer stehen die neun Dinge von der Theke in einem Array, eines pro Zeile. Eine Schleife aus Schritt 2 geht sie der Reihe nach durch, und `isIn` aus Schritt 3 sagt, ob ein Ding da ist. Was da ist, zählt `inStock`, das Pfand der ausgeliehenen Dinge zählt `depositOut`.
 
 ::code{file="examples/js/objects-and-arrays/{lang}/desk.mjs"}
 
 `for...of` liefert in jeder Runde das nächste Objekt, darum heisst die Variable `item` und nicht `i`.
 
-Arrays bringen Methoden mit, die ein Array ändern oder darin suchen. Das nächste Beispiel sammelt die ids der Dinge, die ausgeliehen sind.
+Arrays bringen Methoden mit, die ein Array ändern oder darin suchen.
+
+| Methode | Was sie tut | Ändert das Array |
+|---|---|---|
+| `push(value)` | hängt einen Wert hinten an | ja |
+| `includes(value)` | prüft, ob ein Wert vorkommt | nein |
+| `indexOf(value)` | liefert die Stelle eines Werts oder -1, wenn er fehlt | nein |
+| `splice(start, count)` | entfernt ab der Stelle `start` so viele Elemente, wie `count` angibt | ja |
+
+Das nächste Beispiel führt eine Liste mit den ids der Dinge, die ausgeliehen sind.
 
 ::code{file="examples/js/objects-and-arrays/{lang}/methods.mjs"}
 
-`push` hängt einen Wert hinten an, und die Länge wächst um eins. `includes` prüft, ob ein Wert vorkommt. Der Beamer mit der `id` 6 ist da, darum liefert `lent.includes(6)` den Wert `false`. `indexOf` liefert die Stelle eines Werts oder -1, wenn er fehlt. `splice(start, count)` entfernt ab der Stelle `start` so viele Elemente, wie `count` angibt. Zusammen mit `indexOf` nimmt es die Festbankgarnitur aus der Liste. `push` und `splice` ändern das Array selbst.
+Wird der Velo-Anhänger ausgeliehen, kommt seine `id` 9 mit `push` ans Ende der Liste. Ob der Beamer ausgeliehen ist, beantwortet `lent.includes(6)` mit `false`, denn die 6 steht nicht in der Liste. Kommt die Festbankgarnitur zurück, braucht `splice` die Stelle ihrer `id`, und die liefert `indexOf`. Weil `push` und `splice` das Array selbst ändern, sieht jede Stelle im Code, die `lent` verwendet, die neue Liste.
 
 ## Verweise und Kopien
 
@@ -83,7 +92,7 @@ Lege den Rasenmäher als zehntes Ding an, mit der `id` 10 und CHF 40 Pfand. Er i
 ::::
 
 ::::exercise[Vertiefung]
-Schreibe eine Funktion `byId(items, id)`, die das Ding mit dieser `id` liefert, oder `undefined`, wenn es keines gibt. Prüfe sie mit dem Beamer und mit der `id` 12, die es im Tresen-Helfer nicht gibt.
+Schreibe eine Funktion `byId(items, id)`, die das Ding mit dieser `id` liefert, oder `undefined`, wenn es keines gibt. Prüfe sie mit dem Beamer und mit der `id` 12, die es im Theken-Helfer nicht gibt.
 
 :::solution[Lösung]
 ::code{file="examples/js/objects-and-arrays/{lang}/solution-2.mjs"}
@@ -127,5 +136,5 @@ Ein Mitglied merkt sich seine Favoriten als Array von ids, `[3, 6, 8]`. Es will 
 ::::
 
 :::next
-In Schritt 5 schreibt der Tresen-Helfer für jedes Ding eine Zeile und findet Dinge über ihren Namen. Weiter geht es mit [J5 Strings und Template Literals](../strings/).
+Die Freiwilligen möchten die Dinge als Liste lesen und darin suchen. Darum geht es in Schritt 5, weiter mit [J5 Strings und Template Literals](../strings/).
 :::

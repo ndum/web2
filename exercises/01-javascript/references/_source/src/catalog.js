@@ -6,9 +6,9 @@ export function addCopies(items, thing, count) {
   }
 }
 
-// Marks a thing as lent until the given date
-export function lend(items, id, until) {
+// Adds a part to the thing with the given id, for example a tarp to a tent
+export function addPart(items, id, part) {
   const item = items.find((item) => item.id === id)
-  item.availableFrom = until
+  item.parts.push(part)
   return items
 }

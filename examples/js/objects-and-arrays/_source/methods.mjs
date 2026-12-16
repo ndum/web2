@@ -1,4 +1,4 @@
-// [%Der Tresen-Helfer sammelt die ids der Dinge, die ausgeliehen sind|The counter helper collects the ids of the things that are on loan%]
+// [%Der Theken-Helfer sammelt die ids der Dinge, die ausgeliehen sind|The counter helper collects the ids of the things that are on loan%]
 const lent = [2, 4]
 lent.push(9)
 console.log(lent, lent.length, lent.includes(6), lent.indexOf(9))

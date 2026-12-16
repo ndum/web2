@@ -13,7 +13,7 @@ It knows whether the drill is in and on which days the counter is open. In this 
 :::
 ::::
 
-In JavaScript, functions are values. You can store a function in a variable and return it from another function. Vue relies on this everywhere. An event handler is a function, and a composable from part 5 is a function that remembers values.
+In JavaScript, functions are values. You can store a function in a variable, pass it to another function and return it from a function. Vue relies on this everywhere. You pass the function that should run on a click as a value, and a composable from part 5 is a function that remembers values.
 
 :::goals
 After this step you can
@@ -32,7 +32,9 @@ A function puts code under a name, and you can call it as often as you like. You
 
 `isOpen` is a declaration with the parameter `day` and a block in curly braces. In the call `isOpen('Saturday')`, `day` receives the value `'Saturday'`, the argument. `return` hands back the result of the comparison and ends the function. The condition that appeared twice in the counter helper now sits in this one place.
 
-`isClosed` is an arrow function whose body is a single expression. In that case you need neither curly braces nor `return`, because the value of the expression is the result. It calls `isOpen` and flips the result with `!`. Arrow functions are short and suit small tasks, for example as an argument to another function. They have no `this` of their own, which [Classes and this](../classes/) explains. If an arrow function has exactly one parameter, you may leave out the parentheses around it. The course writes them anyway, so every arrow function looks the same.
+`isClosed` is an arrow function whose body is a single expression. In that case you need neither curly braces nor `return`, because the value of the expression is the result. It calls `isOpen` and flips the result with `!`. If an arrow function has exactly one parameter, you may leave out the parentheses around it. The course writes them anyway, so every arrow function looks the same.
+
+Arrow functions are short and suit small tasks, for example as an argument to another function that calls them later. Such a function is called a callback. Arrow functions also have no `this` of their own, which [Classes and this](../classes/) explains.
 
 ## Default values for parameters
 
@@ -54,15 +56,23 @@ A variable you declare with `const` or `let` is valid in the block where it stan
 
 The loop creates its own `days` in every pass, and the parameter `days` of `allowed` is a second variable with the same name. Each one is valid only in its own block, so the two never get in each other's way.
 
+## isIn and loanDays
+
+After this step the counter helper has three functions. The first two answer a question about a thing and one about a loan.
+
+::code{file="examples/js/functions/{lang}/desk.mjs" lines="2-3"}
+
+`isIn` receives a thing and checks whether its `availableFrom` is `null`. For that, the drill sits in an object that groups `name` and `availableFrom`, and step 4 covers objects in detail. That way `isIn` needs only one parameter, however many details a thing has.
+
+`loanDays` counts the days between pickup and return. Strings such as `'2026-11-11'` can't be subtracted from each other, so `Date.parse` turns each date into the milliseconds since January 1, 1970. The difference divided by the 86,400,000 milliseconds of a day gives the days, 4 from Saturday, November 7, to Wednesday, November 11. The underscores in `86_400_000` only make the number easier to read, and JavaScript ignores them.
+
 ## Closures
 
-A function remembers the variables that existed where it was created, even long after the outer function has finished. This is called a closure. The counter helper uses one to hand out the numbers for reservations.
+A function remembers the variables that existed where it was created, even long after the outer function has finished. This is called a closure. The counter helper uses one in its third function to hand out the numbers for reservations.
 
 ::code{file="examples/js/functions/{lang}/desk.mjs"}
 
-After this step the counter helper has three functions. `isIn` receives a thing and checks whether its `availableFrom` is `null`. For that, the drill sits in an object that groups `name` and `availableFrom`, and step 4 covers objects in detail. `loanDays` counts the days between pickup and return. `Date.parse` turns a date into the milliseconds since January 1, 1970, and the difference divided by the 86,400,000 milliseconds of a day gives the days. From Saturday, November 7, to Wednesday, November 11, that makes 4 days. The underscores in `86_400_000` only make the number easier to read.
-
-`makeNumbering('R')` creates the variable `count` and returns an arrow function that counts it up. This function is then stored in `nextNumber`, and it joins the prefix, a hyphen and the value of `count` with `+`. `makeNumbering` has finished after the call, but `nextNumber` keeps `count` alive. Every call of `nextNumber` increases the same `count` and returns the next number, first R-1 and then R-2. The figure shows what the closure remembers after each call.
+The first two lines of the output come from `isIn` and `loanDays`, the third from `nextNumber`. `makeNumbering('R')` creates the variable `count` and returns an arrow function that counts it up. This function is then stored in `nextNumber`, and it joins the prefix, a hyphen and the value of `count` with `+`. `makeNumbering` has finished after the call, but `nextNumber` keeps `count` alive. Every call of `nextNumber` increases the same `count` and returns the next number, first R-1 and then R-2. The figure shows what the closure remembers after each call.
 
 ![The closure of nextNumber. On the left are three calls in order. The first, makeNumbering('R'), creates prefix and count and returns the function nextNumber. The second and the third call nextNumber and return 'R-1' and 'R-2'. On the right is what the closure remembers, prefix equal to 'R' and count equal to 0 after the first call, count equal to 1 after the second and count equal to 2 after the third. An arrow leads from each call to the matching line.](../../../../assets/figures/en/j3-closure.svg)
 
@@ -125,5 +135,5 @@ The volunteers want to know how many numbers the counter helper has handed out s
 ::::
 
 :::next
-In step 4 the counter helper takes the nine things from the counter as objects into an array and counts what is in. Continue with [J4 Objects and arrays](../objects-and-arrays/).
+So far the counter helper only knows the drill. In step 4 all the things on the shelf join it. Continue with [J4 Objects and arrays](../objects-and-arrays/).
 :::

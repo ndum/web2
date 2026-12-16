@@ -1,6 +1,6 @@
 # Lorraine Commons nach Teil 1
 
-Das ist der Stand des Fallbeispiels nach Teil 1 «JavaScript für SPAs». Es gibt noch keine Oberfläche, nur Hilfsfunktionen für den Katalog und eine Übersicht für den Tresen, die den Katalog vom Server des Vereins lädt. Wenn du in Teil 1 nicht alles geschafft hast, startest du mit diesem Stand in Teil 2.
+Das ist der Stand des Fallbeispiels nach Teil 1 «JavaScript für SPAs». Es gibt noch keine Oberfläche, nur Hilfsfunktionen für den Katalog und eine Übersicht für die Theke, die den Katalog vom Server des Vereins lädt. Wenn du in Teil 1 nicht alles geschafft hast, startest du mit diesem Stand in Teil 2.
 
 ```bash
 npm install

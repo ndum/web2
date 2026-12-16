@@ -8,7 +8,7 @@ sidebar:
 :::assignment
 Der Katalog liegt jetzt auf dem Server des Vereins, und die Freiwilligen pflegen ihn dort direkt. Martina Hostettler hat den nächsten Wunsch aufgeschrieben.
 
-> Als Freiwillige am Tresen möchte ich, dass die Übersicht immer den aktuellen Katalog vom Server zeigt, damit ich mich auf sie verlassen kann.
+> Als Freiwillige an der Theke möchte ich, dass die Übersicht immer den aktuellen Katalog vom Server zeigt, damit ich mich auf sie verlassen kann.
 
 Die Akzeptanzkriterien lauten:
 
@@ -29,7 +29,7 @@ Nach diesem Kapitel kannst du
 
 ## Warten, ohne zu blockieren
 
-Eine Anfrage an einen Server dauert, Millisekunden im besten Fall, Sekunden bei einer schlechten Verbindung. JavaScript läuft in einem einzigen Thread. Würde es auf die Antwort warten, stünde die ganze Seite still, kein Klick und kein Tippen käme an. Darum übergibt JavaScript das Warten an den Browser oder an Node und läuft weiter. Ist die Antwort da, ruft der Browser den Code auf, der sie verarbeitet. Dieser Code läuft asynchron, also später als der Code, der ihn angestossen hat.
+Eine Anfrage an einen Server dauert, Millisekunden im besten Fall, Sekunden bei einer schlechten Verbindung. JavaScript läuft in einem einzigen Thread, es führt also immer nur ein Stück Code auf einmal aus. Wartet JavaScript auf eine Antwort, steht in dieser Zeit die ganze Seite still, und kein Klick und kein Tastendruck kommt an. Darum übergibt JavaScript das Warten an den Browser oder an Node und läuft weiter. Ist die Antwort da, ruft der Browser den Code auf, der sie verarbeitet. Dieser Code läuft asynchron, also später als der Code, der ihn angestossen hat.
 
 ## Die Ereignisschleife
 
@@ -37,15 +37,15 @@ Wann welcher Code an die Reihe kommt, regelt die Ereignisschleife, auf Englisch 
 
 ::code{file="examples/01-javascript/async/{lang}/order.mjs"}
 
-Die Ziffern verraten die Reihenfolge. Zuerst läuft das Programm von oben nach unten durch und gibt 1 und 2 aus. Erst dann kommen die Callbacks an die Reihe, zuerst der von `then`, danach der des Timers, obwohl der Timer 0 Millisekunden wartet.
+Die Ziffern am Anfang der Zeilen nennen die Reihenfolge, in der sie erscheinen. Zuerst läuft das Programm von oben nach unten durch und gibt 1 und 2 aus. Erst dann kommen die Callbacks an die Reihe, zuerst der von `then`, danach der des Timers, obwohl der Timer 0 Millisekunden wartet. Die Abbildung zeigt, warum.
 
 ![Die Ereignisschleife mit Task-Queue und Microtask-Queue. Links steht der Aufrufstapel mit den Funktionen, die gerade laufen. Zuunterst liegt main.mjs, darauf showCatalog. Von showCatalog führt ein Pfeil nach rechts zu Timern und Anfragen, die der Browser oder Node übernimmt, etwa setTimeout und fetch. Ist ein Timer abgelaufen, kommt sein Callback in die Task-Queue darüber, ebenso Klicks. Promises legen ihre Fortsetzungen mit then und await in die Microtask-Queue ganz oben. Zwei nummerierte Pfeile führen zurück zum Aufrufstapel, der erste von der Microtask-Queue, der zweite von der Task-Queue. Ist der Stapel leer, holt die Ereignisschleife zuerst alle Microtasks und danach einen Task.](../../../assets/figures/de/p1c4-event-loop.svg)
 
-Der Aufrufstapel hält die Funktionen, die gerade laufen. Timer und Anfragen übernimmt der Browser oder Node. Ist ein Timer abgelaufen, kommt sein Callback in die Task-Queue, ebenso die Callbacks für Klicks und andere Events. Die Fortsetzungen von Promises kommen in die Microtask-Queue. Ist der Stapel leer, holt die Ereignisschleife zuerst alle Microtasks und danach einen einzigen Task, dann wieder alle Microtasks. Im Browser zeichnet sie zwischen den Tasks auch die Seite neu. Ein Callback, der lange rechnet, blockiert deshalb alles andere, auch das Neuzeichnen.
+Der Aufrufstapel hält die Funktionen, die gerade laufen. Timer und Anfragen übernimmt der Browser oder Node. Ist ein Timer abgelaufen, kommt sein Callback in die Task-Queue, ebenso die Callbacks für Klicks und andere Events. Die Fortsetzungen von Promises, die der nächste Abschnitt erklärt, kommen in die Microtask-Queue. Ist der Stapel leer, holt die Ereignisschleife zuerst alle Microtasks und danach einen einzigen Task, dann wieder alle Microtasks. Im Browser zeichnet sie zwischen den Tasks auch die Seite neu. Ein Callback, der lange rechnet, blockiert deshalb alles andere, auch das Neuzeichnen.
 
 ## Promises
 
-Ein Promise steht für ein Ergebnis, das später kommt. Es ist zuerst offen und wird dann entweder erfüllt, mit einem Wert, oder abgelehnt, mit einem Fehler. Mit `then` hängst du Code an, der mit dem Wert weiterarbeitet, mit `catch` Code für den Fehler und mit `finally` Code, der in beiden Fällen läuft.
+Ein Promise steht für ein Ergebnis, das später kommt. Es ist zuerst offen und wird dann entweder erfüllt, mit einem Wert, oder abgelehnt, mit einem Fehler. Ein offenes Promise zeigt Node in der Konsole als `Promise { <pending> }`, mit dem englischen Wort für offen. Mit `then` hängst du Code an, der mit dem Wert weiterarbeitet, mit `catch` Code für den Fehler und mit `finally` Code, der in beiden Fällen läuft.
 
 ::code{file="examples/01-javascript/async/{lang}/promise.mjs"}
 
@@ -65,25 +65,33 @@ In einem Modul darf `await` auch ausserhalb einer Funktion stehen, wie in den le
 
 ## fetch
 
-`fetch` schickt eine Anfrage an einen Server und liefert ein Promise, das mit der Antwort erfüllt wird, einem Objekt vom Typ `Response`. Die Beispiele dieses Kapitels laufen ohne den Server des Vereins, darum antwortet ein Stellvertreter. Er liefert echte Objekte vom Typ `Response`, wie `fetch` es täte.
+`fetch` schickt eine Anfrage an einen Server und liefert ein Promise, das mit der Antwort erfüllt wird, einem Objekt vom Typ `Response`. Die Beispiele dieses Kapitels laufen ohne den Server des Vereins, darum antwortet ein Stellvertreter. Er liefert echte Objekte vom Typ `Response`, wie sie auch `fetch` liefert.
 
 ::code{file="examples/01-javascript/async/{lang}/fetch.mjs"}
 
-`response.ok` ist `true`, wenn der Status zwischen 200 und 299 liegt. `response.status` nennt den Status, etwa 200 für Erfolg oder 404, wenn es die Adresse nicht gibt. Den Inhalt liest `response.json()` und wandelt ihn mit `JSON.parse` in Daten um. Auch das liefert ein Promise, weil die Daten noch unterwegs sein können, wenn die Antwort schon da ist.
+| Teil der Antwort | Bedeutung |
+|---|---|
+| `response.status` | der Status als Zahl, etwa 200 für Erfolg oder 404, wenn es die Adresse nicht gibt |
+| `response.ok` | `true`, wenn der Status zwischen 200 und 299 liegt |
+| `response.json()` | liest den Inhalt und wandelt ihn mit `JSON.parse` in Daten um |
 
-Wichtig ist der letzte Fall. `fetch` lehnt bei Status 404 oder 500 nicht ab. Für `fetch` ist eine Antwort eine Antwort, auch wenn sie einen Fehler meldet. Abgelehnt wird das Promise nur, wenn gar keine Antwort kommt, etwa weil das Netz fehlt oder der Server nicht läuft, und dann mit einem `TypeError`. Den Status musst du selbst prüfen.
+Auch `response.json()` liefert ein Promise. `fetch` erfüllt sein Promise schon, sobald der Status und die Header der Antwort da sind, also die Kopfzeilen mit Angaben wie dem Typ des Inhalts. Der Inhalt selbst kann dann noch unterwegs sein.
+
+Im letzten Fall meldet der Server 404, und `fetch` erfüllt sein Promise trotzdem. Für `fetch` zählt nur, dass eine Antwort kam, auch eine mit Status 404 oder 500. Abgelehnt wird das Promise nur, wenn gar keine Antwort kommt, etwa weil das Netz fehlt oder der Server nicht läuft, und dann mit einem `TypeError`. Den Status musst du deshalb selbst prüfen, bevor du den Inhalt liest.
 
 ## Laden und Fehler anzeigen
 
-Während eine Anfrage läuft, soll die Oberfläche das zeigen, und wenn sie scheitert, eine Meldung, mit der Mitglieder etwas anfangen können. Dafür hält der Code den Zustand der Anfrage fest.
+Solange eine Anfrage läuft, zeigt die Oberfläche einen Hinweis zum Laden. Scheitert die Anfrage, zeigt sie eine Meldung, mit der Mitglieder etwas anfangen können. Dafür hält der Code den Zustand der Anfrage fest.
 
 ::code{file="examples/01-javascript/async/{lang}/states.mjs"}
 
-Der Zustand ist ein Objekt mit dem Feld `status`, das `loading`, `success` oder `error` sein kann, dazu die Daten und die Meldung. Die Oberfläche richtet sich nach diesem Objekt. Im Browser sieht das so aus.
+Der Zustand ist ein Objekt mit dem Feld `status`, das `loading`, `success` oder `error` sein kann, dazu die Daten und die Meldung. `loadCatalog` prüft `response.ok`, bevor es den Inhalt liest. Bei Status 503 wirft es selbst einen Fehler, und der landet im selben `catch` wie der `TypeError` eines fehlenden Netzes. Beide Fälle enden darum im Zustand `error`, mit derselben Meldung für die Mitglieder.
+
+Die Oberfläche richtet sich nach diesem Objekt. Im Browser sieht das so aus.
 
 ::code{file="examples/01-javascript/async/{lang}/loading.html"}
 
-Die Seite zeigt eine halbe Sekunde lang den Hinweis zum Laden, danach die Liste und die Anzahl. Dieses Muster mit drei Zuständen begegnet dir in jeder App, die Daten lädt. In Vue schreibst du es in Teil 7 wieder, dann zeigt die Oberfläche die Zustände von selbst an.
+Die Seite zeigt eine halbe Sekunde lang den Hinweis zum Laden, danach die Liste und die Anzahl. Dieses Muster mit drei Zuständen findest du in fast jeder App, die Daten lädt. In Vue schreibst du es in Teil 7 wieder, dann zeigt die Oberfläche die Zustände von selbst an.
 
 ## Anfragen abbrechen
 
@@ -95,7 +103,7 @@ Der Controller hat ein Signal, das du `fetch` mitgibst. `controller.abort()` bri
 
 ## Im Code
 
-Arbeite mit dem Beispiel zu Promises. Schreib auf, was du erwartest, bevor du etwas änderst.
+Am Beispiel zu Promises siehst du, in welcher Reihenfolge Ergebnisse ankommen und was mit einem Fehler ohne `catch` passiert. Schreib auf, was du erwartest, bevor du etwas änderst.
 
 ::code{file="examples/01-javascript/async/{lang}/promise.mjs"}
 
@@ -104,11 +112,16 @@ Arbeite mit dem Beispiel zu Promises. Schreib auf, was du erwartest, bevor du et
 3. Schreib den ersten Teil mit `async` und `await` um, in einer Funktion mit `try` und `finally`.
 4. Was gibt `console.log(answerLater(300, 'x'))` aus, und warum nicht `x`?
 
-Ohne `catch` meldet der Knopf «Ausführen» das abgelehnte Promise als Fehler und zeigt die übrigen Zeilen trotzdem. Node beendet das Programm dagegen beim abgelehnten Promise, darum erscheint «Katalog geladen» dort nicht mehr. `answerLater` liefert sofort ein Promise, das noch offen ist. Seinen Wert bekommst du erst mit `then` oder `await`.
+:::solution[Antworten]
+1. Zuerst erscheinen `Katalog geladen` und `fertig`, danach `Server nicht erreichbar`. Der Fehler kommt jetzt nach 500 Millisekunden, also nach der Antwort, die nach 300 Millisekunden da ist.
+2. Der Knopf «Ausführen» meldet das abgelehnte Promise als Fehler und zeigt die übrigen Zeilen trotzdem. Node beendet das Programm dagegen nach 100 Millisekunden mit dem Fehler `Server nicht erreichbar`, darum erscheinen `Katalog geladen` und `fertig` dort nicht mehr.
+3. Die Funktion bekommt `async`. Im `try`-Block stehen `const message = await answerLater(300, 'Katalog geladen')` und `console.log(message)`, im `finally`-Block steht `console.log('fertig')`, und danach rufst du die Funktion auf. Die Ausgabe bleibt gleich, denn `finally` läuft wie in der Kette in jedem Fall.
+4. `Promise { <pending> }`. `answerLater` liefert sofort ein Promise, das noch offen ist. Seinen Wert bekommst du erst mit `then` oder `await`.
+:::
 
 ## Aufgaben
 
-Die Aufgaben bauen die Übersicht, die den Katalog vom Server lädt. Du findest das Projekt im Kursrepo im Ordner `exercises/01-javascript/async/de`. Kopiere den Ordner, installiere die Pakete und starte die Tests.
+In den Aufgaben bringst du der Übersicht bei, den Katalog vom Server zu laden und Probleme verständlich zu melden. Das Projekt liegt im Kursrepo im Ordner `exercises/01-javascript/async/de`. Kopiere den Ordner, installiere die Pakete und starte die Tests.
 
 ```bash
 npm install
@@ -128,15 +141,23 @@ Mit `?status=503` am Ende der Adresse in `src/load.js` antwortet der Server mit 
 Schreib in `src/load.js` die Funktion `loadItems(url)`. Sie lädt den Katalog mit `fetch` von der übergebenen Adresse und liefert die Dinge als Array. Mit dem laufenden Server zeigt `npm run overview` danach 60 Dinge.
 
 :::solution[Lösung]
-Zwei Zeilen genügen, `const response = await fetch(url)` und `return response.json()`. Die Funktion braucht dafür `async`. Sie gibt das Promise von `response.json()` zurück, und wer `loadItems` mit `await` aufruft, bekommt die Dinge. Die vollständige Lösung mit allen drei Stufen steht in der Knobelei.
+Zwei Zeilen genügen, `const response = await fetch(url)` und `return response.json()`. Die Funktion braucht dafür `async`. Sie gibt das Promise von `response.json()` zurück, und wer `loadItems` mit `await` aufruft, bekommt die Dinge.
 :::
 ::::
 
 ::::exercise[Vertiefung]
-Exportiere aus `src/load.js` eine Fehlerklasse `LoadError`. `loadItems` wirft sie mit der Meldung «Der Server antwortet mit dem Status 503.», wenn der Server einen Fehler meldet, mit seinem Status statt 503. Ist der Server nicht erreichbar, lautet die Meldung «Der Server ist nicht erreichbar.».
+Exportiere aus `src/load.js` eine Fehlerklasse `LoadError`. Meldet der Server einen Fehler, wirft `loadItems` einen `LoadError`, der den Status nennt, bei Status 503 etwa mit der Meldung «Der Server antwortet mit dem Status 503.». Ist der Server nicht erreichbar, lautet die Meldung «Der Server ist nicht erreichbar.».
 
 :::solution[Lösung]
-Die Klasse erbt von `Error` und setzt ihren Namen, wie in der Einheit [J7 Fehler behandeln](../../js/errors/). `loadItems` fängt den `TypeError` von `fetch` mit `try` und `catch` ab und wirft stattdessen einen `LoadError`. Nach dem `try` prüft sie `response.ok` und wirft bei einem Fehler des Servers einen `LoadError` mit dem Status. Die Übersicht gibt dann nur noch `error.message` aus. Den Code zeigt die Lösung der Knobelei.
+Die Klasse erbt von `Error` und setzt ihren Namen, wie in der Einheit [J7 Fehler behandeln](../../js/errors/).
+
+::code{file="exercises/01-javascript/async/solution/{lang}/src/load.js" lines="3-8"}
+
+In `loadItems` steht der Aufruf von `fetch` in einem `try`-Block. Der `catch`-Block fängt den `TypeError` ab, den `fetch` ohne Verbindung wirft, und wirft stattdessen einen `LoadError` mit der Meldung «Der Server ist nicht erreichbar.». Nach dem `try` prüft die Funktion den Status, bevor sie den Inhalt liest.
+
+::code{file="exercises/01-javascript/async/solution/{lang}/src/load.js" lines="22-25"}
+
+Die Übersicht gibt danach nur noch `error.message` aus.
 :::
 ::::
 
@@ -179,5 +200,5 @@ Die Klasse erbt von `Error` und setzt ihren Namen, wie in der Einheit [J7 Fehler
 ::::
 
 :::assignment
-Die Übersicht lädt den Katalog vom Server und meldet Probleme verständlich. Martina Hostettler hat sie dem Vorstand gezeigt, und dort kam eine Frage auf. «Wozu braucht es eine App? Würde nicht eine gewöhnliche Website mit Seiten reichen?» Teil 2 geht dieser Frage nach. Vorher prüfst du mit dem [Kompetenzraster](../competences/), ob du für Teil 2 bereit bist. Wie Vue merkt, dass sich Daten ändern, zeigt der Exkurs [Proxy und Getter](../proxies/).
+Martina Hostettler hat die Übersicht dem Vorstand gezeigt, und dort kam eine grundsätzliche Frage zur App auf, mit der Teil 2 beginnt. Vorher prüfst du mit dem [Kompetenzraster](../competences/), ob du für Teil 2 bereit bist. Wie Vue merkt, dass sich Daten ändern, zeigt der Exkurs [Proxy und Getter](../proxies/).
 :::

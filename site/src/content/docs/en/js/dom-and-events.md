@@ -13,7 +13,7 @@ It knows the nine things from the counter, writes a line for each one and checks
 :::
 ::::
 
-The DOM is the page as the browser holds it in memory, a tree of elements. JavaScript can read and change this tree. In part 2 you use it to build a first SPA by hand, before Vue takes this work off your hands. The examples of this step are small HTML pages. When you click "Run", the page appears in a frame below the code, with the console output underneath.
+The DOM, the Document Object Model, is the page as the browser holds it in memory, a tree of elements. JavaScript can read and change this tree. In part 2 you use it to build a first SPA by hand, before Vue takes this work off your hands. The examples of this step are small HTML pages. When you click "Run", the page appears in a frame below the code, with the console output underneath.
 
 :::goals
 After this step you can
@@ -32,7 +32,7 @@ After this step you can
 
 The loop creates an `<li>` for every name, sets its text and appends it to the list. The list then has three children, and `querySelector('li')` finds the first of them, the drill. This page has no element with the id `count`, so `querySelector('#count')` returns `null`.
 
-`textContent` sets plain text. With `innerHTML` you could insert HTML as well, but that is dangerous as soon as the text comes from members. Someone who writes HTML with an attribute such as `onerror` into a note would otherwise bring foreign code into the page. This hole is called cross-site scripting, XSS for short. The "Getting started" exercise shows the difference.
+`textContent` sets plain text. With `innerHTML` you could insert HTML as well, but that is dangerous as soon as the text comes from members. Someone who writes HTML with an attribute such as `onerror` into a note would otherwise bring foreign code into the page. This hole is called cross-site scripting, XSS for short. The exercise "Going further" shows the difference.
 
 ## Reacting to events
 
@@ -69,22 +69,22 @@ The listener is attached to the form's `submit` event, not to the click on the b
 ## Exercises
 
 ::::exercise[Getting started]
-A member writes `<img src=x onerror=alert(1)> Tent` into the note of their reservation request. Show the note in a paragraph without it turning into an element. How many child elements does the paragraph have afterwards?
+A member marks favorites in a list with the raclette oven, the projector and the sleeping bag. A click on an entry makes it a favorite, and a second click removes the mark again. Use a single listener on the list and the class `favorite`. After every click, print the name and whether the entry is currently a favorite.
 
 :::solution[Solution]
 ::code{file="examples/js/dom-and-events/{lang}/solution-1.html"}
 
-The paragraph shows the characters exactly as they were typed, angle brackets included, and has 0 child elements. With `innerHTML` an `<img>` element would be created whose image doesn't load, and `onerror` would run the member's code.
+`classList.toggle` adds the class when it is missing and removes it when it is there. `classList.contains` reads the current state. The `return` at the start of the listener catches clicks that land inside the list but not on an entry. The rule in `<style>` shows favorites in bold, so you can see your own clicks in the frame.
 :::
 ::::
 
 ::::exercise[Going further]
-A member marks favorites in a list with the raclette oven, the projector and the sleeping bag. A click on an entry makes it a favorite, and a second click removes the mark again. Use a single listener on the list and the class `favorite`. After every click, print the name and whether the entry is currently a favorite.
+A reservation request has a field for a note, and a member types `<img src=x onerror=alert(1)> Tent` into it. Handle the form in a listener for `submit` without the browser reloading the page. Read the note with `FormData` and show it in a paragraph below the form exactly as the member typed it. If the field is empty, the paragraph says "no note". How many child elements does the paragraph have after submitting?
 
 :::solution[Solution]
 ::code{file="examples/js/dom-and-events/{lang}/solution-2.html"}
 
-`classList.toggle` adds the class when it is missing and removes it when it is there. `classList.contains` reads the current state. The `return` at the start of the listener catches clicks that land inside the list but not on an entry. The rule in `<style>` shows favorites in bold, so you can see your own clicks in the frame.
+`event.preventDefault()` keeps the browser from sending the form away and loading a new page. `FormData` reads the field by its `name`, and `trim` removes the spaces, so a note made of nothing but spaces counts as empty too. An empty string counts as false, so `||` puts in "no note" in that case. `textContent` shows the characters of the note exactly as they were typed, angle brackets included, and the paragraph has 0 child elements. With `innerHTML` an `<img>` element would be created whose image doesn't load, and `onerror` would run the member's code.
 :::
 ::::
 
@@ -124,5 +124,5 @@ Bring the search from step 5 onto the page. On every input in the search field, 
 ::::
 
 :::next
-In step 9 the counter helper writes the nine things as JSON, reads them back and keeps a member's favorites as text. Continue with [J9 JSON and data formats](../json/).
+Whatever the counter helper shows on the page is gone after a reload. In step 9 it learns a format for storing and sending data. Continue with [J9 JSON and data formats](../json/).
 :::

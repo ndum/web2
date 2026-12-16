@@ -9,7 +9,7 @@ const TEXT = {
   de: {
     title: 'Spalten mit padEnd',
     desc:
-      'Oben drei Zeilen des Tresen-Helfers ohne Auffüllen, für die Bohrmaschine, das Zelt für vier Personen und den Beamer, ' +
+      'Oben drei Zeilen des Theken-Helfers ohne Auffüllen, für die Bohrmaschine, das Zelt für vier Personen und den Beamer, ' +
       'je mit Nummer, Name, Pfand und dem Hinweis, ob das Ding da ist. Die Namen sind verschieden lang, ' +
       'darum beginnt der Betrag in jeder Zeile an einer anderen Stelle. Unten dieselben Zeilen mit padEnd. ' +
       'Es hängt an die Bohrmaschine 10 und an den Beamer 16 Leerzeichen an, bis jeder Name 22 Zeichen hat wie das Zelt. ' +

@@ -1,6 +1,6 @@
 ---
 title: JSON und Datenformate
-description: Der Tresen-Helfer schreibt die neun Dinge als JSON, liest sie wieder ein und speichert die Favoriten als Text. JSON.stringify und JSON.parse, was JSON nicht kennt, Datumswerte und Kopien mit structuredClone.
+description: Der Theken-Helfer schreibt die neun Dinge als JSON, liest sie wieder ein und speichert die Favoriten als Text. JSON.stringify und JSON.parse, was JSON nicht kennt, Datumswerte und Kopien mit structuredClone.
 sidebar:
   order: 9
 ---
@@ -13,7 +13,7 @@ Er zeigt die neun Dinge auf einer Seite, und ein Klick auf «Reservieren» reser
 :::
 ::::
 
-JSON ist das Format, in dem Server und Browser Daten austauschen. Auch was eine App im Browser speichert, etwa die Favoriten, liegt meist als JSON-Text vor. JSON sieht aus wie JavaScript, kennt aber weniger Typen, und genau dort entstehen die typischen Fehler. Die Freiwilligen von Lorraine Commons haben ihre Tabelle mit 60 Dingen als JSON exportiert, mit diesem Export arbeitest du ab Teil 1. Der Tresen-Helfer macht dasselbe im Kleinen mit seinen neun Dingen.
+JSON ist das Format, in dem Server und Browser Daten austauschen. Auch was eine App im Browser speichert, etwa die Favoriten, liegt meist als JSON-Text vor. JSON sieht aus wie JavaScript, kennt aber weniger Typen, und an diesen Unterschieden entstehen die typischen Fehler. Die Freiwilligen von Lorraine Commons haben ihre Tabelle mit 60 Dingen als JSON exportiert, mit diesem Export arbeitest du ab Teil 1. Der Theken-Helfer macht dasselbe im Kleinen mit seinen neun Dingen.
 
 :::goals
 Nach diesem Schritt kannst du
@@ -32,11 +32,11 @@ Nach diesem Schritt kannst du
 
 Aus dem Zelt wird ein einziger String ohne Leerzeichen zwischen den Feldern, wie `typeof` bestätigt. `JSON.parse` macht daraus wieder ein Objekt, und das Pfand ist darin wieder die Zahl 50. Es ist aber ein neues Objekt, darum ist `back === tent` falsch. Mit dem dritten Argument, hier 2, rückt `JSON.stringify` den Text zum Lesen ein.
 
-Bei einfachen Anführungszeichen oder einem Komma am Schluss wirft `JSON.parse` einen `SyntaxError`. JSON schreibst du darum nicht von Hand, sondern mit `JSON.stringify`.
+Bei einfachen Anführungszeichen oder einem Komma am Schluss wirft `JSON.parse` einen `SyntaxError`. Daten, die dein Programm als JSON speichert oder verschickt, erzeugst du deshalb mit `JSON.stringify`. Schreibst du JSON von Hand, etwa in `package.json`, setzt du Schlüssel und Strings in doppelte Anführungszeichen und lässt das Komma nach dem letzten Eintrag weg.
 
 ## Der Katalog als Export
 
-Der Tresen-Helfer schreibt seine neun Dinge mit `JSON.stringify` in einen Text, wie es die Freiwilligen mit der ganzen Tabelle gemacht haben. Danach liest er den Text wieder ein und zählt, was da ist.
+Der Theken-Helfer schreibt seine neun Dinge mit `JSON.stringify` in einen Text, wie es die Freiwilligen mit der ganzen Tabelle gemacht haben. Danach liest er den Text wieder ein und zählt, was da ist.
 
 ::code{file="examples/js/json/{lang}/desk.mjs"}
 
@@ -52,7 +52,7 @@ Eine Reservation hat ein Datum, und eine Bemerkung fehlt oft. JSON kennt beides 
 
 ![Eine Reservation durch JSON und zurück. Oben die Reservation als Objekt mit den Feldern itemId 6, member M-117, from als Date für den 7. November 2026, days 4 und note mit dem Wert undefined. JSON.stringify macht daraus einen einzigen String. Darin steht from als Text im Format ISO 8601, und note fehlt. JSON.parse liest den String als neues Objekt. Dort ist from ein String und kein Date mehr, und das Feld note gibt es nicht.](../../../assets/figures/de/j9-json-round-trip.svg)
 
-Die Tabelle zeigt, was JSON aus Werten macht, die es nicht kennt.
+Die Tabelle zeigt, was JSON aus Werten macht, die es nicht kennt. `Map` und `Set` sind zwei eingebaute Sammlungen von JavaScript. Eine `Map` ordnet Schlüsseln beliebigen Typs Werte zu, ein `Set` ist eine Menge von Werten, in der jeder Wert nur einmal vorkommt.
 
 | Wert in JavaScript | Was in JSON daraus wird |
 |---|---|
@@ -80,7 +80,7 @@ Lies den JSON-Text `'{"id": 6, "name": "Beamer", "deposit": 80, "availableFrom":
 :::solution[Lösung]
 ::code{file="examples/js/json/{lang}/solution-1.mjs"}
 
-Die Ausgabe ist `Beamer da 100`. Nach `JSON.parse` ist `deposit` die Zahl 80 und `availableFrom` der Wert `null`, darum funktionieren `isIn` aus Schritt 3 und die Addition direkt. Stünde im Text `"80"` in Anführungszeichen, käme `8020` heraus.
+Die Ausgabe ist `Beamer da 100`. Nach `JSON.parse` ist `deposit` die Zahl 80 und `availableFrom` der Wert `null`, darum funktionieren `isIn` aus Schritt 3 und die Addition direkt. Steht im Text `"80"` in Anführungszeichen, kommt `8020` heraus, weil `+` dann den Text und die Zahl aneinanderhängt.
 :::
 ::::
 
@@ -110,7 +110,7 @@ Ein `Set` hat keine Felder, die JSON sehen könnte, darum wird es zu `{}`, und d
 |---|---|
 | Der Export wird wie ein Array behandelt, und `text.length` zählt Zeichen statt Dinge. | `JSON.stringify` liefert einen String. Erst `JSON.parse` macht wieder ein Array daraus. |
 | Nach `JSON.parse` ist ein Datum ein String, und `back.from.getUTCDay()` wirft einen `TypeError`. | Den Text nach dem Lesen mit `new Date(...)` wieder in ein Datum verwandeln. |
-| JSON wird von Hand mit einfachen Anführungszeichen oder einem Komma am Schluss geschrieben. | JSON mit `JSON.stringify` erzeugen, nicht von Hand. |
+| JSON wird von Hand mit einfachen Anführungszeichen oder einem Komma am Schluss geschrieben. | Daten mit `JSON.stringify` erzeugen. Von Hand, etwa in `package.json`, Schlüssel und Strings in doppelte Anführungszeichen setzen und das Komma nach dem letzten Eintrag weglassen. |
 | Ein `Set` wird gespeichert und kommt als `{}` zurück. | Vor dem Speichern in ein Array verwandeln, `[...set]`. |
 | `JSON.parse` steht ohne `try`, und ein kaputter Eintrag im Speicher legt die App lahm. | Gelesene Daten in `try` und `catch` einpacken wie in der Aufgabe «Vertiefung». |
 | Ein KI-Assistent kopiert Daten mit `JSON.parse(JSON.stringify(...))`. | `structuredClone` verwenden, das auch Datumswerte erhält. |
@@ -130,5 +130,5 @@ Ein `Set` hat keine Felder, die JSON sehen könnte, darum wird es zu `{}`, und d
 ::::
 
 :::next
-In Schritt 10 zeigt der Tresen-Helfer das Pfand in Franken und die Daten, ab denen ausgeliehene Dinge wieder verfügbar sind, auf Deutsch. Weiter geht es mit [J10 Zahlen und Daten formatieren](../formatting/).
+Zum Schluss lernt der Theken-Helfer, Beträge und Daten so zu schreiben, wie man sie in der Schweiz liest. Weiter geht es mit [J10 Zahlen und Daten formatieren](../formatting/).
 :::

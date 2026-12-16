@@ -1,6 +1,6 @@
 ---
 title: Zahlen und Daten formatieren
-description: Der Tresen-Helfer zeigt das Pfand in Franken und die Daten, ab denen ausgeliehene Dinge wieder verfügbar sind. Beträge und Prozente, Datum und Uhrzeit mit Intl und Zeitzonen.
+description: Der Theken-Helfer zeigt das Pfand in Franken und die Daten, ab denen ausgeliehene Dinge wieder verfügbar sind. Beträge und Prozente, Datum und Uhrzeit mit Intl und Zeitzonen.
 sidebar:
   order: 10
 ---
@@ -40,7 +40,13 @@ Ein `Date` speichert einen Zeitpunkt als Anzahl Millisekunden seit dem 1. Januar
 
 ::code{file="examples/js/formatting/{lang}/dates.mjs"}
 
-`toLocaleDateString` liefert das Datum in der Schreibweise der Sprache, für `de-CH` mit Punkten. `Intl.DateTimeFormat` nimmt Optionen, welche Teile erscheinen sollen, hier den ausgeschriebenen Wochentag, den Tag, den Monat und das Jahr. `Intl.RelativeTimeFormat` formuliert Abstände. Vom Samstag, 31. Oktober, an dem der Tresen-Helfer arbeitet, bis zum Abholtag sind es 7 Tage. Mit `numeric: 'auto'` sagt es «nächste Woche» und «morgen» statt «in 1 Woche» und «in 1 Tag».
+| Werkzeug | Liefert |
+|---|---|
+| `toLocaleDateString` | das Datum in der Schreibweise der Sprache, für `de-CH` mit Punkten |
+| `Intl.DateTimeFormat` | ein Datum mit den Teilen, die die Optionen verlangen, hier Wochentag, Tag, Monat und Jahr |
+| `Intl.RelativeTimeFormat` | einen Abstand in Worten, etwa «in 7 Tagen» |
+
+Vom Samstag, 31. Oktober, an dem der Theken-Helfer arbeitet, bis zum Abholtag sind es 7 Tage. Mit `numeric: 'auto'` sagt `Intl.RelativeTimeFormat` «nächste Woche» und «morgen» statt «in 1 Woche» und «in 1 Tag». Einen Formatierer von `Intl` legst du wie bei den Beträgen einmal an und verwendest ihn für viele Daten.
 
 ## Zeitzonen
 
@@ -50,11 +56,11 @@ Ein Datum ohne Uhrzeit wie `'2026-11-12'` liest JavaScript als Mitternacht in UT
 
 ![Ein Zeitpunkt in drei Zeitzonen. Links der Wert availableFrom des Zelts, der Text 2026-11-12 ohne Uhrzeit. new Date liest ihn als Mitternacht in UTC. Rechts derselbe Zeitpunkt in drei Zeitzonen. In UTC ist es der 12. November um Mitternacht, in Zürich der 12. November um 1 Uhr und in New York noch der 11. November um 19 Uhr. Mit timeZone UTC formatiert, zeigt ein Datum ohne Uhrzeit überall den 12. November.](../../../assets/figures/de/j10-time-zones.svg)
 
-In UTC und in Zürich ist es der 12. November, in New York noch der Abend des 11. November. Ohne die Option `timeZone` nimmt der Browser die Zeitzone des Geräts. Bei Mitgliedern in der Schweiz ginge das gut, auf einem Server in Amerika oder bei Tests auf einem Rechner mit anderer Zeitzone aber nicht. Für reine Datumswerte wie den Tag, ab dem ein Ding wieder verfügbar ist, setzt du deshalb `timeZone: 'UTC'`, wie im Kapitel [Props](../../components/props/). Für Zeitpunkte wie den Beginn einer Öffnungszeit nimmst du `timeZone: 'Europe/Zurich'`. Der Tresen öffnet am Samstag um 10 Uhr, in UTC ist es dann erst 9 Uhr, denn im November gilt in der Schweiz die Winterzeit.
+In UTC und in Zürich ist es der 12. November, in New York noch der Abend des 11. November. Ohne die Option `timeZone` nimmt der Browser die Zeitzone des Geräts. Bei Mitgliedern in der Schweiz geht das gut, auf einem Server in Amerika oder bei Tests auf einem Rechner mit anderer Zeitzone aber nicht. Für reine Datumswerte wie den Tag, ab dem ein Ding wieder verfügbar ist, setzt du deshalb `timeZone: 'UTC'`, wie im Kapitel [Props](../../components/props/). Für Zeitpunkte wie den Beginn einer Öffnungszeit nimmst du `timeZone: 'Europe/Zurich'`. Die Theke ist am Samstag ab 10 Uhr offen, in UTC ist es dann erst 9 Uhr, denn im November gilt in der Schweiz die Winterzeit.
 
 ## Ausgeliehene Dinge mit Datum und Pfand
 
-Der Tresen-Helfer formatiert jetzt, was er bisher roh ausgegeben hat. Für jedes ausgeliehene Ding schreibt er das Pfand in Franken und das Datum, ab dem es wieder verfügbar ist, am Schluss das ganze Pfand, das ausgeliehen ist.
+Der Theken-Helfer formatiert jetzt, was er bisher roh ausgegeben hat. Für jedes ausgeliehene Ding schreibt er das Pfand in Franken und das Datum, ab dem es wieder verfügbar ist, am Schluss das ganze Pfand, das ausgeliehen ist.
 
 ::code{file="examples/js/formatting/{lang}/desk.mjs"}
 
@@ -68,17 +74,17 @@ Ein Mitglied hat Raclette-Ofen, Beamer und Schlafsack als Favoriten. Gib das Pfa
 :::solution[Lösung]
 ::code{file="examples/js/formatting/{lang}/solution-1.mjs"}
 
-Der Formatierer entsteht einmal vor der Schleife und formatiert danach alle Beträge. Die Schleife zählt die Zahlen zusammen, formatiert wird erst bei der Ausgabe. Mit einem Text wie `'CHF 30.00'` liesse sich nicht mehr rechnen.
+Der Formatierer entsteht einmal vor der Schleife und formatiert danach alle Beträge. Die Schleife zählt die Zahlen zusammen, formatiert wird erst bei der Ausgabe. Mit einem Text wie `'CHF 30.00'` kannst du nicht mehr rechnen.
 :::
 ::::
 
 ::::exercise[Vertiefung]
-Der Tresen-Helfer arbeitet am Samstag, 31. Oktober 2026. Gib für die drei ausgeliehenen Dinge aus, in wie vielen Tagen sie wieder verfügbar sind, als Text wie «in 12 Tagen».
+Der Theken-Helfer arbeitet am Samstag, 31. Oktober 2026. Gib für die drei ausgeliehenen Dinge aus, in wie vielen Tagen sie wieder verfügbar sind, als Text wie «in 12 Tagen».
 
 :::solution[Lösung]
 ::code{file="examples/js/formatting/{lang}/solution-2.mjs"}
 
-`daysBetween` rechnet wie `loanDays` aus Schritt 3 die Tage zwischen zwei Daten. `Intl.RelativeTimeFormat` macht aus der Zahl einen Text. Wäre ein Ding schon am 1. November zurück, käme dank `numeric: 'auto'` «morgen» heraus.
+`daysBetween` rechnet wie `loanDays` aus Schritt 3 die Tage zwischen zwei Daten. `Intl.RelativeTimeFormat` macht aus der Zahl einen Text. Wäre ein Ding schon am 1. November zurück, würde `numeric: 'auto'` daraus «morgen» machen.
 :::
 ::::
 
@@ -88,7 +94,7 @@ Bring Pfand und Datum auf die Seite aus Schritt 8. Jeder Eintrag der Liste zeigt
 :::solution[Lösung]
 ::code{file="examples/js/formatting/{lang}/solution-3.html"}
 
-Die Formatierer funktionieren im Browser genauso wie in Node. `textContent` setzt den formatierten Text in jeden Eintrag. Die Ausgabe zeigt die Zahl der Einträge und den Eintrag des Zelts. Mit den Knöpfen und dem Listener aus Schritt 8 hast du den ganzen Tresen-Helfer auf einer Seite.
+Die Formatierer funktionieren im Browser genauso wie in Node. `textContent` setzt den formatierten Text in jeden Eintrag. Die Ausgabe zeigt die Zahl der Einträge und den Eintrag des Zelts. Mit den Knöpfen und dem Listener aus Schritt 8 hast du den ganzen Theken-Helfer auf einer Seite.
 :::
 ::::
 
@@ -107,7 +113,7 @@ Die Formatierer funktionieren im Browser genauso wie in Node. `textContent` setz
 
 ::::selfcheck
 1. Was gibt `new Intl.NumberFormat('de-CH', { style: 'currency', currency: 'CHF' }).format(150)` aus?
-2. Warum formatiert der Tresen-Helfer das Datum `'2026-11-12'` mit `timeZone: 'UTC'`?
+2. Warum formatiert der Theken-Helfer das Datum `'2026-11-12'` mit `timeZone: 'UTC'`?
 3. Wann nimmst du `timeZone: 'Europe/Zurich'` statt `'UTC'`?
 
 :::solution[Antworten]
@@ -118,5 +124,5 @@ Die Formatierer funktionieren im Browser genauso wie in Node. `textContent` setz
 ::::
 
 :::next
-Damit ist der Tresen-Helfer fertig. Teil 1 beginnt mit dem Export, den die Freiwilligen aus ihrer ganzen Tabelle mit 60 Dingen gemacht haben, und verteilt den Code auf Module. Weiter geht es in Teil 1 mit dem Kapitel [Module und Pakete](../../javascript/modules/).
+Damit ist der Theken-Helfer fertig. Teil 1 arbeitet mit dem Export der ganzen Tabelle und verteilt den Code auf Module. Weiter geht es mit dem Kapitel [Module und Pakete](../../javascript/modules/).
 :::

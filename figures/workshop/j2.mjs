@@ -10,7 +10,7 @@ const TEXT = {
     title: 'Die Schleife über die Woche',
     desc:
       'Links stehen die sieben Tage der Woche von Montag bis Sonntag, nummeriert von 1 bis 7 in der Reihenfolge, ' +
-      'in der die Schleife sie durchgeht. Rechts steht, was der Tresen-Helfer ausgibt. ' +
+      'in der die Schleife sie durchgeht. Rechts steht, was der Theken-Helfer ausgibt. ' +
       'Vom Mittwoch und vom Samstag führt je ein Pfeil zu «Offen am Mittwoch» und «Offen am Samstag». ' +
       'Bei den anderen fünf Tagen steht «keine Ausgabe» in einem gestrichelten Rahmen.',
     loop: ['Schleife', 'ein Tag pro Durchgang'],

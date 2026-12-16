@@ -1,19 +1,19 @@
 ---
 title: Funktionen und Gültigkeitsbereich
-description: Der Tresen-Helfer prüft mit isIn, ob ein Ding da ist, rechnet mit loanDays die Tage einer Ausleihe und vergibt Nummern für Reservationen. Funktionen und Pfeilfunktionen, Standardwerte für Parameter, wo eine Variable gilt und wie Closures sich Werte merken.
+description: Der Theken-Helfer prüft mit isIn, ob ein Ding da ist, rechnet mit loanDays die Tage einer Ausleihe und vergibt Nummern für Reservationen. Funktionen und Pfeilfunktionen, Standardwerte für Parameter, wo eine Variable gilt und wie Closures sich Werte merken.
 sidebar:
   order: 3
 ---
 
 ::::step{n="3"}
-Er weiss, ob die Bohrmaschine da ist, und kennt die Tage, an denen der Tresen offen ist. In diesem Schritt packt er seine Fragen in Funktionen, rechnet die Tage einer Ausleihe und vergibt Nummern für Reservationen.
+Er weiss, ob die Bohrmaschine da ist, und kennt die Tage, an denen die Theke offen ist. In diesem Schritt packt er seine Fragen in Funktionen, rechnet die Tage einer Ausleihe und vergibt Nummern für Reservationen.
 
 :::details[Code bis Schritt 2]
 ::code{file="examples/js/control-flow/{lang}/desk.mjs"}
 :::
 ::::
 
-In JavaScript sind Funktionen Werte. Du kannst sie in einer Variablen ablegen und aus einer anderen Funktion zurückgeben. Vue nutzt das überall, ein Event-Handler ist eine Funktion, und ein Composable aus Teil 5 ist eine Funktion, die sich Werte merkt.
+In JavaScript sind Funktionen Werte. Du kannst sie in einer Variablen ablegen, einer anderen Funktion übergeben und aus einer Funktion zurückgeben. Vue nutzt das überall. Die Funktion, die bei einem Klick laufen soll, übergibst du als Wert, und ein Composable aus Teil 5 ist eine Funktion, die sich Werte merkt.
 
 :::goals
 Nach diesem Schritt kannst du
@@ -30,9 +30,11 @@ Eine Funktion fasst Code unter einem Namen zusammen, und du rufst sie so oft auf
 
 ::code{file="examples/js/functions/{lang}/open.mjs"}
 
-`isOpen` ist eine Deklaration mit dem Parameter `day` und einem Block in geschweiften Klammern. Beim Aufruf `isOpen('Samstag')` bekommt `day` den Wert `'Samstag'`, das Argument. `return` gibt das Ergebnis des Vergleichs zurück und beendet die Funktion. Die Bedingung, die im Tresen-Helfer zweimal stand, steht jetzt nur noch an dieser einen Stelle.
+`isOpen` ist eine Deklaration mit dem Parameter `day` und einem Block in geschweiften Klammern. Beim Aufruf `isOpen('Samstag')` bekommt `day` den Wert `'Samstag'`, das Argument. `return` gibt das Ergebnis des Vergleichs zurück und beendet die Funktion. Die Bedingung, die im Theken-Helfer zweimal stand, steht jetzt nur noch an dieser einen Stelle.
 
-`isClosed` ist eine Pfeilfunktion, deren Körper nur aus einem Ausdruck besteht. Dann braucht es weder geschweifte Klammern noch `return`, der Wert des Ausdrucks ist das Ergebnis. Sie ruft `isOpen` auf und kehrt das Ergebnis mit `!` um. Pfeilfunktionen sind kurz und eignen sich für kleine Aufgaben, etwa als Argument für eine andere Funktion. Sie haben kein eigenes `this`, was [Klassen und this](../classes/) erklärt. Hat eine Pfeilfunktion genau einen Parameter, darfst du die runden Klammern darum weglassen. Der Kurs schreibt sie trotzdem, so sieht jede Pfeilfunktion gleich aus.
+`isClosed` ist eine Pfeilfunktion, deren Körper nur aus einem Ausdruck besteht. Dann braucht es weder geschweifte Klammern noch `return`, der Wert des Ausdrucks ist das Ergebnis. Sie ruft `isOpen` auf und kehrt das Ergebnis mit `!` um. Hat eine Pfeilfunktion genau einen Parameter, darfst du die runden Klammern darum weglassen. Der Kurs schreibt sie trotzdem, so sieht jede Pfeilfunktion gleich aus.
+
+Pfeilfunktionen sind kurz und eignen sich für kleine Aufgaben, etwa als Argument für eine andere Funktion, die sie später aufruft. Eine solche Funktion heisst Callback. Pfeilfunktionen haben ausserdem kein eigenes `this`, was [Klassen und this](../classes/) erklärt.
 
 ## Standardwerte für Parameter
 
@@ -50,19 +52,27 @@ Eine Variable, die du mit `const` oder `let` anlegst, gilt im Block, in dem sie 
 
 ::code{file="examples/js/functions/{lang}/scope.mjs"}
 
-`maxDays` steht ausserhalb aller Funktionen und Blöcke und gilt darum in der ganzen Datei, aber nicht in anderen Dateien. `allowed` liest es, denn von innen sieht man nach aussen. `tooLong` dagegen gibt es nur im Körper von `allowed`, von aussen sieht man nicht nach innen. Entferne mit «Bearbeiten» die beiden Schrägstriche vor der letzten Zeile, dann bricht das Programm mit einem `ReferenceError` ab.
+`maxDays` steht ausserhalb aller Funktionen und Blöcke und gilt darum in der ganzen Datei, aber nicht in anderen Dateien. Die Funktion `allowed` liest es, denn von innen sieht man nach aussen. `tooLong` dagegen gibt es nur im Körper von `allowed`, von aussen sieht man nicht nach innen. Entferne mit «Bearbeiten» die beiden Schrägstriche vor der letzten Zeile, dann bricht das Programm mit einem `ReferenceError` ab.
 
 Die Schleife legt in jedem Durchgang ihr eigenes `days` an, und der Parameter `days` von `allowed` ist eine zweite Variable mit demselben Namen. Jede gilt nur in ihrem Block, darum kommen sich die beiden nicht in die Quere.
 
+## isIn und loanDays
+
+Nach diesem Schritt stehen im Theken-Helfer drei Funktionen. Die ersten beiden beantworten eine Frage zu einem Ding und eine zu einer Ausleihe.
+
+::code{file="examples/js/functions/{lang}/desk.mjs" lines="2-3"}
+
+`isIn` bekommt ein Ding und prüft, ob sein `availableFrom` `null` ist. Die Bohrmaschine steht dafür in einem Objekt, das `name` und `availableFrom` zusammenfasst, Schritt 4 zeigt Objekte genauer. So braucht `isIn` nur einen Parameter, wie viele Angaben ein Ding auch hat.
+
+`loanDays` rechnet die Tage zwischen Abholen und Zurückbringen. Texte wie `'2026-11-11'` lassen sich nicht voneinander abziehen, darum macht `Date.parse` aus jedem Datum die Millisekunden seit dem 1. Januar 1970. Die Differenz geteilt durch die 86’400’000 Millisekunden eines Tages ergibt die Tage, von Samstag, 7. November bis Mittwoch, 11. November also 4. Die Unterstriche in `86_400_000` machen die Zahl nur lesbarer, JavaScript übergeht sie.
+
 ## Closures
 
-Eine Funktion merkt sich die Variablen, die es dort gab, wo sie entstanden ist, auch wenn die äussere Funktion längst fertig ist. Das nennt man Closure. Der Tresen-Helfer vergibt damit die Nummern für Reservationen.
+Eine Funktion merkt sich die Variablen, die es dort gab, wo sie entstanden ist, auch wenn die äussere Funktion längst fertig ist. Das nennt man Closure. Der Theken-Helfer vergibt damit in seiner dritten Funktion die Nummern für Reservationen.
 
 ::code{file="examples/js/functions/{lang}/desk.mjs"}
 
-Nach diesem Schritt stehen im Tresen-Helfer drei Funktionen. `isIn` bekommt ein Ding und prüft, ob sein `availableFrom` `null` ist. Die Bohrmaschine steht dafür in einem Objekt, das `name` und `availableFrom` zusammenfasst, Schritt 4 zeigt Objekte genauer. `loanDays` rechnet die Tage zwischen Abholen und Zurückbringen. `Date.parse` macht aus einem Datum die Millisekunden seit dem 1. Januar 1970, und die Differenz geteilt durch die 86’400’000 Millisekunden eines Tages ergibt die Tage. Von Samstag, 7. November bis Mittwoch, 11. November sind es 4 Tage. Die Unterstriche in `86_400_000` machen die Zahl nur lesbarer.
-
-`makeNumbering('R')` legt die Variable `count` an und gibt eine Pfeilfunktion zurück, die sie hochzählt. Diese Funktion steht danach in `nextNumber` und hängt mit `+` das Präfix, einen Bindestrich und den Stand von `count` aneinander. `makeNumbering` ist nach dem Aufruf fertig, doch `nextNumber` hält `count` am Leben. Jeder Aufruf von `nextNumber` erhöht dasselbe `count` und liefert die nächste Nummer, zuerst R-1 und dann R-2. Die Abbildung zeigt, was sich die Closure nach jedem Aufruf merkt.
+Die ersten beiden Zeilen der Ausgabe stammen von `isIn` und `loanDays`, die dritte von `nextNumber`. `makeNumbering('R')` legt die Variable `count` an und gibt eine Pfeilfunktion zurück, die sie hochzählt. Diese Funktion steht danach in `nextNumber` und hängt mit `+` das Präfix, einen Bindestrich und den Stand von `count` aneinander. `makeNumbering` ist nach dem Aufruf fertig, doch `nextNumber` hält `count` am Leben. Jeder Aufruf von `nextNumber` erhöht dasselbe `count` und liefert die nächste Nummer, zuerst R-1 und dann R-2. Die Abbildung zeigt, was sich die Closure nach jedem Aufruf merkt.
 
 ![Die Closure von nextNumber. Links stehen drei Aufrufe der Reihe nach. Der erste, makeNumbering('R'), legt prefix und count an und gibt die Funktion nextNumber zurück. Der zweite und der dritte rufen nextNumber auf und liefern 'R-1' und 'R-2'. Rechts steht, was die Closure sich merkt, nach dem ersten Aufruf prefix gleich 'R' und count gleich 0, nach dem zweiten count gleich 1 und nach dem dritten count gleich 2. Von jedem Aufruf führt ein Pfeil zur passenden Zeile.](../../../assets/figures/de/j3-closure.svg)
 
@@ -71,7 +81,7 @@ Von aussen kommt niemand an `count` heran, nur die zurückgegebene Funktion kann
 ## Aufgaben
 
 ::::exercise[Einstieg]
-Schreib eine Pfeilfunktion `tooLong(from, to)`, die mit `loanDays` aus dem Tresen-Helfer prüft, ob eine Ausleihe länger als sieben Tage dauert. Prüfe Samstag, 7. bis Samstag, 14. November und Samstag, 7. bis Mittwoch, 18. November.
+Schreib eine Pfeilfunktion `tooLong(from, to)`, die mit `loanDays` aus dem Theken-Helfer prüft, ob eine Ausleihe länger als sieben Tage dauert. Prüfe Samstag, 7. bis Samstag, 14. November und Samstag, 7. bis Mittwoch, 18. November.
 
 :::solution[Lösung]
 ::code{file="examples/js/functions/{lang}/solution-1.mjs"}
@@ -91,7 +101,7 @@ Die Ausgabe ist `R-1 R-2` und danach `L-1 R-3`. Jeder Aufruf von `makeNumbering`
 ::::
 
 ::::exercise[Knobelei]
-Die Freiwilligen wollen wissen, wie viele Nummern der Tresen-Helfer schon vergeben hat. Schreib `makeNumbering` so um, dass es ein Objekt mit zwei Funktionen zurückgibt. `next` liefert die nächste Nummer, `issued` die Zahl der vergebenen Nummern. `count` selbst soll von aussen nicht erreichbar sein.
+Die Freiwilligen wollen wissen, wie viele Nummern der Theken-Helfer schon vergeben hat. Schreib `makeNumbering` so um, dass es ein Objekt mit zwei Funktionen zurückgibt. `next` liefert die nächste Nummer, `issued` die Zahl der vergebenen Nummern. `count` selbst soll von aussen nicht erreichbar sein.
 
 :::solution[Lösung]
 ::code{file="examples/js/functions/{lang}/solution-3.mjs"}
@@ -125,5 +135,5 @@ Die Freiwilligen wollen wissen, wie viele Nummern der Tresen-Helfer schon vergeb
 ::::
 
 :::next
-In Schritt 4 nimmt der Tresen-Helfer die neun Dinge vom Tresen als Objekte in ein Array auf und zählt, was da ist. Weiter geht es mit [J4 Objekte und Arrays](../objects-and-arrays/).
+Bisher kennt der Theken-Helfer nur die Bohrmaschine. In Schritt 4 kommen alle Dinge vom Regal dazu. Weiter geht es mit [J4 Objekte und Arrays](../objects-and-arrays/).
 :::

@@ -24,7 +24,7 @@ Ein Getter sieht von aussen aus wie ein Feld, ist aber eine Funktion, die bei je
 
 ::code{file="examples/01-javascript/proxies/{lang}/getter.mjs"}
 
-`days` rechnet bei jedem Lesen neu, darum stimmt der Wert auch, nachdem sich das Ende der Reservation geändert hat. Der Setter von `deposit` prüft jeden neuen Wert, bevor er ihn speichert. Getter und Setter zeigen das Prinzip, auf dem Reaktivität beruht. Lesen und Schreiben eines Felds kann Code auslösen. Sie haben aber eine Grenze. Getter und Setter gelten nur für Felder, die schon beim Schreiben des Codes feststehen.
+`days` rechnet bei jedem Lesen neu, darum stimmt der Wert auch, nachdem sich das Ende der Reservation geändert hat. Der Setter von `deposit` prüft jeden neuen Wert, bevor er ihn speichert. Reaktivität heisst, dass ein System Änderungen an Daten von selbst bemerkt und darauf reagiert. Getter und Setter zeigen, worauf sie beruht, denn schon das Lesen oder Schreiben eines Felds löst Code aus. Sie gelten allerdings nur für Felder, die beim Schreiben des Codes feststehen. Ein Feld, das später dazukommt, bemerken sie nicht.
 
 ## Proxy
 
@@ -32,11 +32,11 @@ Ein `Proxy` legt sich um ein ganzes Objekt. Jeder Zugriff geht zuerst an Funktio
 
 ::code{file="examples/01-javascript/proxies/{lang}/proxy.mjs"}
 
-Der Proxy meldet jeden Zugriff und gibt ihn danach an das eigentliche Objekt weiter. Darum steht das neue Datum am Schluss auch in `item`. Ein `set` muss `true` zurückgeben, sonst gilt das Schreiben als gescheitert, und in einem Modul meldet JavaScript dann einen `TypeError`.
+Der Proxy meldet jeden Zugriff und gibt ihn danach an das eigentliche Objekt weiter. Darum steht das neue Datum am Schluss auch in `item`. Ein `set` muss `true` zurückgeben, sonst gilt das Schreiben als gescheitert. In einem Modul meldet JavaScript dann einen `TypeError`, weil dort der Strict Mode gilt.
 
 ## Ein kleines reaktives System
 
-Mit einem Proxy lässt sich erkennen, welcher Code welche Felder liest. Ändert sich eines dieser Felder später, kann man genau diesen Code wieder ausführen. Das ist der Kern der Reaktivität von Vue.
+Mit einem Proxy lässt sich erkennen, welcher Code welche Felder liest. Ändert sich eines dieser Felder später, kann man genau diesen Code wieder ausführen. Auf diesem Prinzip beruht die Reaktivität von Vue. Den Code, der neu laufen soll, nennt Vue einen Effekt, eine Funktion, die Daten liest und bei jeder Änderung dieser Daten wieder läuft.
 
 ::code{file="examples/01-javascript/proxies/{lang}/reactive.mjs"}
 
@@ -44,9 +44,9 @@ Mit einem Proxy lässt sich erkennen, welcher Code welche Felder liest. Ändert 
 
 ## Der Unterschied zu Vue
 
-Das Beispiel zeigt die Idee, Vue setzt sie gründlicher um.
+Das Beispiel zeigt nur die Idee. Vue setzt sie so um.
 
-1. Vue notiert die Effekte pro Objekt und pro Feld, in einer `WeakMap` mit den Objekten als Schlüsseln. Das Beispiel notiert nur pro Feld, darum stören sich zwei Objekte mit gleichen Feldern, wie die Knobelei zeigt.
+1. Vue notiert die Effekte pro Objekt und pro Feld, in einer `WeakMap` mit den Objekten als Schlüsseln. Eine `WeakMap` ordnet Objekten Werte zu, ohne die Objekte festzuhalten. Braucht niemand mehr ein Objekt, darf JavaScript es samt seinem Eintrag aus dem Speicher räumen. Das Beispiel notiert nur pro Feld, darum stören sich zwei Objekte mit gleichen Feldern, wie die Knobelei zeigt.
 2. `reactive()` liefert einen Proxy wie im Beispiel. Für einzelne Werte wie eine Zahl gibt es `ref()`. Weil sich um eine Zahl kein Proxy legen lässt, packt Vue sie in ein Objekt mit einem Getter und Setter für `value`.
 3. Vue führt Effekte nicht sofort nach jeder Änderung aus, sondern sammelt sie und aktualisiert die Oberfläche einmal, bevor der Browser die Seite neu zeichnet.
 4. Verschachtelte Objekte macht Vue erst reaktiv, wenn jemand sie liest.
@@ -55,7 +55,7 @@ Daraus erklärt sich ein Fehler, den Teil 5 genauer zeigt. Zerlegst du ein reakt
 
 ## Aufgaben
 
-Die Aufgaben dieses Exkurses laufen direkt im Browser. Ihre Lösungen kannst du mit «Ausführen» starten und mit «Bearbeiten» verändern.
+Zu diesem Exkurs gibt es kein Übungsprojekt mit Tests. Du löst die Aufgaben in einer eigenen Datei, die Lösungen startest du hier mit «Ausführen» und veränderst sie mit «Bearbeiten».
 
 ::::exercise[Einstieg]
 Für einen Ausflug leiht ein Mitglied mehrere Dinge aus. Das Objekt `trip` hat eine Liste `items` mit diesen Dingen und ihrem Pfand. Gib ihm einen Getter `total`, der die Summe der Pfänder liefert. Prüfe, dass `total` stimmt, nachdem ein weiteres Ding dazugekommen ist.
@@ -83,7 +83,7 @@ Im reaktiven System des Beispiels stören sich zwei Objekte. Ändert sich bei ei
 :::solution[Lösung]
 ::code{file="examples/01-javascript/proxies/{lang}/solution-3.mjs"}
 
-Eine `WeakMap` ordnet jedem Objekt eine eigene `Map` von Feldern zu Effekten zu. Die Änderung am Zelt findet in der Map des Zelts keinen Effekt, die Ausgabe zeigt nur die beiden Zeilen der Bohrmaschine. Eine `WeakMap` hält ihre Schlüssel nicht fest. Braucht niemand mehr ein Objekt, darf JavaScript es samt seinen Einträgen aus dem Speicher räumen. Vue verwendet dieselbe Struktur.
+Die `WeakMap` ordnet jedem Objekt eine eigene `Map` von Feldern zu Effekten zu. Die Änderung am Zelt findet in der Map des Zelts keinen Effekt, darum zeigt die Ausgabe nur die beiden Zeilen der Bohrmaschine. Weil die `WeakMap` ihre Schlüssel nicht festhält, bleibt ein Objekt, das niemand mehr braucht, nicht ihretwegen im Speicher. Vue verwendet dieselbe Struktur.
 :::
 ::::
 

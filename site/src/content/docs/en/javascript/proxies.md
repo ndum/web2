@@ -24,7 +24,7 @@ A getter looks like a field from outside but is a function that runs on every re
 
 ::code{file="examples/01-javascript/proxies/{lang}/getter.mjs"}
 
-`days` computes anew on every read, so the value is right even after the end of the reservation has changed. The setter of `deposit` checks every new value before it stores it. Getters and setters show the principle that reactivity rests on. Reading and writing a field can trigger code. But they have a limit. Getters and setters only work for fields that are known when the code is written.
+`days` computes anew on every read, so the value is right even after the end of the reservation has changed. The setter of `deposit` checks every new value before it stores it. Reactivity means that a system notices changes to data by itself and responds to them. Getters and setters show what it rests on, because merely reading or writing a field runs code. They only work, however, for fields that are known when the code is written. A field added later goes unnoticed.
 
 ## Proxy
 
@@ -32,11 +32,11 @@ A `Proxy` wraps a whole object. Every access goes first to functions that you de
 
 ::code{file="examples/01-javascript/proxies/{lang}/proxy.mjs"}
 
-The proxy reports every access and then passes it on to the actual object. That's why the new date ends up in `item` as well. A `set` has to return `true`, otherwise the write counts as failed, and in a module JavaScript then reports a `TypeError`.
+The proxy reports every access and then passes it on to the actual object. That's why the new date ends up in `item` as well. A `set` has to return `true`, otherwise the write counts as failed. In a module, JavaScript then reports a `TypeError`, because strict mode applies there.
 
 ## A small reactive system
 
-With a proxy, you can tell which code reads which fields. If one of these fields changes later, you can run exactly this code again. That is the core of Vue's reactivity.
+With a proxy, you can tell which code reads which fields. If one of these fields changes later, you can run exactly this code again. Vue's reactivity rests on this principle. Vue calls the code that should run again an effect, a function that reads data and runs again whenever that data changes.
 
 ::code{file="examples/01-javascript/proxies/{lang}/reactive.mjs"}
 
@@ -44,9 +44,9 @@ With a proxy, you can tell which code reads which fields. If one of these fields
 
 ## The difference from Vue
 
-The example shows the idea, and Vue implements it more thoroughly.
+The example shows only the idea. This is how Vue implements it.
 
-1. Vue notes the effects per object and per field, in a `WeakMap` with the objects as keys. The example notes them per field only, so two objects with the same fields get in each other's way, as the challenge shows.
+1. Vue notes the effects per object and per field, in a `WeakMap` with the objects as keys. A `WeakMap` maps objects to values without holding on to the objects. Once nobody needs an object anymore, JavaScript may clear it from memory along with its entry. The example notes the effects per field only, so two objects with the same fields get in each other's way, as the challenge shows.
 2. `reactive()` returns a proxy as in the example. For single values such as a number there is `ref()`. Since a number can't be wrapped in a proxy, Vue puts it into an object with a getter and setter for `value`.
 3. Vue doesn't run effects right after every change. It collects them and updates the interface once, before the browser redraws the page.
 4. Vue makes nested objects reactive only when someone reads them.
@@ -55,7 +55,7 @@ This explains a bug that part 5 shows in more detail. If you take a reactive obj
 
 ## Exercises
 
-The exercises of this deep dive run right in the browser. You can start their solutions with "Run" and change them with "Edit".
+This deep dive has no exercise project with tests. You solve the exercises in a file of your own, and you start the solutions here with "Run" and change them with "Edit".
 
 ::::exercise[Getting started]
 For a trip, a member borrows several things. The object `trip` has a list `items` with these things and their deposit. Give it a getter `total` that returns the sum of the deposits. Check that `total` is right after another thing has been added.
@@ -83,7 +83,7 @@ In the reactive system of the example, two objects get in each other's way. When
 :::solution[Solution]
 ::code{file="examples/01-javascript/proxies/{lang}/solution-3.mjs"}
 
-A `WeakMap` gives every object a `Map` of its own from fields to effects. The change to the tent finds no effect in the tent's map, and the output shows only the two lines of the drill. A `WeakMap` doesn't hold on to its keys. When nobody needs an object anymore, JavaScript may clear it from memory together with its entries. Vue uses the same structure.
+The `WeakMap` gives every object a `Map` of its own from fields to effects. The change to the tent finds no effect in the tent's map, so the output shows only the two lines of the drill. Since the `WeakMap` doesn't hold on to its keys, an object nobody needs anymore doesn't stay in memory because of it. Vue uses the same structure.
 :::
 ::::
 

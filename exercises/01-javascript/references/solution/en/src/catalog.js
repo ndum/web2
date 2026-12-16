@@ -6,7 +6,8 @@ export function addCopies(items, thing, count) {
   }
 }
 
-// Returns a new list in which the thing is lent until the given date, the old list stays unchanged
-export function lend(items, id, until) {
-  return items.map((item) => (item.id === id ? { ...item, availableFrom: until } : item))
+// Returns a new list in which the thing has the additional part. A spread copies only the top level,
+// so the thing also gets a new array of parts, and the old thing keeps its own.
+export function addPart(items, id, part) {
+  return items.map((item) => (item.id === id ? { ...item, parts: [...item.parts, part] } : item))
 }

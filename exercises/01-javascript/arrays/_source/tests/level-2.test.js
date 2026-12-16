@@ -2,32 +2,37 @@ import { readFileSync } from 'node:fs'
 
 import { describe, expect, it } from 'vitest'
 
-import { countByCategory } from '../src/catalog.js'
+import { depositByCategory } from '../src/catalog.js'
 
 const items = JSON.parse(readFileSync(new URL('../data/items.json', import.meta.url), 'utf8'))
 
-describe('[%Vertiefung, Dinge pro Kategorie|Going further, things per category%]', () => {
-  it('[%zählt zehn Dinge in jeder der sechs Kategorien|counts ten things in each of the six categories%]', () => {
-    expect(countByCategory(items)).toEqual({
-      [%Werkzeug|Tools%]: 10,
-      [%Garten|Garden%]: 10,
-      [%Küche|Kitchen%]: 10,
-      Camping: 10,
-      [%Kinder|Kids%]: 10,
-      [%Feste|Parties%]: 10,
+describe('[%Vertiefung, Pfand pro Kategorie|Going further, deposits per category%]', () => {
+  it('[%nennt das Pfand der ausgeliehenen Dinge in jeder Kategorie|states the deposits of the things on loan in every category%]', () => {
+    expect(depositByCategory(items)).toEqual({
+      [%Werkzeug|Tools%]: 50,
+      [%Garten|Garden%]: 50,
+      [%Küche|Kitchen%]: 60,
+      Camping: 70,
+      [%Kinder|Kids%]: 120,
+      [%Feste|Parties%]: 170,
     })
   })
 
-  it('[%zählt auch eine kleine Liste richtig|counts a small list correctly too%]', () => {
+  it('[%kommt zusammen auf die 520 Franken in der Kasse|adds up to the 520 francs in the cash box%]', () => {
+    const sums = Object.values(depositByCategory(items))
+    expect(sums.reduce((total, sum) => total + sum, 0)).toBe(520)
+  })
+
+  it('[%lässt Dinge weg, die da sind|leaves out things that are in%]', () => {
     const shelf = [
-      { name: '[%Zelt|Tent%]', category: 'Camping' },
-      { name: '[%Leiter|Ladder%]', category: '[%Werkzeug|Tools%]' },
-      { name: '[%Kühlbox|Cool box%]', category: 'Camping' },
+      { name: '[%Zelt|Tent%]', category: 'Camping', deposit: 50, availableFrom: '2026-11-12' },
+      { name: '[%Leiter|Ladder%]', category: '[%Werkzeug|Tools%]', deposit: 20, availableFrom: null },
+      { name: '[%Kühlbox|Cool box%]', category: 'Camping', deposit: 20, availableFrom: '2026-11-07' },
     ]
-    expect(countByCategory(shelf)).toEqual({ Camping: 2, [%Werkzeug|Tools%]: 1 })
+    expect(depositByCategory(shelf)).toEqual({ Camping: 70 })
   })
 
   it('[%gibt für eine leere Liste ein leeres Objekt zurück|returns an empty object for an empty list%]', () => {
-    expect(countByCategory([])).toEqual({})
+    expect(depositByCategory([])).toEqual({})
   })
 })

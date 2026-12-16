@@ -29,23 +29,23 @@ After this chapter you can
 
 ## Waiting without blocking
 
-A request to a server takes time, milliseconds at best, seconds over a bad connection. JavaScript runs in a single thread. If it waited for the answer, the whole page would freeze, and no click and no typing would get through. So JavaScript hands the waiting over to the browser or to Node and moves on. Once the answer is there, the browser calls the code that processes it. This code runs asynchronously, that is later than the code that started it.
+A request to a server takes time, milliseconds at best, seconds over a bad connection. JavaScript runs in a single thread, so it executes only one piece of code at a time. While JavaScript waits for an answer, the whole page freezes, and no click and no keystroke gets through. So JavaScript hands the waiting over to the browser or to Node and moves on. Once the answer is there, the browser calls the code that processes it. This code runs asynchronously, that is later than the code that started it.
 
 ## The event loop
 
-Predict in which order the four lines appear before you run the example.
+The event loop decides when which code gets its turn. Predict in which order the four lines appear before you run the example.
 
 ::code{file="examples/01-javascript/async/{lang}/order.mjs"}
 
-The digits give away the order. First the program runs from top to bottom and prints 1 and 2. Only then do the callbacks get their turn, first the one from `then`, then the one of the timer, even though the timer waits 0 milliseconds.
+The digits at the start of the lines give the order in which they appear. First the program runs from top to bottom and prints 1 and 2. Only then do the callbacks get their turn, first the one from `then`, then the one of the timer, even though the timer waits 0 milliseconds. The figure shows why.
 
 ![The event loop with task queue and microtask queue. On the left is the call stack with the functions that are running. At the bottom lies main.mjs, with showCatalog on top of it. An arrow leads right from showCatalog to timers and requests, which the browser or Node takes over, such as setTimeout and fetch. When a timer has run out, its callback goes into the task queue above, and so do clicks. Promises put their continuations from then and await into the microtask queue at the top. Two numbered arrows lead back to the call stack, the first from the microtask queue, the second from the task queue. When the stack is empty, the event loop takes all microtasks first and then one task.](../../../../assets/figures/en/p1c4-event-loop.svg)
 
-The call stack holds the functions that are running. The browser or Node take care of timers and requests. When a timer has run out, its callback goes into the task queue, and so do the callbacks for clicks and other events. The continuations of promises go into the microtask queue. When the stack is empty, the event loop takes all microtasks first and then one single task, then all microtasks again. In the browser it also redraws the page between tasks. A callback that computes for a long time therefore blocks everything else, redrawing included.
+The call stack holds the functions that are running. The browser or Node take care of timers and requests. When a timer has run out, its callback goes into the task queue, and so do the callbacks for clicks and other events. The continuations of promises, which the next section explains, go into the microtask queue. When the stack is empty, the event loop takes all microtasks first and then one single task, then all microtasks again. In the browser it also redraws the page between tasks. A callback that computes for a long time therefore blocks everything else, redrawing included.
 
 ## Promises
 
-A promise stands for a result that comes later. At first it is pending, then it is either fulfilled with a value or rejected with an error. With `then` you attach code that works with the value, with `catch` code for the error and with `finally` code that runs in both cases.
+A promise stands for a result that comes later. At first it is pending, then it is either fulfilled with a value or rejected with an error. Node shows a pending promise in the console as `Promise { <pending> }`. With `then` you attach code that works with the value, with `catch` code for the error and with `finally` code that runs in both cases.
 
 ::code{file="examples/01-javascript/async/{lang}/promise.mjs"}
 
@@ -65,25 +65,33 @@ In a module, `await` may also stand outside a function, as in the last lines of 
 
 ## fetch
 
-`fetch` sends a request to a server and returns a promise that is fulfilled with the answer, an object of type `Response`. The examples of this chapter run without the association's server, so a stand-in answers. It returns real objects of type `Response`, just as `fetch` would.
+`fetch` sends a request to a server and returns a promise that is fulfilled with the answer, an object of type `Response`. The examples of this chapter run without the association's server, so a stand-in answers. It returns real objects of type `Response`, the same kind `fetch` returns.
 
 ::code{file="examples/01-javascript/async/{lang}/fetch.mjs"}
 
-`response.ok` is `true` when the status is between 200 and 299. `response.status` gives the status, such as 200 for success or 404 when the address doesn't exist. `response.json()` reads the content and turns it into data with `JSON.parse`. It returns a promise too, because the data may still be on their way when the response has already arrived.
+| Part of the response | Meaning |
+|---|---|
+| `response.status` | the status as a number, such as 200 for success or 404 when the address doesn't exist |
+| `response.ok` | `true` when the status is between 200 and 299 |
+| `response.json()` | reads the content and turns it into data with `JSON.parse` |
 
-The last case is the important one. `fetch` doesn't reject for status 404 or 500. To `fetch`, an answer is an answer, even if it reports an error. The promise rejects only when no answer comes at all, for example because the network is down or the server isn't running, and then with a `TypeError`. You have to check the status yourself.
+`response.json()` returns a promise too. `fetch` already fulfills its promise as soon as the status and the headers of the response have arrived, the lines with details such as the type of the content. The content itself may still be on its way at that point.
+
+In the last case the server reports 404, and `fetch` fulfills its promise anyway. All that counts for `fetch` is that an answer came, even one with status 404 or 500. The promise rejects only when no answer comes at all, for example because the network is down or the server isn't running, and then with a `TypeError`. So you have to check the status yourself before you read the content.
 
 ## Showing loading and errors
 
-While a request is running, the interface should show it, and if it fails, a message that members can make sense of. For this the code keeps track of the state of the request.
+While a request is running, the interface shows a loading hint. If the request fails, it shows a message that members can make sense of. For this the code keeps track of the state of the request.
 
 ::code{file="examples/01-javascript/async/{lang}/states.mjs"}
 
-The state is an object with the field `status`, which can be `loading`, `success` or `error`, plus the data and the message. The interface follows this object. In the browser it looks like this.
+The state is an object with the field `status`, which can be `loading`, `success` or `error`, plus the data and the message. `loadCatalog` checks `response.ok` before it reads the content. For status 503 it throws an error itself, and that error ends up in the same `catch` as the `TypeError` of a missing network. Both cases therefore end in the state `error`, with the same message for members.
+
+The interface follows this object. In the browser it looks like this.
 
 ::code{file="examples/01-javascript/async/{lang}/loading.html"}
 
-For half a second the page shows the loading hint, then the list and the number of things. You will meet this pattern with three states in every app that loads data. In part 7 you write it again in Vue, and then the interface shows the states by itself.
+For half a second the page shows the loading hint, then the list and the number of things. You will meet this pattern with three states in almost every app that loads data. In part 7 you write it again in Vue, and then the interface shows the states by itself.
 
 ## Aborting requests
 
@@ -95,7 +103,7 @@ The controller has a signal that you pass to `fetch`. `controller.abort()` abort
 
 ## In code
 
-Work with the example on promises. Write down what you expect before you change anything.
+The example on promises shows in which order results arrive and what happens to an error without `catch`. Write down what you expect before you change anything.
 
 ::code{file="examples/01-javascript/async/{lang}/promise.mjs"}
 
@@ -104,11 +112,16 @@ Work with the example on promises. Write down what you expect before you change 
 3. Rewrite the first part with `async` and `await`, in a function with `try` and `finally`.
 4. What does `console.log(answerLater(300, 'x'))` print, and why not `x`?
 
-Without `catch`, the "Run" button reports the rejected promise as an error and still shows the other lines. Node, on the other hand, ends the program at the rejected promise, so "Catalog loaded" no longer appears there. `answerLater` returns a promise right away, and that promise is still pending. You only get its value with `then` or `await`.
+:::solution[Answers]
+1. `Catalog loaded` and `done` appear first, then `Server unreachable`. The error now comes after 500 milliseconds, after the answer that is there after 300 milliseconds.
+2. The "Run" button reports the rejected promise as an error and still shows the other lines. Node, on the other hand, ends the program after 100 milliseconds with the error `Server unreachable`, so `Catalog loaded` and `done` never appear there.
+3. The function gets `async`. The `try` block holds `const message = await answerLater(300, 'Catalog loaded')` and `console.log(message)`, the `finally` block holds `console.log('done')`, and then you call the function. The output stays the same, because `finally` runs in every case, just as in the chain.
+4. `Promise { <pending> }`. `answerLater` returns a promise right away, and that promise is still pending. You only get its value with `then` or `await`.
+:::
 
 ## Exercises
 
-The exercises build the overview that loads the catalog from the server. You find the project in the course repo in the folder `exercises/01-javascript/async/en`. Copy the folder, install the packages and run the tests.
+In the exercises you teach the overview to load the catalog from the server and to report problems clearly. The project is in the course repo in the folder `exercises/01-javascript/async/en`. Copy the folder, install the packages and run the tests.
 
 ```bash
 npm install
@@ -128,15 +141,23 @@ With `?status=503` at the end of the address in `src/load.js`, the server answer
 Write the function `loadItems(url)` in `src/load.js`. It loads the catalog with `fetch` from the address passed in and returns the things as an array. With the server running, `npm run overview` then shows 60 things.
 
 :::solution[Solution]
-Two lines are enough, `const response = await fetch(url)` and `return response.json()`. The function needs `async` for this. It returns the promise of `response.json()`, and whoever calls `loadItems` with `await` gets the things. The complete solution with all three levels is in the challenge.
+Two lines are enough, `const response = await fetch(url)` and `return response.json()`. The function needs `async` for this. It returns the promise of `response.json()`, and whoever calls `loadItems` with `await` gets the things.
 :::
 ::::
 
 ::::exercise[Going further]
-Export an error class `LoadError` from `src/load.js`. `loadItems` throws it with the message "The server answers with status 503." when the server reports an error, with its status instead of 503. If the server can't be reached, the message is "The server cannot be reached.".
+Export an error class `LoadError` from `src/load.js`. When the server reports an error, `loadItems` throws a `LoadError` that names the status, for status 503 with the message "The server answers with status 503.". If the server can't be reached, the message is "The server cannot be reached.".
 
 :::solution[Solution]
-The class extends `Error` and sets its name, as in the unit [J7 Handling errors](../../js/errors/). `loadItems` catches the `TypeError` from `fetch` with `try` and `catch` and throws a `LoadError` instead. After the `try`, it checks `response.ok` and throws a `LoadError` with the status when the server reports an error. The overview then only prints `error.message`. The solution of the challenge shows the code.
+The class extends `Error` and sets its name, as in the unit [J7 Handling errors](../../js/errors/).
+
+::code{file="exercises/01-javascript/async/solution/{lang}/src/load.js" lines="3-8"}
+
+In `loadItems`, the call of `fetch` sits in a `try` block. The `catch` block catches the `TypeError` that `fetch` throws without a connection and throws a `LoadError` with the message "The server cannot be reached." instead. After the `try`, the function checks the status before it reads the content.
+
+::code{file="exercises/01-javascript/async/solution/{lang}/src/load.js" lines="22-25"}
+
+The overview then only prints `error.message`.
 :::
 ::::
 
@@ -179,5 +200,5 @@ The class extends `Error` and sets its name, as in the unit [J7 Handling errors]
 ::::
 
 :::assignment
-The overview loads the catalog from the server and reports problems clearly. Martina Hostettler showed it to the board, and a question came up there. "Why do we need an app? Wouldn't an ordinary website with pages do?" Part 2 looks into this question. Before that, use the [competence grid](../competences/) to check whether you are ready for part 2. The deep dive [Proxies and getters](../proxies/) shows how Vue notices that data change.
+Martina Hostettler showed the overview to the board, and a basic question about the app came up there, which opens part 2. Before that, use the [competence grid](../competences/) to check whether you are ready for part 2. The deep dive [Proxies and getters](../proxies/) shows how Vue notices that data change.
 :::

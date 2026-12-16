@@ -44,4 +44,4 @@ What goes beyond these basics is in part 1, such as modules, values and referenc
 
 ## The structure of a step
 
-At the top you see what the counter helper already does and what this step adds, with the code up to the step before. Then come the learning goals, the sections with examples and a figure, the exercises at three levels with solutions, the common mistakes and a self-check. At the end the step shows where to go next.
+At the top you see what the counter helper already does and what this step adds, with the code up to the step before. Then come the learning goals, the sections with examples and a figure, the exercises at three levels with solutions, the common mistakes and a self-check with three questions. At the end the step shows where to go next. Unlike the chapters of the parts, a step has no assignment, no section "In code" and no tests.

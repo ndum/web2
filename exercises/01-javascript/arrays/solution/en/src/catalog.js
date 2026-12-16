@@ -1,17 +1,17 @@
-// Names of the things of one category that are in, sorted by name
-export function availableNames(items, category) {
-  return items
-    .filter((item) => item.category === category && item.availableFrom === null)
-    .map((item) => item.name)
-    .toSorted((a, b) => a.localeCompare(b, 'en-US'))
+// Whether all things with the given ids are in, an id that is not in the catalog counts as not in.
+// find gives undefined for an unknown id, ?. then gives undefined instead of failing, and that is not null.
+export function allBack(items, ids) {
+  return ids.every((id) => items.find((item) => item.id === id)?.availableFrom === null)
 }
 
-// How many things there are per category, as an object with the names of the categories as keys
-export function countByCategory(items) {
-  return items.reduce((counts, item) => {
-    counts[item.category] = (counts[item.category] ?? 0) + 1
-    return counts
-  }, {})
+// The deposits of the things on loan per category, as an object with the names of the categories as keys
+export function depositByCategory(items) {
+  return items
+    .filter((item) => item.availableFrom !== null)
+    .reduce((sums, item) => {
+      sums[item.category] = (sums[item.category] ?? 0) + item.deposit
+      return sums
+    }, {})
 }
 
 // Builds a test for filter from the criteria category, query and onlyAvailable, each of them optional

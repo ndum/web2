@@ -1,4 +1,4 @@
-// Der Velo-Anhänger ist das einzige Ding für Kinder am Tresen und ausgeliehen
+// Der Velo-Anhänger ist das einzige Ding für Kinder an der Theke und ausgeliehen
 const kidsIn = 0
 console.log(kidsIn || 'unbekannt')
 console.log(kidsIn ?? 'unbekannt')

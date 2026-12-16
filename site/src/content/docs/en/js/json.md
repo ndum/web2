@@ -13,7 +13,7 @@ It shows the nine things on a page, and a click on "Reserve" reserves one. In th
 :::
 ::::
 
-JSON is the format servers and browsers use to exchange data. Whatever an app stores in the browser, such as the favorites, is usually JSON text as well. JSON looks like JavaScript but knows fewer types, and that's where the common mistakes come from. The volunteers of Lorraine Commons exported their spreadsheet with 60 things as JSON, and you work with that export from part 1 on. The counter helper does the same on a small scale with its nine things.
+JSON is the format servers and browsers use to exchange data. Whatever an app stores in the browser, such as the favorites, is usually JSON text as well. JSON looks like JavaScript but knows fewer types, and these differences are where the common mistakes come from. The volunteers of Lorraine Commons exported their spreadsheet with 60 things as JSON, and you work with that export from part 1 on. The counter helper does the same on a small scale with its nine things.
 
 :::goals
 After this step you can
@@ -32,7 +32,7 @@ After this step you can
 
 The tent becomes a single string with no spaces between the fields, as `typeof` confirms. `JSON.parse` turns it back into an object, and the deposit is the number 50 again. It is a new object, though, so `back === tent` is false. With the third argument, here 2, `JSON.stringify` indents the text for reading.
 
-With single quotes or a trailing comma, `JSON.parse` throws a `SyntaxError`. That's why you don't write JSON by hand but create it with `JSON.stringify`.
+With single quotes or a trailing comma, `JSON.parse` throws a `SyntaxError`. That's why data your program stores or sends as JSON should come from `JSON.stringify`. When you write JSON by hand, as in `package.json`, put keys and strings in double quotes and leave out the comma after the last entry.
 
 ## The catalog as an export
 
@@ -52,7 +52,7 @@ A reservation has a date, and a note is often missing. JSON knows neither of the
 
 ![A reservation through JSON and back. At the top the reservation as an object with the fields itemId 6, member M-117, from as a Date for November 7, 2026, days 4 and note with the value undefined. JSON.stringify turns it into a single string, in which from is text in ISO 8601 format and note is missing. JSON.parse reads the string into a new object. There from is a string and no longer a Date, and the field note does not exist.](../../../../assets/figures/en/j9-json-round-trip.svg)
 
-The table lists what JSON makes of values it doesn't know.
+The table lists what JSON makes of values it doesn't know. `Map` and `Set` are two built-in collections of JavaScript. A `Map` maps keys of any type to values, and a `Set` is a collection of values in which each value occurs only once.
 
 | Value in JavaScript | What it becomes in JSON |
 |---|---|
@@ -80,7 +80,7 @@ Read the JSON text `'{"id": 6, "name": "Projector", "deposit": 80, "availableFro
 :::solution[Solution]
 ::code{file="examples/js/json/{lang}/solution-1.mjs"}
 
-The output is `Projector in 100`. After `JSON.parse`, `deposit` is the number 80 and `availableFrom` is `null`, so `isIn` from step 3 and the addition work right away. If the text had `"80"` in quotes, the result would be `8020`.
+The output is `Projector in 100`. After `JSON.parse`, `deposit` is the number 80 and `availableFrom` is `null`, so `isIn` from step 3 and the addition work right away. If the text had `"80"` in quotes, the result would be `8020`, because `+` would then join the string and the number.
 :::
 ::::
 
@@ -110,7 +110,7 @@ A `Set` has no fields that JSON could see, so it becomes `{}` and the favorites 
 |---|---|
 | The export is treated like an array, and `text.length` counts characters instead of things. | `JSON.stringify` returns a string. Only `JSON.parse` turns it back into an array. |
 | After `JSON.parse` a date is a string, and `back.from.getUTCDay()` throws a `TypeError`. | Turn the text back into a date with `new Date(...)` after reading it. |
-| JSON is written by hand with single quotes or a trailing comma. | Create JSON with `JSON.stringify`, not by hand. |
+| JSON is written by hand with single quotes or a trailing comma. | Create data with `JSON.stringify`. By hand, as in `package.json`, put keys and strings in double quotes and leave out the comma after the last entry. |
 | A `Set` is stored and comes back as `{}`. | Turn it into an array before storing it, `[...set]`. |
 | `JSON.parse` runs without `try`, and one broken entry in storage brings the app down. | Wrap data you read in `try` and `catch`, as in the "Going further" exercise. |
 | An AI assistant copies data with `JSON.parse(JSON.stringify(...))`. | Use `structuredClone`, which keeps dates as well. |
@@ -130,5 +130,5 @@ A `Set` has no fields that JSON could see, so it becomes `{}` and the favorites 
 ::::
 
 :::next
-In step 10 the counter helper shows the deposits in francs and the dates when things on loan are available again, written out in English. Continue with [J10 Formatting numbers and dates](../formatting/).
+Finally, the counter helper learns to write amounts and dates the way people read them. Continue with [J10 Formatting numbers and dates](../formatting/).
 :::

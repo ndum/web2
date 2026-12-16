@@ -1,4 +1,4 @@
-// loanDays aus dem Tresen-Helfer
+// loanDays aus dem Theken-Helfer
 const loanDays = (from, to) => (Date.parse(to) - Date.parse(from)) / 86_400_000
 
 const tooLong = (from, to) => loanDays(from, to) > 7

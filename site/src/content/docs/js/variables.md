@@ -1,12 +1,12 @@
 ---
 title: Variablen, Typen und Operatoren
-description: Der Tresen-Helfer beginnt mit der Bohrmaschine in ein paar Variablen und macht aus dem Text eines Formularfelds eine Zahl. Variablen mit let und const, die primitiven Typen, Vergleiche mit ===, was als wahr und falsch gilt, und Standardwerte mit ??.
+description: Der Theken-Helfer beginnt mit der Bohrmaschine in ein paar Variablen und macht aus dem Text eines Formularfelds eine Zahl. Variablen mit let und const, die primitiven Typen, Vergleiche mit ===, was als wahr und falsch gilt, und Standardwerte mit ??.
 sidebar:
   order: 1
 ---
 
 ::::step{n="1"}
-Der Tresen-Helfer ist ein kleines Programm für die Freiwilligen am Tresen von Lorraine Commons und beginnt in diesem Schritt. Du legst die Bohrmaschine in ein paar Variablen ab und machst aus dem Text eines Formularfelds eine Zahl.
+Der Theken-Helfer ist ein kleines Programm für die Freiwilligen an der Theke von Lorraine Commons und beginnt in diesem Schritt. Du legst die Bohrmaschine in ein paar Variablen ab und machst aus dem Text eines Formularfelds eine Zahl.
 ::::
 
 Ein Programm merkt sich Werte in Variablen, und jeder Wert hat einen Typ. Beides brauchst du überall im Kurs, denn Vue-Code besteht zum grössten Teil aus gewöhnlichem JavaScript.
@@ -48,15 +48,17 @@ Dazu kommen `bigint` für sehr grosse ganze Zahlen und `symbol` für eindeutige 
 
 ::code{file="examples/js/variables/{lang}/types.mjs"}
 
-`typeof` liefert den Typ als Text. `available` ist ein Wahrheitswert, denn ein Vergleich ergibt immer `true` oder `false`. Bei `null` meldet `typeof` den Typ `object`. Das ist ein alter Fehler der Sprache, der aus Rücksicht auf bestehenden Code nie korrigiert wurde. Ob ein Wert `null` ist, prüfst du deshalb mit `value === null`. `pickup` hat noch keinen Wert bekommen und ist darum `undefined`. Den Wert `null` setzt dagegen jemand absichtlich. Im Katalog heisst `availableFrom: null`, dass ein Ding da ist.
+`typeof` liefert den Typ als Text. `available` ist ein Wahrheitswert, denn ein Vergleich ergibt immer `true` oder `false`. Bei `null` meldet `typeof` den Typ `object`. Das ist ein alter Fehler der Sprache, der aus Rücksicht auf bestehenden Code nie korrigiert wurde. Ob ein Wert `null` ist, prüfst du deshalb mit `value === null`.
+
+`undefined` und `null` bedeuten beide, dass ein Wert fehlt, aber aus verschiedenen Gründen. `pickup` hat noch keinen Wert bekommen und ist darum `undefined`. Den Wert `null` setzt dagegen jemand absichtlich, im Katalog heisst `availableFrom: null`, dass ein Ding da ist.
 
 ## Text in eine Zahl umwandeln
 
-Der Tresen-Helfer beginnt mit der Bohrmaschine. Ihr Name, ihr Pfand und das Datum, ab dem sie wieder da ist, stehen in je einer Variablen. Dazu kommt die Zahl der Tage, die jemand für eine Ausleihe in ein Formularfeld tippt.
+Der Theken-Helfer beginnt mit der Bohrmaschine. Ihr Name, ihr Pfand und das Datum, ab dem sie wieder da ist, stehen in je einer Variablen. Dazu kommt die Zahl der Tage, die jemand für eine Ausleihe in ein Formularfeld tippt.
 
 ::code{file="examples/js/variables/{lang}/desk.mjs"}
 
-`availableFrom` ist `null`, weil die Bohrmaschine da ist, darum ergibt `availableFrom === null` den Wert `true`. Ein Formularfeld liefert immer Text, auch wenn darin 4 steht. Mit Text rechnet JavaScript anders als mit Zahlen, `'4' + 1` hängt die beiden aneinander und ergibt `'41'`. `Number(daysField)` wandelt den Text in die Zahl 4 um, und `typeof` zeigt in der letzten Zeile, dass `days` eine Zahl ist. Die Abbildung zeigt die Variablen des Tresen-Helfers mit ihren Werten und Typen.
+`availableFrom` ist `null`, weil die Bohrmaschine da ist, darum ergibt `availableFrom === null` den Wert `true`. Ein Formularfeld liefert immer Text, auch wenn darin 4 steht. Mit Text rechnet JavaScript anders als mit Zahlen, `'4' + 1` hängt die beiden aneinander und ergibt `'41'`. `Number(daysField)` wandelt den Text in die Zahl 4 um, und `typeof` zeigt in der letzten Zeile, dass `days` eine Zahl ist. Die Abbildung zeigt die Variablen des Theken-Helfers mit ihren Werten und Typen.
 
 ![Variablen mit Wert und Typ. Links stehen die Variablen name, deposit, availableFrom, daysField und days, rechts ihre Werte mit dem Typ. name enthält den Text 'Bohrmaschine', deposit die Zahl 20 und availableFrom den Wert null. daysField enthält den Text '4' aus einem Formularfeld. Ein Pfeil mit Number(daysField) führt von diesem Text zu days, das die Zahl 4 enthält.](../../../assets/figures/de/j1-variables-and-types.svg)
 
@@ -76,18 +78,18 @@ Die dritte Zeile zeigt, welche Werte als wahr oder falsch gelten. In einer Bedin
 
 ## Standardwerte mit `??` und `||`
 
-Oft fehlt ein Wert, und du willst an seiner Stelle einen Standardwert einsetzen. Dafür gibt es zwei Operatoren, die sich in einem Punkt unterscheiden.
+Oft fehlt ein Wert, und du willst an seiner Stelle einen Standardwert einsetzen. Dafür gibt es zwei Operatoren, die verschiedene Werte als fehlend behandeln.
 
 ::code{file="examples/js/variables/{lang}/fallback.mjs"}
 
-`a || b` liefert `b`, sobald `a` als falsch gilt. Bei einer Anzahl ist das ein Fehler. Von den neun Dingen vom Tresen ist nur der Velo-Anhänger für Kinder, und er ist ausgeliehen. `kidsIn` ist darum 0, und `kidsIn || 'unbekannt'` macht aus dieser gültigen 0 den Text «unbekannt». `a ?? b` liefert `b` nur, wenn `a` `null` oder `undefined` ist. Bei der Bemerkung zeigt sich der Unterschied von der anderen Seite. Für `||` gilt der leere Text als fehlend, für `??` ist er ein Wert, darum gibt die letzte Zeile eine leere Zeile aus.
+`a || b` liefert `b`, sobald `a` als falsch gilt. Bei einer Anzahl ist das ein Fehler. Unter den neun Dingen von der Theke ist nur der Velo-Anhänger für Kinder, und er ist ausgeliehen. `kidsIn` ist darum 0, und `kidsIn || 'unbekannt'` macht aus dieser gültigen 0 den Text «unbekannt». `a ?? b` liefert `b` nur, wenn `a` `null` oder `undefined` ist. Bei der Bemerkung zeigt sich der Unterschied von der anderen Seite. Für `||` gilt der leere Text als fehlend, für `??` ist er ein Wert, darum gibt die letzte Zeile eine leere Zeile aus.
 
 Nimm `??`, wenn 0 oder ein leerer Text gültige Werte sind, und `||` nur dann, wenn du jeden falschen Wert ersetzen willst.
 
 ## Aufgaben
 
 ::::exercise[Einstieg]
-Lege wie im Tresen-Helfer das Zelt für vier Personen in drei Variablen an. Es hat CHF 50 Pfand und ist ab dem 12. November wieder da. Gib Namen und Pfand aus, ob es da ist, und welchen Typ `availableFrom` hat.
+Lege wie im Theken-Helfer das Zelt für vier Personen in drei Variablen an. Es hat CHF 50 Pfand und ist ab dem 12. November wieder da. Gib Namen und Pfand aus, ob es da ist, und welchen Typ `availableFrom` hat.
 
 :::solution[Lösung]
 ::code{file="examples/js/variables/{lang}/solution-1.mjs"}
@@ -142,5 +144,5 @@ Die Ausgabe ist `41 3 8` und danach `true false`. Ist bei `+` eine Seite ein Tex
 ::::
 
 :::next
-In Schritt 2 entscheidet der Tresen-Helfer, ob die Bohrmaschine da ist und ob der Tresen offen ist. Weiter geht es mit [J2 Kontrollstrukturen](../control-flow/).
+Als Nächstes soll der Theken-Helfer selbst entscheiden und Arbeit wiederholen können. Weiter geht es mit [J2 Kontrollstrukturen](../control-flow/).
 :::

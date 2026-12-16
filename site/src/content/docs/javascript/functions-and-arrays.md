@@ -8,14 +8,14 @@ sidebar:
 :::assignment
 Martina Hostettler bereitet die nächste Vorstandssitzung vor und hat zwei Wünsche aufgeschrieben.
 
-> Als Vorstand möchte ich wissen, wie viele Dinge wir in jeder Kategorie haben, damit wir entscheiden können, wo wir als Nächstes Dinge anschaffen.
+> Als Vorstand möchte ich wissen, wie viel Pfand für ausgeliehene Dinge in jeder Kategorie in der Kasse liegt, damit wir an der Sitzung über die Höhe der Pfänder reden können.
 
-> Als Freiwillige am Tresen möchte ich sehen, welches Werkzeug gerade da ist, nach Namen sortiert, damit ich Mitgliedern am Telefon schnell antworten kann.
+> Als Freiwillige an der Theke möchte ich vor einer Abholung sehen, ob alle Dinge einer Reservation da sind, damit ich ein Mitglied rechtzeitig anrufen kann, wenn etwas fehlt.
 
 Die Akzeptanzkriterien lauten:
 
-1. Die Übersicht zeigt für jede Kategorie die Anzahl Dinge.
-2. Sie nennt das Werkzeug, das da ist, alphabetisch sortiert, auch Namen mit Umlauten am richtigen Platz.
+1. Die Übersicht zeigt für jede Kategorie mit ausgeliehenen Dingen das Pfand, das für sie in der Kasse liegt.
+2. Eine Funktion sagt für die Nummern einer Reservation, ob alle Dinge da sind, auch wenn eine Nummer nicht im Katalog steht.
 3. Der Katalog selbst bleibt dabei unverändert.
 :::
 
@@ -45,15 +45,24 @@ Eine Funktion, die du einer anderen Funktion übergibst, damit diese sie aufruft
 
 ::code{file="examples/01-javascript/functions-and-arrays/{lang}/map-filter.mjs"}
 
-Beide Methoden ändern die alte Liste nicht, sie liefern eine neue. Darum lassen sie sich verketten. Die letzte Anweisung filtert zuerst das Werkzeug, das da ist, und macht aus den übrigen Dingen eine Liste von Namen. Diese Kette ist die Hälfte des zweiten Wunsches von Martina Hostettler.
+Beide Methoden ändern die alte Liste nicht, sie liefern eine neue. Darum lassen sie sich verketten. Die letzte Anweisung filtert zuerst das Werkzeug, das da ist, und macht aus den übrigen Dingen eine Liste von Namen. `filter` steht dabei vorne, weil nach `map` nur noch Namen übrig sind und sich Kategorie und Verfügbarkeit nicht mehr prüfen lassen.
 
 ## find, some und every
 
-Manchmal braucht es nur ein Element oder eine Antwort mit Ja oder Nein.
+Vier weitere Methoden liefern statt einer neuen Liste ein einzelnes Element oder eine Antwort mit Ja oder Nein.
 
 ::code{file="examples/01-javascript/functions-and-arrays/{lang}/find-some.mjs"}
 
-`find` liefert das erste Element, für das der Callback `true` liefert, oder `undefined`, wenn keines passt. `findIndex` liefert die Stelle oder -1. `some` fragt, ob mindestens ein Element passt, `every`, ob alle passen. Alle vier hören auf, sobald die Antwort feststeht, und prüfen nicht mehr Elemente als nötig.
+| Methode | Liefert | Hört auf, sobald |
+|---|---|---|
+| `find` | das erste Element, für das der Callback `true` liefert, sonst `undefined` | ein Element passt |
+| `findIndex` | die Stelle dieses Elements, sonst -1 | ein Element passt |
+| `some` | `true`, wenn mindestens ein Element passt | ein Element passt |
+| `every` | `true`, wenn alle Elemente passen | ein Element nicht passt |
+
+Das Zelt mit der Nummer 2 steht an der Stelle 1, darum liefert `findIndex` dort 1. Für die Nummer 99 findet `find` kein Ding und gibt `undefined` zurück. Die letzte Zeile meldet zweimal `true`, weil das Zelt mehr als 40 Franken Pfand hat und kein Ding weniger als 20.
+
+Ein Zugriff wie `items.find((item) => item.id === 99).name` wirft deshalb einen `TypeError`, denn `undefined` hat keine Felder. Die optionale Verkettung `?.` aus der Einheit [J4 Objekte und Arrays](../../js/objects-and-arrays/#destrukturieren-und-fehlende-werte) fängt diesen Fall ab. `items.find(...)?.name` liefert `undefined`, wenn `find` nichts gefunden hat.
 
 ## reduce
 
@@ -61,7 +70,7 @@ Manchmal braucht es nur ein Element oder eine Antwort mit Ja oder Nein.
 
 ::code{file="examples/01-javascript/functions-and-arrays/{lang}/reduce.mjs"}
 
-Die erste Zählung beginnt bei 0 und zählt alle Pfänder zusammen. Die zweite beginnt mit einem leeren Objekt und zählt für jede Kategorie mit, wie oft sie vorkommt. `counts[item.category] ?? 0` liefert 0, solange eine Kategorie noch fehlt. Seit 2024 gibt es für das Gruppieren auch `Object.groupBy`, das die Dinge einer Kategorie als Liste sammelt. Für eine Zählung genügt `reduce`.
+Die erste Summe beginnt beim Startwert 0, und jeder Aufruf des Callbacks zählt ein Pfand dazu. Die zweite Auswertung beginnt mit einem leeren Objekt und zählt für jede Kategorie mit, wie oft sie vorkommt. `counts[item.category] ?? 0` liefert 0, solange eine Kategorie noch fehlt. Der Callback gibt `counts` am Schluss zurück, denn sein Rückgabewert ist das bisherige Ergebnis der nächsten Runde. Seit 2024 kennt JavaScript für das Gruppieren auch `Object.groupBy`, das die Dinge einer Kategorie als Liste sammelt. Für eine Zählung genügt `reduce`.
 
 ## Sortieren ohne Nebenwirkung
 
@@ -69,7 +78,7 @@ Die erste Zählung beginnt bei 0 und zählt alle Pfänder zusammen. Die zweite b
 
 ::code{file="examples/01-javascript/functions-and-arrays/{lang}/sort.mjs"}
 
-`localeCompare` vergleicht Text nach den Regeln einer Sprache und setzt Umlaute an die richtige Stelle, der Häcksler kommt so vor die Heckenschere. Beim Vergleich der Zeichencodes käme er erst nach ihr, weil das ä einen höheren Code hat als das e. Für Zahlen genügt eine Subtraktion, `b.deposit - a.deposit` sortiert absteigend. Die letzte Zeile zeigt, dass das Original seine Reihenfolge behalten hat.
+`localeCompare` vergleicht Text nach den Regeln einer Sprache und setzt Umlaute an die richtige Stelle, der Häcksler kommt so vor die Heckenschere. Ein Vergleich der Zeichencodes würde ihn erst nach ihr einordnen, weil das ä einen höheren Code hat als das e. Für Zahlen genügt eine Subtraktion, `b.deposit - a.deposit` sortiert absteigend. Die letzte Zeile zeigt, dass das Original seine Reihenfolge behalten hat.
 
 ## Funktionen, die Funktionen bauen
 
@@ -81,45 +90,50 @@ Eine Funktion kann eine Funktion zurückgeben, die sich ihre Argumente merkt. So
 
 ## Im Code
 
-Arbeite mit dem Beispiel zu `reduce`. Lies den Code und schreib auf, was du erwartest, bevor du ihn ausführst.
+Mit `reduce` lässt sich manches falsch machen, ohne dass JavaScript sofort einen Fehler meldet. Probier das am Beispiel aus und sag jeweils vorher, was herauskommt.
 
 ::code{file="examples/01-javascript/functions-and-arrays/{lang}/reduce.mjs"}
 
 1. Was gibt die erste Zählung aus, wenn du den Startwert 0 weglässt? Und was die zweite ohne `{}`?
-2. Ändere die zweite Zählung so, dass sie für jede Kategorie die Summe der Pfänder liefert statt der Anzahl.
-3. Wie sieht die Zählung aus, wenn du sie mit einer Schleife `for...of` schreibst? Was ist leichter zu lesen?
+2. Hänge `console.log(items.reduce((max, item) => Math.max(max, item.deposit), 0))` an. Was erscheint?
+3. Wie sieht die zweite Zählung aus, wenn du sie mit einer Schleife `for...of` schreibst? Was ist leichter zu lesen?
 4. Was gibt `[].reduce((sum, item) => sum + item.deposit)` aus, ohne Startwert und mit einer leeren Liste?
 
-Ohne Startwert nimmt `reduce` das erste Element als Startwert. Bei der ersten Zählung ist das ein Objekt, und die Summe wird zu Text. Bei der zweiten zählt `reduce` in die Bohrmaschine hinein, ändert sie dabei und lässt sie selbst in der Zählung aus. Bei einer leeren Liste meldet `reduce` ohne Startwert einen `TypeError`. Gib den Startwert deshalb immer an.
+:::solution[Antworten]
+1. Die erste Zählung gibt `[object Object]502020` aus. Ohne Startwert nimmt `reduce` das erste Element als Startwert, die Bohrmaschine, und ein Objekt plus eine Zahl ergibt Text. Die zweite Zählung zählt in die Bohrmaschine hinein. Das Objekt bekommt die Felder `Camping: 1` und `Werkzeug: 2`, und weil die Bohrmaschine selbst nicht gezählt wird, fehlt ein Werkzeug.
+2. `50`. `Math.max` gibt in jeder Runde den grösseren der beiden Werte zurück, das bisher grösste Pfand oder das des nächsten Dings. Am Schluss bleibt das Pfand des Zelts.
+3. Zum Beispiel `const counts = {}` und darunter `for (const item of items) counts[item.category] = (counts[item.category] ?? 0) + 1`. Die Schleife ändert eine Variable ausserhalb, `reduce` liefert das Ergebnis als einen Ausdruck. Beides ergibt dasselbe Objekt, und viele finden die Schleife leichter zu lesen.
+4. Nichts, das Programm bricht mit dem `TypeError` `Reduce of empty array with no initial value` ab. Ohne Startwert und ohne Element hat `reduce` nichts, womit es beginnen könnte. Gib den Startwert deshalb immer an.
+:::
 
 ## Aufgaben
 
-Die Aufgaben bauen die Auswertungen für die Vorstandssitzung. Du findest das Projekt im Kursrepo im Ordner `exercises/01-javascript/arrays/de`, mit dem ganzen Katalog in `data/items.json`. Kopiere den Ordner, installiere die Pakete und starte die Tests.
+In den Aufgaben schreibst du die Auswertungen für die Vorstandssitzung und für die Theke. Das Projekt liegt im Kursrepo im Ordner `exercises/01-javascript/arrays/de`, mit dem ganzen Katalog in `data/items.json`. Kopiere den Ordner, installiere die Pakete und starte die Tests.
 
 ```bash
 npm install
 npm test
 ```
 
-Mit `npm run overview` siehst du die Übersicht, die deine Funktionen verwendet. Zu Beginn ist sie leer.
+Mit `npm run overview` siehst du die Übersicht, die deine Funktionen verwendet. Zu Beginn fehlen darin die Beträge, und beide Reservationen gelten als unvollständig.
 
 ::::exercise[Einstieg]
-Schreib in `src/catalog.js` die Funktion `availableNames(items, category)`. Sie liefert die Namen der Dinge einer Kategorie, die da sind, nach den Regeln der Sprache sortiert. Für das Werkzeug sind es acht Namen, von der Bohrmaschine bis zum Werkzeugkoffer.
+Schreib in `src/catalog.js` die Funktion `allBack(items, ids)`. Sie bekommt die Nummern der Dinge einer Reservation und liefert `true`, wenn alle diese Dinge da sind. Eine Nummer, die es im Katalog nicht gibt, zählt als nicht da, ohne dass die Funktion abbricht. Für die Bohrmaschine und den Raclette-Ofen, `[1, 3]`, liefert sie `true`, zusammen mit dem Zelt, `[1, 2, 3]`, aber `false`.
 
 :::solution[Lösung]
-::code{file="exercises/01-javascript/arrays/solution/{lang}/src/catalog.js" lines="1-7"}
+::code{file="exercises/01-javascript/arrays/solution/{lang}/src/catalog.js" lines="1-5"}
 
-`filter` behält das Werkzeug, das da ist, `map` macht daraus Namen, und `toSorted` sortiert sie mit `localeCompare`. Ohne `localeCompare` stünde die Ölkanne aus dem zweiten Test nach der Zange, weil das Ö einen höheren Code hat als das Z.
+`every` liefert `true`, wenn der Callback für jede Nummer `true` liefert, und hört bei der ersten Nummer auf, für die das nicht gilt. Für jede Nummer sucht `find` das passende Ding. Gibt es die Nummer nicht, liefert `find` `undefined`, und `?.` gibt dann ebenfalls `undefined` zurück, statt einen `TypeError` zu werfen. `undefined === null` ist falsch, darum zählt eine fehlende Nummer als nicht da.
 :::
 ::::
 
 ::::exercise[Vertiefung]
-Schreib die Funktion `countByCategory(items)`. Sie liefert ein Objekt, das für jede Kategorie die Anzahl Dinge nennt. Im Katalog sind es zehn pro Kategorie.
+Schreib die Funktion `depositByCategory(items)`. Sie liefert ein Objekt, das für jede Kategorie mit ausgeliehenen Dingen deren Pfand zusammenzählt. Für den ganzen Katalog ergibt das zum Beispiel 50 Franken für das Werkzeug und 170 Franken für die Feste, über alle Kategorien 520 Franken.
 
 :::solution[Lösung]
-::code{file="exercises/01-javascript/arrays/solution/{lang}/src/catalog.js" lines="9-15"}
+::code{file="exercises/01-javascript/arrays/solution/{lang}/src/catalog.js" lines="7-15"}
 
-Der Startwert ist ein leeres Objekt, und jede Runde zählt bei der Kategorie des Dings eins dazu. Wichtig ist das `return counts` am Ende des Callbacks. Ohne es wäre das Ergebnis der nächsten Runde `undefined`.
+`filter` behält nur die ausgeliehenen Dinge. `reduce` beginnt mit einem leeren Objekt und zählt bei der Kategorie jedes Dings sein Pfand dazu, wie die Zählung pro Kategorie im Abschnitt zu `reduce`, nur mit `item.deposit` statt 1. Eine Kategorie, in der nichts ausgeliehen ist, erscheint darum gar nicht im Objekt.
 :::
 ::::
 
@@ -162,5 +176,5 @@ Die Funktion zerlegt das Objekt mit den Kriterien schon in der Parameterliste, u
 ::::
 
 :::assignment
-Die Auswertungen haben den Vorstand überzeugt. Martina Hostettler hat gute Nachrichten. Der Katalog liegt ab jetzt auf dem Server des Vereins, und die Freiwilligen pflegen ihn dort direkt. Die Übersicht soll ihn von dort laden. Ein Server antwortet aber nicht sofort, und manchmal gar nicht. Wie JavaScript mit solchem Warten umgeht, zeigt das nächste Kapitel.
+Die Auswertungen haben den Vorstand überzeugt. Als Nächstes zieht der Katalog auf den Server des Vereins, und die Übersicht soll ihn von dort holen.
 :::

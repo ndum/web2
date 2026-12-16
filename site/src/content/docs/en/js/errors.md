@@ -13,7 +13,7 @@ It records reservations as objects of a class and works out their days. In this 
 :::
 ::::
 
-Programs fail on input that doesn't fit and on servers that don't answer. When that happens, an error shouldn't just end the program but land in a place that knows what to do about it. In part 1 and part 7 you load data from a server, and that's where you need these basics.
+Programs fail on input that doesn't fit and on servers that don't answer. With `try` and `catch` you catch such an error where the program can respond to it, for example with a message to the member. Without `catch`, the whole program stops. In part 1 and part 7 you load data from a server, and that's where you need these basics.
 
 :::goals
 After this step you can
@@ -38,7 +38,7 @@ JavaScript has several built-in error types. The language throws most of them it
 
 ::code{file="examples/js/errors/{lang}/types.mjs"}
 
-Every arrow function in the array holds a typical mistake, and the loop calls them one after the other inside `try`. There is no `items[1]`, since the array holds only one thing, and `undefined.name` throws a `TypeError`. `itemz` is a typo, no variable has that name. `JSON.parse` expects double quotes, and `toFixed` allows at most 100 decimal places.
+Every arrow function in the array holds a typical mistake, and the loop calls them one after the other inside `try`. In the first one the thing `items[1]` is missing, since the array holds only one thing, and `undefined.name` throws a `TypeError`. The second contains the typo `itemz`, a variable that doesn't exist. The third lacks the double quotes that `JSON.parse` expects, and the fourth asks `toFixed` for more than the allowed 100 decimal places.
 
 | Type | When it occurs | Example |
 |---|---|---|
@@ -62,13 +62,15 @@ In the code, `checkRequest` throws an error with the reason for every rule a req
 
 For the check, the counter helper only needs the id of the thing and the two dates of a reservation, so the reservations are plain objects here. The one reservation in the array is R-1 from step 6.
 
-`isOpenOn` reads the weekday with `getUTCDay`, where 0 is Sunday, 3 Wednesday and 6 Saturday. `new Date('2026-11-09')` stands for midnight in UTC, so `getUTCDay` returns the same day anywhere in the world. `checkRequest` returns nothing. If the function runs through without a `throw`, the request is fine and the loop prints "accepted". As soon as a check throws an error, the program leaves `checkRequest` and the rest of the `try` block and lands in the `catch` block, which prints the reason from `error.message`. The request for the drill fails the first check, because November 9 is a Monday.
+The first check needs the weekday of a date. `isOpenOn` reads it with `getUTCDay`, where 0 is Sunday, 3 Wednesday and 6 Saturday. `new Date('2026-11-09')` stands for midnight in UTC, Coordinated Universal Time, so `getUTCDay` returns the same day anywhere in the world.
+
+`checkRequest` returns nothing. If the function runs through without a `throw`, the request is fine and the loop prints "accepted". As soon as a check throws an error, the program leaves `checkRequest` and the rest of the `try` block and lands in the `catch` block, which prints the reason from `error.message`. The request for the drill fails the first check, because November 9 is a Monday.
 
 The last check compares ISO dates as strings. Two loans overlap when each one starts before the other one ends. Since the comparison uses the strict `<`, the first request may pick up the projector on November 11, the day it comes back.
 
 ## Error classes of your own
 
-For errors that belong to your own app, a class of their own pays off. It builds on `Error` with `extends` and can carry extra fields. The `catch` block then recognizes the error by its class rather than by its text.
+For errors that belong to your own app, you write a class of your own. It builds on `Error` with `extends` and can carry extra fields. The `catch` block then recognizes the error by its class rather than by its text, so the message can change without breaking the error handling.
 
 ::code{file="examples/js/errors/{lang}/custom.mjs"}
 
@@ -132,5 +134,5 @@ When a thing is already reserved, the counter helper should name the day from wh
 ::::
 
 :::next
-In step 8 the counter helper shows the nine things on a page, and a click reserves one. Continue with [J8 The DOM and events](../dom-and-events/).
+So far the counter helper only works in the console. In step 8 it gets a page in the browser. Continue with [J8 The DOM and events](../dom-and-events/).
 :::

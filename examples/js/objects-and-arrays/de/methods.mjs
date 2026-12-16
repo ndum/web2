@@ -1,4 +1,4 @@
-// Der Tresen-Helfer sammelt die ids der Dinge, die ausgeliehen sind
+// Der Theken-Helfer sammelt die ids der Dinge, die ausgeliehen sind
 const lent = [2, 4]
 lent.push(9)
 console.log(lent, lent.length, lent.includes(6), lent.indexOf(9))

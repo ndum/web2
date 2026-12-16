@@ -4,8 +4,8 @@
     "events.html": "click Besuch zählen 1\nclick Besuch zählen 2\n",
     "form.html": "M-117, 4 Tage\n",
     "list.html": "3 Bohrmaschine\ntrue\n",
-    "solution-1.html": "<img src=x onerror=alert(1)> Zelt\n0\n",
-    "solution-2.html": "Beamer true\nBeamer false\n",
+    "solution-1.html": "Beamer true\nBeamer false\n",
+    "solution-2.html": "<img src=x onerror=alert(1)> Zelt 0\nkeine Bemerkung 0\n",
     "solution-3.html": "9\n1\n"
   },
   "en": {
@@ -13,8 +13,8 @@
     "events.html": "click Count a visit 1\nclick Count a visit 2\n",
     "form.html": "M-117, 4 days\n",
     "list.html": "3 Drill\ntrue\n",
-    "solution-1.html": "<img src=x onerror=alert(1)> Tent\n0\n",
-    "solution-2.html": "Projector true\nProjector false\n",
+    "solution-1.html": "Projector true\nProjector false\n",
+    "solution-2.html": "<img src=x onerror=alert(1)> Tent 0\nno note 0\n",
     "solution-3.html": "9\n1\n"
   }
 }

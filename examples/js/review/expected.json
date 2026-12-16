@@ -1,0 +1,16 @@
+{
+  "de": {
+    "arrow-method.mjs": "TypeError\n",
+    "fall-through.mjs": "Mittwoch 17 bis 19 Uhr\nMittwoch 10 bis 13 Uhr\nFreitag geschlossen\n",
+    "form-fields.mjs": "001\n",
+    "json.mjs": "{\"itemId\":6,\"from\":\"2026-11-07T00:00:00.000Z\",\"days\":null}\n3 string\n",
+    "shelf.mjs": "3 Zelt, Leiter, Beamer\n1\n"
+  },
+  "en": {
+    "arrow-method.mjs": "TypeError\n",
+    "fall-through.mjs": "Wednesday 5 to 7 p.m.\nWednesday 10 a.m. to 1 p.m.\nFriday closed\n",
+    "form-fields.mjs": "001\n",
+    "json.mjs": "{\"itemId\":6,\"from\":\"2026-11-07T00:00:00.000Z\",\"days\":null}\n3 string\n",
+    "shelf.mjs": "3 Tent, Ladder, Projector\n1\n"
+  }
+}

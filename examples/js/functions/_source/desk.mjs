@@ -1,4 +1,4 @@
-// [%Der Tresen-Helfer nach Schritt 3|The counter helper after step 3%]
+// [%Der Theken-Helfer nach Schritt 3|The counter helper after step 3%]
 const isIn = (item) => item.availableFrom === null
 const loanDays = (from, to) => (Date.parse(to) - Date.parse(from)) / 86_400_000
 

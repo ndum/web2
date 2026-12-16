@@ -31,12 +31,12 @@ Welchen Typ meldet `typeof` für `null`?
 ::code{file="examples/js/entry-test/{lang}/q01.mjs" run="false"}
 
 :::solution[Lösung]
-`typeof null` ergibt `object`. Das ist ein Fehler aus der ersten Version von JavaScript, der nie korrigiert wurde, weil sonst bestehender Code nicht mehr liefe. Ob ein Wert `null` ist, prüfst du deshalb direkt mit `value === null`. Mehr dazu in der Einheit [J1 Variablen, Typen und Operatoren](../../js/variables/).
+`typeof null` ergibt `object`. Das ist ein Fehler aus der ersten Version von JavaScript. Er wurde nie korrigiert, weil sonst bestehender Code nicht mehr laufen würde. Ob ein Wert `null` ist, prüfst du deshalb direkt mit `value === null`. Mehr dazu in der Einheit [J1 Variablen, Typen und Operatoren](../../js/variables/).
 :::
 ::::
 
 ::::question{answer="keine 0|keine, 0" unit="variables"}
-Von den neun Dingen auf dem Regal hinter dem Tresen ist keines für Kinder da, `kidsIn` ist 0. Was gibt das Programm aus?
+Von den neun Dingen auf dem Regal hinter der Theke ist keines für Kinder da, `kidsIn` ist 0. Was gibt das Programm aus?
 
 ::code{file="examples/js/entry-test/{lang}/q02.mjs" run="false"}
 
@@ -81,7 +81,7 @@ Welches Pfand hat `first` am Schluss?
 ::code{file="examples/js/entry-test/{lang}/q06.mjs" run="false"}
 
 :::solution[Lösung]
-`const second = first` kopiert nicht das Objekt, sondern den Verweis darauf. Beide Variablen zeigen auf dasselbe Objekt, darum ist die Änderung über `second` auch über `first` zu sehen. Mehr dazu in der Einheit [J4 Objekte und Arrays](../../js/objects-and-arrays/).
+`const second = first` kopiert nicht das Objekt, sondern den Verweis darauf. Beide Variablen zeigen auf dasselbe Objekt, darum ist die Änderung über `second` auch über `first` zu sehen. Die Antwort ist `50`. Mehr dazu in der Einheit [J4 Objekte und Arrays](../../js/objects-and-arrays/).
 :::
 ::::
 
@@ -101,7 +101,7 @@ Was bleibt vom Text übrig?
 ::code{file="examples/js/entry-test/{lang}/q08.mjs" run="false"}
 
 :::solution[Lösung]
-`toUpperCase` liefert einen neuen String in Grossbuchstaben. `slice(0, 4)` nimmt die Zeichen an den Stellen 0 bis 3, die Stelle 4 gehört nicht mehr dazu. Mehr dazu in der Einheit [J5 Strings und Template Literals](../../js/strings/).
+`toUpperCase` liefert einen neuen String in Grossbuchstaben. `slice(0, 4)` nimmt die Zeichen an den Stellen 0 bis 3, die Stelle 4 gehört nicht mehr dazu. Übrig bleibt `RACL`. Mehr dazu in der Einheit [J5 Strings und Template Literals](../../js/strings/).
 :::
 ::::
 
@@ -151,7 +151,7 @@ Wie zeigt `Intl.NumberFormat` ein Pfand von 20 Franken?
 ::code{file="examples/js/entry-test/{lang}/q13.mjs" run="false"}
 
 :::solution[Lösung]
-Mit `style: 'currency'` setzt `Intl.NumberFormat` den Code der Währung vor den Betrag und zeigt zwei Stellen nach dem Punkt. Bei Geldbeträgen steht in der Schweiz ein Punkt, kein Komma. Mehr dazu in der Einheit [J10 Zahlen und Daten formatieren](../../js/formatting/).
+Mit `style: 'currency'` setzt `Intl.NumberFormat` den Code der Währung vor den Betrag und zeigt zwei Stellen nach dem Punkt. Bei Geldbeträgen steht in der Schweiz ein Punkt, kein Komma. Die Ausgabe ist `CHF 20.00`. Mehr dazu in der Einheit [J10 Zahlen und Daten formatieren](../../js/formatting/).
 :::
 ::::
 :::::

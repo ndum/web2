@@ -12,6 +12,7 @@
     const status = document.querySelector('#status')
     try {
       const response = await fetchFromServer()
+      if (!response.ok) throw new Error(`Status ${response.status}`)
       const names = await response.json()
       for (const name of names) {
         const entry = document.createElement('li')

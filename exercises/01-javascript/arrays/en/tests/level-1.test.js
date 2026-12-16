@@ -2,31 +2,37 @@ import { readFileSync } from 'node:fs'
 
 import { describe, expect, it } from 'vitest'
 
-import { availableNames } from '../src/catalog.js'
+import { allBack } from '../src/catalog.js'
 
 const items = JSON.parse(readFileSync(new URL('../data/items.json', import.meta.url), 'utf8'))
 
-describe('Getting started, the tools that are in', () => {
-  it('names the tools that are in, sorted by name', () => {
-    expect(availableNames(items, 'Tools')).toEqual(['Circular saw', 'Drill', 'Jigsaw', 'Ladder', 'Sander', 'Spirit level', 'Staple gun', 'Toolbox'])
+describe('Getting started, all things of a reservation', () => {
+  it('reports when all things are in', () => {
+    expect(allBack(items, [1, 3])).toBe(true)
+    expect(allBack(items, [6])).toBe(true)
   })
 
-  it('sorts by the rules of the language', () => {
+  it('reports when a thing is on loan', () => {
+    expect(allBack(items, [1, 2, 3])).toBe(false)
+  })
+
+  it('counts an id that is not in the catalog as not in, without failing', () => {
+    expect(allBack(items, [1, 999])).toBe(false)
+  })
+
+  it('checks a small list correctly too', () => {
     const shelf = [
-      { name: 'tongs', category: 'Tools', availableFrom: null },
-      { name: 'Oil can', category: 'Tools', availableFrom: null },
-      { name: 'awl', category: 'Tools', availableFrom: null },
+      { id: 7, name: 'Ladder', availableFrom: null },
+      { id: 8, name: 'Sleeping bag', availableFrom: null },
+      { id: 9, name: 'Bike trailer', availableFrom: '2026-11-12' },
     ]
-    expect(availableNames(shelf, 'Tools')).toEqual(['awl', 'Oil can', 'tongs'])
+    expect(allBack(shelf, [7, 8])).toBe(true)
+    expect(allBack(shelf, [8, 9])).toBe(false)
   })
 
-  it('returns an empty list for a category without things', () => {
-    expect(availableNames(items, 'Music')).toEqual([])
-  })
-
-  it('does not change the list of things', () => {
+  it('does not change the catalog', () => {
     const before = structuredClone(items)
-    availableNames(items, 'Tools')
+    allBack(items, [1, 2, 999])
     expect(items).toEqual(before)
   })
 })
