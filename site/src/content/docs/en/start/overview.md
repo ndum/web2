@@ -22,9 +22,9 @@ After this chapter you can
 
 ## The course at a glance
 
-In parts 0 to 7 you learn what makes a single page application and how to build one with Vue. Part 8 shows how to structure, test, make accessible and publish an app. An [exam](../../exam/) on all parts follows, and at the end you build a project of your own. The [assessment](../../assessment/) page explains how the exam and the project are graded.
+In parts 0 to 7 you learn what makes a single page application and how to build one with Vue. An [exam](../../exam/) follows, and at the end you build a project of your own. Part 8 shows in self-study how to structure, test, make accessible and publish an app. It is optional and helps you in the project. The [assessment](../../assessment/) page explains how the exam and the project are graded.
 
-![The course at a glance. A row of cards shows the order of the module from left to right. Parts 0 to 8 come first, followed by the exam and the project. The names of the parts are listed below.](../../../../assets/figures/en/p0c1-course-map.svg)
+![The course at a glance. A row of cards shows the order of the module from left to right. Parts 0 to 7 come first, followed by the exam and the project, which part 8 accompanies as optional self-study. The names of the parts are listed below.](../../../../assets/figures/en/p0c1-course-map.svg)
 
 Next to the parts there is the [JS workshop](../../js/) with ten units on the basics of JavaScript. The [entry test](../entry-test/) shows you which of them to refresh. You work through [optional topics](../../optional/overview/) such as TypeScript, a backend of your own or end-to-end tests on your own when your project needs them. You can look up terms in the [glossary](../../glossary/).
 

@@ -1,9 +1,9 @@
 ---
 title: Exam
-description: Structure, competences, subject areas and learning goals of the exam after part 8.
+description: Structure, competences, subject areas and learning goals of the exam after part 7.
 ---
 
-After part 8 you take an exam of 90 minutes. The only material you may bring is a summary you wrote yourself, at most two A4 pages. There is no practice exam. The [assessment](../assessment/) page explains how the exam and the [project](../project/assignment/) count toward the module grade. This page describes how the exam is built, the competences it covers and the topics and learning goals that go with them. Your teacher tells you how the exam will run.
+After part 7 you take an exam of 90 minutes. The only material you may bring is a summary you wrote yourself, at most two A4 pages. There is no practice exam. The [assessment](../assessment/) page explains how the exam and the [project](../project/assignment/) count toward the module grade. This page describes how the exam is built, the competences it covers and the topics and learning goals that go with them. Your teacher tells you how the exam will run.
 
 ## Structure of the exam
 
@@ -16,7 +16,7 @@ Apart from your summary, no notes are allowed, nor the internet or AI tools. You
 
 ## Competences
 
-The course describes nine competences, which you build up in parts 0 to 8, and the exam covers all of them. After part 8 you can
+The course describes nine competences. The exam covers the first seven, which you build up in parts 0 to 7. After part 7 you can
 
 1. use the JavaScript features that SPA frameworks rely on, such as modules, destructuring, array methods and `async` and `await`,
 2. explain how an SPA is built and how it works, and tell it apart from web pages that the server renders,
@@ -24,11 +24,9 @@ The course describes nine competences, which you build up in parts 0 to 8, and t
 4. use the reactivity of Vue on purpose and move reusable logic into composables,
 5. build client-side routing with params, nested routes and guards,
 6. place state on purpose (local, global, on the server or in the address) and manage shared state with Pinia,
-7. load and save data through an HTTP API and handle loading, error and empty states along the way,
-8. structure an SPA of your own, record its decisions, test it, make it accessible and publish it,
-9. use AI tools responsibly and review the code they generate.
+7. load and save data through an HTTP API and handle loading, error and empty states along the way.
 
-The exam checks competences 8 and 9 with knowledge questions and on code. You show them in full in your project, which builds on competences 3 to 9.
+You show competences 8 and 9 in your project, in which you design, structure and test an SPA of your own and use AI tools responsibly. Part 8 helps you with that as optional self-study. The project builds on competences 3 to 7.
 
 ## Subject areas and learning goals
 
@@ -117,27 +115,13 @@ Part 7 belongs to competences 6 and 7.
 | [Data from an API](../state/data-from-an-api/) | load data in an action, show loading, error and empty states, send data as JSON, evaluate the answers of the API, abort requests and explain when CORS is needed |
 | [Persistence](../state/persistence/) | keep values as JSON in `localStorage` and `sessionStorage`, connect a store to the browser storage, keep tabs in sync, explain what never belongs in that storage and ask the server about a sign-in after a reload |
 
-### Part 8, Architecture, quality and operations
-
-Part 8 belongs to competences 8 and 9.
-
-| Chapter | You can … |
-|---|---|
-| [Project structure and layers](../architecture/structure-and-layers/) | compare folders by kind with folders by feature, name the layers of an SPA and make their dependencies point one way, keep shared code apart from the features and give a feature an interface |
-| [Design patterns in SPAs](../architecture/design-patterns/) | recognize the observer in Vue's reactivity, separate presentational and container components, pass dependencies with `provide` and `inject`, write an adapter and strategies and use a store as a facade |
-| [Recording architecture decisions](../architecture/architecture-decisions/) | record a decision with status, context, decision and consequences, weigh options and supersede a decision with a new one |
-| [Testing](../architecture/testing/) | tell kinds of tests apart, test functions, components, stores and composables while replacing `fetch`, and decide what's worth testing |
-| [Accessibility](../architecture/accessibility/) | name the rules that apply, work with semantic HTML, labels and names, set the focus on purpose, announce status messages with live regions and check contrast and the keyboard |
-| [Build and deployment](../architecture/build-and-deployment/) | explain the build and its output, set up the base path and a fallback page for GitHub Pages, use environment variables and modes of Vite and describe a workflow that tests, builds and publishes |
-| [Reviewing AI-generated code](../architecture/reviewing-ai-code/) | spot typical mistakes in suggested Vue code, translate Vue 2 patterns, fix lost reactivity and changed props and use a checklist |
-
 ## Not part of the exam
 
-The exam leaves out the five deep dives, the chapters [Proxies and getters](../javascript/proxies/) and [Server state libraries](../state/server-state/) and the boxes [Destructuring props](../components/props/#deep-dive-destructuring-props), [Dynamic components and KeepAlive](../components/provide-and-inject/#deep-dive-dynamic-components-and-keepalive) and [File-based routing](../routing/vue-router/#deep-dive-file-based-routing). It also leaves out the [optional topics](../optional/overview/). The [JS workshop](../js/) is not a subject area of its own, but you need its basics in every task.
+The exam leaves out the five deep dives, the chapters [Proxies and getters](../javascript/proxies/) and [Server state libraries](../state/server-state/) and the boxes [Destructuring props](../components/props/#deep-dive-destructuring-props), [Dynamic components and KeepAlive](../components/provide-and-inject/#deep-dive-dynamic-components-and-keepalive) and [File-based routing](../routing/vue-router/#deep-dive-file-based-routing). It also leaves out the [optional topics](../optional/overview/) and the optional part 8. The [JS workshop](../js/) is not a subject area of its own, but you need its basics in every task.
 
 ## Preparation
 
-Every part ends with a competence grid. Solve its check tasks without looking anything up and go back over the rows where you are unsure. The grids of parts 0 to 8 are on these pages.
+Every part ends with a competence grid. Solve its check tasks without looking anything up and go back over the rows where you are unsure. The grids of parts 0 to 7 are on these pages.
 
 - [Competence grid for part 0](../start/competences/)
 - [Competence grid for part 1](../javascript/competences/)
@@ -147,7 +131,6 @@ Every part ends with a competence grid. Solve its check tasks without looking an
 - [Competence grid for part 5](../reactivity/competences/)
 - [Competence grid for part 6](../routing/competences/)
 - [Competence grid for part 7](../state/competences/)
-- [Competence grid for part 8](../architecture/competences/)
 
 The folder `case` in the course repo holds the state of the case app after every part. There you can see what the assignments of Martina Hostettler look like as finished code. Before the exam there is time for your questions, so bring the ones the grids raised.
 

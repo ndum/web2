@@ -3,11 +3,11 @@ title: Leistungsbeurteilung
 description: Woraus die Modulnote besteht, wie Prüfung und Projekt zählen und wo du die Einzelheiten findest.
 ---
 
-Deine Modulnote setzt sich aus zwei Leistungen zusammen, einer Prüfung nach Teil 8 und einem eigenen Projekt, das du danach umsetzt.
+Deine Modulnote setzt sich aus zwei Leistungen zusammen, einer Prüfung nach Teil 7 und einem eigenen Projekt, das du danach umsetzt.
 
 | Leistung | Gewicht | Was bewertet wird |
 |---|---|---|
-| [Prüfung](../exam/) | 50 % | die Kompetenzen 1 bis 9 aus den Teilen 0 bis 8 |
+| [Prüfung](../exam/) | 50 % | die Kompetenzen 1 bis 7 aus den Teilen 0 bis 7 |
 | [Projekt](../project/assignment/) | 50 % | deine eigene Single Page Application mit Dokumentation, Code, Produkt und Screencast |
 
 Die Modulnote ist der gewichtete Durchschnitt der Noten von Prüfung und Projekt und wird auf Zehntel gerundet.

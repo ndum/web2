@@ -6,7 +6,7 @@ sidebar:
   order: 6
 ---
 
-Mit diesem Raster schätzt du ein, ob du für Teil 8 bereit bist. Lies jede Zeile und löse die Prüfaufgabe daneben, ohne nachzuschauen. Fällt sie dir leicht, hast du das Ziel erreicht. Wenn nicht, führt dich der Link in der letzten Spalte zur passenden Stelle.
+Mit diesem Raster schätzt du ein, ob du für die Prüfung und das Projekt bereit bist. Lies jede Zeile und löse die Prüfaufgabe daneben, ohne nachzuschauen. Fällt sie dir leicht, hast du das Ziel erreicht. Wenn nicht, führt dich der Link in der letzten Spalte zur passenden Stelle.
 
 | Ich kann … | Prüfaufgabe | Nachschlagen |
 |---|---|---|
@@ -28,7 +28,7 @@ Mit diesem Raster schätzt du ein, ob du für Teil 8 bereit bist. Lies jede Zeil
 | eine Anmeldung nach dem Neuladen erfragen | Erkläre, warum der Guard nach dem Neuladen auf die Kurs-API wartet. | [Persistenz](../persistence/#die-anmeldung-nach-dem-neuladen) |
 | Daten mit einer Server-State-Bibliothek laden (Exkurs) | Lade den Katalog mit `useQuery` und erkläre, wozu der Schlüssel dient. | [Server-State-Bibliotheken](../server-state/#abfragen-mit-usequery) |
 
-Weiter geht es mit Teil 8, der den Stoff der [Prüfung](../../exam/) abschliesst. Für Teil 8 und dein Projekt brauchst du vor allem Komponenten, den Router, Stores und Daten von einer API. Die letzte Zeile gehört zum Exkurs und ist freiwillig.
+Mit Teil 7 ist der Stoff der [Prüfung](../../exam/) komplett. Für dein Projekt und den freiwilligen Teil 8 brauchst du vor allem Komponenten, den Router, Stores und Daten von einer API. Die letzte Zeile gehört zum Exkurs und ist freiwillig.
 
 ## Die App nach Teil 7
 

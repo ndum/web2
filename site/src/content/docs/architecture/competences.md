@@ -6,7 +6,7 @@ sidebar:
   order: 8
 ---
 
-Mit diesem Raster schätzt du ein, ob du für die Prüfung und dein Projekt bereit bist. Lies jede Zeile und löse die Prüfaufgabe daneben, ohne nachzuschauen. Fällt sie dir leicht, hast du das Ziel erreicht. Wenn nicht, führt dich der Link in der letzten Spalte zur passenden Stelle.
+Teil 8 ist freiwillig. Mit diesem Raster schätzt du ein, ob du seine Kapitel in deinem Projekt anwenden kannst. Lies jede Zeile und löse die Prüfaufgabe daneben, ohne nachzuschauen. Fällt sie dir leicht, hast du das Ziel erreicht. Wenn nicht, führt dich der Link in der letzten Spalte zur passenden Stelle.
 
 | Ich kann … | Prüfaufgabe | Nachschlagen |
 |---|---|---|
@@ -31,7 +31,7 @@ Mit diesem Raster schätzt du ein, ob du für die Prüfung und dein Projekt bere
 | verlorene Reaktivität und geänderte Props beheben | Finde in vorgeschlagenem Code einen direkt zerlegten Store und eine geänderte Prop. | [KI-generierten Code prüfen](../reviewing-ai-code/#verlorene-reaktivität) |
 | vorgeschlagenen Code mit einer Checkliste prüfen | Prüf ein Stück Vue-Code mit der Checkliste und nenne zu jedem Fund die Quelle. | [KI-generierten Code prüfen](../reviewing-ai-code/#eine-checkliste) |
 
-Diese Zeilen gehören zur [Prüfung](../../exam/), und dein Projekt zeigt sie im Grossen. Du entwirfst eine eigene SPA, dokumentierst, testest, machst sie barrierefrei und veröffentlichst sie, und du setzt KI-Werkzeuge verantwortungsvoll ein.
+Diese Zeilen helfen dir, dein Projekt sauber zu strukturieren, zu testen und barrierefrei zu machen. Die [Prüfung](../../exam/) fragt Teil 8 nicht ab.
 
 ## Die App nach Teil 8
 
