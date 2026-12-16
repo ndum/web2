@@ -6,28 +6,28 @@ sidebar:
   order: 6
 ---
 
-Use this grid to judge whether you are ready for part 4. Read each row and solve the check task next to it without looking anything up. If it feels easy, you have reached the goal. If not, the link in the last column takes you to the right place.
+This grid helps you judge whether you are ready for part 4. Go through it row by row and solve each check task without looking anything up. If a task comes easily, you have reached the goal. If it doesn't, the link in the last column takes you to the section to read again.
 
 | I can … | Check task | Look it up |
 |---|---|---|
-| compare Vue, React and Angular by criteria | Explain in three sentences what speaks for Vue and what for React when an association with changing volunteers builds an app. | [Frameworks compared](../frameworks/) |
-| read survey numbers together with their source | Explain why the downloads of a package don't show the number of people who use it. | [Frameworks compared](../frameworks/#spread) |
+| compare Vue, React and Angular by criteria | Explain in three sentences what speaks for Vue and what for React when an association with volunteers who come and go builds an app. | [Frameworks compared](../frameworks/) |
+| read survey numbers together with their source | Explain why the downloads of a package don't tell you how many people use it. | [Frameworks compared](../frameworks/#popularity) |
 | create a project with create-vue and explain its files | Create a project and explain what `index.html`, `src/main.js` and `src/App.vue` do. | [The first project](../first-project/) |
-| write a single file component with a style of its own | Write a component whose heading is red without coloring the other headings of the app. | [The first project](../first-project/#using-components) |
+| write a single file component with a style of its own | Write a component with a red heading that leaves the other headings of the app alone. | [The first project](../first-project/#using-components) |
 | use the Vue DevTools | Find the state of a component in the DevTools and change a value in it. | [The first project](../first-project/#the-vue-devtools) |
 | show values with interpolation and `v-bind` | Show a link for a thing whose address contains its id. | [Template syntax](../template-syntax/#binding-attributes) |
 | render lists and conditions | Show only the things on loan without putting `v-if` and `v-for` on the same element. | [Template syntax](../template-syntax/#lists) |
-| react to events and use modifiers | Write a link that counts a number up without the browser following it. | [Template syntax](../template-syntax/#events) |
+| react to events and use modifiers | Write a link that increases a number without the browser following it. | [Template syntax](../template-syntax/#events) |
 | hold state with `ref` and `reactive` | Explain why `const { query } = filters` breaks the search. | [Reactive state](../reactive-state/#reactive) |
 | derive values with `computed` | Calculate the number of tools that are in right now. | [Reactive state](../reactive-state/#computed) |
 | bind fields with `v-model` and modifiers | Bind a text field for the number of days so that a number arrives in the ref. | [Forms](../forms/#modifiers) |
 | check input and show messages accessibly | Connect an error message to its field so that a screen reader reads it out. | [Forms](../forms/#checking-input) |
 
-For part 4 you mainly need single file components, the template syntax and `ref` with `computed`.
+For part 4 you mainly need single file components, the template syntax, and `ref` together with `computed`.
 
 ## Review exercises
 
-These exercises go over part 3 again. Solve them without an editor and without looking anything up before you open the solution.
+These exercises go over part 3 once more. Solve them without an editor and without looking anything up, and only then open the solution.
 
 ::::exercise[Predict]
 What does the paragraph show, and which of the three buttons are disabled?
@@ -47,7 +47,7 @@ const available = false
 ```
 
 :::solution[Solution]
-The paragraph shows `<b>Battery</b> missing` with the angle brackets, because interpolation always inserts text as text. A and C are disabled, B isn't. In A, `"false"` without a colon is an ordinary string, and the attribute `disabled` is set, whatever it contains. In B the expression gives `false`, and Vue removes the attribute. In C, `!available` gives `true`.
+The paragraph shows `<b>Battery</b> missing`, angle brackets and all, because interpolation always inserts text as text. A and C are disabled, B isn't. In A, `"false"` without a colon is an ordinary string, so the attribute `disabled` is set, whatever its value. In B the expression gives `false`, and Vue removes the attribute. In C, `!available` gives `true`.
 :::
 ::::
 
@@ -78,12 +78,12 @@ function addRef() {
 ```
 
 :::solution[Solution]
-After two clicks on A it shows `0 0`. `plain` is 2 by then, but Vue knows nothing about it and doesn't render again. After the click on B it shows `2 1`, because the change of the ref triggers a new render, and while rendering, Vue reads `plain` again too. An app must not rely on this, everything the page shows and that changes belongs in a ref.
+After two clicks on A it shows `0 0`. By then `plain` is 2, but Vue knows nothing about it and doesn't render again. After the click on B it shows `2 1`, because the change of the ref triggers a new render, and during that render Vue reads `plain` again as well. An app must not rely on this, since everything the page shows that can change belongs in a ref.
 :::
 ::::
 
 ::::exercise[Find the error]
-The list should show only the things that are in, and every name should link to the page of its thing. Find the two mistakes and fix them.
+The list should show only the things that are in, and every name should link to the thing's page. Find the two mistakes and fix them.
 
 ```vue
 <template>
@@ -96,8 +96,8 @@ The list should show only the things that are in, and every name should link to 
 ```
 
 :::solution[Solution]
-1. `v-if` and `v-for` sit on the same element. Vue evaluates `v-if` first, and at that moment `item` doesn't exist yet. `v-for` belongs on a surrounding `<template>`, or a computed value filters the list beforehand.
-2. There is no interpolation in attributes. The link leads to an address with curly braces, and the right form is `:href="'#/items/' + item.id"`.
+1. `v-if` and `v-for` sit on the same element. Vue evaluates `v-if` first, when `item` doesn't exist yet. `v-for` belongs on a surrounding `<template>`, or a computed value filters the list beforehand.
+2. Attributes have no interpolation, so the link leads to an address with curly braces. The correct binding is `:href="'#/items/' + item.id"`.
 
 ```vue
 <template>
@@ -114,7 +114,7 @@ The list should show only the things that are in, and every name should link to 
 ::::
 
 ::::exercise[Find the error]
-The search field is bound to `filters.query`. The paragraph should show the search text, and "Reset" should clear the filters. Neither works. Find the two mistakes.
+The search field is bound to `filters.query`. The paragraph should show the search text, and "Reset" should clear the filters, but neither works. Find the two mistakes.
 
 ```vue
 <script setup>
@@ -136,8 +136,8 @@ function reset() {
 ```
 
 :::solution[Solution]
-1. `const { query } = filters` copies the empty string from the start, and `query` no longer follows the object after that. So the paragraph stays empty, and the right form is `{{ filters.query }}`.
-2. `reset` assigns a new object to `filters`. With `const` that fails with a `TypeError`, and with `let` the page would keep following the old object. So `reset` changes the fields one by one.
+1. `const { query } = filters` copies the empty string from the start, and from then on `query` doesn't follow the object. The paragraph therefore stays empty, and it should show `{{ filters.query }}`.
+2. `reset` assigns a new object to `filters`. With `const` this fails with a `TypeError`, and with `let` the page would keep following the old object. `reset` has to change the fields one by one.
 
 ```js
 function reset() {
@@ -149,7 +149,7 @@ function reset() {
 ::::
 
 ::::exercise[Complete]
-Complete the computed value so that it counts how many things of the selected category are in right now. What does the paragraph show at the start, and what after the click on "Camping"?
+Complete the computed value so that it counts how many things of the selected category are in right now. What does the paragraph show at the start, and what does it show after the click on "Camping"?
 
 ```vue
 <script setup>
@@ -179,7 +179,7 @@ const availableInCategory = computed(
 )
 ```
 
-At the start the paragraph shows 2, the drill and the jigsaw. After the click on "Camping", Vue recalculates, because the computed value reads `category`, and the paragraph shows 0, since the tent is on loan.
+At the start the paragraph shows 2, for the drill and the jigsaw. The click on "Camping" makes Vue recalculate, because the computed value reads `category`, and the paragraph shows 0, since the tent is on loan.
 :::
 ::::
 
@@ -223,40 +223,40 @@ function submit() {
 </form>
 ```
 
-`.number` turns the text of the field into a number, and `.trim` removes the spaces at the edges. With `v-model`, a single checkbox gives a boolean. `.prevent` calls `preventDefault()`, otherwise the browser would send the form and reload the page. With `type="number"` instead of `.number`, a number would arrive as well.
+`.number` turns the text of the field into a number, and `.trim` removes the spaces at the edges. With `v-model`, a single checkbox gives a boolean. `.prevent` calls `preventDefault()`, otherwise the browser would send the form and reload the page. `type="number"` instead of `.number` would deliver a number too.
 :::
 ::::
 
 ::::exercise[Justify]
-A volunteer wants to write `:key="index"` in the catalog, because every thing stays at its position anyway. Explain why the catalog needs the id as its key.
+A volunteer wants to write `:key="index"` in the catalog, arguing that every thing stays in its place anyway. Explain why the catalog needs the id as its key.
 
 :::solution[Solution]
-For example like this.
+Here is one possible answer.
 
-> The key tells Vue which element belongs to which thing. When someone filters by a category or searches for a name, the positions change, and with `index` as the key Vue matches the elements by position. An input field or open details would then stay where they are and belong to another thing. The id stays the same when the list is filtered, so with it Vue finds the right element for every thing.
+> The key tells Vue which element belongs to which thing. When someone filters by category or searches for a name, the positions change, and with `index` as the key Vue matches the elements by position. An input field or open details would then stay in place and end up belonging to another thing. The id doesn't change when the list is filtered, so with it Vue finds the right element for every thing.
 :::
 ::::
 
 ::::exercise[Justify]
-A new volunteer knows React and asks why the catalog of Lorraine Commons is built with Vue. Justify the choice in three or four sentences and also say what speaks for React.
+A new volunteer knows React and asks why the catalog of Lorraine Commons is built with Vue. Justify the choice in three or four sentences, and also say what speaks for React.
 
 :::solution[Solution]
-For example like this.
+Here is one possible answer.
 
-> The association depends on volunteers who come and go, and with HTML, CSS and JavaScript they get up to speed fastest in Vue, because its templates are ordinary HTML with a few additions. Router, state and tools come from the same team, so nobody has to pick libraries first. React is much more widespread, which would help when looking for volunteers. What you know from React, components, props and state, you find in Vue under other names.
+> The association depends on volunteers who come and go, and people who know HTML, CSS and JavaScript get up to speed fastest in Vue, because its templates are ordinary HTML with a few additions. Router, state and tools come from the same team, so nobody has to pick libraries first. React is far more widespread, which would help in finding volunteers. What you know from React, such as components, props and state, you will find in Vue under other names.
 :::
 ::::
 
 ## The app after part 3
 
-What Martina Hostettler's assignments in this part added up to is in the course repo in the folder `case/03-vue/en`. The app shows the catalog with a search, a filter by category and the number of things that are in. Every thing has a page of its own with the form for the reservation request. The rules of the request are in `src/reservation.js`, everything else in `src/App.vue`. The tests in the folder `tests` check the wishes from this part.
+The result of Martina Hostettler's assignments in this part is in the folder `case/03-vue/en` of the course repo. The app shows the catalog with a search, a filter by category and the number of things that are in. Every thing has a page with the form for the reservation request. The rules for the request are in `src/reservation.js`, and everything else is in `src/App.vue`. The tests in the folder `tests` check the wishes from this part.
 
 ```bash
 npm install
 npm test
 ```
 
-For the app, start the small server in one terminal and Vite in a second one, as in part 2.
+To run the app, start the small server in one terminal and Vite in a second one, as in part 2.
 
 ```bash
 npm run server
