@@ -1,6 +1,6 @@
 ---
 title: Course overview
-description: How the course is built and how you work with it, who Lorraine Commons is, and how to learn with AI without handing the learning over to it.
+description: How the course is built, how you work with it and who Lorraine Commons is, the association you build an app for.
 sidebar:
   order: 1
 ---
@@ -17,7 +17,6 @@ After this chapter you can:
 - Explain how the course is organized and how a chapter is laid out
 - Say where to find exercises, tests and solutions
 - Describe who Lorraine Commons is and what the app should do
-- Use AI tools so that you still learn something yourself
 :::
 
 ## The course at a glance
@@ -36,7 +35,7 @@ All chapters are laid out the same way. An assignment from Lorraine Commons and 
 
 Exercises at three levels come next, "Getting started", "Going further" and "Challenge", along with a table of common mistakes and a self-check, and the chapter closes with the next assignment. The units of the JS workshop are leaner, with no assignment, no section "In code" and no tests, and their self-check has three questions instead of four.
 
-Each exercise comes with an exercise project that has automated tests. The tests tell you which exercises are done, and at first most of them fail. The solutions are folded away in the chapter. Open one only after you have tried the exercise yourself, or all you practice is reading. At the end of each part, a competence grid helps you check whether you are ready for the next one, and review exercises, solved without an editor, take you through the part once more.
+Each exercise comes with an exercise project that has automated tests. The tests tell you which exercises are done, and at first most of them fail. The solutions are folded away in the chapter. Open one only after you have tried the exercise yourself, or all you practice is reading. How to use AI tools without handing your learning over to them is the topic of [chapter 0.3](../tools-and-ai/). At the end of each part, a competence grid helps you check whether you are ready for the next one, and review exercises, solved without an editor, take you through the part once more.
 
 ## Lorraine Commons
 
@@ -56,20 +55,6 @@ Martina Hostettler is the board member in charge of everything digital. In every
 | 6 | separate pages, a link for every thing and an area for the team |
 | 7 | data and reservations through the association's API |
 | 8 | tested, accessible and published |
-
-## Learning with AI
-
-AI assistants explain code and find bugs, and if you ask, they write entire solutions. That can support your learning or replace it. When an AI solves an exercise for you, you're left with a solution you don't understand, and understanding is exactly what the exam and the screencast of your project ask for.
-
-Five rules help you keep learning while you work with an assistant.
-
-1. Try it yourself first, for at least ten minutes. Once you have been stuck, you understand the answer better.
-2. Ask for a hint, not for the solution, for example "Explain why this test fails, but don't show me any code".
-3. Ask for an explanation, line by line, of code you don't understand.
-4. Check what the AI gives you. For Vue, assistants often write patterns the course doesn't use or that are outdated, such as the Options API instead of `<script setup>` or Vuex instead of Pinia. The tables of common mistakes in the chapters list the most frequent cases.
-5. Never enter passwords, keys or personal data into an AI tool.
-
-You may use AI in the project, for code too. In the screencast you show that you understand your code. The [project assignment](../../project/assignment/) has the details.
 
 ## Exercises
 
@@ -96,14 +81,16 @@ The assignment sits at the very top, followed by the learning goals. The idea st
 ::::
 
 ::::exercise[Challenge]
-A test fails and you're stuck on an exercise. Write a request to an AI assistant that gets you unstuck without giving away the solution.
+Take your three user stories from the exercise "Getting started". After which part of the course can the app do what each story asks for? The table in the section on Lorraine Commons helps you.
 
 :::solution[Solution]
-This request, for example.
+The three user stories from the solution to "Getting started" work out like this.
 
-> I'm learning Vue and working on an exercise. The test "shows the deposit with two decimals" fails, and the message is below. Explain what the message means and where I should look. Don't show me any finished code.
+1. Whether a thing is in right now, the first catalog shows already in part 2. That information is current only from part 7 on, when loans and returns go through the association's API.
+2. The form for a reservation exists from part 3. The reservation is saved only in part 7, through the association's API.
+3. You can search the catalog from part 3.
 
-It says that you are learning, includes the error message and asks outright for a hint rather than a solution.
+A story is often met only when several parts come together. That's why it pays to ask after each part which story the app really meets by now.
 :::
 ::::
 

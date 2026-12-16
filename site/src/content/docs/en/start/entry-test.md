@@ -3,7 +3,7 @@ title: JavaScript entry test
 description: Thirteen short programs whose output you predict. The test shows which units of the JS workshop to refresh before part 1.
 sidebar:
   label: Entry test
-  order: 3
+  order: 4
 ---
 
 :::assignment

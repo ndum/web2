@@ -3,7 +3,7 @@ title: Einstiegstest JavaScript
 description: Dreizehn kurze Programme, deren Ausgabe du vorhersagst. Der Test zeigt dir, welche Einheiten der JS-Werkstatt du vor Teil 1 auffrischen solltest.
 sidebar:
   label: Einstiegstest
-  order: 3
+  order: 4
 ---
 
 :::assignment

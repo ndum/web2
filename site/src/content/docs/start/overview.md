@@ -1,6 +1,6 @@
 ---
 title: Kursüberblick
-description: Wie der Kurs aufgebaut ist, wie du mit ihm arbeitest, wer Lorraine Commons ist und wie du mit KI lernst, ohne dir das Lernen abnehmen zu lassen.
+description: Wie der Kurs aufgebaut ist, wie du mit ihm arbeitest und wer Lorraine Commons ist, der Verein, für den du eine App baust.
 sidebar:
   order: 1
 ---
@@ -17,7 +17,6 @@ Nach diesem Kapitel kannst du:
 - Erklären, wie der Kurs aufgebaut ist und wie ein Kapitel abläuft
 - Sagen, wo du Aufgaben, Tests und Lösungen findest
 - Beschreiben, wer Lorraine Commons ist und was die App können soll
-- KI-Werkzeuge so einsetzen, dass du dabei selbst etwas lernst
 :::
 
 ## Der Kurs im Überblick
@@ -36,7 +35,7 @@ Jedes Kapitel folgt derselben Reihenfolge. Es beginnt mit einem Auftrag von Lorr
 
 Danach folgen Aufgaben auf drei Stufen, «Einstieg», «Vertiefung» und «Knobelei», eine Tabelle mit typischen Fehlern und ein Selbstcheck. Am Schluss steht der nächste Auftrag. Die Einheiten der JS-Werkstatt sind kürzer gebaut, sie haben keinen Auftrag, keinen Abschnitt «Im Code» und keine Tests. Ihr Selbstcheck stellt drei Fragen statt vier.
 
-Zu den Aufgaben gibt es Übungsprojekte mit automatischen Tests. Die Tests zeigen dir, welche Aufgaben erfüllt sind. Zu Beginn schlagen die meisten fehl. Die Lösungen stehen aufklappbar im Kapitel. Öffne sie erst, wenn du es selbst versucht hast, sonst übst du nur das Lesen. Am Ende jedes Teils prüfst du mit einem Kompetenzraster, ob du für den nächsten Teil bereit bist. Mit Repetitionsaufgaben, die du ohne Editor löst, wiederholst du den Teil.
+Zu den Aufgaben gibt es Übungsprojekte mit automatischen Tests. Die Tests zeigen dir, welche Aufgaben erfüllt sind. Zu Beginn schlagen die meisten fehl. Die Lösungen stehen aufklappbar im Kapitel. Öffne sie erst, wenn du es selbst versucht hast, sonst übst du nur das Lesen. Wie du KI-Werkzeuge dabei einsetzt, ohne dir das Lernen abnehmen zu lassen, zeigt [Kapitel 0.3](../tools-and-ai/). Am Ende jedes Teils prüfst du mit einem Kompetenzraster, ob du für den nächsten Teil bereit bist. Mit Repetitionsaufgaben, die du ohne Editor löst, wiederholst du den Teil.
 
 ## Lorraine Commons
 
@@ -56,20 +55,6 @@ Martina Hostettler ist im Vorstand für alles Digitale zuständig. Sie bringt in
 | 6 | eigene Seiten, Links zu jedem Ding und ein Bereich für das Team |
 | 7 | Daten und Reservationen über die API des Vereins |
 | 8 | getestet, barrierefrei und veröffentlicht |
-
-## Lernen mit KI
-
-KI-Assistenten erklären Code und finden Fehler. Auf Wunsch schreiben sie ganze Lösungen. Das kann dir beim Lernen helfen, es kann dir das Lernen aber auch abnehmen. Löst eine KI die Aufgabe, hast du hinterher eine Lösung, verstehst sie aber nicht. Dieses Verständnis brauchst du in der Prüfung und im Screencast deines Projekts.
-
-Diese fünf Regeln helfen dir, mit einem Assistenten selbst zu lernen.
-
-1. Versuch es zuerst selbst, mindestens zehn Minuten. Wer hängen bleibt und dann fragt, versteht die Antwort besser.
-2. Frag nach einem Hinweis statt nach der Lösung, zum Beispiel «Erkläre mir, warum dieser Test fehlschlägt, aber zeig mir keinen Code».
-3. Lass dir Code erklären, den du nicht verstehst, Zeile für Zeile.
-4. Prüf, was die KI liefert. Assistenten schreiben bei Vue oft Muster, die der Kurs nicht verwendet oder die veraltet sind, etwa die Options API statt `<script setup>` oder Vuex statt Pinia. Die Tabellen «Typische Fehler» in den Kapiteln zeigen die häufigsten Fälle.
-5. Gib nie Passwörter, Schlüssel oder Personendaten in ein KI-Werkzeug ein.
-
-Im Projekt darfst du KI einsetzen, auch für Code. Im Screencast zeigst du, dass du deinen Code verstehst. Mehr dazu steht im [Projektauftrag](../../project/assignment/).
 
 ## Aufgaben
 
@@ -96,14 +81,16 @@ Der Auftrag steht ganz oben, gefolgt von den Lernzielen. Die Idee beginnt mit de
 ::::
 
 ::::exercise[Knobelei]
-Du kommst bei einer Aufgabe nicht weiter, weil ein Test fehlschlägt. Schreib eine Anfrage an einen KI-Assistenten, die dir weiterhilft, ohne dir die Lösung zu verraten.
+Nimm deine drei User Stories aus der Aufgabe «Einstieg». Nach welchem Teil des Kurses kann die App erfüllen, was die Story verlangt? Die Tabelle im Abschnitt über Lorraine Commons hilft dir dabei.
 
 :::solution[Lösung]
-Zum Beispiel diese Anfrage.
+Für die drei User Stories der Lösung zum Einstieg gilt Folgendes.
 
-> Ich lerne Vue und löse eine Übung. Der Test «zeigt das Pfand mit zwei Stellen nach dem Punkt» schlägt fehl, die Meldung steht unten. Erkläre mir, was die Meldung bedeutet und in welche Richtung ich suchen muss. Zeig mir keinen fertigen Code.
+1. Ob ein Ding gerade da ist, zeigt schon der erste Katalog in Teil 2. Aktuell sind diese Angaben aber erst ab Teil 7, wenn Ausleihen und Rückgaben über die API des Vereins laufen.
+2. Das Formular für eine Reservation gibt es ab Teil 3. Gespeichert wird die Reservation aber erst in Teil 7 über die API des Vereins.
+3. Suchen kannst du im Katalog ab Teil 3.
 
-Die Anfrage sagt, dass du lernst, gibt die Fehlermeldung mit und verlangt ausdrücklich einen Hinweis statt einer Lösung.
+Eine Story ist oft erst erfüllt, wenn mehrere Teile zusammenkommen. Darum lohnt es sich, bei jedem Teil zu fragen, welche Story danach wirklich erfüllt ist.
 :::
 ::::
 

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 180" role="img" aria-labelledby="p0c3-assistants-de-title p0c3-assistants-de-desc">
+<title id="p0c3-assistants-de-title">Drei Arten von Assistenten</title>
+<desc id="p0c3-assistants-de-desc">Drei Karten stehen nebeneinander. Im Chat liest du eine Antwort und übernimmst selbst, was du brauchst. Vorschläge im Editor ergänzen den Code beim Tippen und die Tabulatortaste übernimmt sie. Ein Agent liest und ändert Dateien und führt Befehle aus. Ein Pfeil unter den Karten zeigt, dass du mehr prüfen musst, je mehr ein Assistent selbst tut.</desc>
+<defs><marker id="p0c3-assistants-de-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p0c3-assistants-de-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-accent" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p0c3-assistants-de-head-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-violet" d="M 0 1 L 9 5 L 0 9 z"/></marker></defs>
+<rect class="d-ground" x="0" y="0" width="680" height="180" rx="14"/>
+<rect class="d-shadow" x="16" y="21.5" width="200" height="48" rx="10"/>
+<rect class="d-tile" x="16" y="20" width="200" height="48" rx="10"/>
+<g class="d-icon" transform="translate(28 35) scale(0.75)"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></g>
+<text class="d-title" x="56" y="48.5" text-anchor="start">Chat</text>
+<text class="d-sub" x="20" y="94" text-anchor="start">antwortet in einem Fenster</text>
+<text class="d-sub" x="20" y="112" text-anchor="start">du übernimmst selbst</text>
+<rect class="d-shadow" x="240" y="21.5" width="200" height="48" rx="10"/>
+<rect class="d-tile" x="240" y="20" width="200" height="48" rx="10"/>
+<g class="d-icon" transform="translate(252 35) scale(0.75)"><path d="M5.5 3.5 18 10l-5.6 1.8L10 17.5z"/><path d="M12.4 11.8 17 18.5"/></g>
+<text class="d-title" x="280" y="48.5" text-anchor="start">Vorschläge im Editor</text>
+<text class="d-sub" x="244" y="94" text-anchor="start">ergänzen den Code beim Tippen</text>
+<text class="d-sub" x="244" y="112" text-anchor="start">die Tabulatortaste übernimmt</text>
+<rect class="d-shadow" x="464" y="21.5" width="200" height="48" rx="10"/>
+<rect class="d-tile d-tile-accent" x="464" y="20" width="200" height="48" rx="10"/>
+<g class="d-icon d-icon-accent" transform="translate(476 35) scale(0.75)"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.2 6l2.3 1.8M17.5 16.2l2.3 1.8M4.2 18l2.3-1.8M17.5 7.8 19.8 6M2.5 12h3M18.5 12h3"/></g>
+<text class="d-title" x="504" y="48.5" text-anchor="start">Agent</text>
+<text class="d-sub" x="468" y="94" text-anchor="start">liest und ändert Dateien</text>
+<text class="d-sub" x="468" y="112" text-anchor="start">führt Befehle aus</text>
+<path class="d-arrow d-arrow-accent" d="M 16 142 L 660 142" marker-end="url(#p0c3-assistants-de-head-accent)"/>
+<text class="d-sub" x="340" y="166" text-anchor="middle">Je mehr ein Assistent selbst tut, desto mehr musst du prüfen</text>
+</svg>

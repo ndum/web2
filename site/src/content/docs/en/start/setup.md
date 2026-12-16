@@ -167,5 +167,5 @@ The test "shows the start page" fails. Its message shows the text the app displa
 ::::
 
 :::assignment
-"Laptop running? Then let's see where you stand with JavaScript," writes Martina Hostettler. The [entry test](../entry-test/) shows you which basics to refresh before part 1 starts.
+"Laptop running? Then I'd also like to know how you work with AI assistants," writes Martina Hostettler. The [next chapter](../tools-and-ai/) lists every tool of the course and shows how to use AI without handing your learning over to it.
 :::

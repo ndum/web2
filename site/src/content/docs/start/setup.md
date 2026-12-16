@@ -167,5 +167,5 @@ Der Test «zeigt die Startseite» schlägt fehl. Die Meldung zeigt den Text, den
 ::::
 
 :::assignment
-«Der Laptop läuft? Dann schauen wir, wo du mit JavaScript stehst», schreibt Martina Hostettler. Der [Einstiegstest](../entry-test/) zeigt dir, welche Grundlagen du auffrischen solltest, bevor es mit Teil 1 losgeht.
+«Der Laptop läuft? Dann möchte ich noch wissen, wie du mit KI-Assistenten arbeitest», schreibt Martina Hostettler. Das [nächste Kapitel](../tools-and-ai/) zeigt alle Werkzeuge des Kurses und wie du KI einsetzt, ohne dir das Lernen abnehmen zu lassen.
 :::

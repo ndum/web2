@@ -3,7 +3,7 @@ title: Kompetenzraster für Teil 0
 description: Was du nach Teil 0 kannst und wie du es selbst prüfst, dazu Repetitionsaufgaben zu den Grundlagen von JavaScript und zum Einrichten.
 sidebar:
   label: Kompetenzraster
-  order: 4
+  order: 5
 ---
 
 Mit diesem Raster schätzt du ein, ob du für Teil 1 bereit bist. Lies jede Zeile und löse die Prüfaufgabe daneben, ohne nachzuschauen. Fällt sie dir leicht, hast du das Ziel erreicht. Wenn nicht, führt dich der Link in der letzten Spalte zur passenden Stelle.
@@ -12,11 +12,16 @@ Mit diesem Raster schätzt du ein, ob du für Teil 1 bereit bist. Lies jede Zeil
 |---|---|---|
 | erklären, wie ein Kapitel aufgebaut ist und wo ich Aufgaben, Tests und Lösungen finde | Zähle die Teile eines Kapitels in der richtigen Reihenfolge auf. | [Kursüberblick](../overview/#so-arbeitest-du) |
 | beschreiben, was die App für die Mitglieder von Lorraine Commons leisten soll | Formuliere eine User Story nach dem Muster «Als Mitglied möchte ich …, damit …». | [Kursüberblick](../overview/#lorraine-commons) |
-| KI-Werkzeuge so einsetzen, dass ich dabei lerne | Schreib eine Anfrage, die einen Hinweis statt einer Lösung verlangt. Erkläre ausserdem, wie du im Screencast deines Projekts zeigst, dass du deinen Code verstehst. | [Kursüberblick](../overview/#lernen-mit-ki) |
 | Node.js, npm, Git und einen Editor für Vue einrichten | Gib im Terminal die Versionen von Node.js, npm und Git aus. | [Einrichten](../setup/) |
 | ein Übungsprojekt installieren, testen und starten | Führe im Setup-Projekt `npm install`, `npm test` und `npm run dev` aus und öffne die App im Browser. | [Einrichten](../setup/#das-setup-projekt) |
 | die Meldung eines fehlgeschlagenen Tests lesen | Ändere im Setup-Projekt den Namen in `App.vue` und erkläre, was die Meldung des Tests sagt. | [Einrichten](../setup/#aufgaben-und-tests) |
 | in der Konsole der DevTools JavaScript ausführen und Fehlermeldungen lesen | Öffne die Konsole auf dieser Seite und gib `typeof null` ein. | [Einrichten](../setup/#die-devtools-des-browsers) |
+| die Werkzeuge des Kurses nennen und sagen, wann ich sie brauche | Nenne für Vite, create-vue und die Kurs-API das Kapitel, in dem du sie kennenlernst. | [Werkzeuge und KI](../tools-and-ai/#werkzeuge-im-ganzen-kurs) |
+| Chat, Vorschläge im Editor und Agenten unterscheiden | Erkläre, warum du bei einem Agenten mehr prüfen musst als bei einem Chat. | [Werkzeuge und KI](../tools-and-ai/#drei-arten-von-assistenten) |
+| KI-Werkzeuge so einsetzen, dass ich dabei lerne | Schreib eine Anfrage, die einen Hinweis statt einer Lösung verlangt. Erkläre ausserdem, wie du im Screencast deines Projekts zeigst, dass du deinen Code verstehst. | [Werkzeuge und KI](../tools-and-ai/#lernen-mit-ki) |
+| Vibe Coding erklären und ein vorgeschlagenes Paket prüfen | Erkläre die Probe von Simon Willison. Zeig danach mit `npm view`, wer das Paket `pinia` betreut. | [Werkzeuge und KI](../tools-and-ai/#vibe-coding) |
+| entscheiden, welche Daten nie in ein KI-Werkzeug gehören | Nenne drei Arten von Daten, die nie in eine Anfrage gehören. Woher nimmst du stattdessen Testdaten? | [Werkzeuge und KI](../tools-and-ai/#daten-schützen) |
+| mit einer `AGENTS.md` festlegen, wie ein Agent in einem Projekt arbeitet | Schreib für ein Übungsprojekt zwei Befehle und zwei Regeln in eine `AGENTS.md`. | [Werkzeuge und KI](../tools-and-ai/#eine-agentsmd-für-ein-projekt) |
 | die Ausgabe von kurzem JavaScript-Code vorhersagen | Löse den Einstiegstest und arbeite die Einheiten durch, die er dir nennt. | [Einstiegstest](../entry-test/) |
 | Werte, Funktionen, Objekte und Arrays in JavaScript sicher einsetzen | Löse die Aufgabe «Knobelei» der Einheit [J3 Funktionen und Gültigkeitsbereich](../../js/functions/) ohne Hilfe. | [JS-Werkstatt](../../js/) |
 
@@ -24,7 +29,7 @@ Für Teil 1 brauchst du vor allem die Grundlagen aus dem Einstiegstest und eine 
 
 ## Repetitionsaufgaben
 
-Diese Aufgaben wiederholen die Grundlagen von JavaScript aus der JS-Werkstatt und das Einrichten. Löse sie ohne Editor und ohne nachzuschauen, bevor du die Lösung aufklappst.
+Diese Aufgaben wiederholen die Grundlagen von JavaScript aus der JS-Werkstatt, das Einrichten und den Umgang mit KI-Werkzeugen. Löse sie ohne Editor und ohne nachzuschauen, bevor du die Lösung aufklappst.
 
 ::::exercise[Vorhersagen]
 Der Theken-Helfer soll für zwei Tage die Öffnungszeiten ausgeben. Was gibt das Programm aus?
@@ -107,5 +112,13 @@ Ein Kollege schlägt vor, die Aufgaben direkt im Ordner `exercises/01-javascript
 
 :::solution[Lösung]
 In der Kopie bleibt das Kursrepo unverändert. `git pull` holt dann Korrekturen des Kurses, ohne mit deinen Änderungen in Konflikt zu geraten. Das Original bleibt für einen neuen Anfang erhalten. Arbeitest du im Kursrepo selbst, zählt Git deine Lösungen als Änderungen. Ein `git pull` bricht dann ab, sobald eine Korrektur des Kurses eine Datei betrifft, die du geändert hast.
+:::
+::::
+
+::::exercise[Begründen]
+Ein Kollege lässt einen Agenten alle Aufgaben von Teil 3 lösen. Die Tests sind grün und er war schnell fertig. Begründe, warum ihm das für die Prüfung wenig bringt.
+
+:::solution[Lösung]
+In der Prüfung sind keine KI-Werkzeuge erlaubt. Gefragt ist, was er selbst erklären und schreiben kann. Genau das übt er nicht, wenn der Agent die Aufgaben löst. Die Studie von Bastani et al. aus [Kapitel 0.3](../tools-and-ai/) hat das gemessen. Wer beim Üben einen gewöhnlichen Chat nutzte, schnitt danach in der Prüfung ohne KI schlechter ab. Hätte er sich nur Hinweise geben lassen, hätte er die Aufgaben selbst gelöst und dabei gelernt.
 :::
 ::::

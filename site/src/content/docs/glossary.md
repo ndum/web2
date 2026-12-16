@@ -11,6 +11,8 @@ Das Glossar erklärt die Fachbegriffe des Kurses kurz und verweist auf das Kapit
 | Action | Eine Funktion in einem Store, die seinen Zustand ändert, oft nach einer Anfrage an den Server. | [7.2](../state/pinia/) |
 | Adapter | Ein Entwurfsmuster, das eine fremde Schnittstelle in die übersetzt, die der eigene Code erwartet. In der Fallbeispiel-App versteckt es die Kurs-API hinter Funktionen wie `loadItems()`, damit sich die Umsetzung austauschen lässt. | [8.2](../architecture/design-patterns/) |
 | ADR | Eine kurze Datei, die einen Architekturentscheid mit Titel, Status, Kontext, Entscheid und Konsequenzen festhält. ADR steht für Architecture Decision Record. | [8.3](../architecture/architecture-decisions/) |
+| Agent | Ein KI-Assistent, der eine Aufgabe in mehreren Schritten selbst erledigt. Er liest und ändert die Dateien eines Projekts und führt Befehle wie `npm test` aus. | [0.3](../start/tools-and-ai/), [8.8](../architecture/building-with-agents/) |
+| `AGENTS.md` | Eine Markdown-Datei im Ordner eines Projekts. Darin steht, was ein Agent nicht aus dem Code erfährt, etwa die Befehle zum Prüfen und die Regeln des Projekts. | [0.3](../start/tools-and-ai/), [8.8](../architecture/building-with-agents/) |
 | API | Die Schnittstelle, über die eine App Daten von einem Server holt und an ihn schickt. Im Kurs ist das die Kurs-API, die JSON über HTTP liefert. | [7.3](../state/data-from-an-api/) |
 | `async` und `await` | Eine Schreibweise, mit der sich asynchroner Code wie gewöhnlicher Code von oben nach unten liest. `await` wartet, bis ein Promise erfüllt ist. | [1.4](../javascript/async/) |
 | Attrappe | Ein Ersatz, der nach aussen wie das Original antwortet, etwa eine API, die ihre Daten im Speicher des Browsers hält. Demo und Tests laufen damit ohne Server. | [7.3](../state/data-from-an-api/), [8.2](../architecture/design-patterns/) |
@@ -26,11 +28,12 @@ Das Glossar erklärt die Fachbegriffe des Kurses kurz und verweist auf das Kapit
 | CSRF | Ein Angriff, bei dem eine fremde Seite im Namen einer angemeldeten Person Anfragen an eine andere Site auslöst. Der Browser schickt dabei die Cookies dieser Site mit, ein Cookie mit `SameSite=Strict` lässt er bei solchen Anfragen aber weg. CSRF steht für Cross-Site Request Forgery. | [7.4](../state/persistence/) |
 | Dependency Injection | Ein Entwurfsmuster, bei dem ein Teil des Codes seine Abhängigkeiten von aussen bekommt, statt sie selbst zu erzeugen, etwa ein Store die API. In Vue übergeben `provide` und `inject` sie. | [8.2](../architecture/design-patterns/) |
 | Deployment | Das Veröffentlichen der gebauten App auf einem Server, im Kurs auf GitHub Pages. | [8.6](../architecture/build-and-deployment/) |
+| Diff | Die Liste der Zeilen, die eine Änderung in jeder Datei hinzufügt oder entfernt. | [0.3](../start/tools-and-ai/) |
 | Direktive | Ein Attribut im Template wie `v-if`, `v-for` oder `v-on`, das Vue sagt, was es mit einem Element tun soll. | [3.3](../vue/template-syntax/) |
 | End-to-End-Test | Ein Test, der die ganze App in einem echten Browser steuert und Abläufe über mehrere Seiten prüft, etwa mit Playwright. | [8.4](../architecture/testing/) |
 | Entwurfsmuster | Eine bewährte Lösung für ein Problem, das beim Entwerfen von Software immer wieder auftaucht, etwa ein Adapter oder eine Fassade. Mit dem Namen des Musters lässt sich die Lösung in einem Wort benennen. | [8.2](../architecture/design-patterns/) |
 | Ereignisschleife | Der Mechanismus, englisch Event Loop, der wartende Aufgaben wie Timer oder Antworten vom Server ausführt, sobald der Aufrufstapel leer ist. | [1.4](../javascript/async/) |
-| Event | Ein Ereignis im Browser wie ein Klick oder eine Eingabe, für das du mit `addEventListener` eine Funktion an ein Element hängst. In Vue auch die Meldung einer Kindkomponente an ihre Elternkomponente, die sie mit `emit` auslöst. | [0.3](../start/entry-test/), [J8](../js/dom-and-events/), [4.3](../components/events-and-v-model/) |
+| Event | Ein Ereignis im Browser wie ein Klick oder eine Eingabe, für das du mit `addEventListener` eine Funktion an ein Element hängst. In Vue auch die Meldung einer Kindkomponente an ihre Elternkomponente, die sie mit `emit` auslöst. | [0.4](../start/entry-test/), [J8](../js/dom-and-events/), [4.3](../components/events-and-v-model/) |
 | Fassade | Ein Entwurfsmuster, das einem ganzen Teilsystem einen einfachen Eingang gibt. In der Fallbeispiel-App verbirgt der Store des Katalogs vor den Seiten, wie er lädt und wie die API antwortet. | [8.2](../architecture/design-patterns/) |
 | Framework | Ein Grundgerüst, das einer App Aufgaben wie Rendern, Reaktivität und Routing abnimmt, etwa Vue, React oder Angular. | [3.1](../vue/frameworks/) |
 | Getter | Ein abgeleiteter Wert in einem Store, wie `computed` in einer Komponente. In JavaScript allgemein eine Funktion, die beim Lesen einer Eigenschaft läuft. | [1.5](../javascript/proxies/), [7.2](../state/pinia/) |
@@ -56,6 +59,7 @@ Das Glossar erklärt die Fachbegriffe des Kurses kurz und verweist auf das Kapit
 | Persistenz | Das Erhalten von Zustand über ein Neuladen der Seite oder einen späteren Besuch hinaus. | [7.4](../state/persistence/) |
 | Pinia | Die Bibliothek für Stores, die die Vue-Dokumentation für geteilten Zustand empfiehlt. | [7.2](../state/pinia/) |
 | Promise | Ein Objekt für ein Ergebnis, das erst später feststeht. Ein Promise wird erfüllt oder abgelehnt. | [1.4](../javascript/async/) |
+| Prompt Injection | Ein Angriff mit Anweisungen, die in einem Text versteckt sind, den ein Sprachmodell liest, etwa in einer Webseite oder in einem Skill. | [8.8](../architecture/building-with-agents/) |
 | Props | Werte, die eine Elternkomponente an eine Kindkomponente übergibt. Die Kindkomponente liest sie, ändert sie aber nicht. | [4.2](../components/props/) |
 | Provide und Inject | Ein Weg, Werte an Komponenten weiter unten im Baum zu geben, ohne sie als Props durchzureichen. Eine Komponente stellt sie mit `provide` bereit, die anderen holen sie mit `inject`. | [4.5](../components/provide-and-inject/) |
 | Proxy | Ein Objekt, das Zugriffe auf ein anderes Objekt abfängt, in JavaScript die Grundlage der Reaktivität von Vue. Bei Vite heisst auch der Teil des Entwicklungsservers Proxy, der Anfragen an einen anderen Server weiterleitet. | [1.5](../javascript/proxies/), [2.3](../spa/tools/) |
@@ -73,7 +77,9 @@ Das Glossar erklärt die Fachbegriffe des Kurses kurz und verweist auf das Kapit
 | `sessionStorage` | Ein Speicher des Browsers, der Text nur behält, bis der Tab geschlossen wird. | [7.4](../state/persistence/) |
 | Single File Component | Eine Datei mit der Endung `.vue`, die Template, Script und Stil einer Komponente enthält. | [3.2](../vue/first-project/) |
 | Single Page Application | Eine Webapp, die einmal lädt und danach die Seiten im Browser wechselt, ohne neue HTML-Seiten vom Server zu holen. | [2.1](../spa/web-pages-and-web-apps/) |
+| Skill | Ein Ordner mit einer Datei `SKILL.md`, die einem Agenten Anweisungen für eine bestimmte Art von Aufgabe gibt. Der Agent lädt sie, wenn ihre Beschreibung zur Aufgabe passt. | [8.8](../architecture/building-with-agents/) |
 | Slot | Ein Platzhalter in einer Komponente, den die Elternkomponente mit eigenem Inhalt füllt. | [4.4](../components/slots/) |
+| Sprachmodell | Ein Programm, das aus sehr vielen Texten gelernt hat, welche Wörter wahrscheinlich als Nächstes folgen. KI-Assistenten beruhen darauf. | [0.3](../start/tools-and-ai/) |
 | SSR | Das Rendern auf dem Server, der das HTML einer Seite erzeugt, bevor der Browser es bekommt. SSR steht für Server-Side Rendering. | [2.1](../spa/web-pages-and-web-apps/) |
 | Store | Ein gemeinsamer Zustand mit Actions und Getters, den mehrere Komponenten verwenden. | [7.2](../state/pinia/) |
 | Strategie | Ein Entwurfsmuster für austauschbare Verfahren derselben Aufgabe. In der Fallbeispiel-App ist jede Sortierung eine Strategie, eine Funktion, die zwei Dinge vergleicht. | [8.2](../architecture/design-patterns/) |
@@ -85,6 +91,7 @@ Das Glossar erklärt die Fachbegriffe des Kurses kurz und verweist auf das Kapit
 | Unit-Test | Ein Test, der eine Funktion, ein Composable oder einen Store für sich prüft, im Kurs mit Vitest. | [8.4](../architecture/testing/) |
 | User Story | Ein Wunsch an die App in einem Satz nach dem Muster «Als … möchte ich …, damit …». Er nennt, wer etwas will, was diese Person will und wozu. | [0.1](../start/overview/) |
 | `v-model` | Eine Bindung in beide Richtungen zwischen einem Eingabefeld oder einer Komponente und einem Wert. | [3.5](../vue/forms/), [4.3](../components/events-and-v-model/) |
+| Vibe Coding | Software mit einem KI-Assistenten bauen, ohne den Code zu lesen und zu prüfen. | [0.3](../start/tools-and-ai/) |
 | Vite | Ein Werkzeug mit Entwicklungsserver und Build für Webprojekte, das auch create-vue einrichtet. | [2.3](../spa/tools/) |
 | Watcher | Eine Funktion, die nach der Änderung eines Werts etwas auslöst, etwa Speichern oder eine Anfrage an den Server. In Vue schreibst du sie mit `watch` oder `watchEffect`. | [5.2](../reactivity/watchers/) |
 | WCAG | Die Richtlinien des W3C für barrierefreie Webinhalte, mit Erfolgskriterien auf den Stufen A, AA und AAA. WCAG steht für Web Content Accessibility Guidelines, aktuell ist die Version 2.2. | [8.5](../architecture/accessibility/) |
