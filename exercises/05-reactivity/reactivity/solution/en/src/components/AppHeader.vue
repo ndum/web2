@@ -3,7 +3,7 @@ import { computed } from 'vue'
 
 const props = defineProps({ favorites: { type: Array, default: () => [] } })
 
-// computed reads the favourites again whenever they change, a constant keeps the first number
+// computed reads the favorites again whenever they change, a constant keeps the first number
 const label = computed(() => {
   const count = props.favorites.length
   return count === 1 ? '1 favorite' : `${count} favorites`

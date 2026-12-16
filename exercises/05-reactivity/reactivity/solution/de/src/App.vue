@@ -8,7 +8,7 @@ import items from '../data/items.json'
 // The catalog only changes as a whole, so Vue need not watch every field of every thing
 const catalog = shallowRef(items)
 
-// The ids of the favourite things
+// The ids of the favorite things
 const favorites = ref([])
 
 // Search text and category of the filter. The object stays the same, only its fields change.

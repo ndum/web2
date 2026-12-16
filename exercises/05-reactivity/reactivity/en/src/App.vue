@@ -8,7 +8,7 @@ import items from '../data/items.json'
 // The whole catalog of the association
 const catalog = ref(items)
 
-// The ids of the favourite things
+// The ids of the favorite things
 const favorites = ref([])
 
 // Search text and category of the filter

@@ -6,7 +6,7 @@ import { useLocalStorage } from '@/composables/useLocalStorage.js'
 import { useSearch } from '@/composables/useSearch.js'
 import items from '../data/items.json'
 
-// Search text and favourites survive a reload
+// Search text and favorites survive a reload
 const query = useLocalStorage('lorraine-commons-search', '')
 const { isFavorite, toggle, count } = useFavorites()
 const { visibleItems, hits } = useSearch(items, query)

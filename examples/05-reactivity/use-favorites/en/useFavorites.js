@@ -2,7 +2,7 @@ import { computed } from 'vue'
 
 import { useLocalStorage } from './useLocalStorage.js'
 
-// The ids of the favourite things, remembered across reloads
+// The ids of the favorite things, remembered across reloads
 export function useFavorites() {
   const favorites = useLocalStorage('example-favorites', [])
 

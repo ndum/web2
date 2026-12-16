@@ -249,7 +249,7 @@ function sfc(lang) {
   const vite = { x: WIDTH / 2 - 100, y: fileBottom + 32, w: 200 };
   const columnW = 260;
   const columns = [32, WIDTH - 32 - columnW];
-  const centres = columns.map((x) => x + columnW / 2);
+  const centers = columns.map((x) => x + columnW / 2);
   const fork = vite.y + CARD_H + 24;
   const outY = vite.y + CARD_H + 52;
   const mainY = outY + CARD_H + 40;
@@ -261,9 +261,9 @@ function sfc(lang) {
     arrow(id, [[WIDTH / 2, fileBottom], [WIDTH / 2, vite.y - 4]], { accent: true }),
     fitted(WIDTH / 2 + 10, (fileBottom + vite.y) / 2 + 4, t.translates, 120),
     // Vite writes two results, the module with the render function and the CSS
-    ...centres.map((x) => arrow(id, [[WIDTH / 2, vite.y + CARD_H + 1.5], [WIDTH / 2, fork], [x, fork], [x, outY - 4]])),
-    arrow(id, [[centres[0], outY + CARD_H + 1.5], [centres[0], mainY - 4]]),
-    fitted(centres[0] + 10, (outY + CARD_H + mainY) / 2 + 4, t.imports, 120),
+    ...centers.map((x) => arrow(id, [[WIDTH / 2, vite.y + CARD_H + 1.5], [WIDTH / 2, fork], [x, fork], [x, outY - 4]])),
+    arrow(id, [[centers[0], outY + CARD_H + 1.5], [centers[0], mainY - 4]]),
+    fitted(centers[0] + 10, (outY + CARD_H + mainY) / 2 + 4, t.imports, 120),
     arrow(id, [[columns[0] + columnW, mainY + CARD_H / 2], [columns[1] - 4, mainY + CARD_H / 2]]),
     fitted(WIDTH / 2, mainY + CARD_H / 2 - 8, t.mounts, columns[1] - columns[0] - columnW - 16, 'middle'),
   ];
@@ -331,7 +331,7 @@ function computedValues(lang) {
   const tallCentre = rows[0] + tallH / 2;
   const countY = rows[2] + CARD_H + 24;
   const bottom = countY + CARD_H + 16;
-  const centre = (y) => y + CARD_H / 2;
+  const center = (y) => y + CARD_H / 2;
   const itemsX = sources.x + sources.w / 2;
   const body = [];
   bands.forEach((b, index) => {
@@ -339,13 +339,13 @@ function computedValues(lang) {
   });
   // A new query starts the only recalculation the note talks about, so its path is drawn in blue
   rows.forEach((y, index) => {
-    body.push(arrow(id, [[sources.x + sources.w, centre(y)], [values.x - 4, centre(y)]], { accent: index === 0 }));
+    body.push(arrow(id, [[sources.x + sources.w, center(y)], [values.x - 4, center(y)]], { accent: index === 0 }));
   });
   body.push(
     // items also feeds availableCount, the line leaves the card below
-    arrow(id, [[itemsX, rows[2] + CARD_H + 1.5], [itemsX, centre(countY)], [values.x - 4, centre(countY)]]),
+    arrow(id, [[itemsX, rows[2] + CARD_H + 1.5], [itemsX, center(countY)], [values.x - 4, center(countY)]]),
     arrow(id, [[values.x + values.w, tallCentre], [view.x - 4, tallCentre]], { accent: true }),
-    arrow(id, [[values.x + values.w, centre(countY)], [view.x - 4, centre(countY)]]),
+    arrow(id, [[values.x + values.w, center(countY)], [view.x - 4, center(countY)]]),
   );
   t.sources.forEach(([name, sub], index) => body.push(tile(sources.x, rows[index], sources.w, CARD_H, name, sub)));
   body.push(

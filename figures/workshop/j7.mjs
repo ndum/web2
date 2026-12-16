@@ -86,13 +86,13 @@ export function draw(lang) {
   const down = leftX + leftW / 2;
   t.checks.forEach(([title, code, icon], index) => {
     const y = rowY(index);
-    const centre = y + TILE_H / 2;
+    const center = y + TILE_H / 2;
     // A passed check leads down to the next one, a failed one throws across into catch
     body.push(arrow(id, [[down, y + TILE_H], [down, rowY(index + 1) - 4]], { accent: true }));
     // The head of the short arrow is level with the label, so the label keeps more distance from it
     body.push(fitted(down + 12, y + TILE_H + ROW_GAP / 2 + 4, t.yes, leftW / 2 - 20));
-    body.push(arrow(id, [[leftX + leftW, centre], [rightX - 4, centre]], { tone: 'violet' }));
-    body.push(fitted((leftX + leftW + rightX) / 2, centre - 8, 'throw', rightX - leftX - leftW - 8, 'middle', { code: true }));
+    body.push(arrow(id, [[leftX + leftW, center], [rightX - 4, center]], { tone: 'violet' }));
+    body.push(fitted((leftX + leftW + rightX) / 2, center - 8, 'throw', rightX - leftX - leftW - 8, 'middle', { code: true }));
     body.push(tile(leftX, y, leftW, TILE_H, title, code, { code: true, icon }));
     const [thing, dates] = t.declined[index];
     body.push(tile(rightX, y, rightW, TILE_H, thing, dates, { code: true, icon: 'cross', tone: 'violet' }));

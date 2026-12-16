@@ -115,15 +115,15 @@ function references(lang) {
   const copyY = sameNote + 18;
   const copyNote = copyY + CARD_H + 22;
   const bottom = copyNote + 14;
-  const centre = (y) => y + CARD_H / 2;
+  const center = (y) => y + CARD_H / 2;
   const body = [
     band(vars.x, 16, vars.w, bottom - 16, 1),
     bandLabel(vars.x + 16, 40, t.variables, vars.w - 32),
     band(objects.x, 16, objects.w, bottom - 16, 2),
     bandLabel(objects.x + 16, 40, t.objects, objects.w - 32, { tone: 'blue' }),
-    arrow(id, [[varX + varW, centre(rows[0])], [objX - 4, centre(rows[0])]], { accent: true }),
-    arrow(id, [[varX + varW, centre(rows[1])], [objX - 4, centre(rows[1])]], { accent: true }),
-    arrow(id, [[varX + varW, centre(copyY)], [objX - 4, centre(copyY)]]),
+    arrow(id, [[varX + varW, center(rows[0])], [objX - 4, center(rows[0])]], { accent: true }),
+    arrow(id, [[varX + varW, center(rows[1])], [objX - 4, center(rows[1])]], { accent: true }),
+    arrow(id, [[varX + varW, center(copyY)], [objX - 4, center(copyY)]]),
     tile(varX, rows[0], varW, CARD_H, 'tent'),
     tile(varX, rows[1], varW, CARD_H, 'sameTent'),
     tile(varX, copyY, varW, CARD_H, 'tentCopy'),

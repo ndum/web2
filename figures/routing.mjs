@@ -200,15 +200,15 @@ function address(x, y, parts) {
   let left = x;
   for (const [part, name, code, tone] of parts) {
     const width = Math.ceil(Math.max(mono(part), measure(name, SIZE.small, { bold: true }), code ? mono(code) : 0)) + 20;
-    const centre = left + width / 2;
+    const center = left + width / 2;
     const options = tone === 'accent' ? { accent: true } : tone ? { tone } : {};
     body.push(
-      note(centre, y, part, 'middle', { code: true }),
+      note(center, y, part, 'middle', { code: true }),
       line([[left + 3, y + 8], [left + 3, y + 14], [left + width - 3, y + 14], [left + width - 3, y + 8]], options),
-      line([[centre, y + 14], [centre, y + 21]], options),
-      heading(centre, y + 36, name, 'middle'),
+      line([[center, y + 14], [center, y + 21]], options),
+      heading(center, y + 36, name, 'middle'),
     );
-    if (code) body.push(note(centre, y + 52, code, 'middle', { code: true }));
+    if (code) body.push(note(center, y + 52, code, 'middle', { code: true }));
     left += width + 4;
   }
   return { body, right: left - 4 };
@@ -302,7 +302,7 @@ function guardFlow(lang) {
   const gap = 16;
   const head = 32;
   // Every arrow of the flow runs down the middle of the cards, past the names of the bands
-  const centre = x + w / 2;
+  const center = x + w / 2;
   const body = [];
   const steps = [{ y: 16, card: tile(x, 16, w, h, ...t.start, { icon: 'cursor' }) }];
   let y = 16 + h + 22;
@@ -310,7 +310,7 @@ function guardFlow(lang) {
     [t.guards, t.guardSteps, 2],
     [t.confirmed, t.confirmedSteps, 1],
   ].forEach(([name, group, level], index) => {
-    room(name.toUpperCase(), centre - 10 - x, { size: SIZE.label, bold: true });
+    room(name.toUpperCase(), center - 10 - x, { size: SIZE.label, bold: true });
     const height = head + group.length * h + (group.length - 1) * gap + 12;
     body.push(band(16, y, WIDTH - 32, height, level), label(x, y + 22, name, 'start', index === 0 ? { tone: 'blue' } : {}));
     group.forEach(([title, sub, icon], row) => {
@@ -322,7 +322,7 @@ function guardFlow(lang) {
     y += height + 14;
   });
   steps.slice(1).forEach((current, index) => {
-    body.push(arrow(id, [[centre, steps[index].y + h + 1.5], [centre, current.y - 4]]));
+    body.push(arrow(id, [[center, steps[index].y + h + 1.5], [center, current.y - 4]]));
   });
   // A bracket on the right of the guards, every one of them can stop or redirect the navigation
   const guardTop = steps[1].y + h / 2;

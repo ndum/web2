@@ -152,7 +152,7 @@ export function band(x, y, w, h, level = 1) {
 }
 
 /**
- * A card with a title and an optional subtitle. Without an icon the text is centred, with an icon
+ * A card with a title and an optional subtitle. Without an icon the text is centered, with an icon
  * it starts after the icon. Accent draws the card with a blue border for what the figure is about,
  * tone violet marks a second kind of thing. Code sets the subtitle in the monospace font, detail
  * adds a third line in it. Dashed draws a card that is not there yet, such as a component that
@@ -261,7 +261,7 @@ export function tag(x, y, text, { tone = '' } = {}) {
 /** Width of a tag from tag() */
 export const tagWidth = (text) => Math.ceil(measure(text, SIZE.sub, { bold: true })) + 14;
 
-/** A round badge with a step number or a letter, its centre at x, y, accent fills it in blue */
+/** A round badge with a step number or a letter, its center at x, y, accent fills it in blue */
 export function badge(x, y, text, { accent = false } = {}) {
   return [
     `<circle class="d-badge${accent ? ' d-badge-accent' : ''}" cx="${x}" cy="${y}" r="10"/>`,

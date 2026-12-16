@@ -166,7 +166,7 @@ const TEXT = {
   },
 };
 
-/** A card with one centred line of code, for template content that moves into a slot */
+/** A card with one centered line of code, for template content that moves into a slot */
 function codeCard(x, y, w, h, text) {
   room(text, w - 2 * PADDING, { mono: true });
   return [
@@ -429,13 +429,13 @@ function provideInject(lang) {
   // With props every component on the way takes the member and hands it on
   const left = { x: 16, card: 32 };
   body.push(band(left.x, 16, w, bottom - 16, 1), label(left.x + 16, 40, t.drilling));
-  const centre = left.card + cardW / 2;
+  const center = left.card + cardW / 2;
   for (const index of [0, 1]) {
     const from = rows[index] + cardH;
     const to = rows[index + 1];
     body.push(
-      arrow(id, [[centre, from + 1.5], [centre, to - 4]]),
-      fitted(centre + 10, (from + to) / 2 + 4, ':member', left.x + w - 16 - centre - 10, 'start', { code: true }),
+      arrow(id, [[center, from + 1.5], [center, to - 4]]),
+      fitted(center + 10, (from + to) / 2 + 4, ':member', left.x + w - 16 - center - 10, 'start', { code: true }),
     );
   }
   body.push(

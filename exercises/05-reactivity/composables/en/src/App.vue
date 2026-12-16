@@ -5,7 +5,7 @@ import items from '../data/items.json'
 
 const query = ref('')
 
-// The ids of the favourite things, gone after every reload
+// The ids of the favorite things, gone after every reload
 const favorites = ref([])
 
 function isFavorite(id) {

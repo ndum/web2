@@ -46,8 +46,8 @@ function closureCard(x, y, w, h, lines) {
     `<rect class="d-shadow" x="${x}" y="${y + 1.5}" width="${w}" height="${h}" rx="10"/>`,
     `<rect class="d-tile d-tile-violet" x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/>`,
   ];
-  for (const [text, centre] of lines) {
-    body.push(fitted(x + PADDING + 4, centre + 4, text, w - 2 * PADDING - 8, 'start', { code: true }));
+  for (const [text, center] of lines) {
+    body.push(fitted(x + PADDING + 4, center + 4, text, w - 2 * PADDING - 8, 'start', { code: true }));
   }
   return body.join('\n');
 }
@@ -58,7 +58,7 @@ export function draw(lang) {
   const left = { x: 16, w: 300 };
   const right = { x: 364, w: WIDTH - 16 - 364 };
   const rows = [0, 1, 2].map((row) => TOP + 40 + row * (CARD_H + GAP));
-  const centres = rows.map((y) => y + CARD_H / 2);
+  const centers = rows.map((y) => y + CARD_H / 2);
   const bandH = rows[2] + CARD_H + 16 - TOP;
   const callX = left.x + 44;
   const callW = left.w - 44 - 16;
@@ -72,9 +72,9 @@ export function draw(lang) {
     label(right.x + 16, TOP + 24, t.closure[0], 'start', { tone: 'violet' }),
     meta(right.x + 16 + labelWidth(t.closure[0]) + 12, TOP + 24, t.closure[1]),
     closureCard(cardX, rows[0], cardW, rows[2] + CARD_H - rows[0], [
-      ["prefix = 'R', count = 0", centres[0]],
-      ["prefix = 'R', count = 1", centres[1]],
-      ["prefix = 'R', count = 2", centres[2]],
+      ["prefix = 'R', count = 0", centers[0]],
+      ["prefix = 'R', count = 1", centers[1]],
+      ["prefix = 'R', count = 2", centers[2]],
     ]),
   ];
   const calls = [
@@ -83,11 +83,11 @@ export function draw(lang) {
     ['nextNumber()', `${t.returns} 'R-2'`],
   ];
   calls.forEach(([title, sub], index) => {
-    body.push(badge(left.x + 26, centres[index], String(index + 1), { accent: index > 0 }));
+    body.push(badge(left.x + 26, centers[index], String(index + 1), { accent: index > 0 }));
     body.push(tile(callX, rows[index], callW, CARD_H, title, sub, { accent: index > 0 }));
     // The first call creates the variables, the next two reach back into them
     const tone = index > 0 ? { tone: 'violet' } : {};
-    body.push(arrow(id, [[callX + callW, centres[index]], [cardX - 4, centres[index]]], tone));
+    body.push(arrow(id, [[callX + callW, centers[index]], [cardX - 4, centers[index]]], tone));
   });
   body.push(strip(16, TOP + bandH + 16, WIDTH - 32, 30, t.note));
   return figure({ id, width: WIDTH, height: TOP + bandH + 16 + 30 + 16, title: t.title, desc: t.desc, body });

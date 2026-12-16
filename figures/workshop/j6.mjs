@@ -82,9 +82,9 @@ export function draw(lang) {
   // new runs from the class to every object, the arrows split at the gap between the bands
   OBJECTS.forEach((object, index) => {
     const y = TOP + 40 + index * (OBJECT_H + GAP);
-    const centre = y + OBJECT_H / 2;
-    body.push(arrow(id, [[classRight, classY + classH / 2], [elbow, classY + classH / 2], [elbow, centre], [objectX - 4, centre]], { accent: true }));
-    body.push(fitted(elbow + 6, centre - 8, 'new', right.x - elbow - 10, 'start', { code: true }));
+    const center = y + OBJECT_H / 2;
+    body.push(arrow(id, [[classRight, classY + classH / 2], [elbow, classY + classH / 2], [elbow, center], [objectX - 4, center]], { accent: true }));
+    body.push(fitted(elbow + 6, center - 8, 'new', right.x - elbow - 10, 'start', { code: true }));
   });
   body.push(codeCard(left.x + 16, classY, left.w - 32, CLASS_LINES, { accent: true }));
   OBJECTS.forEach((object, index) => {

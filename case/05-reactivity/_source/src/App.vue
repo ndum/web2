@@ -45,7 +45,7 @@ const currentItem = computed(() => items.value.find((item) => item.id === route.
 const query = useLocalStorage('lorraine-commons-search', '')
 const category = useLocalStorage('lorraine-commons-category', '')
 
-// App calls useFavorites once and passes the favourites on to the pages
+// App calls useFavorites once and passes the favorites on to the pages
 const { favorites, toggle: toggleFavorite, count: favoriteCount } = useFavorites()
 
 function openItem(id) {

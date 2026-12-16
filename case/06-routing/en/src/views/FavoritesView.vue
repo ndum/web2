@@ -9,7 +9,7 @@ import { catalogKey, favoritesKey } from '@/keys.js'
 const { items } = inject(catalogKey)
 const { favorites, isFavorite, toggle } = inject(favoritesKey)
 
-// The favourite things in the order in which they were marked, ids the catalog no longer knows drop out
+// The favorite things in the order in which they were marked, ids the catalog no longer knows drop out
 const favoriteItems = computed(() =>
   favorites.value.map((id) => items.value.find((item) => item.id === id)).filter((item) => item !== undefined),
 )

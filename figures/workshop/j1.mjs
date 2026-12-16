@@ -82,8 +82,8 @@ export function draw(lang) {
     fitted(varX, fieldRow - 10, t.form, varW),
   ];
   for (const [variable, value, type, y] of lines) {
-    const centre = y + ROW_H / 2;
-    body.push(arrow(id, [[varX + varW, centre], [valueX - 4, centre]]));
+    const center = y + ROW_H / 2;
+    body.push(arrow(id, [[varX + varW, center], [valueX - 4, center]]));
     body.push(tile(varX, y, varW, ROW_H, variable));
     body.push(valueCard(valueX, y, valueW, ROW_H, value, type, y === daysRow));
   }

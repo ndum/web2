@@ -34,7 +34,7 @@ function markReturned(id) {
 // The router renders the pages, so App provides what several pages need instead of passing props
 provide(catalogKey, { items: readonly(items), markReturned })
 
-// App calls useFavorites once, so every page and the header share the same favourites
+// App calls useFavorites once, so every page and the header share the same favorites
 const favorites = useFavorites()
 const favoriteCount = favorites.count
 provide(favoritesKey, favorites)
