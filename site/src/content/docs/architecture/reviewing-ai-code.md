@@ -29,7 +29,7 @@ Nach diesem Kapitel kannst du
 
 ## Code prüfen, den du nicht geschrieben hast
 
-Kapitel 0.1 hat festgehalten, dass Assistenten bei Vue Muster aus älteren Versionen vorschlagen können. Was du committest, verantwortest du, egal wer es geschrieben hat. Lies vorgeschlagenen Code darum wie in einem Review, Zeile für Zeile, und such für jedes Muster, das dir fremd ist, die Stelle in der Dokumentation. Im Projekt hältst du in der KI-Deklaration fest, was du geprüft und geändert hast, und im Screencast zeigst du eine Stelle, an der ein Vorschlag falsch war.
+Kapitel 0.1 hat festgehalten, dass Assistenten bei Vue Muster vorschlagen können, die der Kurs nicht verwendet oder die veraltet sind. Was du committest, verantwortest du, egal wer es geschrieben hat. Lies vorgeschlagenen Code darum wie in einem Review, Zeile für Zeile, und such für jedes Muster, das dir fremd ist, die Stelle in der Dokumentation. Im Projekt hältst du in der KI-Deklaration fest, was du geprüft und geändert hast, und im Screencast zeigst du eine Stelle, an der ein Vorschlag falsch war.
 
 ## Muster aus Vue 2
 

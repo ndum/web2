@@ -156,5 +156,5 @@ The router keeps the page when only the number changes, as in chapter 6.2. The w
 ::::
 
 :::assignment
-The favorites stay, the draft stays in its tab, and the login survives a reload but not closing the browser. Martina Hostettler wants to show the app to the association as soon as it runs publicly, and that comes with part 8, which also completes the material of the exam. Before that, the [competence grid](../competences/) shows you where you stand. If you want to know how libraries cache data from the server, read the [deep dive on server state libraries](../server-state/).
+The favorites stay, the draft stays in its tab, and the login survives a reload but not closing the browser. Martina Hostettler wants to show the app to the association as soon as it runs publicly, and the optional part 8 shows how. With part 7, the material of the exam is complete. Before that, the [competence grid](../competences/) shows you where you stand. If you want to know how libraries cache data from the server, read the [deep dive on server state libraries](../server-state/).
 :::

@@ -62,7 +62,7 @@ const TEXT = {
       title: 'Der Status eines Architekturentscheids',
       desc:
         'Ein Zustandsdiagramm mit den drei Spalten Beginn, Entscheid und Später. ' +
-        'Ein Entscheid beginnt als vorgeschlagen und wird angenommen oder abgelehnt. ' +
+        'Ein Entscheid beginnt als Vorschlag und wird angenommen oder abgelehnt. ' +
         'Ein angenommener Entscheid kann später veralten oder durch einen neuen Entscheid ersetzt werden, der auf ihn verweist. ' +
         'Gelöscht wird kein Entscheid, er behält seine Nummer und bleibt im Verzeichnis.',
       stages: ['Beginn', 'Entscheid', 'Später'],
@@ -140,7 +140,7 @@ const TEXT = {
       title: 'The status of an architecture decision',
       desc:
         'A state diagram with the three columns Start, Decision and Later. ' +
-        'A decision starts as proposed and is accepted or rejected. ' +
+        'A decision starts as a proposal and is accepted or rejected. ' +
         'An accepted decision can later become deprecated or be superseded by a new decision that points to it. ' +
         'No decision is deleted, it keeps its number and stays in the index.',
       stages: ['Start', 'Decision', 'Later'],

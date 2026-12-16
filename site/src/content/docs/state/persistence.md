@@ -156,5 +156,5 @@ Der Router behält die Seite, wenn nur die Nummer wechselt, wie in Kapitel 6.2. 
 ::::
 
 :::assignment
-Die Favoriten bleiben, der Entwurf bleibt in seinem Tab, und die Anmeldung übersteht ein Neuladen, aber nicht das Schliessen des Browsers. Martina Hostettler will die App im Verein zeigen, sobald sie öffentlich läuft, und das kommt mit Teil 8, der auch den Stoff der Prüfung abschliesst. Mit dem [Kompetenzraster](../competences/) prüfst du vorher, wo du stehst. Wer wissen will, wie Bibliotheken Daten vom Server zwischenspeichern, liest den [Exkurs zu Server-State-Bibliotheken](../server-state/).
+Die Favoriten bleiben, der Entwurf bleibt in seinem Tab, und die Anmeldung übersteht ein Neuladen, aber nicht das Schliessen des Browsers. Martina Hostettler will die App im Verein zeigen, sobald sie öffentlich läuft, und das zeigt der freiwillige Teil 8. Mit Teil 7 ist der Stoff der Prüfung komplett. Mit dem [Kompetenzraster](../competences/) prüfst du vorher, wo du stehst. Wer wissen will, wie Bibliotheken Daten vom Server zwischenspeichern, liest den [Exkurs zu Server-State-Bibliotheken](../server-state/).
 :::

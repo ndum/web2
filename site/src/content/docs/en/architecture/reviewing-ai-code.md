@@ -29,7 +29,7 @@ After this chapter you can
 
 ## Reviewing code you didn't write
 
-Chapter 0.1 noted that assistants can suggest patterns from older versions of Vue. You're responsible for what you commit, no matter who wrote it. So read suggested code as you would in a review, line by line, and look up every pattern you don't know in the documentation. In the project, the AI declaration records what you checked and changed, and in the screencast you show a place where a suggestion was wrong.
+Chapter 0.1 noted that assistants can suggest Vue patterns that the course doesn't use or that are outdated. You're responsible for what you commit, no matter who wrote it. So read suggested code as you would in a review, line by line, and look up every pattern you don't know in the documentation. In the project, the AI declaration records what you checked and changed, and in the screencast you show a place where a suggestion was wrong.
 
 ## Vue 2 patterns
 
