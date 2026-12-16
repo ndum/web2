@@ -29,7 +29,7 @@ Nach diesem Kapitel kannst du
 
 ## Code prüfen, den du nicht geschrieben hast
 
-Kapitel 0.1 hat festgehalten, dass Assistenten bei Vue oft Muster aus älteren Versionen schreiben. Was du committest, verantwortest du, egal wer es geschrieben hat. Lies vorgeschlagenen Code darum wie in einem Review, Zeile für Zeile, und such für jedes Muster, das dir fremd ist, die Stelle in der Dokumentation. Im Projekt hältst du in der KI-Deklaration fest, was du geprüft und geändert hast, und im Screencast zeigst du eine Stelle, an der ein Vorschlag falsch war.
+Kapitel 0.1 hat festgehalten, dass Assistenten bei Vue Muster aus älteren Versionen vorschlagen können. Was du committest, verantwortest du, egal wer es geschrieben hat. Lies vorgeschlagenen Code darum wie in einem Review, Zeile für Zeile, und such für jedes Muster, das dir fremd ist, die Stelle in der Dokumentation. Im Projekt hältst du in der KI-Deklaration fest, was du geprüft und geändert hast, und im Screencast zeigst du eine Stelle, an der ein Vorschlag falsch war.
 
 ## Muster aus Vue 2
 
@@ -55,11 +55,11 @@ Wer ein reaktives Objekt oder einen Store direkt zerlegt, bekommt Kopien der Wer
 
 ## Geänderte Props
 
-Daten fliessen laut Vue-Dokumentation nur von der Elternkomponente zum Kind. Ändert ein Kind seine Prop, warnt Vue in der Konsole, und die Änderung wirkt nicht.
+Daten fliessen laut Vue-Dokumentation nur von der Elternkomponente zum Kind. Weist ein Kind einer Prop einen neuen Wert zu, warnt Vue in der Konsole, und die Zuweisung wirkt nicht. Ändert es dagegen ein Array oder Objekt aus einer Prop, etwa mit `splice`, warnt Vue nicht, und die Änderung trifft die Daten der Elternkomponente.
 
 ::playground{dir="examples/08-architecture/mutated-prop"}
 
-Das Kind meldet stattdessen ein Event, und die Elternkomponente ändert ihren Zustand. Braucht das Kind nur einen Startwert, legt es mit `ref` eine eigene Kopie an.
+Das Kind meldet stattdessen ein Event, und die Elternkomponente ändert ihren Zustand. Braucht das Kind nur einen Startwert, legt es mit `ref` eine eigene Kopie an. Ein Array oder Objekt muss es dafür selbst kopieren, denn `ref(props.notes)` zeigt weiter auf das Array der Elternkomponente.
 
 ## Listen mit Schlüssel
 
@@ -98,7 +98,7 @@ In der KI-Deklaration deines README steht für jedes Werkzeug, wofür du es eing
 Arbeite mit den Beispielen dieses Kapitels. Lies den Code und schreib auf, was du erwartest, bevor du etwas änderst.
 
 1. Klick im Beispiel mit der geänderten Prop auf «Dazuzählen». Was meldet die Konsole, und was zeigt die Zahl? Schreib das Kind so um, dass es ein Event meldet.
-2. Tipp im Beispiel ohne Schlüssel einen Text in die zweite Zeile und entferne die erste. Wo steht dein Text jetzt? Ändere den Schlüssel auf `note.id` und wiederhole es.
+2. Tipp im Beispiel mit dem Index als Schlüssel einen Text in die zweite Zeile und entferne die erste. Wo steht dein Text jetzt? Ändere den Schlüssel auf `note.id` und wiederhole es.
 3. Klick im Beispiel mit der verlorenen Reaktivität mehrmals. Welche Zahl folgt? Ersetze das Zerlegen durch `toRefs(state)`.
 4. Starte im Übungsprojekt dieses Kapitels die Tests, bevor du etwas änderst. Welche Meldungen deuten auf Muster aus Vue 2?
 
@@ -144,7 +144,7 @@ Die Seite des Teams zerlegt den Store direkt und zeigt darum keine Ausleihen. `L
 | Ein berechneter Wert in `<script setup>` liest `this` und scheitert. | Props mit `defineProps` übernehmen und `props.loans` lesen. |
 | Eine Interpolation mit `\|` zeigt eine Zahl statt Text. | Filter gibt es in Vue 3 nicht mehr. Eine Funktion aufrufen. |
 | Eine Liste aus einem Store bleibt leer, obwohl der Store geladen hat. | Den Store mit `storeToRefs` zerlegen oder über den Store lesen. |
-| Die Konsole meldet, dass ein Ziel nur lesbar ist. | Eine Komponente ändert ihre Prop. Ein Event melden. |
+| Die Konsole meldet, dass ein Ziel nur lesbar ist. | Eine Komponente weist ihrer Prop einen neuen Wert zu. Ein Event melden. |
 | Ein getippter Text springt nach dem Entfernen in eine andere Zeile. | Einen eindeutigen `key` verwenden, nicht den Index. |
 | Eine Anleitung beginnt mit `vue create` oder installiert Vuex. | create-vue und Pinia verwenden. |
 

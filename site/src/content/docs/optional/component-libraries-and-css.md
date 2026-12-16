@@ -9,7 +9,7 @@ Bisher hat jede Komponente des Kurses ihr eigenes CSS mitgebracht. Vue bietet da
 
 ## In deinem Projekt
 
-Eine Bibliothek spart Zeit bei Elementen, die schwierig gut zu bauen sind, etwa ein Datumsfeld, eine sortierbare Tabelle oder ein zugängliches Menü. Dafür bringt sie ihr eigenes Aussehen, zusätzliche Grösse im Build und eine Abhängigkeit, die du später kaum mehr los wirst. Prüf vor der Wahl, ob sie zu deiner Version von Vue passt, gepflegt wird und beschreibt, wie sie mit Tastatur und Screenreader umgeht. Für ein kleines Projekt reicht oft eigenes CSS mit `scoped`.
+Eine Bibliothek spart Zeit bei Elementen, die schwierig gut zu bauen sind, etwa ein Datumsfeld, eine sortierbare Tabelle oder ein zugängliches Menü. Dafür bringt sie ihr eigenes Aussehen, zusätzliche Grösse im Build und eine Abhängigkeit, die du später kaum mehr loswirst. Prüf vor der Wahl, ob sie zu deiner Version von Vue passt, gepflegt wird und beschreibt, wie sie mit Tastatur und Screenreader umgeht. Für ein kleines Projekt reicht oft eigenes CSS mit `scoped`.
 
 ## Ein kleines Beispiel
 

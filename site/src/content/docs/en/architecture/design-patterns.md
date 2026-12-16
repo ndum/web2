@@ -41,7 +41,7 @@ A presentational component only shows what it receives as props and reports clic
 
 ::playground{dir="examples/08-architecture/presentational-container"}
 
-Dan Abramov described this split for React in 2015. In 2019 he added that he no longer recommends it, because Hooks move stateful logic out without such a split, which composables do in Vue. The idea stays useful wherever a component appears in several places. In the running case app, the catalog and the favorites show the same `ItemCard`, which knows no store, and the pages decide what a click on "Favorite" means. Not every component has to be one or the other.
+Dan Abramov described this split for React in 2015, in the article [Presentational and Container Components](https://medium.com/@dan_abramov/smart-and-dumb-components-7ca2f9a7c7d0). In 2019 he added that he no longer recommends it, because Hooks move stateful logic out without such a split, which composables do in Vue. The idea stays useful wherever a component appears in several places. In the running case app, the catalog and the favorites show the same `ItemCard`, which knows no store, and the pages decide what a click on "Favorite" means. Not every component has to be one or the other.
 
 ## Dependencies with provide and inject
 

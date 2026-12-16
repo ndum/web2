@@ -29,7 +29,7 @@ After this chapter you can
 
 ## Reviewing code you didn't write
 
-Chapter 0.1 noted that assistants often write patterns from older versions of Vue. You're responsible for what you commit, no matter who wrote it. So read suggested code as you would in a review, line by line, and look up every pattern you don't know in the documentation. In the project, the AI declaration records what you checked and changed, and in the screencast you show a place where a suggestion was wrong.
+Chapter 0.1 noted that assistants can suggest patterns from older versions of Vue. You're responsible for what you commit, no matter who wrote it. So read suggested code as you would in a review, line by line, and look up every pattern you don't know in the documentation. In the project, the AI declaration records what you checked and changed, and in the screencast you show a place where a suggestion was wrong.
 
 ## Vue 2 patterns
 
@@ -55,11 +55,11 @@ Whoever takes a reactive object or a store apart directly gets copies of the val
 
 ## Changed props
 
-According to the Vue documentation, data only flow from the parent to the child. When a child changes its prop, Vue warns in the console, and the change has no effect.
+According to the Vue documentation, data only flow from the parent to the child. When a child assigns a new value to a prop, Vue warns in the console, and the assignment has no effect. When it changes an array or an object from a prop instead, for example with `splice`, Vue doesn't warn, and the change hits the parent's data.
 
 ::playground{dir="examples/08-architecture/mutated-prop"}
 
-Instead, the child reports an event, and the parent changes its state. If the child only needs a starting value, it makes a copy of its own with `ref`.
+Instead, the child reports an event, and the parent changes its state. If the child only needs a starting value, it makes a copy of its own with `ref`. It has to copy an array or an object itself, because `ref(props.notes)` still points to the parent's array.
 
 ## Lists with keys
 
@@ -98,7 +98,7 @@ The AI declaration in your README states for every tool what you used it for, wh
 Work with the examples of this chapter. Read the code and write down what you expect before you change anything.
 
 1. In the example with the changed prop, click "Count up". What does the console report, and what does the number show? Rewrite the child so that it reports an event.
-2. In the example without keys, type some text into the second row and remove the first. Where is your text now? Change the key to `note.id` and repeat it.
+2. In the example with the index as the key, type some text into the second row and remove the first. Where is your text now? Change the key to `note.id` and repeat it.
 3. In the example with the lost reactivity, click several times. Which number follows? Replace the destructuring with `toRefs(state)`.
 4. In the exercise project of this chapter, run the tests before you change anything. Which messages point to Vue 2 patterns?
 
@@ -144,7 +144,7 @@ The team page takes the store apart directly and therefore shows no loans. `Loan
 | A computed value in `<script setup>` reads `this` and fails. | Take the props from `defineProps` and read `props.loans`. |
 | An interpolation with `\|` shows a number instead of text. | Vue 3 has no filters anymore. Call a function. |
 | A list from a store stays empty although the store has loaded. | Take the store apart with `storeToRefs` or read through the store. |
-| The console reports that a target is readonly. | A component changes its prop. Report an event. |
+| The console reports that a target is readonly. | A component assigns a new value to its prop. Report an event. |
 | Typed text jumps into another row after removing one. | Use a unique `key`, not the index. |
 | Instructions start with `vue create` or install Vuex. | Use create-vue and Pinia. |
 

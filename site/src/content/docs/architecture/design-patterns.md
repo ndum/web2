@@ -33,7 +33,7 @@ Ein Entwurfsmuster beschreibt eine bewährte Lösung für ein Problem, das beim 
 
 ## Der Beobachter in der Reaktivität
 
-Das Muster Beobachter sorgt dafür, dass alle abhängigen Objekte automatisch erfahren, wenn sich ein Objekt ändert. Genau das tut die Reaktivität von Vue. Laut [Vue-Dokumentation](https://vuejs.org/guide/extras/reactivity-in-depth.html) merkt sich Vue, welche Effekte einen reaktiven Wert lesen, und führt sie nach einer Änderung erneut aus. Jede Komponente zeichnet sich in einem solchen Effekt, und ein `watch` ist ein Beobachter, den du selbst schreibst. Der Exkurs 1.5 hat ein kleines System dieser Art mit einem Proxy gebaut.
+Das Muster Beobachter sorgt dafür, dass alle abhängigen Objekte automatisch erfahren, wenn sich ein Objekt ändert. Genau das tut die Reaktivität von Vue. Laut [Vue-Dokumentation](https://vuejs.org/guide/extras/reactivity-in-depth.html) merkt sich Vue, welche Effekte einen reaktiven Wert lesen, und führt sie nach einer Änderung erneut aus. Vue zeichnet jede Komponente in einem solchen Effekt, und ein `watch` ist ein Beobachter, den du selbst schreibst. Der Exkurs 1.5 hat ein kleines System dieser Art mit einem Proxy gebaut.
 
 ## Darstellung und Container
 
@@ -41,7 +41,7 @@ Eine Darstellungskomponente zeigt nur, was sie als Props bekommt, und meldet Kli
 
 ::playground{dir="examples/08-architecture/presentational-container"}
 
-Dan Abramov hat diese Trennung 2015 für React beschrieben. 2019 schrieb er dazu, dass er sie nicht mehr empfiehlt, weil Hooks die Logik mit Zustand auch ohne diese Aufteilung auslagern, in Vue tun das Composables. Die Idee bleibt nützlich, wo eine Komponente an mehreren Orten erscheint. In der Fallbeispiel-App zeigen Katalog und Favoriten dieselbe Karte `ItemCard`, die keinen Store kennt, und die Seiten entscheiden, was ein Klick auf «Favorit» bedeutet. Nicht jede Komponente muss eines von beidem sein.
+Dan Abramov hat diese Trennung 2015 im Artikel [Presentational and Container Components](https://medium.com/@dan_abramov/smart-and-dumb-components-7ca2f9a7c7d0) für React beschrieben. 2019 schrieb er dazu, dass er sie nicht mehr empfiehlt, weil Hooks die Logik mit Zustand auch ohne diese Aufteilung auslagern, in Vue tun das Composables. Die Idee bleibt nützlich, wo eine Komponente an mehreren Orten erscheint. In der Fallbeispiel-App zeigen Katalog und Favoriten dieselbe Karte `ItemCard`, die keinen Store kennt, und die Seiten entscheiden, was ein Klick auf «Favorit» bedeutet. Nicht jede Komponente muss eines von beidem sein.
 
 ## Abhängigkeiten mit provide und inject
 

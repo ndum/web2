@@ -9,7 +9,7 @@ The tests of the chapter [Testing](../../architecture/testing/) run in happy-dom
 
 ## In your project
 
-According to the [project assignment](../../project/assignment/), end-to-end tests earn one bonus point. They are slower and break more easily than tests with Vitest, so write only a few, for the flows that must never break, such as searching, signing in and sending a request. According to the Vue documentation, they catch problems in the router, the state and the requests that tests of single components miss. Keep testing components with Vitest.
+According to the [project assignment](../../project/assignment/), end-to-end tests earn one bonus point. They are slower and break more easily than tests with Vitest, so write only a few, for the flows that must never break, such as searching, signing in and reserving. According to the Vue documentation, they catch problems in the router, the state and the requests to the server that tests of single components miss. Keep testing components with Vitest.
 
 ## A small example
 

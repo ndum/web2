@@ -29,7 +29,7 @@ Nach diesem Kapitel kannst du
 
 ## Arten von Tests
 
-Die [Vue-Dokumentation](https://vuejs.org/guide/scaling-up/testing.html) unterscheidet drei Arten. Unit-Tests prüfen eine Funktion, ein Composable oder einen Store für sich, sie empfiehlt dafür Vitest. Komponententests zeigen eine Komponente und prüfen, was sie darstellt und meldet, mit Vitest und Vue Test Utils. End-to-End-Tests steuern die ganze App in einem echten Browser, dafür nennt sie Playwright und Cypress. Alle Übungsprojekte dieses Kurses haben Tests der ersten beiden Arten, die du seit Teil 3 mit `npm test` startest.
+Die [Vue-Dokumentation](https://vuejs.org/guide/scaling-up/testing.html) unterscheidet drei Arten. Unit-Tests prüfen eine Funktion, ein Composable oder einen Store für sich, sie empfiehlt dafür Vitest. Komponententests zeigen eine Komponente und prüfen, was sie darstellt und meldet, mit Vitest und Vue Test Utils. End-to-End-Tests steuern die ganze App in einem echten Browser, dafür nennt sie Playwright und Cypress. Alle Übungsprojekte dieses Kurses haben Tests, die du seit Teil 0 mit `npm test` startest, ab Teil 3 auch Komponententests.
 
 ## Eine Funktion testen
 
@@ -57,7 +57,7 @@ Ein Store braucht für jeden Test ein frisches Pinia, wie in Kapitel 7.2. `fetch
 
 ## Composables testen
 
-Ein Composable, das nur `ref`, `computed` und `watch` verwendet, ruft ein Test direkt auf und prüft die zurückgegebenen Refs, wie die Tests zu Kapitel 5.4. Verwendet es Hooks wie `onMounted` oder `inject`, braucht es laut Vue-Dokumentation eine Komponente als Wirt. Die Dokumentation zeigt dafür eine kleine Funktion, die eine App nur für das Composable anlegt und montiert.
+Ein Composable, das nur `ref`, `computed` und `watch` verwendet, ruft ein Test direkt auf und prüft die zurückgegebenen Refs, wie die Tests zu Kapitel 5.4. Verwendet es Hooks des Lebenszyklus wie `onMounted` oder holt es Werte mit `inject`, braucht es laut Vue-Dokumentation eine Komponente als Wirt. Die Dokumentation zeigt dafür eine kleine Funktion, die eine App nur für das Composable anlegt und montiert.
 
 ## Die App im Test
 
@@ -98,7 +98,7 @@ npm test
 ```
 
 ::::exercise[Einstieg]
-Schreib in `tests/level-1.test.js` Tests für `validateRequest`. Eine Anfrage über sieben Tage ist gültig, eine über acht nicht, ein erster Tag in der Vergangenheit nicht und ein letzter Tag vor dem ersten auch nicht. Wähl den heutigen Tag im Test selbst. Deine Tests finden alle drei Mutanten dieser Stufe.
+Schreib in `tests/level-1.test.js` Tests für `validateRequest`. Eine Anfrage, deren letzter Tag sieben Tage nach dem ersten liegt, ist gültig, eine mit acht Tagen nicht. Ungültig sind auch ein erster Tag in der Vergangenheit und ein letzter Tag vor dem ersten. Wähl den heutigen Tag im Test selbst. Deine Tests finden alle drei Mutanten dieser Stufe.
 
 :::solution[Lösung]
 ::code{file="exercises/08-architecture/testing/solution/{lang}/tests/level-1.test.js"}
@@ -114,7 +114,7 @@ Schreib in `tests/level-2.test.js` Tests für `RequestForm.vue`. Eine gültige A
 ::::
 
 ::::exercise[Knobelei]
-Schreib in `tests/level-3.test.js` Tests für den Store `useRequestsStore`, mit einem frischen Pinia und einem ersetzten `fetch`. Prüf Adresse, Methode, Kopf und Inhalt der Anfrage, eine angenommene Anfrage in der Liste und eine Ablehnung der API mit ihrer Meldung. Deine Tests finden alle drei Mutanten dieser Stufe.
+Schreib in `tests/level-3.test.js` Tests für den Store `useRequestsStore`, mit einem frischen Pinia und einem ersetzten `fetch`. Prüf Adresse, Methode, Kopf und Inhalt der Anfrage an den Server, eine angenommene Reservationsanfrage in der Liste und eine Ablehnung der API mit ihrer Meldung. Deine Tests finden alle drei Mutanten dieser Stufe.
 
 :::solution[Lösung]
 ::code{file="exercises/08-architecture/testing/solution/{lang}/tests/level-3.test.js"}
@@ -127,7 +127,7 @@ Schreib in `tests/level-3.test.js` Tests für den Store `useRequestsStore`, mit 
 |---|---|
 | Ein Test besteht immer, auch wenn der Code falsch ist. | Den Test einmal mit absichtlich falschem Code laufen lassen, er muss scheitern. |
 | Ein Komponententest prüft interne Variablen und bricht bei jedem Umbau. | Prüfen, was die Komponente zeigt und meldet. |
-| Nach `setValue` oder `trigger` sieht der Test noch den alten Stand. | `await` davor setzen und nach Anfragen `flushPromises` aufrufen. |
+| Nach `setValue` oder `trigger` sieht der Test noch den alten Stand. | `await` davor setzen und nach Anfragen an den Server `flushPromises` aufrufen. |
 | Ein Test ruft den echten Server auf und scheitert, wenn er nicht läuft. | `fetch` mit `vi.stubGlobal` ersetzen und nach dem Test mit `vi.unstubAllGlobals` zurücksetzen. |
 | Tests beeinflussen sich über einen Store. | Vor jedem Test ein frisches Pinia mit `setActivePinia(createPinia())`. |
 | Ein KI-Assistent schreibt Tests, die nur nachbilden, was der Code gerade tut. | Erwartungen aus den Anforderungen ableiten und jeden Test einmal gegen einen Fehler laufen lassen. |
@@ -138,7 +138,7 @@ Schreib in `tests/level-3.test.js` Tests für den Store `useRequestsStore`, mit 
 1. Welche Arten von Tests unterscheidet die Vue-Dokumentation, und womit schreibt man sie?
 2. Was prüft ein Komponententest, und was nicht?
 3. Wie testet ein Test einen Store, der `fetch` aufruft, ohne Server?
-4. Was zeigt ein Mutant, das die Abdeckung nicht zeigt?
+4. Was zeigt ein Mutant, was die Abdeckung nicht zeigt?
 
 :::solution[Antworten]
 1. Unit-Tests und Komponententests mit Vitest und Vue Test Utils, End-to-End-Tests mit Playwright oder Cypress.

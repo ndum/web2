@@ -10,7 +10,7 @@ A second volunteer has started helping with the app. After a week she writes to 
 
 > As a new volunteer, I want to find everything about one function of the app in one place, so that I can change the requests without knowing the whole app.
 
-The volunteer agrees with her. The files of the requests sit in four folders, and the addresses of the course API are spread across the stores. The acceptance criteria are:
+The volunteer agrees with her. The files of the reservation requests sit in four folders, and the addresses of the course API are spread across the stores. The acceptance criteria are:
 
 1. Everything that belongs to a feature lives in one folder.
 2. Only one layer knows the addresses of the API and calls `fetch`.
@@ -43,7 +43,7 @@ Both ways are common, and folders by kind are enough for an app with a few pages
 
 Besides its folders, an SPA has layers that take on different jobs. At the top, `main.js`, `App.vue` and the router put the app together. Below them are the features with pages, components and stores. They use shared building blocks and the layer for the API, and only that layer talks to the server.
 
-![The layers of the app. Four levels from top to bottom, the arrows show who imports whom. An area groups the three layers of the app, and the server sits below it outside the app. At the top, main.js, App.vue and the router put the app together and import the features. The features hold pages, their own components and stores, and they import shared building blocks and the layer for the API. Shared building blocks in components, composables and utils know no feature. Only the layer for the API in src/api talks to the server with fetch. No arrow points upwards.](../../../../assets/figures/en/p8c1-layers.svg)
+![The layers of the app. Four levels from top to bottom, the arrows show who imports whom. An area groups the three layers of the app, and the server sits below it outside the app. At the top, main.js, App.vue and the router put the app together and import the features. The features hold pages, their own components and stores, and they import shared building blocks and the layer for the API. Shared building blocks in components, composables and utils know no feature. Only the layer for the API in src/api talks to the server with fetch. Next to http.js it holds the stand-in memory.js, which keeps its data in the browser. No arrow points upwards.](../../../../assets/figures/en/p8c1-layers.svg)
 
 Imports only point down. A shared building block like the card of a thing knows no feature, and the layer for the API knows neither pages nor stores. That way every lower layer can change or be tested without knowing the ones above it.
 

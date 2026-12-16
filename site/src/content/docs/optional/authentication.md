@@ -5,7 +5,7 @@ sidebar:
   order: 4
 ---
 
-Authentifizierung beantwortet die Frage, wer eine Anfrage schickt. Die Kurs-API aus Teil 7 simuliert eine Anmeldung mit der Mitgliedernummer, ohne Passwort. Sie zeigt trotzdem den Ablauf, den auch eine echte Anmeldung hat. Der Server prüft die Angaben, startet eine Sitzung und gibt dem Browser ein Cookie mit. Bei jeder weiteren Anfrage schickt der Browser das Cookie mit, und der Server weiss, wer sie stellt.
+Authentifizierung beantwortet die Frage, wer eine Anfrage an den Server schickt. Die Kurs-API aus Teil 7 simuliert eine Anmeldung mit der Mitgliedernummer, ohne Passwort. Sie zeigt trotzdem den Ablauf, den auch eine echte Anmeldung hat. Der Server prüft die Angaben, startet eine Sitzung und gibt dem Browser ein Cookie mit. Bei jeder weiteren Anfrage schickt der Browser das Cookie mit, und der Server weiss, wer sie stellt.
 
 ## In deinem Projekt
 
@@ -35,7 +35,7 @@ Schützen muss die Daten der Server. Das Authorization Cheat Sheet von OWASP ver
 
 Echte Anmeldungen laufen oft über einen Anbieter für Identitäten mit OAuth 2.0 und OpenID Connect, einer Schicht über OAuth, die festhält, wer sich angemeldet hat. Für SPAs beschreibt RFC 10017 vom August 2026 drei Muster, geordnet nach ihrer Sicherheit. Am sichersten ist ein Backend for Frontend, ein eigener Server, der die Tokens hält, der SPA nur eine Sitzung im Cookie gibt und die Aufrufe der API weiterreicht. Holt die SPA die Tokens selbst, muss sie PKCE nach RFC 7636 verwenden. Ein Token oder eine Session-ID gehört laut OWASP nie in `localStorage` oder `sessionStorage`, denn dort kann jedes Skript der Seite sie lesen.
 
-Liegen SPA und API auf verschiedenen Sites, etwa die SPA auf github.io und die API bei einem anderen Anbieter, schickt der Browser ein Cookie mit `SameSite=Strict` oder `Lax` nicht mit. Das Cookie braucht dann `SameSite=None` und `Secure`, und die API einen Schutz gegen Cross-Site Request Forgery, wie ihn OWASP beschreibt. Einfacher ist es, SPA und API unter derselben Domain zu betreiben.
+Liegen SPA und API auf verschiedenen Sites, etwa die SPA auf github.io und die API bei einem anderen Anbieter, schickt der Browser ein Cookie mit `SameSite=Strict` oder `Lax` nicht mit. Das Cookie braucht dann `SameSite=None` und `Secure`, und die API einen Schutz gegen Cross-Site Request Forgery, wie ihn OWASP beschreibt. Safari sperrt solche Cookies laut [WebKit](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/) aber standardmässig. Betreib SPA und API darum unter derselben Site oder leite die Anfragen an die API über einen eigenen Server.
 
 ## Offizielle Links
 

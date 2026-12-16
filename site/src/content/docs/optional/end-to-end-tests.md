@@ -1,6 +1,6 @@
 ---
 title: End-to-End-Tests mit Playwright
-description: Wichtige Abläufe der App in einem echten Browser prüfen, mit Locatoren nach Rolle, einem Server, den Playwright selbst startet, und einem Lauf in CI.
+description: Wichtige Abläufe der App in einem echten Browser prüfen, mit Locators nach Rolle, einem Server, den Playwright selbst startet, und einem Lauf in CI.
 sidebar:
   order: 8
 ---
@@ -9,7 +9,7 @@ Die Tests aus dem Kapitel [Testen](../../architecture/testing/) laufen in happy-
 
 ## In deinem Projekt
 
-Laut [Projektauftrag](../../project/assignment/) bringen End-to-End-Tests einen Bonuspunkt. Sie sind langsamer und brechen leichter als Tests mit Vitest, schreib deshalb nur wenige, für die Abläufe, die nie kaputtgehen dürfen, etwa Suchen, Anmelden und Anfragen. Laut der Vue-Dokumentation finden sie Fehler im Router, im Zustand und bei Anfragen, die Tests einzelner Komponenten übersehen. Komponenten testest du weiterhin mit Vitest.
+Laut [Projektauftrag](../../project/assignment/) bringen End-to-End-Tests einen Bonuspunkt. Sie sind langsamer und brechen leichter als Tests mit Vitest, schreib deshalb nur wenige, für die Abläufe, die nie kaputtgehen dürfen, etwa Suchen, Anmelden und Reservieren. Laut der Vue-Dokumentation finden sie Fehler im Router, im Zustand und bei Anfragen an den Server, die Tests einzelner Komponenten übersehen. Komponenten testest du weiterhin mit Vitest.
 
 ## Ein kleines Beispiel
 

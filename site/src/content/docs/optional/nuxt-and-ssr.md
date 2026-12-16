@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-Eine SPA schickt dem Browser zuerst eine fast leere Seite und baut den Inhalt mit JavaScript auf. Beim serverseitigen Rendern, kurz SSR, rendert der Server dieselben Komponenten schon zu HTML. Der Browser zeigt den Inhalt sofort, und danach übernimmt dieselbe App im Browser die Seite. Dieser Schritt heisst Hydration. Vue bringt beides mit. `createSSRApp` erzeugt eine App für dieses Zusammenspiel, `renderToString` macht auf dem Server HTML daraus, und `mount` übernimmt dieses HTML im Browser. Nuxt ist ein Framework auf Vue, das SSR, Routing und Datenladen für ganze Projekte einrichtet.
+Eine SPA schickt dem Browser zuerst eine fast leere Seite und baut den Inhalt mit JavaScript auf. Beim serverseitigen Rendern, kurz SSR, rendert der Server dieselben Komponenten schon zu HTML. Der Browser zeigt den Inhalt sofort, und danach übernimmt dieselbe App im Browser die Seite. Dieser Schritt heisst Hydration. Vue bringt beides mit. `createSSRApp` erzeugt eine App für dieses Zusammenspiel, `renderToString` macht auf dem Server HTML daraus, und `mount` übernimmt dieses HTML im Browser. Nuxt ist ein Framework auf der Grundlage von Vue, das SSR, Routing und Datenladen für ganze Projekte einrichtet.
 
 ## In deinem Projekt
 

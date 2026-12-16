@@ -41,7 +41,7 @@ Der Kontext nennt auch, was gegen Pinia sprach, und die Konsequenzen nennen die 
 
 ## Nummern und Status
 
-Jedes ADR bekommt die nächste Nummer, und eine Nummer wird nie ein zweites Mal vergeben. Ein neuer Entscheid beginnt als vorgeschlagen und wird angenommen oder abgelehnt. Ein angenommener Entscheid kann später veralten oder durch einen neuen ersetzt werden.
+Jedes ADR bekommt die nächste Nummer, und eine Nummer wird nie ein zweites Mal vergeben. Ein neuer Entscheid beginnt als Vorschlag und wird angenommen oder abgelehnt. Ein angenommener Entscheid kann später veralten oder durch einen neuen ersetzt werden.
 
 ![Der Status eines Architekturentscheids. Ein Zustandsdiagramm mit den drei Spalten Beginn, Entscheid und Später. Ein Entscheid beginnt als vorgeschlagen und wird angenommen oder abgelehnt. Ein angenommener Entscheid kann später veralten oder durch einen neuen Entscheid ersetzt werden, der auf ihn verweist. Gelöscht wird kein Entscheid, er behält seine Nummer und bleibt im Verzeichnis.](../../../assets/figures/de/p8c3-adr-status.svg)
 
@@ -67,7 +67,7 @@ ADRs gehören ins Repository, neben den Code, den sie erklären. Nygard schlug `
 
 ## Entscheide, die ein ADR verdienen
 
-Ein ADR verdient, was schwer rückgängig zu machen ist oder was eine neue Person überraschen würde, etwa das Framework, die Ordnung der Dateien, der Ort des Zustands, die Datenquelle, die Art der History im Router oder der Ort der Veröffentlichung. Namen von Variablen oder die Farbe eines Knopfs verdienen keins.
+Was schwer rückgängig zu machen ist oder eine neue Person überraschen würde, verdient ein ADR, etwa das Framework, die Ordnung der Dateien, der Ort des Zustands, die Datenquelle, die Art der History im Router oder der Ort der Veröffentlichung. Namen von Variablen oder die Farbe eines Knopfs verdienen keines.
 
 ## In deinem Projekt
 
@@ -79,8 +79,8 @@ Arbeite mit den Entscheiden der Fallbeispiel-App im Kursrepo im Ordner `case/08-
 
 1. Lies ADR 3. Welcher Satz im Kontext würde dir am meisten fehlen, wenn er nicht dastünde?
 2. Vergleiche ADR 2 und ADR 5. Was bleibt von ADR 2 übrig, und warum lohnt es sich, ihn zu behalten?
-3. Die Anmeldung mit einem Cookie mit `HttpOnly` aus Kapitel 7.4 hat noch kein ADR. Schreib in zwei Sätzen seinen Kontext.
-4. Welche dieser Entscheide verdienen ein ADR? Die Farbe der Kopfzeile, Pinia für den Zustand, die Sortierung nach Name als Vorgabe, der Hash-Modus für die Demo.
+3. Der Entscheid aus Kapitel 7.4, die Anmeldung in einem Cookie mit `HttpOnly` zu halten, hat noch kein ADR. Schreib seinen Kontext in zwei Sätzen.
+4. Welche dieser Entscheide verdienen ein ADR? Die Farbe der Kopfzeile, Pinia für den Zustand, die Sortierung nach Namen als Vorgabe, der Hash-Modus für die Demo.
 
 ## Aufgaben
 

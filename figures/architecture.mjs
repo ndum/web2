@@ -44,14 +44,15 @@ const TEXT = {
         'Zuoberst setzen main.js, App.vue und der Router die App zusammen und importieren die Features. ' +
         'Die Features enthalten Seiten, eigene Komponenten und Stores und importieren gemeinsame Bausteine und die Schicht für die API. ' +
         'Gemeinsame Bausteine in components, composables und utils kennen kein Feature. ' +
-        'Nur die Schicht für die API in src/api spricht mit fetch mit dem Server. Kein Pfeil zeigt nach oben.',
+        'Nur die Schicht für die API in src/api spricht über fetch mit dem Server. In ihr liegt neben http.js auch die Attrappe memory.js, ' +
+        'die ihre Daten im Browser hält. Kein Pfeil zeigt nach oben.',
       group: 'Schichten der App',
       boxes: {
         app: ['App und Router', 'main.js, App.vue, router'],
         features: ['Features', 'Seiten, eigene Komponenten, Stores'],
         shared: ['Gemeinsame Bausteine', 'components, composables, utils'],
-        api: ['Schicht für die API', 'src/api'],
-        server: ['Server', 'Kurs-API oder Attrappe'],
+        api: ['Schicht für die API', 'src/api/http.js, memory.js'],
+        server: ['Server', 'Kurs-API'],
       },
       imports: 'importiert',
       fetch: 'fetch',
@@ -75,14 +76,14 @@ const TEXT = {
       note: 'Kein Entscheid wird gelöscht, die Nummer bleibt.',
     },
     deploy: {
-      title: 'Vom Push zur veröffentlichten App',
+      title: 'Veröffentlichen mit GitHub Actions und Pages',
       desc:
         'Ein Ablauf von oben nach unten in zwei Bereichen, GitHub Actions und GitHub Pages. ' +
         'Ein Push auf main startet einen Workflow, der die Pakete mit npm ci installiert, die Tests mit npm test ausführt ' +
         'und mit npm run build baut. Schlägt ein Test fehl, endet der Workflow, und nichts geht online. ' +
         'Der Ordner dist geht als Artefakt an GitHub Pages, das die App unter name.github.io/lorraine-commons/ ausliefert. ' +
         'Rechts zweigt eine Adresse ab, die GitHub Pages nicht kennt, etwa /lorraine-commons/items/6. ' +
-        'Dafür liefert Pages die Datei 404.html, eine Kopie von index.html, und der Router zeigt die Seite des Dings.',
+        'Dafür liefert Pages die Datei 404.html, eine Kopie von index.html, und der Router zeigt die Seite des Beamers.',
       push: ['Push auf main', 'git push'],
       starts: 'startet',
       actions: 'GitHub Actions',
@@ -121,14 +122,15 @@ const TEXT = {
         'At the top, main.js, App.vue and the router put the app together and import the features. ' +
         'The features hold pages, their own components and stores, and they import shared building blocks and the layer for the API. ' +
         'Shared building blocks in components, composables and utils know no feature. ' +
-        'Only the layer for the API in src/api talks to the server with fetch. No arrow points upwards.',
+        'Only the layer for the API in src/api talks to the server with fetch. Next to http.js it holds the stand-in memory.js, ' +
+        'which keeps its data in the browser. No arrow points upwards.',
       group: 'Layers of the app',
       boxes: {
         app: ['App and router', 'main.js, App.vue, router'],
         features: ['Features', 'pages, own components, stores'],
         shared: ['Shared building blocks', 'components, composables, utils'],
-        api: ['Layer for the API', 'src/api'],
-        server: ['Server', 'course API or stand-in'],
+        api: ['Layer for the API', 'src/api/http.js, memory.js'],
+        server: ['Server', 'course API'],
       },
       imports: 'imports',
       fetch: 'fetch',
@@ -152,14 +154,14 @@ const TEXT = {
       note: 'No decision is deleted, the number stays.',
     },
     deploy: {
-      title: 'From a push to the published app',
+      title: 'Publishing with GitHub Actions and Pages',
       desc:
         'A flow from top to bottom in two areas, GitHub Actions and GitHub Pages. ' +
         'A push to main starts a workflow that installs the packages with npm ci, runs the tests with npm test ' +
         'and builds with npm run build. If a test fails, the workflow ends and nothing goes online. ' +
         'The folder dist goes to GitHub Pages as an artifact, and Pages serves the app at name.github.io/lorraine-commons/. ' +
         'On the right, an address that GitHub Pages does not know branches off, such as /lorraine-commons/items/6. ' +
-        'For it, Pages serves the file 404.html, a copy of index.html, and the router shows the page of the thing.',
+        'For it, Pages serves the file 404.html, a copy of index.html, and the router shows the page of the projector.',
       push: ['Push to main', 'git push'],
       starts: 'starts',
       actions: 'GitHub Actions',

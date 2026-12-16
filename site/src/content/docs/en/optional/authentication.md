@@ -5,7 +5,7 @@ sidebar:
   order: 4
 ---
 
-Authentication answers the question of who sends a request. The course API of part 7 simulates a sign-in with the member number and no password. Even so, it shows the flow that a real sign-in has. The server checks the details, starts a session and hands the browser a cookie. The browser sends the cookie along with every further request, and the server knows who made it.
+Authentication answers the question of who sends a request to the server. The course API of part 7 simulates a sign-in with the member number and no password. Even so, it shows the flow that a real sign-in has. The server checks the details, starts a session and hands the browser a cookie. The browser sends the cookie along with every further request, and the server knows who made it.
 
 ## In your project
 
@@ -35,7 +35,7 @@ Protecting the data is the server's job. The Authorization Cheat Sheet of OWASP 
 
 Real sign-ins often go through an identity provider with OAuth 2.0 and OpenID Connect, a layer on top of OAuth that records who signed in. For SPAs, RFC 10017 of August 2026 describes three patterns, ordered by how secure they are. The most secure one is a backend for frontend, a server of your own that holds the tokens, gives the SPA only a session in a cookie and passes on the calls to the API. If the SPA fetches the tokens itself, it must use PKCE as defined in RFC 7636. According to OWASP, a token or a session ID never belongs in `localStorage` or `sessionStorage`, because every script of the page can read it there.
 
-If the SPA and the API live on different sites, for example the SPA on github.io and the API with another provider, the browser does not send a cookie with `SameSite=Strict` or `Lax`. The cookie then needs `SameSite=None` and `Secure`, and the API needs protection against cross-site request forgery as OWASP describes it. It is simpler to run the SPA and the API under the same domain.
+If the SPA and the API live on different sites, for example the SPA on github.io and the API with another provider, the browser does not send a cookie with `SameSite=Strict` or `Lax`. The cookie then needs `SameSite=None` and `Secure`, and the API needs protection against cross-site request forgery as OWASP describes it. According to [WebKit](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/), however, Safari blocks such cookies by default. So run the SPA and the API under the same site, or route the requests to the API through a server of your own.
 
 ## Official links
 

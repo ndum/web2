@@ -5,7 +5,7 @@ const removed = ref('')
 </script>
 
 <template>
-  <p>Three buttons with the same sign. Only two have a name for the screen reader.</p>
+  <p>Three buttons with the same sign. Only two have a useful name for the screen reader.</p>
   <button type="button" @click="removed = '1'">✕</button>
   <button type="button" aria-label="Remove drill" @click="removed = '2'">✕</button>
   <button type="button" @click="removed = '3'">

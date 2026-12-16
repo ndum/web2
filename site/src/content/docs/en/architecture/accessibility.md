@@ -29,7 +29,7 @@ After this chapter you can
 
 ## The rules
 
-The [Web Content Accessibility Guidelines 2.2](https://www.w3.org/TR/WCAG22/), WCAG for short, have been a W3C Recommendation since October 2023 and were last updated in December 2024. Their success criteria come in the levels A, AA and AAA, and requirements usually ask for level AA. In Switzerland, version 3.0 of the standard [eCH-0059](https://www.ech.ch/de/ech/ech-0059/3.0) from 2020 asks websites to meet WCAG 2.1 at level AA, as a recommendation. Article 14 of the [Disability Discrimination Act](https://www.fedlex.admin.ch/eli/cc/2003/667/de#art_14) requires online services of the Confederation to be accessible to people with visual impairments without aggravating conditions. An SPA needs extra care here, because without a new page a screen reader notices nothing of a change, as chapter 2.1 showed.
+The [Web Content Accessibility Guidelines 2.2](https://www.w3.org/TR/WCAG22/), WCAG for short, have been a W3C Recommendation since October 2023 and were last updated in December 2024. Their success criteria come in the levels A, AA and AAA, and requirements usually ask for level AA. In Switzerland, version 3.0 of the standard [eCH-0059](https://www.ech.ch/de/ech/ech-0059/3.0) from 2020 recommends WCAG 2.1 at level AA for websites. Article 14 of the [Disability Discrimination Act](https://www.fedlex.admin.ch/eli/cc/2003/667/de#art_14) requires online services of the Confederation to be accessible to people with visual impairments without aggravating conditions. An SPA needs extra care here, because without a new page a screen reader notices nothing of a change, as chapter 2.1 showed.
 
 ## Semantic HTML first
 
@@ -67,7 +67,7 @@ According to WCAG 4.1.3, a screen reader has to be able to read status messages 
 
 ::playground{dir="examples/08-architecture/live-region"}
 
-The running case app announces the number of hits in the catalog, sent requests and recorded returns this way. Errors while loading come as `role="alert"`.
+The running case app announces the number of hits in the catalog, sent reservation requests and recorded returns this way. Errors while loading come as `role="alert"`.
 
 ## Forms
 

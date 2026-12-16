@@ -29,7 +29,7 @@ Nach diesem Kapitel kannst du
 
 ## Die Regeln
 
-Die [Web Content Accessibility Guidelines 2.2](https://www.w3.org/TR/WCAG22/), kurz WCAG, sind seit Oktober 2023 eine Empfehlung des W3C, zuletzt aktualisiert im Dezember 2024. Ihre Erfolgskriterien haben die Stufen A, AA und AAA, und Vorgaben verlangen meist die Stufe AA. In der Schweiz verlangt der Standard [eCH-0059](https://www.ech.ch/de/ech/ech-0059/3.0) in der Version 3.0 von 2020 für Websites die WCAG 2.1 auf Stufe AA, als Empfehlung. Das [Behindertengleichstellungsgesetz](https://www.fedlex.admin.ch/eli/cc/2003/667/de#art_14) verlangt in Artikel 14, dass Dienstleistungen des Bundes im Internet für Menschen mit einer Sehbehinderung ohne erschwerende Bedingungen zugänglich sind. Eine SPA braucht dabei besondere Sorgfalt, denn ohne neue Seite merkt ein Screenreader nichts von einem Wechsel, wie Kapitel 2.1 gezeigt hat.
+Die [Web Content Accessibility Guidelines 2.2](https://www.w3.org/TR/WCAG22/), kurz WCAG, sind seit Oktober 2023 eine Empfehlung des W3C, zuletzt aktualisiert im Dezember 2024. Ihre Erfolgskriterien haben die Stufen A, AA und AAA, und Vorgaben verlangen meist die Stufe AA. In der Schweiz empfiehlt der Standard [eCH-0059](https://www.ech.ch/de/ech/ech-0059/3.0) in der Version 3.0 von 2020 für Websites die WCAG 2.1 auf Stufe AA. Das [Behindertengleichstellungsgesetz](https://www.fedlex.admin.ch/eli/cc/2003/667/de#art_14) verlangt in Artikel 14, dass Dienstleistungen des Bundes im Internet für Menschen mit einer Sehbehinderung ohne erschwerende Bedingungen zugänglich sind. Eine SPA braucht dabei besondere Sorgfalt, denn ohne neue Seite merkt ein Screenreader nichts von einem Wechsel, wie Kapitel 2.1 gezeigt hat.
 
 ## Semantisches HTML zuerst
 
@@ -67,7 +67,7 @@ Nach WCAG 4.1.3 muss ein Screenreader Statusmeldungen vorlesen können, ohne das
 
 ::playground{dir="examples/08-architecture/live-region"}
 
-Die Fallbeispiel-App meldet so die Zahl der Treffer im Katalog, gesendete Anfragen und erfasste Rückgaben. Fehler beim Laden kommen als `role="alert"`.
+Die Fallbeispiel-App meldet so die Zahl der Treffer im Katalog, gesendete Reservationsanfragen und erfasste Rückgaben. Fehler beim Laden kommen als `role="alert"`.
 
 ## Formulare
 

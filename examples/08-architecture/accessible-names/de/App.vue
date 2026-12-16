@@ -5,7 +5,7 @@ const removed = ref('')
 </script>
 
 <template>
-  <p>Drei Knöpfe mit demselben Zeichen. Nur zwei haben einen Namen für den Screenreader.</p>
+  <p>Drei Knöpfe mit demselben Zeichen. Nur zwei haben einen brauchbaren Namen für den Screenreader.</p>
   <button type="button" @click="removed = '1'">✕</button>
   <button type="button" aria-label="Bohrmaschine entfernen" @click="removed = '2'">✕</button>
   <button type="button" @click="removed = '3'">

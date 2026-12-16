@@ -10,7 +10,7 @@ Eine zweite Freiwillige hilft neu bei der App. Nach einer Woche schreibt sie Mar
 
 > Als neue Freiwillige möchte ich alles zu einer Funktion der App an einem Ort finden, damit ich die Anfragen ändern kann, ohne die ganze App zu kennen.
 
-Der Freiwillige gibt ihr recht. Die Dateien der Anfragen liegen in vier Ordnern, und die Adressen der Kurs-API stehen verteilt in den Stores. Die Akzeptanzkriterien lauten:
+Der Freiwillige gibt ihr recht. Die Dateien der Reservationsanfragen liegen in vier Ordnern, und die Adressen der Kurs-API stehen verteilt in den Stores. Die Akzeptanzkriterien lauten:
 
 1. Alles, was zu einem Feature gehört, liegt in einem Ordner.
 2. Nur eine Schicht kennt die Adressen der API und ruft `fetch` auf.
@@ -43,7 +43,7 @@ Beide Ordnungen sind verbreitet, und für eine App mit wenigen Seiten reichen Or
 
 Neben den Ordnern hat eine SPA Schichten, die verschiedene Aufgaben übernehmen. Zuoberst setzen `main.js`, `App.vue` und der Router die App zusammen. Darunter liegen die Features mit Seiten, Komponenten und Stores. Sie verwenden gemeinsame Bausteine und die Schicht für die API, und nur diese Schicht spricht mit dem Server.
 
-![Die Schichten der App. Vier Ebenen von oben nach unten, die Pfeile zeigen, wer wen importiert. Ein Bereich fasst die drei Schichten der App zusammen, der Server liegt darunter ausserhalb. Zuoberst setzen main.js, App.vue und der Router die App zusammen und importieren die Features. Die Features enthalten Seiten, eigene Komponenten und Stores und importieren gemeinsame Bausteine und die Schicht für die API. Gemeinsame Bausteine in components, composables und utils kennen kein Feature. Nur die Schicht für die API in src/api spricht mit fetch mit dem Server. Kein Pfeil zeigt nach oben.](../../../assets/figures/de/p8c1-layers.svg)
+![Die Schichten der App. Vier Ebenen von oben nach unten, die Pfeile zeigen, wer wen importiert. Ein Bereich fasst die drei Schichten der App zusammen, der Server liegt darunter ausserhalb. Zuoberst setzen main.js, App.vue und der Router die App zusammen und importieren die Features. Die Features enthalten Seiten, eigene Komponenten und Stores und importieren gemeinsame Bausteine und die Schicht für die API. Gemeinsame Bausteine in components, composables und utils kennen kein Feature. Nur die Schicht für die API in src/api spricht über fetch mit dem Server. In ihr liegt neben http.js auch die Attrappe memory.js, die ihre Daten im Browser hält. Kein Pfeil zeigt nach oben.](../../../assets/figures/de/p8c1-layers.svg)
 
 Die Imports zeigen nur nach unten. Ein gemeinsamer Baustein wie die Karte eines Dings kennt kein Feature, und die Schicht für die API kennt weder Seiten noch Stores. So lässt sich jede untere Schicht ändern oder testen, ohne die oberen zu kennen.
 
@@ -57,7 +57,7 @@ Benennt die API eine Adresse um, ändert sich eine Zeile in dieser Datei, und ke
 
 ## Gemeinsamer Code
 
-Was nur ein Feature braucht, liegt im Ordner dieses Features. Sobald ein zweites Feature dasselbe braucht, wandert es zu den gemeinsamen Bausteinen. In der Fallbeispiel-App zeigen Katalog und Favoriten dieselbe Karte, darum liegt `ItemCard.vue` in `src/components`, das Composable `useLocalStorage` in `src/composables` und das Formatieren von Daten und Beträgen in `src/utils`. Kopf und Fuss der Seite gehören zum Rahmen der App und liegen in `src/layout`, denn sie lesen die Stores mehrerer Features.
+Was nur ein Feature braucht, liegt im Ordner dieses Features. Sobald ein zweites Feature dasselbe braucht, wandert es zu den gemeinsamen Bausteinen. In der Fallbeispiel-App zeigen Katalog und Favoriten dieselbe Karte, darum liegt `ItemCard.vue` in `src/components`, das Composable `useLocalStorage` in `src/composables` und das Formatieren von Datumsangaben und Beträgen in `src/utils`. Kopf und Fuss der Seite gehören zum Rahmen der App und liegen in `src/layout`, denn sie lesen die Stores mehrerer Features.
 
 ## Eine Schnittstelle pro Feature
 

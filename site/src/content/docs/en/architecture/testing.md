@@ -29,7 +29,7 @@ After this chapter you can
 
 ## Kinds of tests
 
-The [Vue documentation](https://vuejs.org/guide/scaling-up/testing.html) distinguishes three kinds. Unit tests check a function, a composable or a store on its own, and it recommends Vitest for them. Component tests mount a component and check what it renders and reports, with Vitest and Vue Test Utils. End-to-end tests drive the whole app in a real browser, and for those it names Playwright and Cypress. All the exercise projects of this course have tests of the first two kinds, which you have been starting with `npm test` since part 3.
+The [Vue documentation](https://vuejs.org/guide/scaling-up/testing.html) distinguishes three kinds. Unit tests check a function, a composable or a store on its own, and it recommends Vitest for them. Component tests mount a component and check what it renders and reports, with Vitest and Vue Test Utils. End-to-end tests drive the whole app in a real browser, and for those it names Playwright and Cypress. All the exercise projects of this course have tests that you have been starting with `npm test` since part 0, and from part 3 on they include component tests.
 
 ## Testing a function
 
@@ -57,7 +57,7 @@ A store needs a fresh Pinia for every test, as in chapter 7.2. The test replaces
 
 ## Testing composables
 
-A composable that only uses `ref`, `computed` and `watch` can be called directly from a test, which then checks the refs it returns, like the tests for chapter 5.4. If it uses hooks like `onMounted` or `inject`, it needs a host component, according to the Vue documentation. The documentation shows a small function for this that creates and mounts an app just for the composable.
+A composable that only uses `ref`, `computed` and `watch` can be called directly from a test, which then checks the refs it returns, like the tests for chapter 5.4. If it uses lifecycle hooks like `onMounted` or gets values with `inject`, it needs a host component, according to the Vue documentation. The documentation shows a small function for this that creates and mounts an app just for the composable.
 
 ## The app in a test
 
@@ -98,7 +98,7 @@ npm test
 ```
 
 ::::exercise[Getting started]
-Write tests for `validateRequest` in `tests/level-1.test.js`. A request over seven days is valid, one over eight days isn't, a first day in the past isn't either, and neither is a last day before the first. Choose today's date in the test yourself. Your tests find all three mutants of this level.
+Write tests for `validateRequest` in `tests/level-1.test.js`. A request whose last day is seven days after the first is valid, one with eight days isn't. A first day in the past isn't valid either, and neither is a last day before the first. Choose today's date in the test yourself. Your tests find all three mutants of this level.
 
 :::solution[Solution]
 ::code{file="exercises/08-architecture/testing/solution/{lang}/tests/level-1.test.js"}
@@ -114,7 +114,7 @@ Write tests for `RequestForm.vue` in `tests/level-2.test.js`. The form reports a
 ::::
 
 ::::exercise[Challenge]
-Write tests for the store `useRequestsStore` in `tests/level-3.test.js`, with a fresh Pinia and a replaced `fetch`. Check the address, method, header and body of the request, an accepted request in the list and a refusal of the API with its message. Your tests find all three mutants of this level.
+Write tests for the store `useRequestsStore` in `tests/level-3.test.js`, with a fresh Pinia and a replaced `fetch`. Check the address, method, header and body of the request to the server, an accepted reservation request in the list and a refusal of the API with its message. Your tests find all three mutants of this level.
 
 :::solution[Solution]
 ::code{file="exercises/08-architecture/testing/solution/{lang}/tests/level-3.test.js"}
@@ -127,7 +127,7 @@ Write tests for the store `useRequestsStore` in `tests/level-3.test.js`, with a 
 |---|---|
 | A test always passes, even when the code is wrong. | Run the test once against code that's wrong on purpose, it has to fail. |
 | A component test checks internal variables and breaks with every refactoring. | Check what the component shows and reports. |
-| After `setValue` or `trigger`, the test still sees the old state. | Put `await` in front, and call `flushPromises` after requests. |
+| After `setValue` or `trigger`, the test still sees the old state. | Put `await` in front, and call `flushPromises` after requests to the server. |
 | A test calls the real server and fails when it isn't running. | Replace `fetch` with `vi.stubGlobal` and restore it with `vi.unstubAllGlobals` after the test. |
 | Tests affect each other through a store. | Create a fresh Pinia before every test with `setActivePinia(createPinia())`. |
 | An AI assistant writes tests that only mirror what the code currently does. | Derive the expectations from the requirements and run every test once against a mistake. |

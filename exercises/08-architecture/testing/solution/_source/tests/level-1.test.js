@@ -7,11 +7,11 @@ const today = '2026-11-02'
 const check = (from, to) => validateRequest({ from, to }, today)
 
 describe('[%Einstieg, die Regeln einer Anfrage|Getting started, the rules of a request%]', () => {
-  it('[%nimmt eine Anfrage über sieben Tage an|accepts a request over seven days%]', () => {
+  it('[%nimmt eine Anfrage an, deren letzter Tag sieben Tage nach dem ersten liegt|accepts a request whose last day is seven days after the first%]', () => {
     expect(check('2026-11-18', '2026-11-25')).toEqual({})
   })
 
-  it('[%lehnt eine Anfrage über acht Tage ab|rejects a request over eight days%]', () => {
+  it('[%lehnt eine Anfrage ab, deren letzter Tag acht Tage nach dem ersten liegt|rejects a request whose last day is eight days after the first%]', () => {
     expect(check('2026-11-18', '2026-11-26')).toHaveProperty('to')
   })
 

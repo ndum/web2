@@ -33,7 +33,7 @@ After this chapter you can
 
 ## The base path
 
-A project page on GitHub Pages lives at `https://name.github.io/repo/`, so in a subfolder. According to its documentation, Vite then sets `base` to `/repo/`, and the router takes over the path with `import.meta.env.BASE_URL`, as chapter 6.1 showed. Instead of in `vite.config.js`, you can also pass the path when building, with `vite build --base /repo/`.
+A project page on GitHub Pages lives at `https://name.github.io/repo/`, so in a subfolder. According to the Vite documentation, you then set `base` to `/repo/`, and the router takes over the path with `import.meta.env.BASE_URL`, as chapter 6.1 showed. Instead of in `vite.config.js`, you can also pass the path when building, with `vite build --base /repo/`.
 
 ## A fallback page for GitHub Pages
 
@@ -45,7 +45,7 @@ Other providers like Netlify or Vercel send every address to `index.html` with r
 
 ## Environment variables and modes
 
-According to the [Vite documentation](https://vite.dev/guide/env-and-mode.html), Vite reads variables from `.env`, from `.env.local` and from a file for the mode, such as `.env.demo`. The file for the mode wins over the general files, and variables that are already set in the shell at startup win over all files. `npm run dev` runs in the mode `development`, `npm run build` in the mode `production`, and `--mode demo` picks a mode of your own. Only variables that start with `VITE_` make it into the code in the browser, and they're readable in the built files afterwards. So an API key or a password never belongs in such a variable.
+According to the [Vite documentation](https://vite.dev/guide/env-and-mode.html), Vite reads variables from `.env` and `.env.local`, plus the files for the mode, such as `.env.demo` and `.env.demo.local`. The files for the mode win over the general files, and variables that are already set in the shell at startup win over all files. `npm run dev` runs in the mode `development`, `npm run build` in the mode `production`, and `--mode demo` picks a mode of your own. Only variables that start with `VITE_` make it into the code in the browser, and they're readable in the built files afterwards. So an API key or a password never belongs in such a variable.
 
 ## A stand-in for the API for the demo
 
@@ -53,27 +53,27 @@ The demo of the running case app runs in the mode `demo`. Its file sets two vari
 
 ::code{file="case/08-architecture/{lang}/.env.demo"}
 
-`VITE_API=memory` gives the stores the stand-in for the API from chapter 8.2, which keeps the catalog, the login and the requests in the browser's memory. `VITE_HISTORY=hash` makes the router keep the path behind `#`.
+`VITE_API=memory` gives the stores the stand-in for the API from chapter 8.2, which keeps the catalog, the login and the reservation requests in the browser's memory. `VITE_HISTORY=hash` makes the router keep the path behind `#`.
 
 ::code{file="case/08-architecture/{lang}/src/router/index.js" lines="13-18"}
 
 The reason for hash mode is where the demo lives. It sits in a folder of the course site, and a site on GitHub Pages has only one `404.html`, which belongs to the course here. With the hash, the browser only asks the server for the folder of the demo, and every address also works on a reload. The demo also shares its origin with the course site, and with it the browser's storage. That's why favorites from the examples of chapter 7.4 show up in the demo too. The same goes for all project pages of one account on GitHub Pages, which live at the same address `name.github.io`. So keys in `localStorage` need a name that belongs to the app.
 
-Another kind of stand-in intercepts requests in the network instead of in the code. [Mock Service Worker](https://mswjs.io/) installs a service worker for this, and the app keeps calling `fetch`. The running case app doesn't need it, because its stores already get the API through an adapter.
+Another kind of stand-in intercepts requests to the server in the network instead of in the code. [Mock Service Worker](https://mswjs.io/) installs a service worker for this, and the app keeps calling `fetch`. The running case app doesn't need it, because its stores already get the API through an adapter.
 
 ## A GitHub Actions workflow
 
 A workflow describes in a file below `.github/workflows` what GitHub should do after an event like a push. The example in the Vite documentation and the [GitHub Docs](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) use the actions `configure-pages`, `upload-pages-artifact` and `deploy-pages` for this.
 
-![From a push to the published app. A flow from top to bottom in two areas, GitHub Actions and GitHub Pages. A push to main starts a workflow that installs the packages with npm ci, runs the tests with npm test and builds with npm run build. If a test fails, the workflow ends and nothing goes online. The folder dist goes to GitHub Pages as an artifact, and Pages serves the app at name.github.io/lorraine-commons/. On the right, an address that GitHub Pages does not know branches off, such as /lorraine-commons/items/6. For it, Pages serves the file 404.html, a copy of index.html, and the router shows the page of the thing.](../../../../assets/figures/en/p8c6-deploy-flow.svg)
+![Publishing with GitHub Actions and Pages. A flow from top to bottom in two areas, GitHub Actions and GitHub Pages. A push to main starts a workflow that installs the packages with npm ci, runs the tests with npm test and builds with npm run build. If a test fails, the workflow ends and nothing goes online. The folder dist goes to GitHub Pages as an artifact, and Pages serves the app at name.github.io/lorraine-commons/. On the right, an address that GitHub Pages does not know branches off, such as /lorraine-commons/items/6. For it, Pages serves the file 404.html, a copy of index.html, and the router shows the page of the projector.](../../../../assets/figures/en/p8c6-deploy-flow.svg)
 
 ::code{file="exercises/08-architecture/deployment/solution/{lang}/.github/workflows/deploy.yml"}
 
-The job `build` tests and builds, and the job `deploy` only publishes after it. If a test fails, `build` ends and `deploy` never starts. To be allowed to publish, the workflow needs the permissions `pages: write` and `id-token: write`, and under "Settings" and "Pages" the source is set to "GitHub Actions". As in the course repo, the actions are pinned to a commit here, and the comment names the version. According to the GitHub Docs, a site on Pages is public even when the repository is private.
+The job `build` tests and builds, and the job `deploy` only publishes after it. If a test fails, `build` ends and `deploy` never starts. To be allowed to publish, the workflow needs the permissions `pages: write` and `id-token: write`, and under "Settings" and "Pages" the source is set to "GitHub Actions". As in the course repo, the actions are pinned to a commit here, and the comment names the version. According to the [GitHub Docs](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site), the repository has to be public if the account that owns it uses GitHub Free. If another plan allows a private repository, the site on Pages is still public.
 
 ## The course's demo
 
-The course site publishes the demo itself. The script `scripts/build_demo.mjs` in the course repo builds the running case app in the mode `demo` in both languages into the folder of the course site, and the course's workflow publishes it together with the pages. The [demo of the running case app](../../../demo/en/) runs without a server, and the login and the requests last until you close the tab.
+The course site publishes the demo itself. The script `scripts/build_demo.mjs` in the course repo builds the running case app in the mode `demo` in both languages into the folder of the course site, and the course's workflow publishes it together with the pages. The [demo of the running case app](../../../demo/en/) runs without a server, and the login and the reservation requests last until you close the tab.
 
 ## In your project
 
@@ -147,8 +147,8 @@ The solution is above, in the section on the workflow. It only runs once the pro
 :::solution[Answers]
 1. It lives in a subfolder. Without a base path, the browser looks for the files of the app from the root of the domain.
 2. Pages shows it for every unknown address. As a copy of `index.html`, the app starts there, and the router shows the page for the address.
-3. `.env.demo`, plus `.env` and `.env.local`. Only variables that start with `VITE_` make it into the browser.
-4. The tests run in the job `build`. If one fails, the job ends, and the job `deploy` waits for it in vain.
+3. `.env.demo` and `.env.demo.local`, plus `.env` and `.env.local`. Only variables that start with `VITE_` make it into the browser.
+4. The tests run in the job `build`. If one fails, the job fails, and GitHub skips the job `deploy`, which waits for `build` through `needs`.
 :::
 ::::
 
