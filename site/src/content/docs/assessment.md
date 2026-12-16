@@ -8,7 +8,7 @@ Deine Modulnote setzt sich aus zwei Leistungen zusammen, einer Prüfung nach Tei
 | Leistung | Gewicht | Was bewertet wird |
 |---|---|---|
 | [Prüfung](../exam/) | 50 % | die Kompetenzen 1 bis 7 aus den Teilen 0 bis 7 |
-| [Projekt](../project/assignment/) | 50 % | deine eigene Single Page Application mit Dokumentation, Code, Produkt und Screencast |
+| [Projekt](../project/assignment/) | 50 % | deine eigene Single Page Application mit Code, Produkt und Screencast |
 
 Die Modulnote ist der gewichtete Durchschnitt der Noten von Prüfung und Projekt und wird auf Zehntel gerundet.
 
@@ -18,7 +18,7 @@ Die Prüfung dauert 90 Minuten. Als Unterlage ist nur eine Zusammenfassung erlau
 
 ## Projekt
 
-Im Projekt entwickelst du eine eigene Single Page Application, es deckt die Kompetenzen 3 bis 9 ab. Dokumentation, Code, Produkt und Screencast geben zusammen 100 Punkte, dazu kommen bis zu 10 Bonuspunkte. Aus den Punkten ergibt sich die Note des Projekts. Das Bewertungsraster mit allen Kriterien steht im [Projektauftrag](../project/assignment/#bewertung).
+Im Projekt entwickelst du eine eigene Single Page Application, es deckt die Kompetenzen 3 bis 9 ab. Ein Raster mit zehn Kriterien bewertet Umfang und Komplexität, die Umsetzung und den Screencast, jedes Kriterium mit 0 bis 3 Punkten. Aus den Punkten ergibt sich die Note des Projekts. Das Raster steht im [Projektauftrag](../project/assignment/#bewertung).
 
 ## Termine und Abgabe
 

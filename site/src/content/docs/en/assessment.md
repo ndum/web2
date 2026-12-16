@@ -8,7 +8,7 @@ Your module grade is made up of two pieces of work, an exam after part 7 and a p
 | Piece of work | Weight | What is assessed |
 |---|---|---|
 | [Exam](../exam/) | 50% | competences 1 to 7 from parts 0 to 7 |
-| [Project](../project/assignment/) | 50% | your own single page application with documentation, code, product and screencast |
+| [Project](../project/assignment/) | 50% | your own single page application with code, product and screencast |
 
 The module grade is the weighted average of the exam grade and the project grade, rounded to tenths.
 
@@ -18,7 +18,7 @@ The exam lasts 90 minutes. The only material allowed is a summary you wrote your
 
 ## Project
 
-In the project you build a single page application of your own, and it covers competences 3 to 9. Documentation, code, product and screencast add up to 100 points, and you can earn up to 10 bonus points on top. The points give the grade of the project. The rubric with every criterion is in the [project assignment](../project/assignment/#grading).
+In the project you build a single page application of your own, and it covers competences 3 to 9. A rubric of ten criteria grades scope and complexity, the implementation and the screencast, each criterion with 0 to 3 points. The points give the grade of the project. The rubric is in the [project assignment](../project/assignment/#grading).
 
 ## Dates and submission
 

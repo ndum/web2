@@ -1,6 +1,6 @@
 ---
 title: Project assignment
-description: A single page application of your own, with minimum scope, process, documentation, screencast and grading rubric.
+description: A single page application of your own, with the project proposal, the preconditions, the screencast and the grading rubric.
 sidebar:
   order: 1
   badge:
@@ -8,105 +8,80 @@ sidebar:
     variant: tip
 ---
 
-In the second part of the module you build a single page application of your own. You choose the idea and the framework. The [assessment](../../assessment/) page explains how the project counts toward the module grade.
+After the exam you build a single page application of your own. You choose the idea yourself. The [assessment](../../assessment/) page explains how the project counts toward the module grade.
 
 ## Frame
 
-The project is individual work. With your teacher's agreement you can work in a pair, and then the project has to be larger. You may use Vue, React, Angular, Svelte or another framework, as long as the result is a single page application with client-side routing. The frontend is what gets graded. Your own backend earns bonus points but isn't required. You may also take data from a public API or simulate it with a mock in the browser.
+The project takes about 20 lessons per person, and almost all of them happen in class. You work alone or, by agreement with your teacher, in a pair. A pair gets one shared grade, and for the same level in the rubric your teacher expects more scope and complexity.
 
-AI tools are allowed, for programming too. You record in your README what you used them for, and in the screencast you show that you understand your code. That is why the grade rests mainly on what you can show and explain about your own project.
+You may use any framework that produces an SPA with client-side routing, such as React, Angular or Svelte. Vue is strongly recommended, because it builds directly on the course, and also with a view to the diploma exam.
 
-The idea has to be your own. Your teacher won't approve a rebuilt tutorial app such as a plain to-do list.
+AI tools are allowed, for code as well. What counts is your project and that you can explain in the screencast how it is built.
 
-## Minimum scope
-
-| Requirement | Individual | Pair |
-|---|---|---|
-| user stories with acceptance criteria | 5 | 8 |
-| routes, one of them dynamic, plus a page for unknown addresses and a guard | 4 | 6 |
-| components of your own, two of them reused, with props and events and slots or something similar at least once | 6 | 10 |
-| global state for a sensible area, or a justified decision against it recorded as an architecture decision | yes | yes |
-| data from an API with loading, error and empty states | yes | yes |
-| forms with validation | 1 | 2 |
-| automated tests | 3 | 6 |
-| works on phones and desktops, basic accessibility, public deployment, README | yes | yes |
-| an extended requirement, such as roles, offline use, end-to-end tests or several languages | | 1 |
+The idea has to be your own. Your teacher won't approve a rebuilt tutorial app such as a plain to-do list. You'll find suggestions among the [project ideas](../ideas/).
 
 ## Process
 
-1. You write the project sketch as the first version of your README. It describes the idea and the audience, the user stories with acceptance criteria, wireframes of the main views, the component tree, the routes, the concept for state, the data source and your choice of framework with your reasons.
-2. Your teacher approves the sketch or asks for changes. The sketch earns no points of its own, but implementation only starts once it is approved.
-3. You build the project and commit regularly. The README grows along with it, and you record important decisions as soon as you make them.
-4. You hand in what your teacher asks for by the dates they give you. That includes the code with the tag `v1.0`, the README, the link to the deployed product and the screencast.
+1. After the exam your teacher explains the process, and you hand in a short project proposal.
+2. Your teacher approves the proposal or asks for changes. Only then does the implementation start.
+3. You build the project and commit regularly, throughout the project.
+4. By your teacher's deadline you hand in the code with the README and the screencast.
 
-Your teacher tells you the dates, the submission channel and the rules for late work.
+The project proposal is short, half a page is enough. It covers these points:
 
-## Documentation
+- the idea and who the app is for
+- the most important functions
+- the data and the external interfaces, such as a public API, a service with sign-in or a backend of your own
+- the framework
 
-The README is your project's documentation. It contains these parts:
+Your teacher gives you the dates, the way to hand in your work and the rules on late submissions.
 
-1. a short description of the project and its audience
-2. the user stories with acceptance criteria and their status, met, partly met or open, with a reason for every deviation
-3. the architecture with component tree, routes, concept for state and data flow
-4. important decisions as short architecture decision records, each with context, decision and consequences
-5. instructions for installing, starting, testing and deploying, with a file `.env.example` if the app needs environment variables
-6. the AI declaration
-7. a short reflection on what went well, what was hard and what you would do differently next time
+## Preconditions
 
-The AI declaration lists, for every tool, what you used it for, which parts of the project it touched and what you checked or changed in its output. An honest declaration costs no points.
+Your project is graded when all of these points are met:
+
+- Your teacher approved the project proposal.
+- The app is an SPA with client-side routing.
+- Your teacher has access to the repository, and it shows commits throughout the project.
+- The README explains how to start the project.
+- The screencast arrives on time.
+
+The product doesn't need to be publicly reachable. It's enough that it runs on your computer and shows in the screencast.
+
+## README
+
+The README stays short. It explains how to install and start the project and names anything else needed, such as environment variables, a key for an API or a test account. The assignment asks for no further documentation, your time is better spent on the project. There's a template under [README template](../readme-template/).
 
 ## Screencast
 
-The screencast lasts ten minutes at most, anything beyond that isn't graded. Your voice is required, the camera is optional. You may cut, but the code has to be easy to read. Upload the screencast only through the channel your teacher names, never to a public platform.
+The screencast lasts at most ten minutes, for a pair as well. Anything longer isn't graded. Voice is required, the camera is optional. You may cut, but the code has to be easy to read. Upload the screencast only through the channel your teacher names, never to a public platform.
 
-The sequence is the same for everyone.
-
-1. The product, about two minutes. You walk through an important user story in the deployed product.
-2. The path through the code, about three minutes. You follow the same user story through the code, from the click in the component through props, events, store or composables to the API and back to the screen.
-3. The three questions, about four minutes.
-4. A place where an AI suggestion was wrong or weaker than your solution, and how you noticed, about one minute.
-
-The three questions are:
-
-1. Show the bug that held you up the longest. Where was it, how did you find it, and which commit fixed it?
-2. Show a decision where you chose between two solutions, for example a store or local state. What would be different with the other solution, and where in the code would you see it?
-3. Make your app run into an API error, for instance by blocking the request in the browser's DevTools. Show what users see and which code takes care of it.
-
-Answers only count when they refer to your code and you show the places. General explanations that would fit any project earn no points.
+First show what your product is for and who it serves. Then demonstrate its functions, including what happens when an interface reports an error or there's no data. Finally, explain particular features of your code, each with the file, what the code does and why you built it that way. In a pair, you both speak.
 
 ## Grading
 
-| Area | Points |
-|---|---:|
-| Screencast | 35 |
-| Code | 25 |
-| Product | 25 |
-| Documentation | 15 |
-| Bonus | up to 10 |
+The rubric has ten criteria, and each gets 0 to 3 points. The levels mean the same for every criterion.
 
-The grade follows linearly from the points, grade = points / 100 × 5 + 1. Bonus points can make up for missing points, but the grade never goes above 6.
+| Level | Meaning |
+|---|---|
+| 0 | not present |
+| 1 | started |
+| 2 | solidly done |
+| 3 | extensive and demanding |
 
-| Area | Criterion | Points | Fully met when |
-|---|---|---:|---|
-| Screencast | Product | 5 | the user story runs completely and understandably in the deployed product |
-| Screencast | Path through the code | 10 | every step from the click to the screen is shown at the right place in the code and explained correctly |
-| Screencast | Three questions | 15 | each question is answered with reference to your own code and with the matching places, 5 points each |
-| Screencast | AI place | 5 | the place is concrete and it becomes clear how you noticed the mistake |
-| Code | Components | 5 | the components are split sensibly and work together through props, events and slots |
-| Code | Routing | 5 | all routes work, also when an address is opened directly, with a dynamic route, a page for unknown addresses and a guard |
-| Code | State and data | 5 | local and global state are separated sensibly, and loading, error and empty states are handled properly |
-| Code | Quality and tests | 5 | a linter is set up, names and structure are easy to follow, the tests pass and no secret is in the code |
-| Code | Git history | 5 | commits came regularly over the whole project, with messages that say what changed |
-| Product | Functionality | 15 | all user stories meet their acceptance criteria |
-| Product | Interface | 5 | the app is easy to use on phones and desktops and follows basic accessibility rules |
-| Product | Operation | 5 | the deployed app runs, and the README lets anyone start it locally without asking |
-| Documentation | Description and user stories | 4 | every user story is listed with its status and every deviation has a reason |
-| Documentation | Architecture and decisions | 5 | component tree, routes, state and data flow are described and the important decisions are recorded |
-| Documentation | AI declaration | 3 | every tool comes with its purpose, the parts it touched and your own checks |
-| Documentation | Reflection | 3 | the reflection names concrete experiences from the project |
+The examples in the table show how your teacher recognizes level 3. They aren't a checklist, a project can reach this level in other ways too.
 
-Bonus points are given for [your own backend](../../optional/backend/) (4), [authentication](../../optional/authentication/) (2), a [CI/CD pipeline](../../architecture/build-and-deployment/) (1), [end-to-end tests](../../optional/end-to-end-tests/) (1), [TypeScript](../../optional/typescript/) throughout (1) and a [progressive web app that works offline](../../optional/pwa/) (1).
+| Area | Criterion | What counts | Examples of level 3 |
+|---|---|---|---|
+| Scope and complexity | 1 Functions | how many and how varied the functions of the app are | several connected areas, workflows over several steps, functions for different roles |
+| Scope and complexity | 2 Data and state | how rich the data model is and how the app manages its state | several kinds of linked data, derived values, state shared across areas, state in the address |
+| Scope and complexity | 3 External interfaces | how the app works with services outside it | reading and writing through an API, sign-in, real-time updates, several services combined, a backend of your own |
+| Scope and complexity | 4 Navigation and workflows | how the app leads through its pages and workflows | nested layouts, guards with roles, dynamic routes, multi-step workflows that keep their state |
+| Implementation | 5 Architecture and decisions | how the code is structured and whether the decisions behind it can be followed | clear layers by feature, a separate layer for the API, patterns used on purpose, decisions justified in the screencast |
+| Implementation | 6 Quality | how reliable and accessible the app is | tests of the important workflows, API errors and invalid input handled cleanly, usable with the keyboard, readable code |
+| Implementation | 7 Runs as described | whether the project starts and runs with the instructions in the README | starts on a fresh clone with only the commands from the README, runs without errors in the console, plus for example a workflow that tests and builds |
+| Screencast | 8 Product | whether it becomes clear what the app is for and who it serves | purpose, target group and main workflow shown clearly in a few minutes |
+| Screencast | 9 Functions | how completely the functions are shown | all important functions shown, including how the app handles errors and empty data |
+| Screencast | 10 Particulars of the code | how well the particular features of your own code are explained | several particular features explained, each with file, purpose and reason, among them the connection to an interface and a decision with its alternative |
 
-## As a pair
-
-You hand in documentation, code and product together, and the points for them count for both of you. The README states who is responsible for which user stories. You record one joint screencast of 15 to 20 minutes in which both of you speak for about the same time. Each of you answers the three questions from your own work, and each of you earns the screencast points for your own part.
+The grade follows linearly from the points, grade = points / 30 × 5 + 1, rounded to tenths. If you do all ten criteria solidly, you get 20 points and the grade 4.3. A 5 or a 6 needs several criteria on level 3, above all in scope and complexity. There's no bonus, extra work counts in scope and complexity.

@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-You pick the idea for your project yourself. That's easiest when you know people who could use an app and whom you can ask a question. This page gives directions, not finished assignments, and your teacher approves the idea together with the sketch.
+You pick the idea for your project yourself. That's easiest when you know people who could use an app and whom you can ask a question. This page gives directions, not finished assignments, and your teacher approves the idea together with the project proposal.
 
 ## Directions
 
@@ -21,18 +21,19 @@ A lending service for things like the running case is too close to Lorraine Comm
 
 ## Checking an idea
 
-An idea carries the project when it meets the [minimum scope](../assignment/#minimum-scope) without tricks. These questions help with checking it.
+An idea carries the project when it holds enough scope and complexity to get beyond level 2 in the [grading rubric](../assignment/#grading). These questions help with checking it.
 
-1. Can you write down five user stories of people who exist or could exist?
-2. Does the app have at least four pages, one of them with a parameter like the number of an entry?
-3. Do the data have relations, such as teams with trainings and players, instead of a single list?
-4. Is there state that several pages need, or a good reason to do without it?
-5. Is there a form with rules that deserve checking?
-6. Where do the data come from, a public API, your own backend or a stand-in in the browser?
+1. Does the app have several areas with functions of their own, such as planning, managing and evaluating?
+2. Do the data have relations, such as teams with trainings and players, instead of a single list?
+3. Which services does the app work with, and does it read or write data there?
+4. Are there workflows over several steps or roles with different rights?
+5. Does it all fit into about 20 lessons? Plan a core that will surely be finished, and extensions after it.
 
-## Data for the project
+## External interfaces
 
-A public API is one option for data, for example from the portal [opendata.swiss](https://opendata.swiss/) with open data of the Confederation, the cantons and the municipalities. Before you choose one, check whether the API works without a key or whether a key may only live on a server. A key in the code in the browser is readable by everyone, as chapter 8.6 shows. Without a fitting API, you simulate the data with a stand-in in the browser, like the demo of the running case app. Your own backend earns bonus points, but it isn't required.
+A public API delivers data you don't have to enter yourself. You find open data of the Confederation, the cantons and the municipalities on [opendata.swiss](https://opendata.swiss/), public transport timetables through [transport.opendata.ch](https://transport.opendata.ch/) and weather data at [Open-Meteo](https://open-meteo.com/). Before you choose one, check whether the API works without a key. A key in the code in the browser is readable by everyone, so it may only live on a server.
+
+If your app should store data that others see, you need a backend. That can be a server of your own, as in the optional topic [Backend of your own](../../optional/backend/), or a service with a database and sign-in such as Supabase or Firebase. Without a fitting interface, you simulate the data with a stand-in in the browser, like the demo of the running case app. Your project then stays low in the criterion "External interfaces", though.
 
 ## Rebuilt tutorial apps
 

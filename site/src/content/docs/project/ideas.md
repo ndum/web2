@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-Die Idee für dein Projekt wählst du selbst. Am leichtesten fällt das, wenn du Leute kennst, die eine App brauchen könnten, und ihnen eine Frage stellen kannst. Diese Seite gibt Richtungen, keine fertigen Aufträge, und deine Lehrperson gibt die Idee mit der Skizze frei.
+Die Idee für dein Projekt wählst du selbst. Am leichtesten fällt das, wenn du Leute kennst, die eine App brauchen könnten, und ihnen eine Frage stellen kannst. Diese Seite gibt Richtungen, keine fertigen Aufträge, und deine Lehrperson gibt die Idee mit der Projekteingabe frei.
 
 ## Richtungen
 
@@ -21,18 +21,19 @@ Eine Ausleihe von Dingen wie im Fallbeispiel ist zu nahe an Lorraine Commons. W�
 
 ## Eine Idee prüfen
 
-Eine Idee trägt das Projekt, wenn sie den [Mindestumfang](../assignment/#mindestumfang) ohne Kunstgriffe erfüllt. Diese Fragen helfen beim Prüfen.
+Eine Idee trägt das Projekt, wenn genug Umfang und Komplexität darin stecken, um im [Bewertungsraster](../assignment/#bewertung) über die Stufe 2 hinauszukommen. Diese Fragen helfen beim Prüfen.
 
-1. Kannst du fünf User Stories von Menschen aufschreiben, die es gibt oder geben könnte?
-2. Hat die App mindestens vier Seiten, eine davon mit einem Parameter wie der Nummer eines Eintrags?
-3. Haben die Daten Beziehungen, etwa Teams mit Trainings und Spielern, statt einer einzigen Liste?
-4. Gibt es Zustand, den mehrere Seiten brauchen, oder einen guten Grund, darauf zu verzichten?
-5. Gibt es ein Formular mit Regeln, die eine Prüfung verdienen?
-6. Woher kommen die Daten, von einer öffentlichen API, einem eigenen Backend oder einer Attrappe im Browser?
+1. Hat die App mehrere Bereiche mit eigenen Funktionen, etwa Planen, Verwalten und Auswerten?
+2. Haben die Daten Beziehungen, etwa Teams mit Trainings und Spielern, statt einer einzigen Liste?
+3. Mit welchen Diensten arbeitet die App zusammen, und liest oder schreibt sie dort Daten?
+4. Gibt es Abläufe über mehrere Schritte oder Rollen mit verschiedenen Rechten?
+5. Passt das Ganze in etwa 20 Lektionen? Plane einen Kern, der sicher fertig wird, und Erweiterungen danach.
 
-## Daten für das Projekt
+## Externe Schnittstellen
 
-Für Daten kommt eine öffentliche API in Frage, etwa aus dem Portal [opendata.swiss](https://opendata.swiss/) mit offenen Daten von Bund, Kantonen und Gemeinden. Prüf vor der Wahl, ob die API ohne Schlüssel funktioniert oder ob ein Schlüssel nur auf einem Server liegen darf. Ein Schlüssel im Code des Browsers ist für alle lesbar, wie Kapitel 8.6 zeigt. Ohne passende API simulierst du die Daten mit einer Attrappe im Browser, wie die Demo der Fallbeispiel-App. Ein eigenes Backend bringt Bonuspunkte, ist aber keine Pflicht.
+Eine öffentliche API liefert Daten, die du nicht selbst erfassen musst. Offene Daten von Bund, Kantonen und Gemeinden findest du auf [opendata.swiss](https://opendata.swiss/), Fahrpläne des öffentlichen Verkehrs über [transport.opendata.ch](https://transport.opendata.ch/) und Wetterdaten bei [Open-Meteo](https://open-meteo.com/). Prüf vor der Wahl, ob die API ohne Schlüssel funktioniert. Ein Schlüssel im Code des Browsers ist für alle lesbar und darf darum nur auf einem Server liegen.
+
+Soll deine App Daten speichern, die andere sehen, brauchst du ein Backend. Das kann ein eigener Server sein, wie im Wahlthema [Eigenes Backend](../../optional/backend/), oder ein Dienst mit Datenbank und Anmeldung wie Supabase oder Firebase. Ohne passende Schnittstelle simulierst du die Daten mit einer Attrappe im Browser, wie die Demo der Fallbeispiel-App. Beim Kriterium «Externe Schnittstellen» bleibt das Projekt dann aber tief.
 
 ## Nachgebaute Tutorial-Apps
 

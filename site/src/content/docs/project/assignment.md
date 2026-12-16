@@ -1,6 +1,6 @@
 ---
 title: Projektauftrag
-description: Eine eigene Single Page Application mit Mindestumfang, Ablauf, Dokumentation, Screencast und Bewertungsraster.
+description: Eine eigene Single Page Application mit Projekteingabe, Voraussetzungen, Screencast und Bewertungsraster.
 sidebar:
   order: 1
   badge:
@@ -8,105 +8,80 @@ sidebar:
     variant: tip
 ---
 
-Im zweiten Teil des Moduls baust du eine eigene Single Page Application. Die Idee wählst du selbst und das Framework auch. Wie das Projekt in die Modulnote eingeht, steht unter [Leistungsbeurteilung](../../assessment/).
+Nach der Prüfung baust du eine eigene Single Page Application. Die Idee wählst du selbst. Wie das Projekt in die Modulnote eingeht, steht unter [Leistungsbeurteilung](../../assessment/).
 
 ## Rahmen
 
-Das Projekt ist eine Einzelarbeit. Zu zweit könnt ihr nach Absprache mit eurer Lehrperson arbeiten, dann muss das Projekt grösser sein. Du darfst Vue, React, Angular, Svelte oder ein anderes Framework verwenden, solange eine SPA mit clientseitigem Routing entsteht. Bewertet wird das Frontend. Ein eigenes Backend bringt Bonuspunkte, ist aber keine Pflicht. Daten darfst du auch von einer öffentlichen API holen oder mit einem Mock im Browser simulieren.
+Für das Projekt sind etwa 20 Lektionen pro Person vorgesehen, und fast alle davon finden im Unterricht statt. Du arbeitest allein oder nach Absprache mit deiner Lehrperson zu zweit. Ein Zweierteam bekommt eine gemeinsame Note, und für dieselbe Stufe im Raster erwartet deine Lehrperson mehr Umfang und Komplexität.
 
-KI-Werkzeuge sind erlaubt, auch beim Programmieren. Du hältst im README fest, wofür du sie eingesetzt hast, und im Screencast zeigst du, dass du deinen Code verstehst. Bewertet wird deshalb vor allem, was du an deinem eigenen Projekt zeigen und erklären kannst.
+Du darfst jedes Framework verwenden, mit dem eine SPA mit clientseitigem Routing entsteht, etwa React, Angular oder Svelte. Dringend empfohlen ist Vue, weil du damit direkt auf dem Kurs aufbaust, und auch mit Blick auf die Diplomprüfung.
 
-Die Idee muss eigenständig sein. Eine nachgebaute Tutorial-App wie eine reine ToDo-Liste gibt deine Lehrperson nicht frei.
+KI-Werkzeuge sind erlaubt, auch beim Programmieren. Was zählt, ist dein Projekt und dass du im Screencast erklären kannst, wie es gebaut ist.
 
-## Mindestumfang
-
-| Anforderung | Einzelarbeit | Zweierteam |
-|---|---|---|
-| User Stories mit Akzeptanzkriterien | 5 | 8 |
-| Routen, davon eine dynamische, dazu eine Seite für unbekannte Adressen und ein Guard | 4 | 6 |
-| eigene Komponenten, davon zwei mehrfach verwendet, mit Props und Events und mindestens einmal Slots oder Vergleichbarem | 6 | 10 |
-| globaler Zustand für einen sinnvollen Bereich oder ein begründeter Verzicht als Architekturentscheid | ja | ja |
-| Daten von einer API mit Lade-, Fehler- und Leerzustand | ja | ja |
-| Formulare mit Validierung | 1 | 2 |
-| automatisierte Tests | 3 | 6 |
-| Darstellung auf Handy und Desktop, Grundregeln der Barrierefreiheit, öffentliches Deployment, README | ja | ja |
-| erweiterte Anforderung, zum Beispiel Rollen, Offline-Betrieb, End-to-End-Tests oder mehrere Sprachen | | 1 |
+Die Idee muss eigenständig sein. Eine nachgebaute Tutorial-App wie eine reine To-do-Liste gibt deine Lehrperson nicht frei. Anregungen findest du bei den [Projektideen](../ideas/).
 
 ## Ablauf
 
-1. Du schreibst die Projektskizze als erste Fassung deines README. Sie beschreibt Idee und Zielgruppe, die User Stories mit Akzeptanzkriterien, Wireframes der wichtigsten Ansichten, den Komponentenbaum, die Routen, das Konzept für den Zustand, die Datenquelle und deine Wahl des Frameworks mit Begründung.
-2. Deine Lehrperson gibt die Skizze frei oder verlangt Anpassungen. Die Skizze hat keine eigenen Punkte, ohne Freigabe beginnt die Umsetzung aber nicht.
-3. Du setzt das Projekt um und committest regelmässig. Das README wächst mit, und du hältst wichtige Entscheide fest, sobald du sie triffst.
-4. Du gibst ab, was die Lehrperson zu den genannten Terminen verlangt. Dazu gehören der Code mit dem Tag `v1.0`, das README, der Link zum veröffentlichten Produkt und der Screencast.
+1. Nach der Prüfung erklärt dir deine Lehrperson den Ablauf, und du reichst eine kurze Projekteingabe ein.
+2. Deine Lehrperson gibt die Eingabe frei oder verlangt Anpassungen. Erst danach beginnt die Umsetzung.
+3. Du setzt das Projekt um und committest regelmässig, über die ganze Projektzeit.
+4. Bis zum Termin deiner Lehrperson gibst du den Code mit dem README und den Screencast ab.
+
+Die Projekteingabe ist kurz, eine halbe Seite genügt. Sie beschreibt diese Punkte:
+
+- die Idee und für wen die App gedacht ist
+- die wichtigsten Funktionen
+- die Daten und die externen Schnittstellen, etwa eine öffentliche API, einen Dienst mit Anmeldung oder ein eigenes Backend
+- das Framework
 
 Termine, Abgabekanal und die Regeln bei Verspätungen nennt dir deine Lehrperson.
 
-## Dokumentation
+## Voraussetzungen
 
-Das README ist die Dokumentation deines Projekts. Es enthält diese Teile:
+Bewertet wird dein Projekt, wenn alle diese Punkte erfüllt sind:
 
-1. eine kurze Beschreibung des Projekts und seiner Zielgruppe
-2. die User Stories mit Akzeptanzkriterien und ihrem Stand, erfüllt, teilweise erfüllt oder offen, mit einer Begründung bei Abweichungen
-3. die Architektur mit Komponentenbaum, Routen, Konzept für den Zustand und Datenfluss
-4. wichtige Entscheide als kurze Architekturentscheide, jeweils mit Kontext, Entscheid und Folgen
-5. die Anleitung für Installation, Start, Tests und Deployment, mit einer Datei `.env.example`, falls die App Umgebungsvariablen braucht
-6. die KI-Deklaration
-7. eine kurze Reflexion über das, was gut ging, was schwierig war und was du beim nächsten Projekt anders machen würdest
+- Deine Lehrperson hat die Projekteingabe freigegeben.
+- Die App ist eine SPA mit clientseitigem Routing.
+- Das Repository ist für deine Lehrperson zugänglich und zeigt Commits über die ganze Projektzeit.
+- Das README erklärt, wie man das Projekt startet.
+- Der Screencast liegt rechtzeitig vor.
 
-In der KI-Deklaration steht für jedes Werkzeug, wofür du es eingesetzt hast, welche Teile des Projekts betroffen sind und was du am Ergebnis geprüft oder geändert hast. Eine ehrliche Deklaration kostet keine Punkte.
+Das Produkt muss nicht öffentlich erreichbar sein. Es genügt, wenn es auf deinem Rechner läuft und im Screencast zu sehen ist.
+
+## README
+
+Das README bleibt kurz. Es erklärt, wie man das Projekt installiert und startet, und nennt, was man sonst dafür braucht, etwa Umgebungsvariablen, einen Schlüssel für eine API oder ein Testkonto. Mehr Dokumentation verlangt der Auftrag nicht, die Zeit steckst du besser ins Projekt. Eine Vorlage steht unter [README-Vorlage](../readme-template/).
 
 ## Screencast
 
-Der Screencast dauert höchstens zehn Minuten, was darüber hinausgeht, wird nicht bewertet. Ton ist Pflicht, die Kamera freiwillig. Du darfst schneiden, der Code muss aber gut lesbar sein. Lade den Screencast nur über den Kanal hoch, den deine Lehrperson nennt, nie auf eine öffentliche Plattform.
+Der Screencast dauert höchstens zehn Minuten, auch im Zweierteam. Was länger ist, wird nicht bewertet. Ton ist Pflicht, die Kamera freiwillig. Du darfst schneiden, der Code muss aber gut lesbar sein. Lade den Screencast nur über den Kanal hoch, den deine Lehrperson nennt, nie auf eine öffentliche Plattform.
 
-Der Ablauf ist für alle gleich.
-
-1. Produkt, etwa zwei Minuten. Du spielst eine wichtige User Story im veröffentlichten Produkt durch.
-2. Weg durch den Code, etwa drei Minuten. Du verfolgst dieselbe User Story im Code, vom Klick in der Komponente über Props, Events, Store oder Composables bis zur API und zurück in die Anzeige.
-3. Die drei Fragen, etwa vier Minuten.
-4. Eine Stelle, an der ein Vorschlag einer KI falsch oder schwächer war als deine Lösung, und wie du das gemerkt hast, etwa eine Minute.
-
-Die drei Fragen lauten:
-
-1. Zeig den Fehler, der dich am längsten aufgehalten hat. Wo lag er, wie hast du ihn gefunden, und mit welchem Commit hast du ihn behoben?
-2. Zeig eine Entscheidung, bei der du zwischen zwei Lösungen gewählt hast, zum Beispiel Store oder lokaler Zustand. Was wäre mit der anderen Lösung anders, und wo im Code sähe man das?
-3. Lass deine App einen Fehler der API erleben, etwa indem du die Anfrage in den DevTools des Browsers blockierst. Zeig, was die Benutzerinnen und Benutzer dann sehen und welcher Code dafür sorgt.
-
-Antworten zählen nur, wenn sie sich auf deinen Code beziehen und du die Stellen zeigst. Allgemeine Erklärungen, die zu jedem Projekt passen würden, geben keine Punkte.
+Zeig zuerst, wozu dein Produkt dient und für wen. Führ danach seine Funktionen vor, auch was passiert, wenn eine Schnittstelle einen Fehler meldet oder keine Daten da sind. Zum Schluss erklärst du Eigenheiten deines Codes, jeweils mit der Datei, was die Stelle tut und warum du sie so gebaut hast. Im Zweierteam sprecht ihr beide.
 
 ## Bewertung
 
-| Bereich | Punkte |
-|---|---:|
-| Screencast | 35 |
-| Code | 25 |
-| Produkt | 25 |
-| Dokumentation | 15 |
-| Bonus | bis 10 |
+Das Raster hat zehn Kriterien, und jedes bekommt 0 bis 3 Punkte. Die Stufen bedeuten bei allen Kriterien dasselbe.
 
-Die Note berechnet sich linear aus den Punkten, Note = Punkte / 100 × 5 + 1. Mit dem Bonus kannst du fehlende Punkte ausgleichen, höher als 6 wird die Note nicht.
+| Stufe | Bedeutung |
+|---|---|
+| 0 | nicht vorhanden |
+| 1 | ansatzweise |
+| 2 | solide umgesetzt |
+| 3 | umfangreich und anspruchsvoll |
 
-| Bereich | Kriterium | Punkte | Voll erfüllt, wenn |
-|---|---|---:|---|
-| Screencast | Produkt | 5 | die User Story läuft vollständig und verständlich im veröffentlichten Produkt |
-| Screencast | Weg durch den Code | 10 | jeder Schritt vom Klick bis zur Anzeige an der richtigen Stelle im Code gezeigt und richtig erklärt ist |
-| Screencast | drei Fragen | 15 | jede Frage mit Bezug zum eigenen Code und mit den passenden Stellen beantwortet ist, je 5 Punkte |
-| Screencast | KI-Stelle | 5 | die Stelle konkret ist und klar wird, wie der Fehler aufgefallen ist |
-| Code | Komponenten | 5 | die Komponenten sinnvoll geschnitten sind und über Props, Events und Slots zusammenarbeiten |
-| Code | Routing | 5 | alle Routen funktionieren, auch beim direkten Aufruf einer Adresse, mit dynamischer Route, Seite für unbekannte Adressen und Guard |
-| Code | Zustand und Daten | 5 | lokaler und globaler Zustand sinnvoll getrennt sind und Lade-, Fehler- und Leerzustände sauber behandelt werden |
-| Code | Qualität und Tests | 5 | ein Linter eingerichtet ist, Namen und Struktur verständlich sind, die Tests laufen und kein Secret im Code steht |
-| Code | Git-Verlauf | 5 | regelmässig über die ganze Projektdauer committet wurde, mit Nachrichten, die sagen, was sich geändert hat |
-| Produkt | Funktionalität | 15 | alle User Stories ihre Akzeptanzkriterien erfüllen |
-| Produkt | Oberfläche | 5 | die App auf Handy und Desktop gut bedienbar ist und die Grundregeln der Barrierefreiheit einhält |
-| Produkt | Betrieb | 5 | die veröffentlichte App läuft und sich nach dem README ohne Rückfragen lokal starten lässt |
-| Dokumentation | Beschreibung und User Stories | 4 | jede User Story mit ihrem Stand aufgeführt und jede Abweichung begründet ist |
-| Dokumentation | Architektur und Entscheide | 5 | Komponentenbaum, Routen, Zustand und Datenfluss beschrieben und die wichtigen Entscheide festgehalten sind |
-| Dokumentation | KI-Deklaration | 3 | für jedes Werkzeug Zweck, betroffene Teile und eigene Prüfung genannt sind |
-| Dokumentation | Reflexion | 3 | die Reflexion konkrete Erfahrungen aus dem Projekt nennt |
+Die Beispiele in der Tabelle zeigen, woran deine Lehrperson die Stufe 3 erkennt. Sie sind keine Liste zum Abhaken, ein Projekt kann diese Stufe auch auf einem anderen Weg erreichen.
 
-Bonuspunkte gibt es für ein [eigenes Backend](../../optional/backend/) (4), eine [Authentifizierung](../../optional/authentication/) (2), eine [CI/CD-Pipeline](../../architecture/build-and-deployment/) (1), [End-to-End-Tests](../../optional/end-to-end-tests/) (1), durchgehend [TypeScript](../../optional/typescript/) (1) und eine [PWA mit Offline-Betrieb](../../optional/pwa/) (1).
+| Bereich | Kriterium | Was zählt | Beispiele für Stufe 3 |
+|---|---|---|---|
+| Umfang und Komplexität | 1 Funktionsumfang | wie viele und wie verschiedene Funktionen die App bietet | mehrere zusammenhängende Bereiche, Abläufe über mehrere Schritte, Funktionen für verschiedene Rollen |
+| Umfang und Komplexität | 2 Daten und Zustand | wie reich das Datenmodell ist und wie die App ihren Zustand führt | mehrere verknüpfte Arten von Daten, abgeleitete Werte, geteilter Zustand über mehrere Bereiche, Zustand in der Adresse |
+| Umfang und Komplexität | 3 Externe Schnittstellen | wie die App mit Diensten ausserhalb zusammenarbeitet | Lesen und Schreiben über eine API, eine Anmeldung, Echtzeit, mehrere Dienste kombiniert, ein eigenes Backend |
+| Umfang und Komplexität | 4 Navigation und Abläufe | wie die App durch ihre Seiten und Abläufe führt | verschachtelte Layouts, Guards mit Rollen, dynamische Routen, mehrstufige Abläufe, deren Stand erhalten bleibt |
+| Umsetzung | 5 Architektur und Entscheide | wie der Code aufgebaut ist und ob die Entscheide dahinter nachvollziehbar sind | klare Schichten nach Feature, eine eigene Schicht für die API, gezielt eingesetzte Muster, Entscheide, die im Screencast begründet werden |
+| Umsetzung | 6 Qualität | wie zuverlässig und zugänglich die App ist | Tests der wichtigen Abläufe, Fehler der API und ungültige Eingaben sauber behandelt, mit der Tastatur bedienbar, lesbarer Code |
+| Umsetzung | 7 Lauffähigkeit | ob das Projekt mit den Angaben im README startet und läuft | startet auf einem frischen Klon nur mit den Befehlen des README, läuft ohne Fehler in der Konsole, dazu etwa ein Workflow, der testet und baut |
+| Screencast | 8 Produkt | ob klar wird, wozu die App dient und für wen | Zweck, Zielgruppe und Hauptablauf in wenigen Minuten verständlich gezeigt |
+| Screencast | 9 Funktionen | wie vollständig die Funktionen gezeigt werden | alle wichtigen Funktionen gezeigt, auch wie die App mit Fehlern und leeren Daten umgeht |
+| Screencast | 10 Eigenheiten im Code | wie gut die Eigenheiten des eigenen Codes erklärt werden | mehrere Eigenheiten erklärt, jede mit Datei, Zweck und Begründung, darunter die Anbindung einer Schnittstelle und ein Entscheid mit seiner Alternative |
 
-## Im Zweierteam
-
-Ihr gebt Dokumentation, Code und Produkt gemeinsam ab, und die Punkte dafür gelten für beide. Im README steht, wer für welche User Stories verantwortlich ist. Ihr nehmt einen gemeinsamen Screencast von 15 bis 20 Minuten auf, in dem beide etwa gleich lang sprechen. Jede Person beantwortet die drei Fragen aus ihrer eigenen Arbeit, und die Punkte für den Screencast bekommt jede Person für ihren eigenen Teil.
+Die Note berechnet sich linear aus den Punkten, Note = Punkte / 30 × 5 + 1, auf Zehntel gerundet. Wer alle zehn Kriterien solide umsetzt, kommt auf 20 Punkte und die Note 4,3. Für eine 5 oder eine 6 braucht es mehrere Kriterien auf Stufe 3, vor allem bei Umfang und Komplexität. Einen Bonus gibt es nicht, Mehrleistungen zählen bei Umfang und Komplexität.
