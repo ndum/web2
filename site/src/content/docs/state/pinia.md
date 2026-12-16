@@ -18,13 +18,13 @@ Der Freiwillige schlägt vor, Anmeldung und Anfragen in Stores mit Pinia zu lege
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- Pinia in einer App einrichten,
-- einen Setup Store mit State, Getters und Actions schreiben,
-- einen Store mit `storeToRefs` zerlegen, ohne die Verbindung zu verlieren,
-- einen Store in einem anderen Store und in einem Navigation Guard verwenden,
-- Stores und Komponenten mit Stores testen.
+- Pinia in einer App einrichten
+- Einen Setup Store mit State, Getters und Actions schreiben
+- Einen Store mit `storeToRefs` zerlegen, ohne die Verbindung zu verlieren
+- Einen Store in einem anderen Store und in einem Navigation Guard verwenden
+- Stores und Komponenten mit Stores testen
 :::
 
 ## Pinia einrichten

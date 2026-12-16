@@ -19,13 +19,13 @@ Die Akzeptanzkriterien lauten:
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- eine SPA in ein Projekt mit Vite verschieben und mit `npm run dev` starten,
-- erklären, was der Entwicklungsserver und Hot Module Replacement tun,
-- Anfragen mit einem Proxy weiterleiten und Adressen in Umgebungsvariablen auslagern,
-- eine App bauen, den Ordner `dist` mit `npm run preview` prüfen und den Basispfad für einen Unterordner setzen,
-- Anfragen im Netzwerk-Panel der Entwicklertools des Browsers untersuchen.
+- Eine SPA in ein Projekt mit Vite verschieben und mit `npm run dev` starten
+- Erklären, was der Entwicklungsserver und Hot Module Replacement tun
+- Anfragen mit einem Proxy weiterleiten und Adressen in Umgebungsvariablen auslagern
+- Eine App bauen, den Ordner `dist` mit `npm run preview` prüfen und den Basispfad für einen Unterordner setzen
+- Anfragen im Netzwerk-Panel der Entwicklertools des Browsers untersuchen
 :::
 
 ## Vite einrichten

@@ -18,13 +18,13 @@ Die Akzeptanzkriterien lauten:
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- die Hooks im Leben einer Komponente in ihrer Reihenfolge nennen,
-- mit `useTemplateRef` auf ein Element im DOM zugreifen,
-- den Fokus setzen, sobald eine Komponente erscheint,
-- Listener und Timer in `onMounted` anlegen und in `onUnmounted` aufräumen,
-- den Fokus in einem Dialog nach den Regeln für zugängliche Dialoge führen.
+- Die Hooks im Leben einer Komponente in ihrer Reihenfolge nennen
+- Mit `useTemplateRef` auf ein Element im DOM zugreifen
+- Den Fokus setzen, sobald eine Komponente erscheint
+- Listener und Timer in `onMounted` anlegen und in `onUnmounted` aufräumen
+- Den Fokus in einem Dialog nach den Regeln für zugängliche Dialoge führen
 :::
 
 ## Der Lebenszyklus

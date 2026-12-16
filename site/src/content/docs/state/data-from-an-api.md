@@ -18,13 +18,13 @@ Der Freiwillige ergänzt, dass auch der Katalog vom Server kommen soll, damit ei
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- die Routen der Kurs-API lesen und die API starten,
-- Daten in einer Action laden und Lade-, Fehler- und leere Zustände zeigen,
-- Daten als JSON senden und die Antworten der API auswerten,
-- einen Aufruf von `fetch` mit `AbortController` abbrechen,
-- die Adresse der API einstellen und erklären, wann CORS nötig ist.
+- Die Routen der Kurs-API lesen und die API starten
+- Daten in einer Action laden und Lade-, Fehler- und leere Zustände zeigen
+- Daten als JSON senden und die Antworten der API auswerten
+- Einen Aufruf von `fetch` mit `AbortController` abbrechen
+- Die Adresse der API einstellen und erklären, wann CORS nötig ist
 :::
 
 ## Die Kurs-API

@@ -18,13 +18,13 @@ The association doesn't have a server yet. The volunteer also insists that no ch
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- explain what the build of an SPA produces,
-- set up the base path and a fallback page for GitHub Pages,
-- use Vite's environment variables and modes,
-- run a demo on a stand-in for the API,
-- write a GitHub Actions workflow that tests, builds and publishes.
+- Explain what the build of an SPA produces
+- Set up the base path and a fallback page for GitHub Pages
+- Use Vite's environment variables and modes
+- Run a demo on a stand-in for the API
+- Write a GitHub Actions workflow that tests, builds and publishes
 :::
 
 ## The build

@@ -16,12 +16,12 @@ It shows the nine things on a page, and a click on "Reserve" reserves one. In th
 Servers and browsers exchange data as JSON, and what an app stores in the browser, such as the favorites, usually ends up as JSON text too. JSON looks like JavaScript but knows fewer types, and these differences are where the common mistakes come from. The volunteers of Lorraine Commons exported their spreadsheet with 60 things as JSON, and you work with that export from part 1 on. The counter helper does the same on a small scale with its nine things.
 
 :::goals
-After this step you can
+After this step you can:
 
-- turn data into text with `JSON.stringify` and get it back with `JSON.parse`,
-- say which values JSON doesn't know and what happens to them,
-- keep dates intact on their way through JSON,
-- copy objects with all inner objects using `structuredClone`.
+- Turn data into text with `JSON.stringify` and get it back with `JSON.parse`
+- Say which values JSON doesn't know and what happens to them
+- Keep dates intact on their way through JSON
+- Copy objects with all inner objects using `structuredClone`
 :::
 
 ## Turning data into text and back

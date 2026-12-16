@@ -16,12 +16,12 @@ It knows the nine things from the counter, writes a line for each one and checks
 The DOM, short for Document Object Model, is the page as the browser keeps it in memory, a tree of elements that JavaScript can read and change. In part 2 you use it to build a first SPA by hand, before Vue takes over that work. The examples of this step are small HTML pages. When you click "Run", the page appears in a frame below the code, with the console output underneath.
 
 :::goals
-After this step you can
+After this step you can:
 
-- find elements with `querySelector` and create new ones with `createElement`,
-- set text safely with `textContent` and explain why `innerHTML` can be dangerous,
-- react to clicks with `addEventListener` and serve many buttons with a single listener,
-- handle a form without the browser reloading the page.
+- Find elements with `querySelector` and create new ones with `createElement`
+- Set text safely with `textContent` and explain why `innerHTML` can be dangerous
+- Respond to clicks with `addEventListener` and serve many buttons with a single listener
+- Handle a form without the browser reloading the page
 :::
 
 ## Finding and creating elements

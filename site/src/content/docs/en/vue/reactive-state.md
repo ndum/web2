@@ -19,13 +19,13 @@ The acceptance criteria are:
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- explain why an ordinary variable doesn't update the page,
-- hold and change state with `ref` and `reactive`,
-- derive values with `computed`,
-- decide when a function fits and when a computed value does,
-- watch the state of a component in the Vue DevTools.
+- Explain why an ordinary variable doesn't update the page
+- Hold and change state with `ref` and `reactive`
+- Derive values with `computed`
+- Decide when a function fits and when a computed value does
+- Watch the state of a component in the Vue DevTools
 :::
 
 ## State the page follows

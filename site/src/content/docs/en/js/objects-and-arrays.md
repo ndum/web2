@@ -16,12 +16,12 @@ It knows the drill, can tell whether a thing is in and counts the days of a loan
 An app's data almost always consists of objects and arrays. Each thing in the catalog is an object, and the catalog is an array of such objects. Vue later makes this data reactive, which means the page follows every change to it by itself, but the basics stay the same.
 
 :::goals
-After this step you can
+After this step you can:
 
-- create objects and arrays and read and change their values,
-- loop over an array of objects,
-- explain why two variables can point to the same object,
-- pull values out with destructuring and guard against missing values with `?.`.
+- Create objects and arrays and read and change their values
+- Loop over an array of objects
+- Explain why two variables can point to the same object
+- Pull values out with destructuring and guard against missing values with `?.`
 :::
 
 ## A thing as an object

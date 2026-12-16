@@ -16,12 +16,12 @@ It records reservations as objects of a class and works out their days. In this 
 Programs fail on input that doesn't fit and on servers that don't answer. `try` and `catch` let you catch such an error where the program can respond to it, for example with a message to the member, while without `catch` the whole program stops. In part 1 and part 7 you load data from a server, and these basics are what you need there.
 
 :::goals
-After this step you can
+After this step you can:
 
-- raise an error with `throw` and give it a clear message,
-- catch errors with `try` and `catch` and explain when `finally` runs,
-- recognize the most common error types of JavaScript,
-- write an error class of your own and handle only the errors you know.
+- Raise an error with `throw` and give it a clear message
+- Catch errors with `try` and `catch` and explain when `finally` runs
+- Recognize the most common error types of JavaScript
+- Write an error class of your own and handle only the errors you know
 :::
 
 ## Throwing and catching errors

@@ -18,14 +18,14 @@ Der Freiwillige ergänzt, dass die Routen von Hand aus Teil 2 mit jeder Seite um
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- eine App mit Vue Router und einer Liste von Routen einrichten,
-- Seiten mit `RouterView` zeigen und mit `RouterLink` verlinken,
-- Routen benennen und mit ihrem Namen verlinken,
-- aktive Links mit Klassen und `aria-current` gestalten,
-- den History-Modus vom Hash-Modus unterscheiden,
-- erklären, warum der Server im History-Modus für jede Adresse `index.html` liefern muss.
+- Eine App mit Vue Router und einer Liste von Routen einrichten
+- Seiten mit `RouterView` zeigen und mit `RouterLink` verlinken
+- Routen benennen und mit ihrem Namen verlinken
+- Aktive Links mit Klassen und `aria-current` gestalten
+- Den History-Modus vom Hash-Modus unterscheiden
+- Erklären, warum der Server im History-Modus für jede Adresse `index.html` liefern muss
 :::
 
 ## Den Router einrichten

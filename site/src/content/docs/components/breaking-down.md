@@ -19,13 +19,13 @@ Die Akzeptanzkriterien lauten:
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- eine Oberfläche anhand eines Entwurfs in einen Baum von Komponenten zerlegen,
-- jeder Komponente genau eine Aufgabe geben und sie passend benennen,
-- Komponenten in Dateien und Ordnern ablegen,
-- entscheiden, welche Komponente einen Zustand besitzt,
-- Teile ohne Daten in eigene Komponenten auslagern.
+- Eine Oberfläche anhand eines Entwurfs in einen Baum von Komponenten zerlegen
+- Jeder Komponente genau eine Aufgabe geben und sie passend benennen
+- Komponenten in Dateien und Ordnern ablegen
+- Entscheiden, welche Komponente einen Zustand besitzt
+- Teile ohne Daten in eigene Komponenten auslagern
 
 Du brauchst dafür Single File Components aus dem [Kapitel «Das erste Projekt»](../../vue/first-project/).
 :::

@@ -10,13 +10,13 @@ sidebar:
 Dieses Kapitel ist ein Exkurs. Für die Prüfung brauchst du es nicht und die Fallbeispiel-App kommt ohne die Bibliothek aus. Es zeigt aber, wie grössere Apps Daten vom Server verwalten. In einem Projekt mit vielen Daten vom Server spart eine solche Bibliothek viel Code.
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- erklären, was Server State ist und worin er sich vom übrigen Zustand unterscheidet,
-- Daten mit `useQuery` von Pinia Colada laden und zwischenspeichern,
-- einen Schlüssel wählen, der zu den Daten passt,
-- Daten mit `useMutation` ändern und veraltete Abfragen neu laden,
-- Pinia Colada und TanStack Query einordnen.
+- Erklären, was Server State ist und worin er sich vom übrigen Zustand unterscheidet
+- Daten mit `useQuery` von Pinia Colada laden und zwischenspeichern
+- Einen Schlüssel wählen, der zu den Daten passt
+- Daten mit `useMutation` ändern und veraltete Abfragen neu laden
+- Pinia Colada und TanStack Query einordnen
 :::
 
 ## Server State

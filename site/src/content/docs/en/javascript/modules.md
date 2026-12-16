@@ -18,12 +18,12 @@ The volunteer attached a note. "Everything is in one file. For the app we'd prob
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- split code across several files with `export` and `import`,
-- explain how Node and the browser load ES modules,
-- describe a project with `package.json`, install packages and run scripts,
-- read version ranges and explain what the lock file is for.
+- Split code across several files with `export` and `import`
+- Explain how Node and the browser load ES modules
+- Describe a project with `package.json`, install packages and run scripts
+- Read version ranges and explain what the lock file is for
 
 You need the basics from the [entry test](../../start/entry-test/) for this, functions and objects in particular.
 :::

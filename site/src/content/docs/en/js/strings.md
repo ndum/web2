@@ -16,12 +16,12 @@ It keeps the nine things from the counter as objects in an array and counts what
 An app shows a lot of text, from the names of things to search terms and messages. Template literals put strings together, and string methods tidy text up or take it apart. In part 3 you rebuild the search from this step with Vue.
 
 :::goals
-After this step you can
+After this step you can:
 
-- put text together with template literals,
-- use the most common string methods and line up columns with `padStart` and `padEnd`,
-- build a search that ignores upper and lower case,
-- sort numbers and names in the right order.
+- Put text together with template literals
+- Use the most common string methods and line up columns with `padStart` and `padEnd`
+- Build a search that ignores upper and lower case
+- Sort numbers and names in the right order
 :::
 
 ## Template literals

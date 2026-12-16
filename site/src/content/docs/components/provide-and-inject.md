@@ -19,13 +19,13 @@ Die Akzeptanzkriterien lauten:
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- erklären, wann das Durchreichen von Props mühsam wird,
-- Werte mit `provide` bereitstellen und mit `inject` holen,
-- Schlüssel für `provide` und `inject` in einer eigenen Datei festlegen,
-- die Regeln für den Entwurf von Komponenten anwenden,
-- Inhalte mit `Teleport` an eine andere Stelle der Seite verschieben.
+- Erklären, wann das Durchreichen von Props mühsam wird
+- Werte mit `provide` bereitstellen und mit `inject` holen
+- Schlüssel für `provide` und `inject` in einer eigenen Datei festlegen
+- Die Regeln für den Entwurf von Komponenten anwenden
+- Inhalte mit `Teleport` an eine andere Stelle der Seite verschieben
 :::
 
 ## Props durchreichen

@@ -16,12 +16,12 @@ It knows the drill with its name, deposit and `availableFrom` and turns the text
 Control flow decides which code runs and how often. Vue templates later express it with `v-if` and `v-for`, while scripts keep using the statements of this step.
 
 :::goals
-After this step you can
+After this step you can:
 
-- tell cases apart with `if`, `else if` and `else` and combine conditions with `&&`, `||` and `!`,
-- use the conditional operator `? :` for short decisions,
-- check a value against several fixed cases with `switch`,
-- repeat code with `for...of`, `for` and `while` and steer loops with `break` and `continue`.
+- Tell cases apart with `if`, `else if` and `else` and combine conditions with `&&`, `||` and `!`
+- Use the conditional operator `? :` for short decisions
+- Check a value against several fixed cases with `switch`
+- Repeat code with `for...of`, `for` and `while` and steer loops with `break` and `continue`
 :::
 
 ## Decisions with if and else

@@ -16,12 +16,12 @@ Er kennt die neun Dinge von der Theke als Objekte in einem Array und zählt, was
 Eine App zeigt viel Text, Namen von Dingen, Suchbegriffe und Meldungen. Du setzt Strings mit Template Literals zusammen und ihre Methoden räumen Text auf oder zerlegen ihn. Die Suche aus diesem Schritt baust du in Teil 3 mit Vue nach.
 
 :::goals
-Nach diesem Schritt kannst du
+Nach diesem Schritt kannst du:
 
-- Text mit Template Literals zusammensetzen,
-- die häufigsten Methoden für Text einsetzen und Spalten mit `padStart` und `padEnd` ausrichten,
-- eine Suche bauen, die Gross- und Kleinschreibung nicht beachtet,
-- Zahlen und Namen in der richtigen Reihenfolge sortieren.
+- Text mit Template Literals zusammensetzen
+- Die häufigsten Methoden für Text einsetzen und Spalten mit `padStart` und `padEnd` ausrichten
+- Eine Suche bauen, die Gross- und Kleinschreibung nicht beachtet
+- Zahlen und Namen in der richtigen Reihenfolge sortieren
 :::
 
 ## Template Literals

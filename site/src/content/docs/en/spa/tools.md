@@ -19,13 +19,13 @@ The acceptance criteria are:
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- move an SPA into a Vite project and start it with `npm run dev`,
-- explain what the development server and hot module replacement do,
-- forward requests with a proxy and move addresses into environment variables,
-- build an app, check the folder `dist` with `npm run preview` and set the base path for a subfolder,
-- examine requests in the network panel of the browser's developer tools.
+- Move an SPA into a Vite project and start it with `npm run dev`
+- Explain what the development server and hot module replacement do
+- Forward requests with a proxy and move addresses into environment variables
+- Build an app, check the folder `dist` with `npm run preview` and set the base path for a subfolder
+- Examine requests in the network panel of the browser's developer tools
 :::
 
 ## Setting up Vite

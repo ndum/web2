@@ -18,13 +18,13 @@ Die Akzeptanzkriterien lauten:
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- Kindrouten mit `children` festlegen,
-- ein Layout mit einer eigenen `RouterView` bauen,
-- eine Kindroute mit leerem Pfad als Startseite eines Bereichs einsetzen,
-- aktive und genau aktive Links unterscheiden,
-- mit benannten Views mehrere Komponenten auf eine Route verteilen.
+- Kindrouten mit `children` festlegen
+- Ein Layout mit einer eigenen `RouterView` bauen
+- Eine Kindroute mit leerem Pfad als Startseite eines Bereichs einsetzen
+- Aktive und genau aktive Links unterscheiden
+- Mit benannten Views mehrere Komponenten auf eine Route verteilen
 :::
 
 ## Kindrouten

@@ -18,13 +18,13 @@ The first volunteer agrees with her. The files for reservation requests are spre
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- compare folders by kind with folders by feature,
-- name the layers of an SPA and keep their dependencies pointing one way,
-- keep shared code apart from the features,
-- give a feature an interface,
-- check the rules of a project structure with a test.
+- Compare folders by kind with folders by feature
+- Name the layers of an SPA and keep their dependencies pointing one way
+- Keep shared code apart from the features
+- Give a feature an interface
+- Check the rules of a project structure with a test
 :::
 
 ## Folders by kind

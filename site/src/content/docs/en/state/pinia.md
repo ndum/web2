@@ -18,13 +18,13 @@ The volunteer suggests moving the login and the requests into stores with Pinia.
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- set up Pinia in an app,
-- write a setup store with state, getters and actions,
-- take a store apart with `storeToRefs` without losing the connection,
-- use a store in another store and in a navigation guard,
-- test stores and components that use stores.
+- Set up Pinia in an app
+- Write a setup store with state, getters and actions
+- Take a store apart with `storeToRefs` without losing the connection
+- Use a store in another store and in a navigation guard
+- Test stores and components that use stores
 :::
 
 ## Setting up Pinia

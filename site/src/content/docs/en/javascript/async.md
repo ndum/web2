@@ -18,13 +18,13 @@ The acceptance criteria are:
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- predict the order of code with timers and promises and explain it with the event loop,
-- use promises with `then`, `catch` and `finally` and with `async` and `await`,
-- load data with `fetch` and tell errors of the server from errors of the network,
-- keep track of loading and error states and show them,
-- abort a request with `AbortController`.
+- Predict the order of code with timers and promises and explain it with the event loop
+- Use promises with `then`, `catch` and `finally` and with `async` and `await`
+- Load data with `fetch` and tell errors of the server from errors of the network
+- Keep track of loading and error states and show them
+- Abort a request with `AbortController`
 :::
 
 ## Waiting without blocking

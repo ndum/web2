@@ -16,12 +16,12 @@ Er zeigt die neun Dinge auf einer Seite und ein Klick auf «Reservieren» reserv
 JSON ist das Format, in dem Server und Browser Daten austauschen. Auch was eine App im Browser speichert, etwa die Favoriten, liegt meist als JSON-Text vor. JSON sieht aus wie JavaScript, kennt aber weniger Typen. An diesen Unterschieden entstehen die typischen Fehler. Die Freiwilligen von Lorraine Commons haben ihre Tabelle mit 60 Dingen als JSON exportiert, mit diesem Export arbeitest du ab Teil 1. Der Theken-Helfer macht dasselbe im Kleinen mit seinen neun Dingen.
 
 :::goals
-Nach diesem Schritt kannst du
+Nach diesem Schritt kannst du:
 
-- Daten mit `JSON.stringify` in Text verwandeln und mit `JSON.parse` zurückholen,
-- sagen, welche Werte JSON nicht kennt und was mit ihnen passiert,
-- Datumswerte durch JSON hindurch erhalten,
-- Objekte mit `structuredClone` samt allen inneren Objekten kopieren.
+- Daten mit `JSON.stringify` in Text verwandeln und mit `JSON.parse` zurückholen
+- Sagen, welche Werte JSON nicht kennt und was mit ihnen passiert
+- Datumswerte durch JSON hindurch erhalten
+- Objekte mit `structuredClone` samt allen inneren Objekten kopieren
 :::
 
 ## Daten in Text verwandeln und zurück

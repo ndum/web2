@@ -18,12 +18,12 @@ The acceptance criteria for your answer are:
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- explain what work a framework takes off an SPA,
-- compare Vue, React and Angular by learning curve, scope, visibility of the concepts, popularity and transfer,
-- read survey numbers together with their source and name their limits,
-- map the terms of Vue to those of React and Angular.
+- Explain what work a framework takes off an SPA
+- Compare Vue, React and Angular by learning curve, scope, visibility of the concepts, popularity and transfer
+- Read survey numbers together with their source and name their limits
+- Map the terms of Vue to those of React and Angular
 :::
 
 ## The work of a framework

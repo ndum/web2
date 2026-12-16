@@ -16,12 +16,12 @@ Er schreibt für jedes Ding eine Zeile und findet Dinge über ihren Namen. In di
 Vue-Code mit `<script setup>` kommt fast ohne Klassen und ohne `this` aus. Trotzdem begegnet dir beides, in eigenen Fehlerklassen in [Schritt 7](../errors/), in Bibliotheken und in älterem Vue-Code mit der Options API. Eine Klasse beschreibt, welche Daten ein Objekt hat und was es damit tun kann. Im Theken-Helfer wird damit aus einer Reservation ein Objekt, das seine Tage selbst ausrechnet.
 
 :::goals
-Nach diesem Schritt kannst du
+Nach diesem Schritt kannst du:
 
-- eine Klasse mit Konstruktor und Methoden schreiben und mit `new` Objekte daraus erzeugen,
-- Getter, Setter und `toString` einsetzen,
-- Felder mit `#` privat machen und statische Methoden schreiben,
-- eine Methode mit `bind` oder einer Pfeilfunktion weitergeben und erklären, wovon `this` abhängt.
+- Eine Klasse mit Konstruktor und Methoden schreiben und mit `new` Objekte daraus erzeugen
+- Getter, Setter und `toString` einsetzen
+- Felder mit `#` privat machen und statische Methoden schreiben
+- Eine Methode mit `bind` oder einer Pfeilfunktion weitergeben und erklären, wovon `this` abhängt
 :::
 
 ## Klassen und Objekte

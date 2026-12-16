@@ -18,13 +18,13 @@ Der Freiwillige möchte dafür nicht dreimal denselben Code schreiben. Die Akzep
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- erklären, was ein Composable ist und wann es sich lohnt,
-- Zustand und Logik aus einer Komponente in ein Composable auslagern,
-- die Regeln für Namen, Aufruf und Rückgabe von Composables anwenden,
-- mit `toValue` Refs, Funktionen und gewöhnliche Werte als Argumente annehmen,
-- einschätzen, wann eine Bibliothek wie VueUse passt.
+- Erklären, was ein Composable ist und wann es sich lohnt
+- Zustand und Logik aus einer Komponente in ein Composable auslagern
+- Die Regeln für Namen, Aufruf und Rückgabe von Composables anwenden
+- Mit `toValue` Refs, Funktionen und gewöhnliche Werte als Argumente annehmen
+- Einschätzen, wann eine Bibliothek wie VueUse passt
 :::
 
 ## Logik mit Zustand auslagern

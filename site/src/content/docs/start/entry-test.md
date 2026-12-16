@@ -11,11 +11,11 @@ Martina Hostettler hat geschrieben, dass die Freiwilligen den Katalog für dich 
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- die Ausgabe von kurzem JavaScript-Code vorhersagen, ohne ihn auszuführen,
-- einschätzen, welche Grundlagen von JavaScript du sicher beherrschst,
-- die Einheiten der JS-Werkstatt auswählen, die du vor Teil 1 durcharbeitest.
+- Die Ausgabe von kurzem JavaScript-Code vorhersagen, ohne ihn auszuführen
+- Einschätzen, welche Grundlagen von JavaScript du sicher beherrschst
+- Die Einheiten der JS-Werkstatt auswählen, die du vor Teil 1 durcharbeitest
 :::
 
 ## Der Test

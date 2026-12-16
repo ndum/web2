@@ -19,13 +19,13 @@ Die Akzeptanzkriterien lauten:
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- Felder jeder Art mit `v-model` an den Zustand binden,
-- die Modifikatoren `.trim`, `.number` und `.lazy` einsetzen,
-- ein Formular mit `@submit.prevent` abschicken,
-- Eingaben mit einem berechneten Objekt von Fehlern prüfen,
-- Fehlermeldungen so anzeigen, dass alle sie wahrnehmen.
+- Felder jeder Art mit `v-model` an den Zustand binden
+- Die Modifikatoren `.trim`, `.number` und `.lazy` einsetzen
+- Ein Formular mit `@submit.prevent` abschicken
+- Eingaben mit einem berechneten Objekt von Fehlern prüfen
+- Fehlermeldungen so anzeigen, dass alle sie wahrnehmen
 :::
 
 ## v-model

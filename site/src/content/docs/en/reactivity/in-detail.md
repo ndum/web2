@@ -18,14 +18,14 @@ While tracking it down, the volunteer finds two more places where the app has lo
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- explain how Vue tracks the dependencies between reactive values and effects,
-- make the dependencies of a component visible with `onRenderTracked` and `onRenderTriggered`,
-- find bugs where a value gets copied or a reactive object gets replaced,
-- keep single fields connected with `toRef` and `toRefs`,
-- use `shallowRef` and `triggerRef` for large data,
-- wait for the updated page with `nextTick`.
+- Explain how Vue tracks the dependencies between reactive values and effects
+- Make the dependencies of a component visible with `onRenderTracked` and `onRenderTriggered`
+- Find bugs where a value gets copied or a reactive object gets replaced
+- Keep single fields connected with `toRef` and `toRefs`
+- Use `shallowRef` and `triggerRef` for large data
+- Wait for the updated page with `nextTick`
 :::
 
 ## Effects and dependencies

@@ -10,13 +10,13 @@ Martina Hostettler möchte wissen, ob du loslegen kannst. «Mit welchen Werkzeug
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- Node.js und npm installieren und ihre Versionen prüfen,
-- einen Editor mit der Erweiterung für Vue einrichten,
-- Git konfigurieren und das Kursrepo herunterladen,
-- die DevTools des Browsers öffnen und die Konsole lesen,
-- ein Übungsprojekt installieren, starten und seine Tests ausführen.
+- Node.js und npm installieren und ihre Versionen prüfen
+- Einen Editor mit der Erweiterung für Vue einrichten
+- Git konfigurieren und das Kursrepo herunterladen
+- Die DevTools des Browsers öffnen und die Konsole lesen
+- Ein Übungsprojekt installieren, starten und seine Tests ausführen
 :::
 
 ## Werkzeuge für den Kurs

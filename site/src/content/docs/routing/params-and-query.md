@@ -18,13 +18,13 @@ Die Akzeptanzkriterien lauten:
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- Routen mit Parametern festlegen,
-- Parameter mit `useRoute` lesen und als Props übergeben,
-- die Query einer Adresse lesen und schreiben,
-- mit `router.push` und `router.replace` im Code navigieren,
-- reagieren, wenn der Router eine Komponente für einen neuen Parameter wiederverwendet.
+- Routen mit Parametern festlegen
+- Parameter mit `useRoute` lesen und als Props übergeben
+- Die Query einer Adresse lesen und schreiben
+- Mit `router.push` und `router.replace` im Code navigieren
+- Reagieren, wenn der Router eine Komponente für einen neuen Parameter wiederverwendet
 :::
 
 ## Routen mit Parametern

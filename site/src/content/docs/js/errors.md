@@ -16,12 +16,12 @@ Er hält Reservationen als Objekte einer Klasse fest und rechnet ihre Tage aus. 
 Programme scheitern an Eingaben, die nicht passen. Sie scheitern auch an Servern, die nicht antworten. Mit `try` und `catch` fängst du einen solchen Fehler dort ab, wo das Programm darauf reagieren kann, etwa mit einer Meldung an das Mitglied. Ohne `catch` bricht das ganze Programm ab. In Teil 1 und Teil 7 lädst du Daten von einem Server und brauchst dafür diese Grundlagen.
 
 :::goals
-Nach diesem Schritt kannst du
+Nach diesem Schritt kannst du:
 
-- einen Fehler mit `throw` auslösen und ihm eine verständliche Meldung mitgeben,
-- Fehler mit `try` und `catch` abfangen und erklären, wann `finally` läuft,
-- die häufigsten Fehlertypen von JavaScript erkennen,
-- eine eigene Fehlerklasse schreiben und nur die Fehler behandeln, die du kennst.
+- Einen Fehler mit `throw` auslösen und ihm eine verständliche Meldung mitgeben
+- Fehler mit `try` und `catch` abfangen und erklären, wann `finally` läuft
+- Die häufigsten Fehlertypen von JavaScript erkennen
+- Eine eigene Fehlerklasse schreiben und nur die Fehler behandeln, die du kennst
 :::
 
 ## Fehler auslösen und abfangen

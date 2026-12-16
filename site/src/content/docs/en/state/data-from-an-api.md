@@ -18,13 +18,13 @@ The volunteer adds that the catalog should come from the server too, so that a r
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- read the routes of the course API and start the API,
-- load data in an action and show loading, error and empty states,
-- send data as JSON and evaluate the answers of the API,
-- abort a fetch call with `AbortController`,
-- set the address of the API and explain when CORS is needed.
+- Read the routes of the course API and start the API
+- Load data in an action and show loading, error and empty states
+- Send data as JSON and evaluate the answers of the API
+- Abort a fetch call with `AbortController`
+- Set the address of the API and explain when CORS is needed
 :::
 
 ## The course API

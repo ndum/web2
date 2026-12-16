@@ -18,13 +18,13 @@ The acceptance criteria:
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- define child routes with `children`,
-- build a layout with a `RouterView` of its own,
-- use a child route with an empty path as the start page of an area,
-- tell active links from exactly active links,
-- spread several components over one route with named views.
+- Define child routes with `children`
+- Build a layout with a `RouterView` of its own
+- Use a child route with an empty path as the start page of an area
+- Tell active links from exactly active links
+- Spread several components over one route with named views
 :::
 
 ## Child routes

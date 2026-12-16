@@ -10,13 +10,13 @@ Martina Hostettler wants to know whether you're ready to start. "Which tools do 
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- install Node.js and npm and check their versions,
-- set up an editor with the extension for Vue,
-- configure Git and download the course repo,
-- open the browser DevTools and read the console,
-- install an exercise project, start it and run its tests.
+- Install Node.js and npm and check their versions
+- Set up an editor with the extension for Vue
+- Configure Git and download the course repo
+- Open the browser DevTools and read the console
+- Install an exercise project, start it and run its tests
 :::
 
 ## Tools for the course

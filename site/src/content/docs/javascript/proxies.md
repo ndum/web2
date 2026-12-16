@@ -10,12 +10,12 @@ sidebar:
 Dieses Kapitel ist ein Exkurs. Für die Prüfung brauchst du es nicht und Vue funktioniert auch, ohne dass du es gelesen hast. Es zeigt aber, wie Vue merkt, dass sich Daten geändert haben. Ausserdem erklärt es, warum manche Fehler mit Vue so aussehen, wie sie aussehen. In Teil 5 kommt der Kurs darauf zurück.
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- Getter und Setter schreiben und erklären, wann ihr Code läuft,
-- mit einem `Proxy` das Lesen und Schreiben eines Objekts abfangen,
-- erklären, wie ein reaktives System mit `track` und `trigger` Änderungen bemerkt,
-- beschreiben, worin sich das Beispiel von Vue unterscheidet.
+- Getter und Setter schreiben und erklären, wann ihr Code läuft
+- Mit einem `Proxy` das Lesen und Schreiben eines Objekts abfangen
+- Erklären, wie ein reaktives System mit `track` und `trigger` Änderungen bemerkt
+- Beschreiben, worin sich das Beispiel von Vue unterscheidet
 :::
 
 ## Getter und Setter

@@ -10,12 +10,12 @@ sidebar:
 This chapter is a deep dive. The exam doesn't cover it, and Vue works whether or not you have read it. It shows, though, how Vue notices that data have changed and why some bugs in Vue look the way they do. Part 5 comes back to it.
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- write getters and setters and explain when their code runs,
-- intercept reading and writing an object with a `Proxy`,
-- explain how a reactive system notices changes with `track` and `trigger`,
-- describe how the example differs from Vue.
+- Write getters and setters and explain when their code runs
+- Intercept reading and writing an object with a `Proxy`
+- Explain how a reactive system notices changes with `track` and `trigger`
+- Describe how the example differs from Vue
 :::
 
 ## Getters and setters

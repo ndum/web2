@@ -18,13 +18,13 @@ The acceptance criteria are:
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- explain what architecture decision records are for,
-- record a decision with status, context, decision and consequences,
-- supersede a decision with a new one without deleting it,
-- weigh options and record them,
-- tell which decisions deserve a record of their own.
+- Explain what architecture decision records are for
+- Record a decision with status, context, decision and consequences
+- Supersede a decision with a new one without deleting it
+- Weigh options and record them
+- Tell which decisions deserve a record of their own
 :::
 
 ## Decisions and their reasons

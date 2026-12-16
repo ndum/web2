@@ -19,13 +19,13 @@ The acceptance criteria are:
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- declare events with `defineEmits` and emit them with data,
-- react to events in the parent component,
-- validate events in the object notation,
-- implement `v-model` on your own components with `defineModel`,
-- use several `v-model` bindings on one component.
+- Declare events with `defineEmits` and emit them with data
+- Respond to events in the parent component
+- Validate events in the object notation
+- Implement `v-model` on your own components with `defineModel`
+- Use several `v-model` bindings on one component
 :::
 
 ## Emitting events

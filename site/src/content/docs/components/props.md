@@ -18,13 +18,13 @@ Die Akzeptanzkriterien lauten:
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- einer Komponente mit `defineProps` Props geben und deren Typ festlegen,
-- Werte als Text oder mit einem Doppelpunkt als Ausdruck übergeben,
-- Pflicht-Props und Standardwerte einsetzen,
-- erklären, warum Daten nur von der Eltern- zur Kindkomponente fliessen,
-- entscheiden, ob eine Komponente einzelne Werte oder ein ganzes Objekt bekommt.
+- Einer Komponente mit `defineProps` Props geben und deren Typ festlegen
+- Werte als Text oder mit einem Doppelpunkt als Ausdruck übergeben
+- Pflicht-Props und Standardwerte einsetzen
+- Erklären, warum Daten nur von der Eltern- zur Kindkomponente fliessen
+- Entscheiden, ob eine Komponente einzelne Werte oder ein ganzes Objekt bekommt
 
 Du brauchst dafür die Template-Syntax aus Teil 3 und das [Kapitel «Oberfläche zerlegen»](../breaking-down/), in dem die Komponente `ItemCard` entstanden ist.
 :::

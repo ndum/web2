@@ -18,13 +18,13 @@ Die Akzeptanzkriterien lauten:
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- die Reihenfolge von Code mit Timern und Promises vorhersagen und mit der Ereignisschleife erklären,
-- Promises mit `then`, `catch` und `finally` und mit `async` und `await` verwenden,
-- Daten mit `fetch` laden und dabei Fehler des Servers und des Netzes unterscheiden,
-- Lade- und Fehlerzustände festhalten und anzeigen,
-- eine Anfrage mit `AbortController` abbrechen.
+- Die Reihenfolge von Code mit Timern und Promises vorhersagen und mit der Ereignisschleife erklären
+- Promises mit `then`, `catch` und `finally` und mit `async` und `await` verwenden
+- Daten mit `fetch` laden und dabei Fehler des Servers und des Netzes unterscheiden
+- Lade- und Fehlerzustände festhalten und anzeigen
+- Eine Anfrage mit `AbortController` abbrechen
 :::
 
 ## Warten, ohne zu blockieren

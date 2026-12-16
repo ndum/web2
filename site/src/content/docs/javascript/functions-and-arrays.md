@@ -20,13 +20,13 @@ Die Akzeptanzkriterien lauten:
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- Funktionen als Argumente übergeben und Callbacks lesen,
-- Listen mit `map`, `filter`, `find`, `some` und `every` auswerten,
-- mit `reduce` Summen und Zählungen berechnen,
-- Listen mit `toSorted` und `localeCompare` sortieren, ohne das Original zu ändern,
-- Funktionen schreiben, die andere Funktionen bauen.
+- Funktionen als Argumente übergeben und Callbacks lesen
+- Listen mit `map`, `filter`, `find`, `some` und `every` auswerten
+- Mit `reduce` Summen und Zählungen berechnen
+- Listen mit `toSorted` und `localeCompare` sortieren, ohne das Original zu ändern
+- Funktionen schreiben, die andere Funktionen bauen
 
 Pfeilfunktionen und Closures kennst du aus der Einheit [J3 Funktionen und Gültigkeitsbereich](../../js/functions/) der JS-Werkstatt.
 :::

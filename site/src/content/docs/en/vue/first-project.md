@@ -19,13 +19,13 @@ The acceptance criteria are:
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- set up and start a project with create-vue in JavaScript,
-- explain the files of a Vue project and what each of them does,
-- write a single file component with a template, a script and a style,
-- explain how `createApp` and `mount` bring the app onto the page,
-- use the Vue DevTools and the linter.
+- Set up and start a project with create-vue in JavaScript
+- Explain the files of a Vue project and what each of them does
+- Write a single file component with a template, a script and a style
+- Explain how `createApp` and `mount` bring the app onto the page
+- Use the Vue DevTools and the linter
 
 You need Node and npm from the [chapter "Setup"](../../start/setup/) and Vite from the [chapter "Tools"](../../spa/tools/).
 :::

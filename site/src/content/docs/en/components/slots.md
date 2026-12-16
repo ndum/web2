@@ -18,13 +18,13 @@ The volunteer has added a second wish. The catalog and the page of a thing shoul
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- pass content to a component with a default slot,
-- set fallback content for an empty slot,
-- use named slots for several places in a component,
-- hand data of a component to the content of a slot with scoped slots,
-- build a page frame and a dialog as components that a screen reader recognizes as a dialog with a title.
+- Pass content to a component with a default slot
+- Set fallback content for an empty slot
+- Use named slots for several places in a component
+- Hand data of a component to the content of a slot with scoped slots
+- Build a page frame and a dialog as components that a screen reader recognizes as a dialog with a title
 :::
 
 ## Passing content

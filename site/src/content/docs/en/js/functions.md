@@ -16,12 +16,12 @@ It knows whether the drill is in and on which days the counter is open. In this 
 Functions are values in JavaScript. You can store one in a variable, pass it to another function and return it from a function. Vue makes use of this everywhere. You hand over the function that should run on a click as a value, and a composable from part 5 is a function that remembers values.
 
 :::goals
-After this step you can
+After this step you can:
 
-- write functions as declarations and as arrow functions and call them,
-- give parameters default values,
-- explain where a variable is valid,
-- recognize a closure and use it to remember values between calls.
+- Write functions as declarations and as arrow functions and call them
+- Give parameters default values
+- Explain where a variable is valid
+- Recognize a closure and use it to remember values between calls
 :::
 
 ## Writing functions

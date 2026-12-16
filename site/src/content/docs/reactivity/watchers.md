@@ -17,14 +17,14 @@ Der Freiwillige hat beim Testen noch etwas bemerkt. Bei jedem Tastendruck rechne
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- erklären, wann eine Änderung einen Nebeneffekt braucht,
-- mit `watch` auf Refs, Funktionen und mehrere Quellen reagieren,
-- die Optionen `immediate`, `deep` und `once` einsetzen,
-- mit `onWatcherCleanup` Timer und veraltete Antworten aufräumen,
-- den Zeitpunkt eines Watchers mit `flush` bestimmen,
-- zwischen `computed`, `watch` und `watchEffect` wählen.
+- Erklären, wann eine Änderung einen Nebeneffekt braucht
+- Mit `watch` auf Refs, Funktionen und mehrere Quellen reagieren
+- Die Optionen `immediate`, `deep` und `once` einsetzen
+- Mit `onWatcherCleanup` Timer und veraltete Antworten aufräumen
+- Den Zeitpunkt eines Watchers mit `flush` bestimmen
+- Zwischen `computed`, `watch` und `watchEffect` wählen
 :::
 
 ## Nebeneffekte

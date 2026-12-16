@@ -18,13 +18,13 @@ The acceptance criteria:
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- name the hooks in the life of a component in their order,
-- reach an element in the DOM with `useTemplateRef`,
-- set the focus as soon as a component appears,
-- add listeners and timers in `onMounted` and clean them up in `onUnmounted`,
-- guide the focus in a dialog by the rules for accessible dialogs.
+- Name the hooks in the life of a component in their order
+- Reach an element in the DOM with `useTemplateRef`
+- Set the focus as soon as a component appears
+- Add listeners and timers in `onMounted` and clean them up in `onUnmounted`
+- Guide the focus in a dialog by the rules for accessible dialogs
 :::
 
 ## The lifecycle

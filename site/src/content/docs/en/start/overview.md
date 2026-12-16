@@ -12,12 +12,12 @@ Martina Hostettler wrote to you before there was any app.
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- explain how the course is organized and how a chapter is laid out,
-- say where to find exercises, tests and solutions,
-- describe who Lorraine Commons is and what the app should do,
-- use AI tools so that you still learn something yourself.
+- Explain how the course is organized and how a chapter is laid out
+- Say where to find exercises, tests and solutions
+- Describe who Lorraine Commons is and what the app should do
+- Use AI tools so that you still learn something yourself
 :::
 
 ## The course at a glance

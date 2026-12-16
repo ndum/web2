@@ -18,13 +18,13 @@ Der Freiwillige gibt ihr recht. Die Dateien der Reservationsanfragen liegen in v
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- Ordner nach Art und Ordner nach Feature vergleichen,
-- die Schichten einer SPA benennen und ihre Abhängigkeiten in eine Richtung zeigen lassen,
-- gemeinsamen Code von den Features trennen,
-- einem Feature eine Schnittstelle geben,
-- Regeln der Struktur mit einem Test prüfen.
+- Ordner nach Art und Ordner nach Feature vergleichen
+- Die Schichten einer SPA benennen und ihre Abhängigkeiten in eine Richtung zeigen lassen
+- Gemeinsamen Code von den Features trennen
+- Einem Feature eine Schnittstelle geben
+- Regeln der Struktur mit einem Test prüfen
 :::
 
 ## Ordner nach Art

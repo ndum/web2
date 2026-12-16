@@ -18,14 +18,14 @@ The volunteer adds that the routes written by hand in part 2 grow more awkward w
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- set up an app with Vue Router and a list of routes,
-- show pages with `RouterView` and link them with `RouterLink`,
-- name routes and link to them by name,
-- style active links with classes and `aria-current`,
-- tell history mode from hash mode,
-- explain why the server has to deliver `index.html` for every address in history mode.
+- Set up an app with Vue Router and a list of routes
+- Show pages with `RouterView` and link them with `RouterLink`
+- Name routes and link to them by name
+- Style active links with classes and `aria-current`
+- Tell history mode from hash mode
+- Explain why the server has to deliver `index.html` for every address in history mode
 :::
 
 ## Setting up the router

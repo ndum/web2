@@ -11,11 +11,11 @@ Martina Hostettler wrote that the volunteers are exporting the catalog from the 
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- predict the output of short JavaScript code without running it,
-- judge which JavaScript basics you have mastered,
-- pick the units of the JS workshop to work through before part 1.
+- Predict the output of short JavaScript code without running it
+- Judge which JavaScript basics you have mastered
+- Pick the units of the JS workshop to work through before part 1
 :::
 
 ## The test

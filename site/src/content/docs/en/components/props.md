@@ -18,13 +18,13 @@ The acceptance criteria are:
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- give a component props with `defineProps` and declare their types,
-- pass values as plain text or, with a colon, as expressions,
-- use required props and default values,
-- explain why data flow only from the parent to the child component,
-- decide whether a component gets single values or a whole object.
+- Give a component props with `defineProps` and declare their types
+- Pass values as plain text or, with a colon, as expressions
+- Use required props and default values
+- Explain why data flow only from the parent to the child component
+- Decide whether a component gets single values or a whole object
 
 You need the template syntax from part 3 and the [chapter on breaking down an interface](../breaking-down/), where the component `ItemCard` came about.
 :::

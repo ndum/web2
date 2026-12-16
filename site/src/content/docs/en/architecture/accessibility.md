@@ -18,13 +18,13 @@ The acceptance criteria are:
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- explain which rules apply to accessibility,
-- work with semantic HTML, labels and names,
-- place the focus deliberately after a navigation and after a change,
-- announce status messages with live regions,
-- check contrast and keyboard use and inspect a page with the browser's tools.
+- Explain which rules apply to accessibility
+- Work with semantic HTML, labels and names
+- Place the focus deliberately after a navigation and after a change
+- Announce status messages with live regions
+- Check contrast and keyboard use and inspect a page with the browser's tools
 :::
 
 ## The rules

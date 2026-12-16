@@ -18,13 +18,13 @@ Der Freiwillige möchte ausserdem nach Verfügbarkeit sortieren und die neue Fre
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- Entwurfsmuster als gemeinsame Sprache verwenden,
-- den Beobachter in der Reaktivität von Vue wiedererkennen,
-- Darstellung und Container trennen,
-- Abhängigkeiten mit `provide` und `inject` übergeben,
-- einen Adapter und Strategien schreiben und einen Store als Fassade einsetzen.
+- Entwurfsmuster als gemeinsame Sprache verwenden
+- Den Beobachter in der Reaktivität von Vue wiedererkennen
+- Darstellung und Container trennen
+- Abhängigkeiten mit `provide` und `inject` übergeben
+- Einen Adapter und Strategien schreiben und einen Store als Fassade einsetzen
 :::
 
 ## Muster als gemeinsame Sprache

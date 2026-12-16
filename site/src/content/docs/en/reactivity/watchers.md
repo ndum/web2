@@ -17,14 +17,14 @@ While testing, the volunteer noticed something else. The list recalculates on ev
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- explain when a change calls for a side effect,
-- react to refs, functions and several sources with `watch`,
-- use the options `immediate`, `deep` and `once`,
-- clean up timers and outdated answers with `onWatcherCleanup`,
-- control when a watcher runs with `flush`,
-- choose between `computed`, `watch` and `watchEffect`.
+- Explain when a change calls for a side effect
+- Respond to refs, functions and several sources with `watch`
+- Use the options `immediate`, `deep` and `once`
+- Clean up timers and outdated answers with `onWatcherCleanup`
+- Control when a watcher runs with `flush`
+- Choose between `computed`, `watch` and `watchEffect`
 :::
 
 ## Side effects

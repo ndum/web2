@@ -12,12 +12,12 @@ Der Theken-Helfer ist ein kleines Programm für die Freiwilligen an der Theke vo
 Ein Programm merkt sich Werte in Variablen und jeder Wert hat einen Typ. Beides brauchst du überall im Kurs, denn Vue-Code besteht zum grössten Teil aus gewöhnlichem JavaScript.
 
 :::goals
-Nach diesem Schritt kannst du
+Nach diesem Schritt kannst du:
 
-- Variablen mit `const` und `let` anlegen und begründen, welche du wählst,
-- die primitiven Typen von JavaScript nennen und mit `typeof` prüfen,
-- Text aus einem Formularfeld in eine Zahl umwandeln und Werte mit `===` vergleichen,
-- mit `??` Standardwerte setzen und sagen, welche Werte als falsch gelten.
+- Variablen mit `const` und `let` anlegen und begründen, welche du wählst
+- Die primitiven Typen von JavaScript nennen und mit `typeof` prüfen
+- Text aus einem Formularfeld in eine Zahl umwandeln und Werte mit `===` vergleichen
+- Mit `??` Standardwerte setzen und sagen, welche Werte als falsch gelten
 :::
 
 ## Variablen mit const und let

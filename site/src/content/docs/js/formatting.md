@@ -16,12 +16,12 @@ Er zeigt die neun Dinge auf einer Seite und schreibt sie als JSON. Beträge und 
 Die App zeigt Beträge, Daten und Uhrzeiten. Wie sie aussehen, hängt von Sprache und Land ab. In der Schweiz steht vor einem Betrag `CHF`, ein Apostroph trennt die Tausender. Ein Datum schreibt man mit Punkten. JavaScript bringt dafür das Objekt `Intl` mit, das diese Regeln kennt.
 
 :::goals
-Nach diesem Schritt kannst du
+Nach diesem Schritt kannst du:
 
-- Beträge in Franken und Prozente mit `Intl.NumberFormat` formatieren,
-- Datum und Uhrzeit mit `Intl.DateTimeFormat` und Abstände wie «in 7 Tagen» anzeigen,
-- erklären, warum ein Datum in einer anderen Zeitzone auf den Vortag fallen kann,
-- Datumswerte ohne Uhrzeit so formatieren, dass überall der richtige Tag erscheint.
+- Beträge in Franken und Prozente mit `Intl.NumberFormat` formatieren
+- Datum und Uhrzeit mit `Intl.DateTimeFormat` und Abstände wie «in 7 Tagen» anzeigen
+- Erklären, warum ein Datum in einer anderen Zeitzone auf den Vortag fallen kann
+- Datumswerte ohne Uhrzeit so formatieren, dass überall der richtige Tag erscheint
 :::
 
 ## Beträge und Prozente

@@ -18,12 +18,12 @@ Die Akzeptanzkriterien für deine Antwort lauten:
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- erklären, welche Arbeit ein Framework einer SPA abnimmt,
-- Vue, React und Angular nach Einarbeitung, Umfang, Sichtbarkeit der Konzepte, Verbreitung und Übertragbarkeit vergleichen,
-- Zahlen aus Umfragen mit ihrer Quelle lesen und ihre Grenzen nennen,
-- die Begriffe von Vue denen von React und Angular zuordnen.
+- Erklären, welche Arbeit ein Framework einer SPA abnimmt
+- Vue, React und Angular nach Einarbeitung, Umfang, Sichtbarkeit der Konzepte, Verbreitung und Übertragbarkeit vergleichen
+- Zahlen aus Umfragen mit ihrer Quelle lesen und ihre Grenzen nennen
+- Die Begriffe von Vue denen von React und Angular zuordnen
 :::
 
 ## Die Arbeit eines Frameworks
@@ -60,7 +60,7 @@ React selbst ist eine Bibliothek für Komponenten. Routing, Zustand, das Laden v
 
 ## Sichtbarkeit der Konzepte
 
-In Vue siehst du im Code, was reaktiv ist. Ein Wert, auf den die Seite reagieren soll, entsteht mit `ref`, ein abgeleiteter Wert mit `computed`. Vue merkt sich, welche Teile der Seite welche Werte lesen. Nur diese Teile aktualisiert es. Die [Kapitel «Reaktiver Zustand»](../reactive-state/) und Teil 5 zeigen das genauer.
+In Vue siehst du im Code, was reaktiv ist. Ein Wert, auf den die Seite reagieren soll, entsteht mit `ref`, ein abgeleiteter Wert mit `computed`. Vue merkt sich, welche Teile der Seite welche Werte lesen. Nur diese Teile aktualisiert es. Das [Kapitel «Reaktiver Zustand»](../reactive-state/) und Teil 5 zeigen das genauer.
 
 React führt bei einer Änderung die ganze Komponentenfunktion erneut aus und vergleicht das Ergebnis mit dem vorherigen. Damit dabei nicht zu viel gerechnet wird, gibt es Hilfen wie `useMemo` und seit 2025 den React Compiler, der solche Optimierungen automatisch einsetzt. Angular baut seit einigen Versionen auf Signals, die `ref` und `computed` in Vue ähneln. Neue Apps laufen seit Version 21 ohne die Bibliothek Zone.js, die früher Änderungen erkannte.
 

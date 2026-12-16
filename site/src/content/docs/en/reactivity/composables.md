@@ -18,13 +18,13 @@ The volunteer doesn't want to write the same storage code three times. The accep
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- explain what a composable is and when it pays off,
-- move state and logic out of a component into a composable,
-- apply the rules for naming, calling and returning from composables,
-- accept refs, functions and plain values as arguments with `toValue`,
-- judge when a library like VueUse is a good fit.
+- Explain what a composable is and when it pays off
+- Move state and logic out of a component into a composable
+- Apply the rules for naming, calling and returning from composables
+- Accept refs, functions and plain values as arguments with `toValue`
+- Judge when a library like VueUse is a good fit
 :::
 
 ## Moving stateful logic out

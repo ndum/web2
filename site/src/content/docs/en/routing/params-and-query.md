@@ -18,13 +18,13 @@ The acceptance criteria:
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- define routes with params,
-- read params with `useRoute` and pass them on as props,
-- read and write the query of an address,
-- navigate in code with `router.push` and `router.replace`,
-- react when the router reuses a component for a new param.
+- Define routes with params
+- Read params with `useRoute` and pass them on as props
+- Read and write the query of an address
+- Navigate in code with `router.push` and `router.replace`
+- Respond when the router reuses a component for a new param
 :::
 
 ## Routes with params

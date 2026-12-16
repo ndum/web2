@@ -18,13 +18,13 @@ Der Freiwillige findet in den Tests der App keinen, der einen Tag in der Vergang
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- Arten von Tests und ihren Zweck unterscheiden,
-- Funktionen mit Vitest testen,
-- Komponenten mit Vue Test Utils über ihr Verhalten testen,
-- Stores und Composables testen und `fetch` dabei ersetzen,
-- deine Tests mit Mutanten prüfen und entscheiden, was sich zu testen lohnt.
+- Arten von Tests und ihren Zweck unterscheiden
+- Funktionen mit Vitest testen
+- Komponenten mit Vue Test Utils über ihr Verhalten testen
+- Stores und Composables testen und `fetch` dabei ersetzen
+- Deine Tests mit Mutanten prüfen und entscheiden, was sich zu testen lohnt
 :::
 
 ## Arten von Tests

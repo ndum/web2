@@ -16,12 +16,12 @@ It writes a line for every thing and finds things by their name. In this step it
 Vue code with `<script setup>` gets along almost entirely without classes and `this`. You still run into both, in error classes of your own in [step 7](../errors/), in libraries and in older Vue code written with the Options API. A class describes which data an object holds and what it can do with them. In the counter helper it turns a reservation into an object that works out its own days.
 
 :::goals
-After this step you can
+After this step you can:
 
-- write a class with a constructor and methods and create objects from it with `new`,
-- use getters, setters and `toString`,
-- make fields private with `#` and write static methods,
-- explain what `this` depends on and pass a method on with `bind` or an arrow function.
+- Write a class with a constructor and methods and create objects from it with `new`
+- Use getters, setters and `toString`
+- Make fields private with `#` and write static methods
+- Explain what `this` depends on and pass a method on with `bind` or an arrow function
 :::
 
 ## Classes and objects

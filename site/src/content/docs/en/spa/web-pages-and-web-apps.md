@@ -20,12 +20,12 @@ The acceptance criteria for your answer are:
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- explain how a multi-page website and a single page application load pages,
-- place server-side rendering and statically generated pages,
-- name what an SPA costs on the first load, with search engines, without JavaScript and in accessibility,
-- decide with reasons whether an SPA is worth it for a project.
+- Explain how a multi-page website and a single page application load pages
+- Place server-side rendering and statically generated pages
+- Name what an SPA costs on the first load, with search engines, without JavaScript and in accessibility
+- Decide with reasons whether an SPA is worth it for a project
 :::
 
 ## The classic website

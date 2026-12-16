@@ -22,13 +22,13 @@ The acceptance criteria:
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- tell `localStorage` from `sessionStorage` and store values as JSON,
-- connect a store to the browser's storage,
-- keep several tabs in step with the `storage` event,
-- explain what never belongs in the browser's storage,
-- ask the server about a login after a reload.
+- Tell `localStorage` from `sessionStorage` and store values as JSON
+- Connect a store to the browser's storage
+- Keep several tabs in step with the `storage` event
+- Explain what never belongs in the browser's storage
+- Ask the server about a login after a reload
 :::
 
 ## Storage in the browser

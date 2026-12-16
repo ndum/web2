@@ -18,13 +18,13 @@ Der Freiwillige hat einen zweiten Wunsch angehängt. Katalog und Seite eines Din
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- Inhalte mit einem Standard-Slot an eine Komponente übergeben,
-- Ersatzinhalt für einen leeren Slot festlegen,
-- benannte Slots für mehrere Stellen einer Komponente verwenden,
-- mit Scoped Slots Daten einer Komponente an den Inhalt eines Slots geben,
-- einen Seitenrahmen und einen Dialog als Komponenten bauen, die ein Screenreader als Dialog mit Titel erkennt.
+- Inhalte mit einem Standard-Slot an eine Komponente übergeben
+- Ersatzinhalt für einen leeren Slot festlegen
+- Benannte Slots für mehrere Stellen einer Komponente verwenden
+- Mit Scoped Slots Daten einer Komponente an den Inhalt eines Slots geben
+- Einen Seitenrahmen und einen Dialog als Komponenten bauen, die ein Screenreader als Dialog mit Titel erkennt
 :::
 
 ## Inhalte übergeben

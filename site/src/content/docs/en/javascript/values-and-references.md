@@ -18,12 +18,12 @@ The acceptance criteria are:
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- explain how primitive values and objects differ when you assign them,
-- find bugs in which two variables point to the same object,
-- copy objects and arrays shallowly with spread and deeply with `structuredClone`,
-- compare objects and change data without changing the original.
+- Explain how primitive values and objects differ when you assign them
+- Find bugs in which two variables point to the same object
+- Copy objects and arrays shallowly with spread and deeply with `structuredClone`
+- Compare objects and change data without changing the original
 :::
 
 ## Values and references

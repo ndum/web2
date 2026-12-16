@@ -18,12 +18,12 @@ Angehängt ist eine Notiz des Freiwilligen. «Alles steht in einer Datei. Für d
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- Code mit `export` und `import` auf mehrere Dateien verteilen,
-- erklären, wie Node und der Browser ES-Module laden,
-- ein Projekt mit `package.json` beschreiben, Pakete installieren und Skripte starten,
-- Versionsangaben lesen und erklären, wozu die Lock-Datei dient.
+- Code mit `export` und `import` auf mehrere Dateien verteilen
+- Erklären, wie Node und der Browser ES-Module laden
+- Ein Projekt mit `package.json` beschreiben, Pakete installieren und Skripte starten
+- Versionsangaben lesen und erklären, wozu die Lock-Datei dient
 
 Du brauchst dafür die Grundlagen aus dem [Einstiegstest](../../start/entry-test/), vor allem Funktionen und Objekte.
 :::

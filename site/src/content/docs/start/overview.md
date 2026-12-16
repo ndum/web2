@@ -12,12 +12,12 @@ Martina Hostettler hat die erste Nachricht geschickt, noch bevor es eine App gib
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- erklären, wie der Kurs aufgebaut ist und wie ein Kapitel abläuft,
-- sagen, wo du Aufgaben, Tests und Lösungen findest,
-- beschreiben, wer Lorraine Commons ist und was die App können soll,
-- KI-Werkzeuge so einsetzen, dass du dabei selbst etwas lernst.
+- Erklären, wie der Kurs aufgebaut ist und wie ein Kapitel abläuft
+- Sagen, wo du Aufgaben, Tests und Lösungen findest
+- Beschreiben, wer Lorraine Commons ist und was die App können soll
+- KI-Werkzeuge so einsetzen, dass du dabei selbst etwas lernst
 :::
 
 ## Der Kurs im Überblick

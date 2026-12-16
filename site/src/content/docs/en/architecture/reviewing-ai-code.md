@@ -18,13 +18,13 @@ The new volunteer asked an AI assistant to write the components. The code looks 
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- spot typical mistakes in suggested Vue code and find where the documentation explains them,
-- translate Vue 2 patterns into Vue 3,
-- find and fix lost reactivity and changed props,
-- write lists with keys and without `v-if` next to `v-for`,
-- use a checklist, tests and a linter as a safety net.
+- Spot typical mistakes in suggested Vue code and find where the documentation explains them
+- Translate Vue 2 patterns into Vue 3
+- Find and fix lost reactivity and changed props
+- Write lists with keys and without `v-if` next to `v-for`
+- Use a checklist, tests and a linter as a safety net
 :::
 
 ## Reviewing code you didn't write

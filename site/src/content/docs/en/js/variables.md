@@ -12,12 +12,12 @@ The counter helper is a small program for the volunteers at the counter of Lorra
 Programs keep values in variables, and every value has a type. You rely on both throughout the course, since most Vue code is plain JavaScript.
 
 :::goals
-After this step you can
+After this step you can:
 
-- declare variables with `const` and `let` and explain your choice,
-- name the primitive types of JavaScript and check them with `typeof`,
-- turn the text of a form field into a number and compare values with `===`,
-- say which values count as false and set defaults with `??`.
+- Declare variables with `const` and `let` and explain your choice
+- Name the primitive types of JavaScript and check them with `typeof`
+- Turn the text of a form field into a number and compare values with `===`
+- Say which values count as false and set defaults with `??`
 :::
 
 ## Variables with const and let

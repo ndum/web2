@@ -16,12 +16,12 @@ It shows the nine things on a page and writes them as JSON. So far it prints amo
 The app shows amounts, dates and times, and how they look depends on language and country. In Switzerland `CHF` stands before an amount, an apostrophe separates the thousands, and dates are written with periods. JavaScript's `Intl` object knows rules like these. The English examples format dates for `en-US` and the German ones for `de-CH`, while amounts in francs use `de-CH` in both, because the association is in Bern.
 
 :::goals
-After this step you can
+After this step you can:
 
-- format amounts in francs and percentages with `Intl.NumberFormat`,
-- show dates and times with `Intl.DateTimeFormat` and distances such as "in 7 days",
-- explain why a date can fall on the previous day in another time zone,
-- format dates without a time so that the right day shows everywhere.
+- Format amounts in francs and percentages with `Intl.NumberFormat`
+- Show dates and times with `Intl.DateTimeFormat` and distances such as "in 7 days"
+- Explain why a date can fall on the previous day in another time zone
+- Format dates without a time so that the right day shows everywhere
 :::
 
 ## Amounts and percentages

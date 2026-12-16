@@ -18,13 +18,13 @@ The volunteer looks through the tests of the app and finds none that checks a da
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- tell the kinds of tests apart and say what each is for,
-- test functions with Vitest,
-- test components through their behavior with Vue Test Utils,
-- test stores and composables while replacing `fetch`,
-- decide what's worth testing and check your tests with mutants.
+- Tell the kinds of tests apart and say what each is for
+- Test functions with Vitest
+- Test components through their behavior with Vue Test Utils
+- Test stores and composables while replacing `fetch`
+- Decide what's worth testing and check your tests with mutants
 :::
 
 ## Kinds of tests

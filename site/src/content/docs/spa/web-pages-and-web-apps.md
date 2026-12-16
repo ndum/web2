@@ -20,12 +20,12 @@ Die Akzeptanzkriterien für deine Antwort lauten:
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- erklären, wie eine mehrseitige Website und eine Single Page Application Seiten laden,
-- serverseitiges Rendern und statisch erzeugte Seiten einordnen,
-- die Kosten einer SPA nennen, beim ersten Laden, bei Suchmaschinen, bei JavaScript und bei der Barrierefreiheit,
-- begründet entscheiden, ob sich für ein Vorhaben eine SPA lohnt.
+- Erklären, wie eine mehrseitige Website und eine Single Page Application Seiten laden
+- Serverseitiges Rendern und statisch erzeugte Seiten einordnen
+- Die Kosten einer SPA nennen, beim ersten Laden, bei Suchmaschinen, bei JavaScript und bei der Barrierefreiheit
+- Begründet entscheiden, ob sich für ein Vorhaben eine SPA lohnt
 :::
 
 ## Die klassische Website

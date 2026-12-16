@@ -18,13 +18,13 @@ Die Akzeptanzkriterien lauten:
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- Werte mit Interpolation anzeigen und Attribute mit `v-bind` binden,
-- Klassen und Stile abhängig von Daten setzen,
-- Teile der Seite mit `v-if` und `v-show` bedingt anzeigen,
-- Listen mit `v-for` und `key` rendern,
-- mit `v-on` auf Events reagieren und Modifikatoren einsetzen.
+- Werte mit Interpolation anzeigen und Attribute mit `v-bind` binden
+- Klassen und Stile abhängig von Daten setzen
+- Teile der Seite mit `v-if` und `v-show` bedingt anzeigen
+- Listen mit `v-for` und `key` rendern
+- Mit `v-on` auf Events reagieren und Modifikatoren einsetzen
 :::
 
 ## Interpolation

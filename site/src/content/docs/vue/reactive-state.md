@@ -19,13 +19,13 @@ Die Akzeptanzkriterien lauten:
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- erklären, warum eine gewöhnliche Variable die Seite nicht aktualisiert,
-- Zustand mit `ref` und `reactive` halten und ändern,
-- abgeleitete Werte mit `computed` berechnen,
-- entscheiden, wann eine Funktion und wann ein berechneter Wert passt,
-- den Zustand einer Komponente in den Vue DevTools beobachten.
+- Erklären, warum eine gewöhnliche Variable die Seite nicht aktualisiert
+- Zustand mit `ref` und `reactive` halten und ändern
+- Abgeleitete Werte mit `computed` berechnen
+- Entscheiden, wann eine Funktion und wann ein berechneter Wert passt
+- Den Zustand einer Komponente in den Vue DevTools beobachten
 :::
 
 ## Zustand, dem die Seite folgt

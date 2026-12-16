@@ -16,12 +16,12 @@ Er kennt die Bohrmaschine mit Namen, Pfand und `availableFrom` und macht aus dem
 Kontrollstrukturen entscheiden, welcher Code läuft und wie oft. In Vue-Templates heissen sie später `v-if` und `v-for`, im Script bleiben es die Anweisungen dieses Schritts.
 
 :::goals
-Nach diesem Schritt kannst du
+Nach diesem Schritt kannst du:
 
-- mit `if`, `else if` und `else` zwischen Fällen unterscheiden und Bedingungen mit `&&`, `||` und `!` verknüpfen,
-- den Bedingungsoperator `? :` für kurze Entscheidungen einsetzen,
-- mit `switch` einen Wert auf mehrere feste Fälle prüfen,
-- mit `for...of`, `for` und `while` Code wiederholen und Schleifen mit `break` und `continue` steuern.
+- Mit `if`, `else if` und `else` zwischen Fällen unterscheiden und Bedingungen mit `&&`, `||` und `!` verknüpfen
+- Den Bedingungsoperator `? :` für kurze Entscheidungen einsetzen
+- Mit `switch` einen Wert auf mehrere feste Fälle prüfen
+- Mit `for...of`, `for` und `while` Code wiederholen und Schleifen mit `break` und `continue` steuern
 :::
 
 ## Entscheidungen mit if und else

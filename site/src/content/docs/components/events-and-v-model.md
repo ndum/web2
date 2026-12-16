@@ -19,13 +19,13 @@ Die Akzeptanzkriterien lauten:
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- mit `defineEmits` Events deklarieren und mit Daten auslösen,
-- in der Elternkomponente auf Events reagieren,
-- Events in der Objektschreibweise prüfen,
-- `v-model` auf eigenen Komponenten mit `defineModel` umsetzen,
-- mehrere `v-model` auf einer Komponente verwenden.
+- Mit `defineEmits` Events deklarieren und mit Daten auslösen
+- In der Elternkomponente auf Events reagieren
+- Events in der Objektschreibweise prüfen
+- `v-model` auf eigenen Komponenten mit `defineModel` umsetzen
+- Mehrere `v-model` auf einer Komponente verwenden
 :::
 
 ## Events auslösen

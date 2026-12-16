@@ -19,13 +19,13 @@ The acceptance criteria are:
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- build an interface from a state and a render function,
-- handle events so that they change the state and draw the page again,
-- insert text into HTML safely,
-- build a router based on the hash of the address that supports links and the "Back" button,
-- explain where updating the page by hand reaches its limits.
+- Build an interface from a state and a render function
+- Handle events so that they change the state and draw the page again
+- Insert text into HTML safely
+- Build a router based on the hash of the address that supports links and the "Back" button
+- Explain where updating the page by hand reaches its limits
 
 You need the DOM and events from the [JS workshop](../../js/dom-and-events/) and loading with `fetch` from the chapter [Asynchronous JavaScript](../../javascript/async/).
 :::

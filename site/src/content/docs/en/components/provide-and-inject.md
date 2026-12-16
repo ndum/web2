@@ -19,13 +19,13 @@ The acceptance criteria are:
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- explain when passing props down becomes tedious,
-- provide values with `provide` and receive them with `inject`,
-- define keys for `provide` and `inject` in a file of their own,
-- apply the rules for the design of components,
-- move content to another place on the page with `Teleport`.
+- Explain when passing props down becomes tedious
+- Provide values with `provide` and receive them with `inject`
+- Define keys for `provide` and `inject` in a file of their own
+- Apply the rules for the design of components
+- Move content to another place on the page with `Teleport`
 :::
 
 ## Passing props down

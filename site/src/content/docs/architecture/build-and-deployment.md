@@ -18,13 +18,13 @@ Einen Server hat der Verein noch nicht. Der Freiwillige will ausserdem, dass kei
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- den Build einer SPA und seine Ausgabe erklären,
-- den Basispfad und eine Rückfallseite für GitHub Pages einrichten,
-- Umgebungsvariablen und Modi von Vite einsetzen,
-- eine Attrappe der API für eine Demo verwenden,
-- einen Workflow von GitHub Actions schreiben, der testet, baut und veröffentlicht.
+- Den Build einer SPA und seine Ausgabe erklären
+- Den Basispfad und eine Rückfallseite für GitHub Pages einrichten
+- Umgebungsvariablen und Modi von Vite einsetzen
+- Eine Attrappe der API für eine Demo verwenden
+- Einen Workflow von GitHub Actions schreiben, der testet, baut und veröffentlicht
 :::
 
 ## Der Build

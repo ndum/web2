@@ -10,13 +10,13 @@ sidebar:
 This chapter is a deep dive. The exam doesn't cover it, and the running case app works without the library. It shows how larger apps manage data from the server, though, and in a project that fetches a lot of it, such a library saves a good deal of code.
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- explain what server state is and how it differs from the rest of an app's state,
-- load and cache data with `useQuery` from Pinia Colada,
-- choose a key that fits the data,
-- change data with `useMutation` and reload stale queries,
-- place Pinia Colada and TanStack Query.
+- Explain what server state is and how it differs from the rest of an app's state
+- Load and cache data with `useQuery` from Pinia Colada
+- Choose a key that fits the data
+- Change data with `useMutation` and reload stale queries
+- Place Pinia Colada and TanStack Query
 :::
 
 ## Server state

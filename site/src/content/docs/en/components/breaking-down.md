@@ -19,13 +19,13 @@ The acceptance criteria are:
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- break an interface down into a tree of components based on a wireframe,
-- give every component one task and a fitting name,
-- organize components in files and folders,
-- decide which component owns a piece of state,
-- extract parts that need no data into components of their own.
+- Break an interface down into a tree of components based on a wireframe
+- Give every component one task and a fitting name
+- Organize components in files and folders
+- Decide which component owns a piece of state
+- Extract parts that need no data into components of their own
 
 You need single file components from the [chapter "The first project"](../../vue/first-project/).
 :::

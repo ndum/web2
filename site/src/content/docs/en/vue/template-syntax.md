@@ -18,13 +18,13 @@ The acceptance criteria are:
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- show values with interpolation and bind attributes with `v-bind`,
-- set classes and styles depending on data,
-- show parts of the page conditionally with `v-if` and `v-show`,
-- render lists with `v-for` and `key`,
-- react to events with `v-on` and use modifiers.
+- Show values with interpolation and bind attributes with `v-bind`
+- Set classes and styles depending on data
+- Show parts of the page conditionally with `v-if` and `v-show`
+- Render lists with `v-for` and `key`
+- Respond to events with `v-on` and use modifiers
 :::
 
 ## Interpolation

@@ -18,13 +18,13 @@ Die Akzeptanzkriterien lauten:
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- erklären, wozu Architekturentscheide dienen,
-- einen Entscheid mit Status, Kontext, Entscheid und Konsequenzen festhalten,
-- einen Entscheid durch einen neuen ersetzen, ohne ihn zu löschen,
-- Optionen abwägen und festhalten,
-- erkennen, welche Entscheide ein eigenes Dokument verdienen.
+- Erklären, wozu Architekturentscheide dienen
+- Einen Entscheid mit Status, Kontext, Entscheid und Konsequenzen festhalten
+- Einen Entscheid durch einen neuen ersetzen, ohne ihn zu löschen
+- Optionen abwägen und festhalten
+- Erkennen, welche Entscheide ein eigenes Dokument verdienen
 :::
 
 ## Entscheide und ihre Gründe

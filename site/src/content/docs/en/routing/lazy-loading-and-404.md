@@ -18,13 +18,13 @@ The acceptance criteria:
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- define a route for all unknown addresses,
-- restrict a param with a regular expression,
-- load routes on demand and spot the result in the build,
-- control the scroll position with `scrollBehavior`,
-- set the title and the focus after a navigation.
+- Define a route for all unknown addresses
+- Restrict a param with a regular expression
+- Load routes on demand and spot the result in the build
+- Control the scroll position with `scrollBehavior`
+- Set the title and the focus after a navigation
 :::
 
 ## A page for unknown addresses

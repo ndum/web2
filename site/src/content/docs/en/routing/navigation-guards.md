@@ -20,14 +20,14 @@ The acceptance criteria:
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- describe the flow of a navigation with its guards,
-- write a global guard with `beforeEach` and fields in `meta`,
-- lead back to the original target after the login and accept only targets inside the app,
-- write a guard for a single route with `beforeEnter`,
-- ask before someone leaves a page with `onBeforeRouteLeave`,
-- explain why a guard in the browser protects no data.
+- Describe the flow of a navigation with its guards
+- Write a global guard with `beforeEach` and fields in `meta`
+- Lead back to the original target after the login and accept only targets inside the app
+- Write a guard for a single route with `beforeEnter`
+- Ask before someone leaves a page with `onBeforeRouteLeave`
+- Explain why a guard in the browser protects no data
 :::
 
 ## The navigation flow

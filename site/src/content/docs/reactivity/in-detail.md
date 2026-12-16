@@ -18,14 +18,14 @@ Bei der Fehlersuche findet der Freiwillige zwei weitere Stellen, an denen die Ap
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- erklären, wie Vue die Abhängigkeiten zwischen reaktiven Werten und Effekten verfolgt,
-- die Abhängigkeiten einer Komponente mit `onRenderTracked` und `onRenderTriggered` sichtbar machen,
-- Fehler finden, bei denen ein Wert kopiert oder ein reaktives Objekt ersetzt wird,
-- mit `toRef` und `toRefs` einzelne Felder verbunden halten,
-- `shallowRef` und `triggerRef` für grosse Daten einsetzen,
-- mit `nextTick` auf die aktualisierte Seite warten.
+- Erklären, wie Vue die Abhängigkeiten zwischen reaktiven Werten und Effekten verfolgt
+- Die Abhängigkeiten einer Komponente mit `onRenderTracked` und `onRenderTriggered` sichtbar machen
+- Fehler finden, bei denen ein Wert kopiert oder ein reaktives Objekt ersetzt wird
+- Mit `toRef` und `toRefs` einzelne Felder verbunden halten
+- `shallowRef` und `triggerRef` für grosse Daten einsetzen
+- Mit `nextTick` auf die aktualisierte Seite warten
 :::
 
 ## Effekte und Abhängigkeiten

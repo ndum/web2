@@ -18,13 +18,13 @@ Die Akzeptanzkriterien lauten:
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- eine Route für alle unbekannten Adressen festlegen,
-- einen Parameter mit einem regulären Ausdruck einschränken,
-- Routen bei Bedarf laden und das Ergebnis im Build erkennen,
-- die Scrollposition mit `scrollBehavior` steuern,
-- nach einer Navigation Titel und Fokus setzen.
+- Eine Route für alle unbekannten Adressen festlegen
+- Einen Parameter mit einem regulären Ausdruck einschränken
+- Routen bei Bedarf laden und das Ergebnis im Build erkennen
+- Die Scrollposition mit `scrollBehavior` steuern
+- Nach einer Navigation Titel und Fokus setzen
 :::
 
 ## Eine Seite für unbekannte Adressen

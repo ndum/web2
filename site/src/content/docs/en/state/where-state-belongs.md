@@ -18,13 +18,13 @@ The volunteer hesitates. `App` already provides the catalog, the favorites and t
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- tell local, shared and global state apart,
-- recognize data from the server and state in the address,
-- lift state into the parent and pass it on with props and events,
-- put shared state into a module with functions,
-- explain when an app needs no store.
+- Tell local, shared and global state apart
+- Recognize data from the server and state in the address
+- Lift state into the parent and pass it on with props and events
+- Put shared state into a module with functions
+- Explain when an app needs no store
 :::
 
 ## Kinds of state

@@ -22,13 +22,13 @@ Die Akzeptanzkriterien lauten:
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- `localStorage` und `sessionStorage` unterscheiden und Werte als JSON speichern,
-- einen Store mit dem Speicher des Browsers verbinden,
-- mehrere Tabs mit dem Event `storage` abgleichen,
-- begründen, was nie in den Speicher des Browsers gehört,
-- eine Anmeldung nach dem Neuladen beim Server erfragen.
+- `localStorage` und `sessionStorage` unterscheiden und Werte als JSON speichern
+- Einen Store mit dem Speicher des Browsers verbinden
+- Mehrere Tabs mit dem Event `storage` abgleichen
+- Begründen, was nie in den Speicher des Browsers gehört
+- Eine Anmeldung nach dem Neuladen beim Server erfragen
 :::
 
 ## Speicher im Browser

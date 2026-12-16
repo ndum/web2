@@ -18,13 +18,13 @@ The volunteer would also like a sort order by availability, and the new voluntee
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- use design patterns as a shared vocabulary,
-- recognize the observer pattern in Vue's reactivity,
-- separate presentational components from containers,
-- pass dependencies with `provide` and `inject`,
-- write an adapter and strategies and use a store as a facade.
+- Use design patterns as a shared vocabulary
+- Recognize the observer pattern in Vue's reactivity
+- Separate presentational components from containers
+- Pass dependencies with `provide` and `inject`
+- Write an adapter and strategies and use a store as a facade
 :::
 
 ## Patterns as a shared language

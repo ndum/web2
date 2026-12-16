@@ -18,13 +18,13 @@ Die Akzeptanzkriterien lauten:
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- erklären, welche Regeln für die Barrierefreiheit gelten,
-- mit semantischem HTML, Beschriftungen und Namen arbeiten,
-- den Fokus nach einer Navigation und nach einer Änderung bewusst setzen,
-- Statusmeldungen mit Live-Regionen ausgeben,
-- Kontrast und Tastatur prüfen und eine Seite mit den Werkzeugen des Browsers untersuchen.
+- Erklären, welche Regeln für die Barrierefreiheit gelten
+- Mit semantischem HTML, Beschriftungen und Namen arbeiten
+- Den Fokus nach einer Navigation und nach einer Änderung bewusst setzen
+- Statusmeldungen mit Live-Regionen ausgeben
+- Kontrast und Tastatur prüfen und eine Seite mit den Werkzeugen des Browsers untersuchen
 :::
 
 ## Die Regeln

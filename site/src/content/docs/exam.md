@@ -16,15 +16,15 @@ Ausser deiner Zusammenfassung sind keine Unterlagen erlaubt, auch kein Internet 
 
 ## Kompetenzen
 
-Der Kurs beschreibt neun Kompetenzen. Die Prüfung deckt die ersten sieben ab, die du in den Teilen 0 bis 7 aufbaust. Nach Teil 7 kannst du
+Der Kurs beschreibt neun Kompetenzen. Die Prüfung deckt die ersten sieben ab, die du in den Teilen 0 bis 7 aufbaust. Nach Teil 7 kannst du:
 
-1. die Sprachmittel von JavaScript gezielt einsetzen, die SPA-Frameworks voraussetzen, etwa Module, Destrukturierung, Array-Methoden sowie `async` und `await`,
-2. Aufbau und Funktionsweise einer SPA erklären und sie von Webseiten abgrenzen, die der Server rendert,
-3. eine Oberfläche in Komponenten zerlegen und diese über Props, Events und Slots verbinden,
-4. die Reaktivität von Vue gezielt nutzen und wiederverwendbare Logik in Composables auslagern,
-5. clientseitiges Routing mit Parametern, verschachtelten Routen und Guards umsetzen,
-6. Zustand bewusst platzieren (lokal, global, auf dem Server oder in der Adresse) und gemeinsamen Zustand mit Pinia verwalten,
-7. Daten über eine HTTP-API laden und speichern und dabei Lade-, Fehler- und Leerzustände behandeln.
+1. Die Sprachmittel von JavaScript gezielt einsetzen, die SPA-Frameworks voraussetzen, etwa Module, Destrukturierung, Array-Methoden sowie `async` und `await`
+2. Aufbau und Funktionsweise einer SPA erklären und sie von Webseiten abgrenzen, die der Server rendert
+3. Eine Oberfläche in Komponenten zerlegen und diese über Props, Events und Slots verbinden
+4. Die Reaktivität von Vue gezielt nutzen und wiederverwendbare Logik in Composables auslagern
+5. Clientseitiges Routing mit Parametern, verschachtelten Routen und Guards umsetzen
+6. Zustand bewusst platzieren (lokal, global, auf dem Server oder in der Adresse) und gemeinsamen Zustand mit Pinia verwalten
+7. Daten über eine HTTP-API laden und speichern und dabei Lade-, Fehler- und Leerzustände behandeln
 
 Die Kompetenzen 8 und 9 zeigst du im Projekt, in dem du eine eigene SPA entwirfst, strukturierst und testest und KI-Werkzeuge verantwortungsvoll einsetzt. Teil 8 hilft dir dabei als freiwilliges Selbststudium. Das Projekt baut auf den Kompetenzen 3 bis 7 auf.
 

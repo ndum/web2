@@ -16,15 +16,15 @@ Apart from your summary, you may not use notes, the internet or AI tools. Make s
 
 ## Competences
 
-The course is built around nine competences. The exam covers the first seven, which you develop in parts 0 to 7. After part 7 you can
+The course is built around nine competences. The exam covers the first seven, which you develop in parts 0 to 7. After part 7 you can:
 
-1. use the JavaScript features that SPA frameworks rely on, such as modules, destructuring, array methods and `async` and `await`,
-2. explain how an SPA is built and how it works, and tell it apart from web pages that the server renders,
-3. break an interface down into components and connect them with props, events and slots,
-4. use the reactivity of Vue on purpose and move reusable logic into composables,
-5. build client-side routing with params, nested routes and guards,
-6. place state on purpose (local, global, on the server or in the address) and manage shared state with Pinia,
-7. load and save data through an HTTP API and handle loading, error and empty states along the way.
+1. Use the JavaScript features that SPA frameworks rely on, such as modules, destructuring, array methods and `async` and `await`
+2. Explain how an SPA is built and how it works, and tell it apart from web pages that the server renders
+3. Break an interface down into components and connect them with props, events and slots
+4. Use the reactivity of Vue on purpose and move reusable logic into composables
+5. Build client-side routing with params, nested routes and guards
+6. Place state on purpose (local, global, on the server or in the address) and manage shared state with Pinia
+7. Load and save data through an HTTP API and handle loading, error and empty states along the way
 
 Competences 8 and 9 come into play in your project, where you design, structure and test an SPA of your own and use AI tools responsibly. Part 8 supports you there as optional self-study. The project also builds on competences 3 to 7.
 

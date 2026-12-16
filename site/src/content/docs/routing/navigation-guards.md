@@ -20,14 +20,14 @@ Die Akzeptanzkriterien lauten:
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- den Ablauf einer Navigation mit ihren Guards beschreiben,
-- einen globalen Guard mit `beforeEach` und Feldern in `meta` schreiben,
-- nach der Anmeldung zum ursprünglichen Ziel zurückführen und dabei nur Ziele in der App annehmen,
-- einen Guard für eine einzelne Route mit `beforeEnter` schreiben,
-- mit `onBeforeRouteLeave` vor dem Verlassen einer Seite fragen,
-- erklären, warum ein Guard im Browser keine Daten schützt.
+- Den Ablauf einer Navigation mit ihren Guards beschreiben
+- Einen globalen Guard mit `beforeEach` und Feldern in `meta` schreiben
+- Nach der Anmeldung zum ursprünglichen Ziel zurückführen und dabei nur Ziele in der App annehmen
+- Einen Guard für eine einzelne Route mit `beforeEnter` schreiben
+- Mit `onBeforeRouteLeave` vor dem Verlassen einer Seite fragen
+- Erklären, warum ein Guard im Browser keine Daten schützt
 :::
 
 ## Der Ablauf einer Navigation

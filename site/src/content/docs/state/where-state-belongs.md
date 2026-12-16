@@ -18,13 +18,13 @@ Der Freiwillige zögert. `App` stellt schon Katalog, Favoriten und das angemelde
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- lokalen, geteilten und globalen Zustand unterscheiden,
-- Daten vom Server und Zustand in der Adresse erkennen,
-- Zustand in die Elternkomponente heben und mit Props und Events weitergeben,
-- geteilten Zustand in ein Modul mit Funktionen legen,
-- begründen, wann eine App keinen Store braucht.
+- Lokalen, geteilten und globalen Zustand unterscheiden
+- Daten vom Server und Zustand in der Adresse erkennen
+- Zustand in die Elternkomponente heben und mit Props und Events weitergeben
+- Geteilten Zustand in ein Modul mit Funktionen legen
+- Begründen, wann eine App keinen Store braucht
 :::
 
 ## Arten von Zustand

@@ -18,13 +18,13 @@ Die neue Freiwillige hat einen KI-Assistenten um die Komponenten gebeten. Der Co
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- typische Fehler in vorgeschlagenem Vue-Code erkennen und ihre Quelle in der Dokumentation finden,
-- Muster aus Vue 2 in Vue 3 übersetzen,
-- verlorene Reaktivität und geänderte Props finden und beheben,
-- Listen mit Schlüssel und ohne `v-if` neben `v-for` schreiben,
-- eine Checkliste, Tests und einen Linter als Sicherheitsnetz einsetzen.
+- Typische Fehler in vorgeschlagenem Vue-Code erkennen und ihre Quelle in der Dokumentation finden
+- Muster aus Vue 2 in Vue 3 übersetzen
+- Verlorene Reaktivität und geänderte Props finden und beheben
+- Listen mit Schlüssel und ohne `v-if` neben `v-for` schreiben
+- Eine Checkliste, Tests und einen Linter als Sicherheitsnetz einsetzen
 :::
 
 ## Code prüfen, den du nicht geschrieben hast

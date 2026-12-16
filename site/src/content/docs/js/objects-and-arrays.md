@@ -16,12 +16,12 @@ Er kennt die Bohrmaschine, rechnet die Tage einer Ausleihe und weiss, ob ein Din
 Die Daten einer App sind fast immer Objekte und Arrays. Ein Ding im Katalog ist ein Objekt, der Katalog ein Array solcher Objekte. Vue macht diese Daten später reaktiv, das heisst, die Seite folgt jeder Änderung an ihnen von selbst. Die Grundlagen bleiben dieselben.
 
 :::goals
-Nach diesem Schritt kannst du
+Nach diesem Schritt kannst du:
 
-- Objekte und Arrays anlegen, ihre Werte lesen und ändern,
-- mit einer Schleife über ein Array von Objekten gehen,
-- erklären, warum zwei Variablen auf dasselbe Objekt zeigen können,
-- Werte mit Destrukturieren herausholen und fehlende Werte mit `?.` abfangen.
+- Objekte und Arrays anlegen, ihre Werte lesen und ändern
+- Mit einer Schleife über ein Array von Objekten gehen
+- Erklären, warum zwei Variablen auf dasselbe Objekt zeigen können
+- Werte mit Destrukturieren herausholen und fehlende Werte mit `?.` abfangen
 :::
 
 ## Ein Ding als Objekt

@@ -20,13 +20,13 @@ The acceptance criteria are:
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- pass functions as arguments and read callbacks,
-- analyze lists with `map`, `filter`, `find`, `some` and `every`,
-- compute sums and counts with `reduce`,
-- sort lists with `toSorted` and `localeCompare` without changing the original,
-- write functions that build other functions.
+- Pass functions as arguments and read callbacks
+- Analyze lists with `map`, `filter`, `find`, `some` and `every`
+- Compute sums and counts with `reduce`
+- Sort lists with `toSorted` and `localeCompare` without changing the original
+- Write functions that build other functions
 
 You know arrow functions and closures from the unit [J3 Functions and scope](../../js/functions/) of the JS workshop.
 :::

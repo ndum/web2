@@ -19,13 +19,13 @@ The acceptance criteria are:
 :::
 
 :::goals
-After this chapter you can
+After this chapter you can:
 
-- bind every kind of field to the state with `v-model`,
-- use the modifiers `.trim`, `.number` and `.lazy`,
-- send a form with `@submit.prevent`,
-- check input with a computed object of errors,
-- show error messages so that everyone notices them.
+- Bind every kind of field to the state with `v-model`
+- Use the modifiers `.trim`, `.number` and `.lazy`
+- Send a form with `@submit.prevent`
+- Check input with a computed object of errors
+- Show error messages so that everyone notices them
 :::
 
 ## v-model

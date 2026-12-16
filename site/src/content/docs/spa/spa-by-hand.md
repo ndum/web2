@@ -19,13 +19,13 @@ Die Akzeptanzkriterien lauten:
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- eine Oberfläche aus einem Zustand und einer Render-Funktion aufbauen,
-- Events so behandeln, dass sie den Zustand ändern und neu zeichnen,
-- Text sicher in HTML einsetzen,
-- mit dem Hash der Adresse einen Router bauen, der Links und den Knopf «Zurück» unterstützt,
-- erklären, wo das Aktualisieren der Seite von Hand an Grenzen stösst.
+- Eine Oberfläche aus einem Zustand und einer Render-Funktion aufbauen
+- Events so behandeln, dass sie den Zustand ändern und neu zeichnen
+- Text sicher in HTML einsetzen
+- Mit dem Hash der Adresse einen Router bauen, der Links und den Knopf «Zurück» unterstützt
+- Erklären, wo das Aktualisieren der Seite von Hand an Grenzen stösst
 
 Du brauchst dafür DOM und Events aus der [JS-Werkstatt](../../js/dom-and-events/) und das Laden mit `fetch` aus dem Kapitel [Asynchrones JavaScript](../../javascript/async/).
 :::

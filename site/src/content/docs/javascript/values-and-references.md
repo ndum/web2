@@ -18,12 +18,12 @@ Die Akzeptanzkriterien lauten:
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- erklären, wie sich primitive Werte und Objekte beim Zuweisen unterscheiden,
-- Fehler finden, bei denen zwei Variablen auf dasselbe Objekt zeigen,
-- Objekte und Arrays mit Spread flach und mit `structuredClone` tief kopieren,
-- Objekte vergleichen und Daten ändern, ohne das Original zu verändern.
+- Erklären, wie sich primitive Werte und Objekte beim Zuweisen unterscheiden
+- Fehler finden, bei denen zwei Variablen auf dasselbe Objekt zeigen
+- Objekte und Arrays mit Spread flach und mit `structuredClone` tief kopieren
+- Objekte vergleichen und Daten ändern, ohne das Original zu verändern
 :::
 
 ## Werte und Verweise

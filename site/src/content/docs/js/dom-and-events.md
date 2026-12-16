@@ -16,12 +16,12 @@ Er kennt die neun Dinge von der Theke, schreibt für jedes eine Zeile und prüft
 Das DOM, das Document Object Model, ist die Seite, wie der Browser sie im Speicher hält, ein Baum aus Elementen. JavaScript kann diesen Baum lesen und ändern. In Teil 2 baust du so eine erste SPA von Hand, bevor Vue dir diese Arbeit abnimmt. Die Beispiele dieses Schritts sind kleine HTML-Seiten. Mit «Ausführen» erscheint die Seite in einem Rahmen unter dem Code. Die Ausgabe der Konsole steht darunter.
 
 :::goals
-Nach diesem Schritt kannst du
+Nach diesem Schritt kannst du:
 
-- Elemente mit `querySelector` finden und mit `createElement` neue erzeugen,
-- Text sicher mit `textContent` setzen und erklären, warum `innerHTML` gefährlich sein kann,
-- mit `addEventListener` auf Klicks reagieren und mit einem einzigen Listener viele Knöpfe bedienen,
-- ein Formular verarbeiten, ohne dass der Browser die Seite neu lädt.
+- Elemente mit `querySelector` finden und mit `createElement` neue erzeugen
+- Text sicher mit `textContent` setzen und erklären, warum `innerHTML` gefährlich sein kann
+- Mit `addEventListener` auf Klicks reagieren und mit einem einzigen Listener viele Knöpfe bedienen
+- Ein Formular verarbeiten, ohne dass der Browser die Seite neu lädt
 :::
 
 ## Elemente finden und erzeugen

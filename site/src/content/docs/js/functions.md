@@ -16,12 +16,12 @@ Er weiss, ob die Bohrmaschine da ist. Die Tage, an denen die Theke offen ist, ke
 In JavaScript sind Funktionen Werte. Du kannst sie in einer Variablen ablegen, einer anderen Funktion übergeben und aus einer Funktion zurückgeben. Vue nutzt das überall. Die Funktion, die bei einem Klick laufen soll, übergibst du als Wert. Ein Composable aus Teil 5 ist eine Funktion, die sich Werte merkt.
 
 :::goals
-Nach diesem Schritt kannst du
+Nach diesem Schritt kannst du:
 
-- Funktionen als Deklaration und als Pfeilfunktion schreiben und aufrufen,
-- Parametern Standardwerte geben,
-- erklären, in welchem Bereich eine Variable gilt,
-- eine Closure erkennen und nutzen, um dir Werte zwischen Aufrufen zu merken.
+- Funktionen als Deklaration und als Pfeilfunktion schreiben und aufrufen
+- Parametern Standardwerte geben
+- Erklären, in welchem Bereich eine Variable gilt
+- Eine Closure erkennen und nutzen, um dir Werte zwischen Aufrufen zu merken
 :::
 
 ## Funktionen schreiben

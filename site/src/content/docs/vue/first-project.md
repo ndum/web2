@@ -19,13 +19,13 @@ Die Akzeptanzkriterien lauten:
 :::
 
 :::goals
-Nach diesem Kapitel kannst du
+Nach diesem Kapitel kannst du:
 
-- ein Projekt mit create-vue in JavaScript anlegen und starten,
-- die Dateien eines Vue-Projekts und ihre Aufgaben erklären,
-- eine Single File Component mit Template, Script und Style schreiben,
-- erklären, wie `createApp` und `mount` die App in die Seite bringen,
-- die Vue DevTools und den Linter einsetzen.
+- Ein Projekt mit create-vue in JavaScript anlegen und starten
+- Die Dateien eines Vue-Projekts und ihre Aufgaben erklären
+- Eine Single File Component mit Template, Script und Style schreiben
+- Erklären, wie `createApp` und `mount` die App in die Seite bringen
+- Die Vue DevTools und den Linter einsetzen
 
 Du brauchst dafür Node und npm aus dem [Kapitel «Einrichten»](../../start/setup/) und Vite aus dem [Kapitel «Werkzeuge»](../../spa/tools/).
 :::
