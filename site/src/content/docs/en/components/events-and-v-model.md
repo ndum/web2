@@ -40,7 +40,7 @@ Props carry data from the parent to the child. For the way back, the child emits
 
 ![Props down, events up. App is at the top. Below it on the left is ItemCard, App gives it the id and the name through props, and the card reports the id back with the event reserve. Below it on the right is SearchBar, App gives it the value modelValue, and the search field reports changes with the event update\:modelValue. v-model connects both.](../../../../assets/figures/en/p4c3-props-events.svg)
 
-An event is named after what happened, such as `reserve` or `toggleFavorite`, not after what the parent should do with it. In the script you write the names in camelCase, in the parent's template usually in kebab-case, `@toggle-favorite`. Vue treats both spellings as the same, as with props.
+An event is named after what someone wants to do in the component, such as `reserve` for the button "Reserve" or `toggleFavorite` for the button "Favorite". It isn't named after what the parent does in response, such as `openItemPage`, because the card doesn't know what happens next. In the script you write the names in camelCase, in the parent's template usually in kebab-case, `@toggle-favorite`. Vue treats both spellings as the same, as with props.
 
 ## Checking events
 
@@ -81,16 +81,23 @@ The button "Favorite" is a toggle. `:aria-pressed="favorite"` tells a screen rea
 
 ## In code
 
-Work with the example on checking events. Read the code and write down what you expect before you change anything.
+With the example on checking events you predict when Vue warns and which data arrive in `App`. The last question belongs to the example with `defineModel`.
 
 1. Click both buttons "Reserve". What appears in the playground's console afterwards, and which line comes from `App`?
 2. Put the colon in front of `id="6"`. Which warnings disappear?
 3. Change the check to `(id) => id > 0` and remove the colon again. Why doesn't Vue warn on the click anymore?
 4. Switch to the example with `defineModel` and set the initial value of `query` in `App` to "saw". What do the field and the list show?
 
+:::solution[Answers]
+1. Already on loading, Vue warns that the prop `id` expects a number and got the string "6". After the clicks come `reserve 1` and `reserve 6`, both from the function `reserve` in `App`, the second one with the string "6" instead of a number. In between, Vue warns with `Invalid event arguments`, because the check returns `false` for the projector.
+2. Both warnings disappear. With the colon the number 6 arrives, the prop has the right type, and `Number.isInteger(6)` gives `true`.
+3. In the comparison `'6' > 0`, JavaScript converts the string into a number, and the check gives `true`. The warning about the type of the prop on loading stays, and `App` still gets a string.
+4. The field shows "saw", and the list shows only the jigsaw and the circular saw. `SearchBar` reads the value from `App` through the prop `modelValue`, and the list filters with the same ref.
+:::
+
 ## Exercises
 
-The exercises build the card and the catalog from the assignment. You find the project in the course repo in the folder `exercises/04-components/events/en`. Copy the folder, install the packages and run the tests.
+In the exercises you build the button "Reserve" and split the filters of the catalog into components, in the project `exercises/04-components/events/en` of the course repo. Copy the folder, install the packages and run the tests.
 
 ```bash
 npm install
@@ -98,40 +105,44 @@ npm test
 ```
 
 ::::exercise[Getting started]
-Add a button "Reserve" with the class `reserve` to `ItemCard`. A click emits the event `reserve` with the id of the thing. Declare the event with `defineEmits`. `App` then shows, in an element with the class `message`, for example "Reservation requested for Drill.".
+Add a button "Reserve" with the class `reserve` to `ItemCard`. A click emits the event `reserve` with the id of the thing. Declare the event with `defineEmits`. `App` then shows, for example, "Reservation requested for Drill." in an element with the class `message`.
 
 :::solution[Solution]
 `ItemCard` declares the event and emits it on a click.
 
-::code{file="exercises/04-components/events/solution/{lang}/src/components/ItemCard.vue" lines="10-14"}
+::code{file="exercises/04-components/events/solution/{lang}/src/components/ItemCard.vue" lines="10-12"}
 
-::code{file="exercises/04-components/events/solution/{lang}/src/components/ItemCard.vue" lines="23-23"}
+::code{file="exercises/04-components/events/solution/{lang}/src/components/ItemCard.vue" lines="21-21"}
 
-`App` listens with `@reserve="reserve"` and looks up the thing for the id.
+`App` listens on the card with `@reserve="reserve"`, looks up the thing by its id and writes the message into a ref `message`.
 
-::code{file="exercises/04-components/events/solution/{lang}/src/App.vue" lines="22-25"}
+::code{file="exercises/04-components/events/solution/{lang}/src/App.vue" lines="12-15"}
 
-The solution already declares the event of the challenge too. For getting started, `defineEmits(['reserve'])` is enough.
+The solution checks the id in the object notation from the section "Checking events". For getting started, `defineEmits(['reserve'])` is enough.
 :::
 ::::
 
 ::::exercise[Going further]
-Turn the search field into the component `src/components/SearchBar.vue`. It binds the search text with `defineModel`, and `App` uses it with `<SearchBar v-model="query" />` instead of the field. The search works as before afterwards.
+Turn the search field into the component `src/components/SearchBar.vue` and the category select into the component `src/components/CategoryFilter.vue`. Both bind their value with `defineModel`, and `CategoryFilter` gets the categories as the prop `categories`. `App` uses them as `<SearchBar v-model="query" />` and `<CategoryFilter v-model="category" :categories="categories" />`, and search and filter work as before.
 
 :::solution[Solution]
 ::code{file="exercises/04-components/events/solution/{lang}/src/components/SearchBar.vue"}
 
-`query` is the ref from `defineModel`, and the field binds it with `v-model` like an ordinary ref. `App` keeps `const query = ref('')` and the computed value `visibleItems` and only replaces the label and the field with `<SearchBar v-model="query" />`.
+::code{file="exercises/04-components/events/solution/{lang}/src/components/CategoryFilter.vue"}
+
+Both components bind the ref from `defineModel` to their field with `v-model`, like an ordinary ref. `App` keeps `query`, `category` and the computed values and only replaces the fields with the two components. `CategoryFilter` gets the categories as a prop, because they come from the data of `App`.
 :::
 ::::
 
 ::::exercise[Challenge]
-Add a button "Favorite" with the class `favorite` to the card. The card gets the prop `favorite`, shows it with `aria-pressed` and reports a click with the event `toggleFavorite` and the id. `App` owns the ids of the favorites and shows how many there are in an element with the class `favorites`, "2 favorites" or "1 favorite".
+Put the heading, the filters and the cards together in the page `src/views/CatalogView.vue`. It gets the things as the prop `items` and binds search text and category with two models, `defineModel('query')` and `defineModel('category')`. `App` keeps owning both and binds them with `v-model:query` and `v-model:category`. A click on "Reserve" still shows the message in `App`, although the card now sits inside `CatalogView`.
 
 :::solution[Solution]
+::code{file="exercises/04-components/events/solution/{lang}/src/views/CatalogView.vue"}
+
 ::code{file="exercises/04-components/events/solution/{lang}/src/App.vue"}
 
-`toggleFavorite` replaces the array with a new one, with or without the id. Changing the array with `push` and `splice` would work too, but the new array makes the intent clearer. The card learns through `favorites.includes(item.id)` whether it is a favorite. It never changes its prop itself, it only reports the click.
+`CatalogView` passes the two models on to `SearchBar` and `CategoryFilter` with `v-model`. When someone types, `SearchBar` reports the text to `CatalogView`, and `CatalogView` reports it to `App` with `update:query`, which changes the ref. Events rise no further than the parent, so `CatalogView` passes the event `reserve` on to `App` with `emit('reserve', $event)`. The running case app is built the same way.
 :::
 ::::
 
@@ -163,5 +174,5 @@ Add a button "Favorite" with the class `favorite` to the card. The card gets the
 ::::
 
 :::assignment
-Reserving and favorites work, and Martina Hostettler already has the next wish. "Before a request goes out, I'd like to see it once more and confirm it." The volunteer adds that all pages should share the same frame with header and footer. Both need slots, the next chapter.
+Martina Hostettler would like to see a request once more and confirm it before it goes out. The volunteer would also like all pages to share the same frame with header and footer.
 :::

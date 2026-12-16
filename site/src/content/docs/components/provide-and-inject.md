@@ -50,12 +50,13 @@ Der Schlüssel ist ein `Symbol` aus der Datei `keys.js`. Zwei Symbole sind nie g
 
 ## Regeln für Komponenten
 
-Mit Props, Events, Slots und `provide` hast du alle Wege, auf denen Komponenten zusammenarbeiten. Einige Regeln helfen, sie richtig zu wählen.
+Props, Events, Slots und `provide` sind die Wege, die Teil 4 für die Zusammenarbeit von Komponenten zeigt. Bei der Wahl hilft es, Präsentations- und Containerkomponenten zu unterscheiden. Eine Präsentationskomponente wie `ItemCard` zeigt nur, was sie über Props und Slots bekommt, und meldet mit Events, was passiert ist. Eine Containerkomponente wie `App` besitzt Daten der App oder berechnet sie, wie `CatalogView` die gefilterte Liste, und entscheidet, was bei einem Event geschieht. Präsentationskomponenten lassen sich wiederverwenden und leicht testen, weil sie nur von ihren Props abhängen.
+
+Eine Präsentationskomponente darf trotzdem Zustand für die Bedienung halten. `ReservationForm` besitzt die Felder der Anfrage, weil keine andere Komponente sie braucht. Was mit der fertigen Anfrage geschieht, entscheidet aber nicht das Formular. Es meldet sie mit einem Event, und `ItemView` hält sie, bis jemand sie im Dialog bestätigt. Drei weitere Regeln helfen beim Entwurf:
 
 1. Props gehen nach unten, Events nach oben. Jeder Wert hat eine Komponente, die ihn besitzt und ändert.
-2. Präsentationskomponenten wie `ItemCard`, `SearchBar` und `BaseDialog` zeigen nur, was sie bekommen, und melden, was passiert. Containerkomponenten wie `App`, `CatalogView` und `ItemView` besitzen Daten und entscheiden. Präsentationskomponenten lassen sich wiederverwenden und leicht testen.
-3. Schnittstellen bleiben klein. Eine Komponente bekommt nur die Werte, die sie braucht, und kennt nur die Events, die sie wirklich auslöst.
-4. `provide` und `inject` passen für Werte, die viele Komponenten tief im Baum brauchen, wie das angemeldete Mitglied, die Sprache oder ein Farbschema. Zwischen Eltern und Kind bleiben Props deutlicher. Für Zustand, den viele Teile der App ändern, kommt in Teil 7 Pinia.
+2. Schnittstellen bleiben klein. Eine Komponente bekommt nur die Werte, die sie braucht, und kennt nur die Events, die sie wirklich auslöst.
+3. `provide` und `inject` passen für Werte, die Komponenten tief im Baum brauchen, wie das angemeldete Mitglied, die Sprache oder ein Farbschema. Braucht nur ein Kind einen Wert, ist eine Prop deutlicher. Für Zustand, den viele Teile der App ändern, kommt in Teil 7 Pinia.
 
 ## Teleport
 
@@ -75,16 +76,23 @@ Tipp eine Notiz, wechsle zu den Regeln und zurück, die Notiz ist noch da. Ohne 
 
 ## Im Code
 
-Arbeite mit dem Beispiel zu `provide` und `inject`. Lies den Code und schreib auf, was du erwartest, bevor du etwas änderst.
+Mit dem Beispiel zu `provide` und `inject` sagst du voraus, was das Formular ohne Anbieter zeigt. Die letzte Frage gehört zum Beispiel mit Teleport.
 
 1. Was zeigt das Formular? Woher kommen der Name und die Nummer?
 2. Kommentiere `provide` in `App` aus. Was zeigt das Formular jetzt, und warum erscheint keine Warnung?
 3. Entferne zusätzlich den Standardwert `null` in `inject`. Was meldet die Konsole?
 4. Wechsle zum Beispiel mit Teleport, nimm den Haken bei «Mit Teleport» weg und öffne den Dialog. Wo steht er jetzt im DOM?
 
+:::solution[Antworten]
+1. «Angemeldet als Martina Hostettler» und darunter das Feld mit M-117. Beides kommt aus dem Mitglied, das `App` mit `provide` bereitstellt, `ItemView` dazwischen weiss nichts davon.
+2. Nur das leere Feld, die Zeile mit dem Namen fehlt. `inject` liefert den Standardwert `null`, und ein Standardwert gilt für Vue als gewollt, darum warnt es nicht.
+3. Vue warnt `injection "Symbol(member)" not found.`, denn ohne Standardwert gilt der fehlende Anbieter als Fehler. Das Formular zeigt dasselbe wie in Frage 2, weil `member?.value.number ?? ''` auch mit `undefined` einen leeren Text liefert.
+4. Im `div` mit der Klasse `card`, mitten in der Seite. Weil die Karte `transform` hat, richtet sich der Hintergrund mit `position: fixed` nach ihr statt nach dem Fenster, und `overflow: hidden` schneidet den Dialog ab.
+:::
+
 ## Aufgaben
 
-Die Aufgaben geben das Testmitglied durch den Baum und verschieben den Dialog. Du findest das Projekt im Kursrepo im Ordner `exercises/04-components/provide-inject/de`. Kopiere den Ordner, installiere die Pakete und starte die Tests. Der Schlüssel `memberKey` steht schon in `src/keys.js`.
+In den Aufgaben gibst du das Testmitglied durch den Baum und verschiebst den Dialog, im Projekt `exercises/04-components/provide-inject/de` des Kursrepos. Kopiere den Ordner, installiere die Pakete und starte die Tests. Der Schlüssel `memberKey` steht schon in `src/keys.js`.
 
 ```bash
 npm install
@@ -92,34 +100,42 @@ npm test
 ```
 
 ::::exercise[Einstieg]
-Stell in `App.vue` das Mitglied mit `provide` und dem Schlüssel `memberKey` bereit, schreibgeschützt mit `readonly`. `AppHeader` holt es mit `inject` und dem Standardwert `null` und zeigt in einem Element mit der Klasse `member` «Angemeldet als Martina Hostettler». Ohne Mitglied fehlt die Zeile.
+Stell in `App.vue` das Mitglied mit `provide` und dem Schlüssel `memberKey` bereit, schreibgeschützt mit `readonly`. `ReservationForm` holt es mit `inject` und dem Standardwert `null` und füllt das Feld der Mitgliedernummer damit aus. Ohne Mitglied bleibt das Feld leer. `ItemView` liegt zwischen `App` und dem Formular und bekommt keine Prop für das Mitglied.
 
 :::solution[Lösung]
-::code{file="exercises/04-components/provide-inject/solution/{lang}/src/App.vue" lines="9-13"}
+::code{file="exercises/04-components/provide-inject/solution/{lang}/src/App.vue" lines="10-13"}
 
-::code{file="exercises/04-components/provide-inject/solution/{lang}/src/components/AppHeader.vue"}
+In `ReservationForm` holt `inject` das Mitglied, und das Ref für das Feld startet mit seiner Nummer.
 
-Im Template packt Vue das Ref aus, darum genügt `member.name`. Ohne `App` darüber, etwa in einem Test, liefert `inject` den Standardwert `null`, und `v-if` lässt die Zeile weg. Für den Kopf allein wäre eine Prop deutlicher, denn `App` bindet ihn direkt ein. `App` stellt das Mitglied aber einmal für alle bereit, weil auch das Formular tief im Baum die Mitgliedernummer braucht.
+```js
+const member = inject(memberKey, null)
+// The field starts with the number of the signed-in member and stays editable
+const memberNumber = ref(member?.value.number ?? '')
+```
+
+`member?.value.number` liest die Nummer, wenn es ein Mitglied gibt, sonst greift `?? ''`. Das Feld bekommt nur den Startwert, danach gehört sein Inhalt dem Formular, und ein Mitglied, das für jemand anderen reserviert, kann die Nummer ändern. `inject` lohnt sich hier, weil `ItemView` zwischen `App` und dem Formular liegt und das Mitglied selbst nicht braucht.
 :::
 ::::
 
 ::::exercise[Vertiefung]
-`ReservationForm` holt das Mitglied ebenfalls mit `inject` und füllt das Feld der Mitgliedernummer damit aus. Ohne Mitglied bleibt das Feld leer. `ItemView` bekommt keine Prop für das Mitglied.
-
-:::solution[Lösung]
-::code{file="exercises/04-components/provide-inject/solution/{lang}/src/components/ReservationForm.vue" lines="9-11"}
-
-`member?.value.number` liest die Nummer, wenn es ein Mitglied gibt, sonst greift `?? ''`. Das Feld bekommt nur den Startwert, danach gehört sein Inhalt dem Formular. Ein Mitglied, das für jemand anderen reserviert, kann die Nummer also ändern.
-:::
-::::
-
-::::exercise[Knobelei]
 Der Dialog nach dem Senden soll im DOM am Ende der Seite stehen und nicht im Formular. Ändere `BaseDialog` so, dass er seinen Inhalt mit `Teleport` an das Ende von `body` verschiebt. Der Dialog zeigt weiter das Ding und die Mitgliedernummer und lässt sich schliessen.
 
 :::solution[Lösung]
 ::code{file="exercises/04-components/provide-inject/solution/{lang}/src/components/BaseDialog.vue" lines="10-27"}
 
 Weil `Teleport` in `BaseDialog` steht, landet jeder Dialog der App am Ende der Seite, ohne dass die Formulare etwas davon wissen. Slots, Props und das Event `close` funktionieren wie vorher, denn für Vue bleibt der Inhalt ein Teil der Komponente.
+:::
+::::
+
+::::exercise[Knobelei]
+An der Theke reservieren manchmal mehrere Mitglieder nacheinander am selben Gerät. Im Formular steht darum über dem Feld der Mitgliedernummer in einem Element mit der Klasse `member` «Angemeldet als Martina Hostettler» und ein Knopf «Abmelden» mit der Klasse `logout`. `App` stellt dafür neben dem Mitglied die Funktion `logout` mit dem Schlüssel `logoutKey` bereit, den du in `src/keys.js` ergänzt. Sie setzt das Mitglied auf `null`. Nach dem Klick verschwindet die Zeile, und das Feld der Mitgliedernummer ist leer.
+
+:::solution[Lösung]
+::code{file="exercises/04-components/provide-inject/solution/{lang}/src/App.vue" lines="15-18"}
+
+::code{file="exercises/04-components/provide-inject/solution/{lang}/src/components/ReservationForm.vue"}
+
+Das Formular kann das Mitglied nicht selbst auf `null` setzen, denn `readonly` blockiert jede Änderung und Vue warnt nur. Es ruft die Funktion von `App` auf, und `App` ändert das Ref. Weil das Formular den reaktiven Wert hält, verschwindet die Zeile von selbst. Das Feld leert das Formular in `signOut` selbst, denn es besitzt seinen Inhalt. Im Template packt Vue das Ref `member` aus, darum genügen `v-if="member"` und `member.name`.
 :::
 ::::
 
@@ -151,5 +167,5 @@ Weil `Teleport` in `BaseDialog` steht, landet jeder Dialog der App am Ende der S
 ::::
 
 :::assignment
-Die App besteht jetzt aus Komponenten, und jede hat eine klare Aufgabe. Am Tresen ist trotzdem ein Ärgernis geblieben. «Nach dem Neuladen sind meine Favoriten weg, und die Suche fängt immer von vorne an», erzählt ein Mitglied. Darum geht es in Teil 5. Vorher prüfst du mit dem [Kompetenzraster](../competences/), ob du für Teil 5 bereit bist.
+An der Theke beklagt sich ein Mitglied, dass nach dem Neuladen die Favoriten weg sind und die Suche von vorne anfängt. Darum geht es in Teil 5, und vorher prüfst du mit dem [Kompetenzraster](../competences/), ob du dafür bereit bist.
 :::

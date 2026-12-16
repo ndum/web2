@@ -9,22 +9,22 @@ import { describe, expect, it } from 'vitest'
 import config from '../vite.config.js'
 
 const project = fileURLToPath(new URL('..', import.meta.url))
-// A relative base works in every folder, an absolute one names the folder of the repo
-const fitsSubfolder = (path) => path.startsWith('./') || path.startsWith('/lorraine-commons/')
+// Vite passes the mode to a configuration that is a function, an object is the same in every mode
+const base = (mode, command) => (typeof config === 'function' ? config({ command, mode }) : config).base
 
-describe('Challenge, the app in a subfolder', () => {
-  it('sets a base path for a subfolder', () => {
-    expect(config.base, 'Set base in vite.config.js').toBeDefined()
-    expect(fitsSubfolder(config.base)).toBe(true)
+describe('Challenge, the absolute base path for the build only', () => {
+  it('sets the base path /lorraine-commons/ in the mode production only', () => {
+    expect(base('production', 'build'), 'Set base for the build in vite.config.js').toBe('/lorraine-commons/')
+    expect(base('development', 'serve') ?? '/', 'The dev server stays at /').toBe('/')
   })
 
-  it('builds a page that finds its script in the subfolder', async () => {
+  it('builds a page that looks for its script below /lorraine-commons/', async () => {
     const outDir = await mkdtemp(join(tmpdir(), 'web2-build-'))
     try {
-      await build({ root: project, logLevel: 'silent', build: { outDir, emptyOutDir: true } })
+      await build({ root: project, mode: 'production', logLevel: 'silent', build: { outDir, emptyOutDir: true } })
       const page = await readFile(join(outDir, 'index.html'), 'utf8')
       const script = /<script type="module"[^>]*src="([^"]+)"/.exec(page)?.[1] ?? ''
-      expect(fitsSubfolder(script), script).toBe(true)
+      expect(script.startsWith('/lorraine-commons/assets/'), script).toBe(true)
     } finally {
       await rm(outDir, { recursive: true, force: true })
     }

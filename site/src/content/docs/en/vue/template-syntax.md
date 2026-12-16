@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::assignment
-Martina Hostettler wants to see the catalog in the new app, the way it looked in the version built by hand.
+The catalog is the first part to move into the new app.
 
 > As a member, I want to see every thing in the catalog with its category and availability, so that I know what I can borrow.
 
@@ -35,11 +35,11 @@ The template of a component is HTML with a few additions. The simplest one is in
 
 Between the braces goes a JavaScript expression, something that produces a value. Calls like `toUpperCase()`, arithmetic and the `? :` operator are fine, statements like `if`, loops or `const` are not. For anything longer there are functions in the script and the computed values from the next chapter.
 
-The last paragraph shows the tags of `note` as characters. Vue always inserts interpolation as text and so does what you needed `escapeHtml` for in part 2. The directive `v-html`, on the other hand, inserts HTML without checking it. It belongs only to content you wrote yourself, never to data from members or from an API.
+The last paragraph shows the tags of `note` as characters. Vue always inserts interpolation as text and so does what you needed `escapeHtml` for in part 2. Attributes that start with `v-` are called directives. They tell Vue what to do with an element. The directive `v-html` inserts HTML without checking it, which opens the door to the cross-site scripting of part 2. It belongs only to content you wrote yourself, never to data from members or from an API.
 
 ## Binding attributes
 
-Interpolation only works in text, not in attributes. You bind an attribute to an expression with the directive `v-bind`, usually in its short form with a colon. `:href="'#/items/' + item.id"` sets the attribute `href` to the result of the expression. Directives are attributes that start with `v-` and tell Vue what to do with an element.
+Interpolation only works in text, not in attributes. You bind an attribute to an expression with the directive `v-bind`, usually in its short form with a colon. `:href="'#/items/' + item.id"` sets the attribute `href` to the result of the expression.
 
 ![The parts of a directive. The directive v-on\:click.prevent="reserve" split into its parts. v-on is the name of the directive, click the argument, prevent a modifier and reserve the value, a JavaScript expression. Below, the shorthands, @click.prevent="reserve" equals v-on\:click.prevent="reserve", and \:href="link" equals v-bind\:href="link".](../../../../assets/figures/en/p3c3-directive.svg)
 
@@ -67,7 +67,7 @@ For attributes that are simply on or off, such as `disabled`, Vue removes the at
 
 ::playground{dir="examples/03-vue/lists"}
 
-The `:key` attribute tells Vue which element belongs to which entry. When the list changes, through a filter or a new sort order for instance, Vue moves the existing elements by their key instead of refilling them in order. Without a key, an input field or open details can end up at the wrong thing. The key must be unique and stable. The id of a thing works, the position `index` doesn't, because it changes when filtering.
+The `:key` attribute tells Vue which element belongs to which entry. When the list changes, through a filter or a new sort order for instance, Vue moves the existing elements by their key instead of refilling them in order. Without a key, an input field or open details can end up at the wrong thing. The key must be unique and stable. The id of a thing works, the position `index` doesn't, because it changes when you filter the list or remove an entry. The last question in the section "In code" shows what happens then.
 
 Never put `v-if` and `v-for` on the same element. Vue evaluates `v-if` first, and the loop variable doesn't exist yet at that point. For a filtered list there are computed values from the next chapter, or you put `v-for` on a surrounding `<template>`.
 
@@ -83,16 +83,25 @@ Modifiers are attached to the directive with a dot and take care of common tasks
 
 ## In code
 
-Work with the example on the list. Read the code and write down what you expect before you change anything.
+The first three questions belong to the list example in the section "Lists", where you predict how Vue renders conditions and loops together. The fourth question belongs to this example, in which every thing has a field for a note.
+
+::playground{dir="examples/03-vue/list-keys"}
 
 1. What does the list show if you set `availableFrom` of the raclette oven to `'2026-11-20'`?
 2. Add `v-if="item.availableFrom === null"` to the `li` element as well. What does the playground report, and why?
 3. Fix the problem from question 2 with a `<template v-for="(item, index) in items" :key="item.id">` around the `li` element, which now carries only `v-if`.
-4. Change `:key="item.id"` to `:key="index"`. What do you see, and why doesn't the difference show in this example?
+4. In the example with the notes, type "Pegs missing" next to the tent and click "Remove the first thing". Where is the note now? Then change `:key="item.id"` to `:key="index"` and do it again. Where is the note this time, and why?
+
+:::solution[Answers]
+1. The raclette oven gets the class `on-loan` and turns red like the tent and the beer bench set. Number, name and category stay the same, because the list doesn't show the date.
+2. Vue warns that `item` is not defined during render and then stops with `Cannot read properties of undefined (reading 'availableFrom')`. Vue evaluates `v-if` before `v-for`, and at that point the loop variable doesn't exist yet.
+3. The `<template>` takes over `v-for` and `:key`, and the `li` inside carries only `v-if`. Now the loop runs first, and the list shows only the two things that are in, as "1. Drill" and "3. Raclette oven", because `index` still counts all the things. The element `<template>` itself doesn't appear on the page.
+4. With `:key="item.id"` the note stays with the tent, because Vue removes only the entry of the drill. With `:key="index"`, "Pegs missing" ends up next to the raclette oven. Vue then matches the elements by position, so the second element keeps its field with the note and now shows the raclette oven.
+:::
 
 ## Exercises
 
-The exercises build the catalog from the assignment. You find the project in the course repo in the folder `exercises/03-vue/template-syntax/en`. Copy the folder, install the packages and run the tests.
+In the exercises you build the catalog of the assignment in the project `exercises/03-vue/template-syntax/en` of the course repo. Copy the folder, install the packages and run the tests.
 
 ```bash
 npm install
@@ -105,7 +114,7 @@ With `npm run dev` you see the catalog in the browser. At first all tests fail.
 In `App.vue`, show all things as a list `<ul class="catalog">`. Every `li` entry contains the name in an element with the class `name` and the category in an element with the class `category`. Give every entry its id as the `key`.
 
 :::solution[Solution]
-The list comes from `<li v-for="item in items" :key="item.id">`. Inside are `<span class="name">{{ item.name }}</span>` and `<span class="category">{{ item.category }}</span>`. The solution to the challenge later turns the name into a button, and the class `name` stays.
+The list comes from `<li v-for="item in items" :key="item.id">`. Inside are `<span class="name">{{ item.name }}</span>` and `<span class="category">{{ item.category }}</span>`. The tests find the two parts by the classes `name` and `category`.
 :::
 ::::
 
@@ -163,5 +172,5 @@ Turn the name into a `button` with the class `name`. A click on it shows the dep
 ::::
 
 :::assignment
-The catalog is up, and the first volunteers at the counter are already looking at it. With 60 things, though, the list gets long. "Can you search it and filter by category?" asks Martina Hostettler. "And at the counter we'd like to see how many things are in right now." The next chapter makes the catalog reactive.
+The first volunteers at the counter look things up in the catalog, and with 60 things the list gets long. Martina Hostettler asks whether it can be searched and filtered by category and whether the counter can see how many things are in right now.
 :::

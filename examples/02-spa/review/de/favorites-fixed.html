@@ -1,0 +1,26 @@
+<!doctype html>
+<div id="app"></div>
+<script>
+  const state = { favorites: 0 }
+
+  function render() {
+    document.querySelector('#app').innerHTML = `
+      <p>Favoriten ${state.favorites}</p>
+      <button type="button" data-action="favorite">Favorit</button>`
+  }
+
+  // The container stays, so its listener survives every render
+  document.querySelector('#app').addEventListener('click', (event) => {
+    if (event.target.dataset.action === 'favorite') {
+      state.favorites += 1
+      render()
+    }
+  })
+
+  render()
+  document.querySelector('[data-action="favorite"]').click()
+  document.querySelector('[data-action="favorite"]').click()
+  render()
+  document.querySelector('[data-action="favorite"]').click()
+  console.log(document.querySelector('#app p').textContent)
+</script>

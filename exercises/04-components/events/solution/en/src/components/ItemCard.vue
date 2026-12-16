@@ -4,13 +4,11 @@ defineProps({
   name: { type: String, required: true },
   category: { type: String, required: true },
   available: { type: Boolean, default: true },
-  favorite: { type: Boolean, default: false },
 })
 
-// The card only reports what happened, App decides what follows
+// The card only reports what happened, the parent decides what follows
 const emit = defineEmits({
   reserve: (id) => Number.isInteger(id),
-  toggleFavorite: (id) => Number.isInteger(id),
 })
 </script>
 
@@ -21,7 +19,6 @@ const emit = defineEmits({
     <p class="state" :class="available ? 'free' : 'lent'">{{ available ? 'Available' : 'On loan' }}</p>
     <div class="actions">
       <button type="button" class="reserve" @click="emit('reserve', id)">Reserve</button>
-      <button type="button" class="favorite" :aria-pressed="favorite" @click="emit('toggleFavorite', id)">Favorite</button>
     </div>
   </article>
 </template>
@@ -52,9 +49,5 @@ p {
   display: flex;
   gap: 0.5rem;
   margin-top: 0.5rem;
-}
-.favorite[aria-pressed='true'] {
-  font-weight: 700;
-  color: #a3341f;
 }
 </style>

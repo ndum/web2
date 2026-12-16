@@ -44,13 +44,13 @@ A ref can hold any value, numbers, strings, arrays and objects. With arrays and 
 
 ## reactive
 
-`reactive` makes an object itself reactive. Its fields need no `.value`. Behind it is a proxy, like the ones the deep dive [Proxies and getters](../../javascript/proxies/) in part 1 shows. Read the example and work out what the last line shows after a click on the button that searches for "saw".
+`reactive` makes an object itself reactive. Its fields need no `.value`. Behind it is a `Proxy`, a JavaScript object that intercepts every access to another object. That is how Vue learns which fields the template reads and which ones change. It shares only the name with the proxy of the dev server in part 2, and the optional deep dive [Proxies and getters](../../javascript/proxies/) in part 1 shows how it works. Read the example and work out what the last line shows after a click on the button that searches for "saw".
 
 ::playground{dir="examples/03-vue/reactive-filters"}
 
-The last line keeps showing `""`, the empty string from the start. `const { query } = filters` copies the value `query` has at that moment, and the copy doesn't follow the object. The same happens when you assign a new object to the variable. The template then keeps showing the old one, which is why `reset` changes the fields one by one. Also, `reactive` works only with objects, not with numbers or strings.
+The last line keeps showing `""`, the empty string from the start. `const { query } = filters` copies the value `query` has at that moment, and the copy doesn't follow the object. Something similar happens if you declare `filters` with `let` and assign a new reactive object to the variable in `reset`. The page then keeps showing the values of the old object and stops reacting to the buttons, which is why `reset` changes the fields one by one. Also, `reactive` works only with objects, not with numbers or strings.
 
-The Vue documentation recommends `ref` as the first choice, because it works the same way for every value and avoids these traps. This course follows that advice. `reactive` fits a group of fields that belong together, such as the fields of a form.
+Vue [recommends `ref` as the first choice](https://vuejs.org/guide/essentials/reactivity-fundamentals.html#limitations-of-reactive), because it works the same way for every value and avoids these traps. This course follows that advice. `reactive` fits a group of fields that belong together, such as the fields of a form.
 
 ## computed
 
@@ -72,16 +72,23 @@ In the Vue DevTools, the area next to the component tree shows the state of the 
 
 ## In code
 
-Work with the example on the search. Read the code and write down what you expect before you change anything.
+With the search example you predict when Vue recalculates a computed value and what happens without `ref`.
 
 1. How many things does the list show when you search for "tent"? And how many when "Only available" is active as well?
 2. Add the line `console.log('recalculated')` to `visibleItems`. When does the message appear, and when doesn't it?
 3. Turn `availableCount` into an ordinary function and adjust the template. What changes for the page, and what for the work Vue does?
-4. Replace `const query = ref('')` with `let query = ''`. What happens when you type, and why?
+4. Replace `const query = ref('')` with `let query = ''` and write `query.trim()` instead of `query.value.trim()` in `visibleItems`. What happens when you type, and why?
+
+:::solution[Answers]
+1. Three things, the tent for four, the tent for two and the party tent, because the search ignores upper and lower case. With "Only available" the tent for two remains, the other two are on loan.
+2. The message appears once on the first render and after that on every change of the search text and on every click on "Only available". As long as `query` and `onlyAvailable` stay the same, Vue doesn't recalculate and returns the cached result.
+3. The page shows the same number, and the template now says `{{ availableCount() }}`. But Vue calls the function on every render, so on every keystroke in the search field, although the number never changes.
+4. The field shows what you type, but the list stays complete. `query` is an ordinary variable, so Vue learns nothing of the change, doesn't render again and doesn't recalculate `visibleItems`.
+:::
 
 ## Exercises
 
-The exercises make the catalog from the last chapter searchable. You find the project in the course repo in the folder `exercises/03-vue/reactive-state/en`. Copy the folder, install the packages and run the tests.
+In the exercises you make the catalog from the last chapter searchable, in the project `exercises/03-vue/reactive-state/en` of the course repo. Copy the folder, install the packages and run the tests.
 
 ```bash
 npm install
@@ -104,9 +111,18 @@ Above the list, show how many things are in, in an element with the class `summa
 Add a search field `<input id="search" type="search">` with a label and bind it to a ref `query` with `v-model`. The list shows only things whose name contains the search text, regardless of case and of spaces at the start and end. Calculate the list with `computed` and let `v-for` run over that list.
 
 :::solution[Solution]
-::code{file="exercises/03-vue/reactive-state/solution/{lang}/src/App.vue" lines="17-22"}
+The script creates the ref and the computed value.
 
-The condition with `category` only comes in the challenge. Without it, the filter reads `item.name.toLowerCase().includes(text)`. `trim` removes the spaces at the edges, and `toLowerCase` evens out the case. An empty search text is contained in every name, so the list then shows all things. In the template, `v-for` runs over `visibleItems` instead of `items`.
+```js
+const query = ref('')
+
+const visibleItems = computed(() => {
+  const text = query.value.trim().toLowerCase()
+  return items.filter((item) => item.name.toLowerCase().includes(text))
+})
+```
+
+`trim` removes the spaces at the edges, and `toLowerCase` evens out the case of search text and names, so that "TENT" also finds "Tent". An empty search text is contained in every name, so the list then shows all things. The template has the field with `v-model="query"` and a `label` with `for="search"`, and `v-for` runs over `visibleItems` instead of `items`.
 :::
 ::::
 
@@ -149,5 +165,5 @@ Add a select `<select id="category">`. The first option "All categories" has the
 ::::
 
 :::assignment
-Search and filter go down well at the counter. Now Martina Hostettler is missing only the most important part. "Members should be able to reserve a thing, with the first and the last day, and the app should report mistakes right away." The next chapter builds the form for it.
+Search and filter go down well at the counter. Next, members should be able to reserve a thing with a first and a last day, and Martina Hostettler would like the app to report mistakes right away.
 :::

@@ -42,8 +42,4 @@ p {
   gap: 0.5rem;
   margin-top: 0.5rem;
 }
-.favorite[aria-pressed='true'] {
-  font-weight: 700;
-  color: #a3341f;
-}
 </style>

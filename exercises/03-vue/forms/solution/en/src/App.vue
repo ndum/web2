@@ -9,6 +9,7 @@ const item = items.find((entry) => entry.id === 1)
 const member = ref('')
 const from = ref('')
 const to = ref('')
+const rulesRead = ref(false)
 const touched = ref({})
 const submitted = ref(false)
 const summary = ref('')
@@ -41,6 +42,9 @@ const errors = computed(() => {
     result.to = 'A loan lasts at most seven days.'
   } else if (!isOpeningDay(to.value)) {
     result.to = 'You can bring things back on Wednesday or Saturday.'
+  }
+  if (!rulesRead.value) {
+    result.rules = 'Confirm that you have read the loan rules.'
   }
   return result
 })
@@ -97,6 +101,19 @@ function submit() {
       @blur="touched.to = true"
     >
     <p v-if="shownErrors.to" id="to-error" class="error">{{ shownErrors.to }}</p>
+
+    <label>
+      <input
+        id="rules"
+        v-model="rulesRead"
+        type="checkbox"
+        :aria-invalid="!!shownErrors.rules"
+        :aria-describedby="shownErrors.rules ? 'rules-error' : undefined"
+        @blur="touched.rules = true"
+      >
+      I have read the loan rules.
+    </label>
+    <p v-if="shownErrors.rules" id="rules-error" class="error">{{ shownErrors.rules }}</p>
 
     <button type="submit">Send request</button>
   </form>

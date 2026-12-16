@@ -1,32 +1,26 @@
 import { mount } from '@vue/test-utils'
-import { afterEach, describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vitest'
 
 import App from '../src/App.vue'
+import * as keys from '../src/keys.js'
 
-let wrapper
-
-afterEach(() => {
-  wrapper?.unmount()
-  document.body.innerHTML = ''
-})
-
-describe('Challenge, the dialog at the end of the page', () => {
-  it('shows the dialog outside the form at the end of the page', async () => {
-    wrapper = mount(App, { attachTo: document.body })
-    await wrapper.find('form').trigger('submit')
-    const dialog = document.body.querySelector('[role="dialog"]')
-    expect(dialog).not.toBeNull()
-    expect(dialog.closest('main'), 'The dialog is still inside the main part').toBeNull()
-    expect(dialog.textContent).toContain('M-117')
+describe('Challenge, signing out in the form', () => {
+  it('defines the key logoutKey in keys.js', () => {
+    expect(typeof keys.logoutKey, 'Export a symbol logoutKey from src/keys.js').toBe('symbol')
   })
 
-  it('disappears again when closed', async () => {
-    wrapper = mount(App, { attachTo: document.body })
-    await wrapper.find('form').trigger('submit')
-    const dialog = document.body.querySelector('[role="dialog"]')
-    expect(dialog.closest('main')).toBeNull()
-    dialog.querySelector('button').click()
-    await wrapper.vm.$nextTick()
-    expect(document.body.querySelector('[role="dialog"]')).toBeNull()
+  it('shows in the form who is signed in', () => {
+    const line = mount(App).find('form .member')
+    expect(line.exists(), 'Add an element with the class member to the form').toBe(true)
+    expect(line.text()).toContain('Signed in as Martina Hostettler')
+  })
+
+  it('signs out through the function of App and empties the field', async () => {
+    const wrapper = mount(App)
+    const button = wrapper.find('button.logout')
+    expect(button.exists(), 'Add a button with the class logout').toBe(true)
+    await button.trigger('click')
+    expect(wrapper.find('.member').exists()).toBe(false)
+    expect(wrapper.find('#member').element.value).toBe('')
   })
 })

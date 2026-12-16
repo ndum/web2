@@ -19,6 +19,8 @@ describe('Einstieg, die Anfrage erfassen', () => {
     await wrapper.find('#member').setValue('  M-117 ')
     await wrapper.find('#from').setValue('2026-11-18')
     await wrapper.find('#to').setValue('2026-11-21')
+    // From the next exercise on, a request needs the confirmation of the loan rules
+    await wrapper.find('#rules').setValue(true)
     await wrapper.find('form').trigger('submit')
     const summary = wrapper.find('.summary')
     expect(summary.exists(), 'Ergänze ein Element mit der Klasse summary').toBe(true)

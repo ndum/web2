@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::assignment
-A volunteer who works as a software developer looked at the SPA built by hand and gave Martina Hostettler two questions to pass on. A new wish came out of them.
+Martina Hostettler has turned the volunteer's two questions into an assignment.
 
 > As a volunteer who develops the app further, I want to see changes in the browser right away and build the app for publishing with one command, so that work on the app goes faster.
 
@@ -48,7 +48,7 @@ When you save a file, Vite notices right away. With CSS it swaps only the rules,
 
 ## The proxy
 
-The app requests the catalog at `/items`. At this address, however, Vite now answers, not the small server on port 3000. A proxy solves this. Vite forwards requests for certain addresses to another server and returns its answer. In `vite.config.js`, the rule `proxy: { '/items': 'http://localhost:3000' }` goes under `server` for this.
+The app requests the catalog at `/items`, but now it is Vite that answers at this address, not the small server on port 3000. Vite can forward such requests as a proxy. A proxy accepts a request, sends it on to another server and passes that server's response back. In `vite.config.js`, the rule `proxy: { '/items': 'http://localhost:3000' }` under `server` sets this up. This proxy shares only its name with the JavaScript object `Proxy` from the deep dive in part 1.
 
 To the browser, the app and the catalog come from the same origin, and the app doesn't have to know anything about it. `npm run preview` uses the same rules as long as it doesn't get rules of its own. The proxy runs only during development and in the preview. For publishing, the catalog needs an address that is reachable everywhere. Part 7 connects the app to the API of the course, which has an address of its own.
 
@@ -76,47 +76,48 @@ npm run build
 npm run preview
 ```
 
-Afterwards `dist` holds `index.html` and, in the folder `assets`, one file each for JavaScript and CSS. Their names contain a hash, such as `index-B5G1k6eY.js`. When the content changes, the name changes. Browsers may therefore cache such files for a long time and still load the new version right away after a change. `npm run preview` serves `dist` at `http://localhost:4173/`, so that you can check the build before publishing. This server isn't meant for production. What gets published is the folder `dist`, as part 8 shows.
+Afterwards `dist` holds `index.html` and, in the folder `assets`, one file each for JavaScript and CSS. Their names contain a short checksum of the content, a hash such as `B5G1k6eY` in `index-B5G1k6eY.js`. It shares only the name with the hash of the address from the last chapter. When the content changes, the checksum changes and the file name with it. Browsers may therefore cache such files for a long time and still load the new version right away after a change, because `index.html` then points to a new name.
+
+`npm run preview` serves `dist` at `http://localhost:4173/`, so that you can check the build before publishing. This server isn't meant for production. What gets published is the folder `dist`, as part 8 shows.
 
 ## The base path
 
 Vite assumes that the app sits directly under a domain and writes paths such as `/assets/index-B5G1k6eY.js` into `index.html`. On GitHub Pages, however, a project sits in a subfolder, for example at `https://name.github.io/lorraine-commons/`. The browser then looks for `/assets/...` in the wrong place, and the page stays empty.
 
-The option `base` in `vite.config.js` sets the base path. With `base: '/lorraine-commons/'`, all paths start with the name of the subfolder. With `base: './'`, Vite writes relative paths that work in any folder. For an SPA with routes on the hash that's enough. The router with nice addresses from part 6, on the other hand, needs the absolute path.
+The option `base` in `vite.config.js` sets the base path. With `base: '/lorraine-commons/'`, all paths start with the name of the subfolder. With `base: './'`, Vite writes relative paths that work in any folder. For an SPA with routes on the hash that's enough. The router from part 6, however, needs the absolute path. It shows addresses such as `/lorraine-commons/items/6`, and if someone reloads one of them, the browser would look for `./assets/...` relative to it, below `/lorraine-commons/items/`.
 
 ## The network panel
 
 In the network panel of the browser's developer tools you see every request of the page with address, status, type, size and time. Load the app once with `npm run dev` and once with `npm run preview` and compare. During development many single modules appear, in the build only a few files. In both cases the request to `/items` goes to Vite, which forwards it.
 
-Two settings help when checking. With "Disable cache", the browser loads everything anew, as on a first visit. With throttling you simulate a slow mobile connection and see the loading message that otherwise hardly shows. The filter for requests made with `fetch` hides everything else.
+Three settings of the panel help when you check the app.
 
-## In code
-
-Work with the exercise project after you have solved the exercises. Each time, predict what will happen before you try it.
-
-1. Change a color in `src/style.css` while the app runs with `npm run dev` and the search field contains text. What happens to the text? Then change something in `src/render.js`.
-2. Create a file `.env.local` with `VITE_CATALOG_URL=/items?delay=3000` and watch the terminal. What does the app show for three seconds? And with `?status=503`?
-3. Stop the small server. What does the app show, and what does Vite report in the terminal?
-4. Build the app once without `base` and once with `base: './'` and compare the paths in `dist/index.html`.
+| Setting | Effect |
+|---|---|
+| "Disable cache" | The browser loads everything again, as on a first visit. |
+| Throttling | The browser simulates a slow mobile connection, and the loading message stays long enough for you to check it. |
+| Filter for requests made with `fetch`, "Fetch/XHR" in Chrome | The panel shows only the requests the code makes, such as the one to `/items`. |
 
 ## Exercises
 
-The exercises move the SPA from the last chapter to Vite. You find the project in the course repo in the folder `exercises/02-spa/vite/en`. Copy the folder, install the packages and run the tests.
+In the exercises you move the SPA from the last chapter to Vite in the project `exercises/02-spa/vite/en` of the course repo. Copy the folder, install the packages and run the tests.
 
 ```bash
 npm install
 npm test
 ```
 
-For the app itself you need two terminals, one with `npm run server` and one with `npm run dev`. Until the proxy is in place, an error message appears instead of the catalog.
+For the app itself you need two terminals, one with `npm run server` and one with `npm run dev`. Until the proxy is in place, an error message appears instead of the catalog. Vite then answers the request to `/items` itself with the page `index.html`, and when the app reads it as JSON, it fails at the first character, `<`.
 
 ::::exercise[Getting started]
 Add the proxy to `vite.config.js`, so that requests to `/items` end up at the small server on port 3000. Then start both servers and check in the network panel that the request to `/items` comes back with status 200.
 
 :::solution[Solution]
-::code{file="exercises/02-spa/vite/solution/{lang}/vite.config.js"}
+The rule for the proxy goes under `server`.
 
-The rule under `server.proxy` forwards every request whose path starts with `/items` to the small server. The network panel still shows `localhost:5173` as the address, and the browser notices nothing of the forwarding. The option `base` belongs to the challenge.
+::code{file="exercises/02-spa/vite/solution/{lang}/vite.config.js" lines="8-14"}
+
+The rule forwards every request whose path starts with `/items` to the small server. The network panel still shows `localhost:5173` as the address, and the browser notices nothing of the forwarding.
 :::
 ::::
 
@@ -131,12 +132,30 @@ Change `src/app.js` so that the app reads the address of the catalog from `impor
 ::::
 
 ::::exercise[Challenge]
-The app should run on GitHub Pages at `https://name.github.io/lorraine-commons/`. Set a base path in `vite.config.js` with which the build works in this subfolder, and check the paths in `dist/index.html` after `npm run build`.
+On GitHub Pages, the router of part 6 needs the absolute base path `/lorraine-commons/`, as in `https://name.github.io/lorraine-commons/`. It should apply only to the build and to `npm run preview`, while `npm run dev` keeps running at `http://localhost:5173/`. Set it in `vite.config.js`. After `npm run build`, check the paths in `dist/index.html` and open the app with `npm run preview`. Instead of an object, `defineConfig` also accepts a function that receives the mode as `mode`, `development` for `npm run dev` and `production` for the build and the preview.
 
 :::solution[Solution]
-The solution of the first exercise contains the line `base: './'`. After that, the paths in `dist/index.html` start with `./assets/`, and the app finds its files in any folder. `base: '/lorraine-commons/'` works as well, but it is tied to the name of the repo. The test really builds the app and checks the path of the script in `index.html`. For Vue Router with addresses without `#`, part 6 needs the absolute path.
+::code{file="exercises/02-spa/vite/solution/{lang}/vite.config.js"}
+
+Vite calls the function with the mode, and with `test` in the tests. Only in the mode `production` do the paths in `dist/index.html` start with `/lorraine-commons/assets/`, and `npm run preview` serves the app at `http://localhost:4173/lorraine-commons/`. One test really builds the app and checks the path of the script. You could also put the path into a file `.env.production` and read it in `vite.config.js` with `loadEnv` from Vite. For another place of publication you would then change only that file.
 :::
 ::::
+
+## In code
+
+With the project from the exercises, proxy and environment variable included, you predict how Vite reacts to changes to files, variables and servers, and then you check it.
+
+1. Change a color in `src/style.css` while the app runs with `npm run dev` and the search field contains text. What happens to the text? Then change something in `src/render.js`.
+2. Create a file `.env.local` with `VITE_CATALOG_URL=/items?delay=3000` and watch the terminal. What does the app show for three seconds? And with `?status=503`?
+3. Stop the small server. What does the app show, and what does Vite report in the terminal?
+4. Build the app once without `base` and once with `base: './'` and compare the paths in `dist/index.html`.
+
+:::solution[Answers]
+1. The color changes without a reload, and the text stays in the search field, because Vite swaps only the CSS rules. After the change to `render.js` the whole page reloads and the search field is empty, since Vite can't swap a module without a framework while the app runs.
+2. Vite reports `.env.local changed, restarting server...` in the terminal, because it reads the variables only on start. Then the app shows "Loading the catalog …" for three seconds, followed by the catalog. With `?status=503` it shows "The server answers with status 503.".
+3. The app shows "The server answers with status 502.". The proxy can't reach the small server, answers with status 502 itself and reports `http proxy error: /items` in the terminal, with `ECONNREFUSED` as the reason.
+4. Without `base` the paths start with `/assets/`, with `base: './'` with `./assets/`. The browser finds the relative paths in any folder, the absolute ones only if the app sits directly under the domain.
+:::
 
 ## Common mistakes
 
@@ -159,7 +178,7 @@ The solution of the first exercise contains the line `base: './'`. After that, t
 4. What is the option `base` for?
 
 :::solution[Answers]
-1. During development, Vite delivers the modules one by one, transforms them where needed and loads changes right away. At build time it bundles everything into a few files in `dist`, with a hash in the name.
+1. During development, Vite delivers the modules one by one, transforms them where needed and loads changes right away. At build time it bundles everything into a few files in `dist`, with a checksum of the content in the name.
 2. Vite can swap CSS while the app runs. For a module of JavaScript without a framework it doesn't know how, so it reloads the page.
 3. Only variables whose name starts with `VITE_`. Their values end up in code that anyone can read, so no secrets belong in them.
 4. It sets the path under which the app lives, so that the build finds its files in a subfolder as on GitHub Pages too.
@@ -167,5 +186,5 @@ The solution of the first exercise contains the line `base: './'`. After that, t
 ::::
 
 :::assignment
-The app runs with Vite, loads changes right away and can be built. Martina Hostettler is happy, but the volunteer added a warning. "With every new feature, with filters, reservations and favorites, it gets harder to keep the page in step with the data by hand." So in part 3 the catalog moves to Vue. Before that, use the [competence grid](../competences/) to check whether you are ready for part 3.
+The volunteer warns that with filters, reservations and favorites it gets harder and harder to keep the page in step with the data by hand. So in part 3 the catalog moves to a framework, and before that you use the [competence grid](../competences/) to check whether you are ready for it.
 :::

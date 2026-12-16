@@ -1,0 +1,16 @@
+{
+  "de": {
+    "escape.mjs": "&lt;b&gt;Zelt&lt;/b&gt; &amp; Heringe\n<li title=\"Pfand &quot;50&quot;\">\n",
+    "favorites-bug.html": "Favoriten 2\n",
+    "favorites-fixed.html": "Favoriten 3\n",
+    "returns.html": "2 Dinge zurückgebracht\n0 Dinge zurückgebracht\n",
+    "routes.mjs": "\"\" {\"name\":\"catalog\"}\n\"#/items/6\" {\"name\":\"item\",\"id\":6}\n\"#/items/06\" {\"name\":\"item\",\"id\":6}\n\"#/items/6/\" {\"name\":\"notFound\"}\n\"#/about\" {\"name\":\"notFound\"}\n"
+  },
+  "en": {
+    "escape.mjs": "&lt;b&gt;Tent&lt;/b&gt; &amp; pegs\n<li title=\"Deposit &quot;50&quot;\">\n",
+    "favorites-bug.html": "Favorites 2\n",
+    "favorites-fixed.html": "Favorites 3\n",
+    "returns.html": "2 things returned\n0 things returned\n",
+    "routes.mjs": "\"\" {\"name\":\"catalog\"}\n\"#/items/6\" {\"name\":\"item\",\"id\":6}\n\"#/items/06\" {\"name\":\"item\",\"id\":6}\n\"#/items/6/\" {\"name\":\"notFound\"}\n\"#/about\" {\"name\":\"notFound\"}\n"
+  }
+}

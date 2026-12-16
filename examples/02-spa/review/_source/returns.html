@@ -1,0 +1,27 @@
+<!doctype html>
+<div id="app"></div>
+<script>
+  const state = { returned: 0 }
+
+  function render() {
+    document.querySelector('#app').innerHTML = `
+      <p>${state.returned} [%Dinge zurückgebracht|things returned%]</p>
+      <button type="button" data-action="add">[%Zurückgebracht|Returned%]</button>
+      <button type="button" data-action="reset">[%Zurücksetzen|Reset%]</button>`
+  }
+
+  // One listener on the container, the buttons say with data-action what they do
+  document.querySelector('#app').addEventListener('click', (event) => {
+    const action = event.target.dataset.action
+    if (action === 'add') state.returned += 1
+    if (action === 'reset') state.returned = 0
+    render()
+  })
+
+  render()
+  document.querySelector('[data-action="add"]').click()
+  document.querySelector('[data-action="add"]').click()
+  console.log(document.querySelector('#app p').textContent)
+  document.querySelector('[data-action="reset"]').click()
+  console.log(document.querySelector('#app p').textContent)
+</script>

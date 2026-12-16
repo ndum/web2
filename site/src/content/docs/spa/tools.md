@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::assignment
-Ein Freiwilliger, der als Informatiker arbeitet, hat sich die SPA von Hand angesehen und Martina Hostettler zwei Fragen mitgegeben. Daraus ist ein neuer Wunsch entstanden.
+Aus den beiden Fragen des Freiwilligen hat Martina Hostettler einen Auftrag gemacht.
 
 > Als Freiwilliger, der die App weiterentwickelt, möchte ich Änderungen sofort im Browser sehen und die App mit einem Befehl für die Veröffentlichung bauen, damit die Arbeit an der App schneller geht.
 
@@ -42,13 +42,13 @@ Die Seite `index.html` liegt jetzt im Hauptordner des Projekts, und Vite liest s
 
 ## Der Entwicklungsserver
 
-`npm run dev` startet Vite unter `http://localhost:5173/`. Der Server liefert die Module der App einzeln aus, so wie sie im Ordner `src` stehen, und wandelt sie dabei um, wo der Browser sie sonst nicht verstünde. Ein Import wie `import './style.css'` wird so zu CSS auf der Seite, und ein Import eines Pakets wie `import { ref } from 'vue'` findet das Paket in `node_modules`.
+`npm run dev` startet Vite unter `http://localhost:5173/`. Der Server liefert die Module der App einzeln aus, so wie sie im Ordner `src` stehen, und wandelt sie dabei um, wo der Browser sie sonst nicht verstehen würde. Ein Import wie `import './style.css'` wird so zu CSS auf der Seite, und ein Import eines Pakets wie `import { ref } from 'vue'` findet das Paket in `node_modules`.
 
-Speicherst du eine Datei, merkt Vite das sofort. Bei CSS tauscht es nur die Regeln aus, die Seite bleibt, wie sie ist, mit dem Text im Suchfeld und der Position beim Scrollen. Das heisst Hot Module Replacement, kurz HMR. Bei einem Modul mit JavaScript ohne Framework lädt Vite die Seite von selbst neu, weil es nicht weiss, wie es das Modul im laufenden Betrieb austauschen soll. Eine geänderte Vue-Komponente tauscht Vite dagegen aus, ohne die ganze Seite neu zu laden.
+Speicherst du eine Datei, merkt Vite das sofort. Bei CSS tauscht es nur die Regeln aus, die Seite bleibt, wie sie ist, mit dem Text im Suchfeld und der Scrollposition. Das heisst Hot Module Replacement, kurz HMR. Bei einem Modul mit JavaScript ohne Framework lädt Vite die Seite von selbst neu, weil es nicht weiss, wie es das Modul im laufenden Betrieb austauschen soll. Eine geänderte Vue-Komponente tauscht Vite dagegen aus, ohne die ganze Seite neu zu laden.
 
 ## Der Proxy
 
-Die App fragt den Katalog unter `/items` an. Unter dieser Adresse antwortet jetzt aber Vite, nicht der kleine Server auf Port 3000. Ein Proxy löst das. Vite leitet Anfragen an bestimmte Adressen an einen anderen Server weiter und gibt dessen Antwort zurück. In `vite.config.js` steht dafür unter `server` die Regel `proxy: { '/items': 'http://localhost:3000' }`.
+Die App fragt den Katalog unter `/items` an. Unter dieser Adresse antwortet jetzt aber Vite und nicht der kleine Server auf Port 3000. Vite kann solche Anfragen als Proxy weiterleiten. Ein Proxy nimmt eine Anfrage entgegen, schickt sie an einen anderen Server und gibt dessen Antwort zurück. In `vite.config.js` steht dafür unter `server` die Regel `proxy: { '/items': 'http://localhost:3000' }`. Mit dem Objekt `Proxy` von JavaScript aus dem Exkurs in Teil 1 hat dieser Proxy nur den Namen gemeinsam.
 
 Für den Browser kommen die App und der Katalog so von derselben Origin, und die App muss nichts davon wissen. `npm run preview` verwendet dieselben Regeln, solange es keine eigenen bekommt. Der Proxy läuft nur während der Entwicklung und der Vorschau. Für die Veröffentlichung braucht der Katalog eine Adresse, die überall erreichbar ist. Teil 7 verbindet die App mit der API des Kurses, die eine eigene Adresse hat.
 
@@ -61,7 +61,7 @@ Adressen und ähnliche Einstellungen gehören nicht fest in den Code, weil sie s
 3. Nur Variablen, deren Name mit `VITE_` beginnt, kommen im Code im Browser an.
 4. Vite setzt die Werte beim Build in den Code ein. Was in einer Variablen mit `VITE_` steht, kann darum jede Person lesen, die die App öffnet.
 
-Ein Geheimnis wie ein Passwort oder ein Schlüssel für eine API hat deshalb in einer solchen Variablen nichts verloren. Welche Variablen ein Projekt kennt, beschreibt die Datei `.env.example`. Sie gehört ins Repo, und wer das Projekt übernimmt, kopiert sie nach `.env.local` und passt die Werte an.
+Ein Geheimnis wie ein Passwort oder ein API-Schlüssel hat deshalb in einer solchen Variablen nichts verloren. Welche Variablen ein Projekt kennt, beschreibt die Datei `.env.example`. Sie gehört ins Repo, und wer das Projekt übernimmt, kopiert sie nach `.env.local` und passt die Werte an.
 
 ::code{file="exercises/02-spa/vite/solution/{lang}/.env.example"}
 
@@ -76,47 +76,48 @@ npm run build
 npm run preview
 ```
 
-In `dist` liegen danach `index.html` und im Ordner `assets` je eine Datei für JavaScript und CSS. Ihre Namen enthalten einen Hash, etwa `index-0oR7C33Z.js`. Ändert sich der Inhalt, ändert sich der Name. Browser dürfen solche Dateien darum lange zwischenspeichern, und nach einer Änderung laden sie trotzdem sofort die neue Version. `npm run preview` liefert `dist` unter `http://localhost:4173/` aus, damit du den Build vor der Veröffentlichung prüfen kannst. Für den Betrieb ist dieser Server nicht gedacht. Veröffentlicht wird der Ordner `dist`, wie Teil 8 zeigt.
+In `dist` liegen danach `index.html` und im Ordner `assets` je eine Datei für JavaScript und CSS. Ihre Namen enthalten eine kurze Prüfsumme des Inhalts, einen Hash wie `0oR7C33Z` in `index-0oR7C33Z.js`. Mit dem Hash der Adresse aus dem letzten Kapitel teilt er nur den Namen. Ändert sich der Inhalt, ändert sich die Prüfsumme und mit ihr der Dateiname. Browser dürfen solche Dateien darum lange zwischenspeichern und laden nach einer Änderung trotzdem sofort die neue Version, weil `index.html` dann auf einen neuen Namen zeigt.
+
+`npm run preview` liefert `dist` unter `http://localhost:4173/` aus, damit du den Build vor der Veröffentlichung prüfen kannst. Für den Betrieb ist dieser Server nicht gedacht. Veröffentlicht wird der Ordner `dist`, wie Teil 8 zeigt.
 
 ## Der Basispfad
 
 Vite geht davon aus, dass die App direkt unter einer Domain liegt, und schreibt Pfade wie `/assets/index-0oR7C33Z.js` in `index.html`. Auf GitHub Pages liegt ein Projekt aber in einem Unterordner, etwa unter `https://name.github.io/lorraine-commons/`. Der Browser sucht `/assets/...` dann am falschen Ort, und die Seite bleibt leer.
 
-Die Option `base` in `vite.config.js` legt den Basispfad fest. Mit `base: '/lorraine-commons/'` beginnen alle Pfade mit dem Namen des Unterordners. Mit `base: './'` schreibt Vite relative Pfade, die in jedem Ordner funktionieren. Für eine SPA mit Routen auf dem Hash genügt das. Für den Router mit schönen Adressen aus Teil 6 braucht es dagegen den absoluten Pfad.
+Die Option `base` in `vite.config.js` legt den Basispfad fest. Mit `base: '/lorraine-commons/'` beginnen alle Pfade mit dem Namen des Unterordners. Mit `base: './'` schreibt Vite relative Pfade, die in jedem Ordner funktionieren. Für eine SPA mit Routen auf dem Hash genügt das. Der Router aus Teil 6 braucht dagegen den absoluten Pfad. Er zeigt Adressen wie `/lorraine-commons/items/6`, und lädt jemand eine solche Adresse neu, würde der Browser `./assets/...` relativ dazu unter `/lorraine-commons/items/` suchen.
 
 ## Das Netzwerk-Panel
 
 Im Netzwerk-Panel der Entwicklertools des Browsers siehst du jede Anfrage der Seite mit Adresse, Status, Typ, Grösse und Dauer. Lade die App einmal mit `npm run dev` und einmal mit `npm run preview` und vergleiche. Während der Entwicklung erscheinen viele einzelne Module, im Build nur wenige Dateien. In beiden Fällen geht die Anfrage an `/items` an Vite, das sie weiterleitet.
 
-Zwei Einstellungen helfen beim Prüfen. Mit «Cache deaktivieren» lädt der Browser alles neu, wie beim ersten Besuch. Mit der Drosselung simulierst du eine langsame mobile Verbindung und siehst die Meldung zum Laden, die sonst kaum auffällt. Der Filter für Anfragen mit `fetch` blendet alles andere aus.
+Beim Prüfen helfen drei Einstellungen des Panels.
 
-## Im Code
-
-Arbeite mit dem Übungsprojekt, nachdem du die Aufgaben gelöst hast. Sag jeweils voraus, was passiert, bevor du es ausprobierst.
-
-1. Ändere in `src/style.css` eine Farbe, während die App mit `npm run dev` läuft und im Suchfeld Text steht. Was geschieht mit dem Text? Ändere danach etwas in `src/render.js`.
-2. Lege eine Datei `.env.local` mit `VITE_CATALOG_URL=/items?delay=3000` an und beobachte das Terminal. Was zeigt die App drei Sekunden lang? Und mit `?status=503`?
-3. Beende den kleinen Server. Was zeigt die App, und was meldet Vite im Terminal?
-4. Baue die App einmal ohne `base` und einmal mit `base: './'` und vergleiche die Pfade in `dist/index.html`.
+| Einstellung | Wirkung |
+|---|---|
+| «Cache deaktivieren» | Der Browser lädt alles neu, wie beim ersten Besuch. |
+| Drosselung | Der Browser simuliert eine langsame mobile Verbindung, und die Lademeldung bleibt lange genug stehen, um sie zu prüfen. |
+| Filter für Anfragen mit `fetch`, in Chrome «Fetch/XHR» | Das Panel zeigt nur noch die Anfragen, die der Code stellt, etwa die an `/items`. |
 
 ## Aufgaben
 
-Die Aufgaben ziehen die SPA aus dem letzten Kapitel zu Vite um. Du findest das Projekt im Kursrepo im Ordner `exercises/02-spa/vite/de`. Kopiere den Ordner, installiere die Pakete und starte die Tests.
+In den Aufgaben ziehst du die SPA aus dem letzten Kapitel im Projekt `exercises/02-spa/vite/de` des Kursrepos zu Vite um. Kopiere den Ordner, installiere die Pakete und starte die Tests.
 
 ```bash
 npm install
 npm test
 ```
 
-Für die App selbst brauchst du zwei Terminals, eines mit `npm run server` und eines mit `npm run dev`. Bevor der Proxy steht, erscheint statt des Katalogs eine Fehlermeldung.
+Für die App selbst brauchst du zwei Terminals, eines mit `npm run server` und eines mit `npm run dev`. Bevor der Proxy steht, erscheint statt des Katalogs eine Fehlermeldung. Vite beantwortet die Anfrage an `/items` dann selbst mit der Seite `index.html`, und beim Lesen als JSON scheitert die App am ersten Zeichen `<`.
 
 ::::exercise[Einstieg]
 Ergänze in `vite.config.js` den Proxy, sodass Anfragen an `/items` beim kleinen Server auf Port 3000 landen. Starte danach beide Server und prüfe im Netzwerk-Panel, dass die Anfrage an `/items` mit Status 200 zurückkommt.
 
 :::solution[Lösung]
-::code{file="exercises/02-spa/vite/solution/{lang}/vite.config.js"}
+Unter `server` steht die Regel für den Proxy.
 
-Die Regel unter `server.proxy` leitet jede Anfrage, deren Pfad mit `/items` beginnt, an den kleinen Server weiter. Im Netzwerk-Panel steht als Adresse trotzdem `localhost:5173`, der Browser merkt von der Weiterleitung nichts. Die Option `base` gehört zur Knobelei.
+::code{file="exercises/02-spa/vite/solution/{lang}/vite.config.js" lines="8-14"}
+
+Die Regel leitet jede Anfrage, deren Pfad mit `/items` beginnt, an den kleinen Server weiter. Im Netzwerk-Panel steht als Adresse trotzdem `localhost:5173`, der Browser merkt von der Weiterleitung nichts.
 :::
 ::::
 
@@ -131,12 +132,30 @@ Die Regel unter `server.proxy` leitet jede Anfrage, deren Pfad mit `/items` begi
 ::::
 
 ::::exercise[Knobelei]
-Die App soll auf GitHub Pages unter `https://name.github.io/lorraine-commons/` laufen. Setze in `vite.config.js` einen Basispfad, mit dem der Build in diesem Unterordner funktioniert, und prüfe die Pfade in `dist/index.html` nach `npm run build`.
+Der Router aus Teil 6 braucht auf GitHub Pages den absoluten Basispfad `/lorraine-commons/`, wie unter `https://name.github.io/lorraine-commons/`. Er soll nur für den Build und `npm run preview` gelten, `npm run dev` läuft weiter unter `http://localhost:5173/`. Setze ihn in `vite.config.js`. Prüfe nach `npm run build` die Pfade in `dist/index.html` und öffne die App mit `npm run preview`. `defineConfig` nimmt statt eines Objekts auch eine Funktion, die den Modus als `mode` bekommt, `development` für `npm run dev` und `production` für Build und Vorschau.
 
 :::solution[Lösung]
-Die Lösung der Einstiegsaufgabe enthält die Zeile `base: './'`. Danach beginnen die Pfade in `dist/index.html` mit `./assets/`, und die App findet ihre Dateien in jedem Ordner. `base: '/lorraine-commons/'` funktioniert ebenso, ist aber an den Namen des Repos gebunden. Der Test baut die App wirklich und prüft den Pfad des Skripts in `index.html`. Für Vue Router mit Adressen ohne `#` braucht es in Teil 6 den absoluten Pfad.
+::code{file="exercises/02-spa/vite/solution/{lang}/vite.config.js"}
+
+Vite ruft die Funktion mit dem Modus auf, in den Tests mit `test`. Nur im Modus `production` beginnen die Pfade in `dist/index.html` darum mit `/lorraine-commons/assets/`, und `npm run preview` liefert die App unter `http://localhost:4173/lorraine-commons/` aus. Ein Test baut die App wirklich und prüft den Pfad des Skripts. Den Pfad kannst du auch in eine Datei `.env.production` schreiben und in `vite.config.js` mit `loadEnv` aus Vite lesen. Für einen anderen Ort der Veröffentlichung änderst du dann nur diese Datei.
 :::
 ::::
+
+## Im Code
+
+Mit dem Projekt aus den Aufgaben, mit Proxy und Umgebungsvariable, sagst du voraus, wie Vite auf Änderungen an Dateien, Variablen und Servern reagiert, und prüfst es danach.
+
+1. Ändere in `src/style.css` eine Farbe, während die App mit `npm run dev` läuft und im Suchfeld Text steht. Was geschieht mit dem Text? Ändere danach etwas in `src/render.js`.
+2. Lege eine Datei `.env.local` mit `VITE_CATALOG_URL=/items?delay=3000` an und beobachte das Terminal. Was zeigt die App drei Sekunden lang? Und mit `?status=503`?
+3. Beende den kleinen Server. Was zeigt die App, und was meldet Vite im Terminal?
+4. Baue die App einmal ohne `base` und einmal mit `base: './'` und vergleiche die Pfade in `dist/index.html`.
+
+:::solution[Antworten]
+1. Die Farbe wechselt, ohne dass die Seite neu lädt, und der Text bleibt im Suchfeld, denn Vite tauscht nur die Regeln des CSS aus. Nach der Änderung an `render.js` lädt die ganze Seite neu, und das Suchfeld ist leer, weil Vite ein Modul ohne Framework nicht im laufenden Betrieb austauschen kann.
+2. Im Terminal meldet Vite `.env.local changed, restarting server...`, denn es liest die Variablen nur beim Start. Danach zeigt die App drei Sekunden lang «Der Katalog wird geladen …» und dann den Katalog. Mit `?status=503` erscheint «Der Server antwortet mit dem Status 503.».
+3. Die App zeigt «Der Server antwortet mit dem Status 502.». Der Proxy erreicht den kleinen Server nicht, antwortet selbst mit dem Status 502 und meldet im Terminal `http proxy error: /items` mit dem Grund `ECONNREFUSED`.
+4. Ohne `base` beginnen die Pfade mit `/assets/`, mit `base: './'` mit `./assets/`. Die relativen Pfade findet der Browser in jedem Ordner, die absoluten nur, wenn die App direkt unter der Domain liegt.
+:::
 
 ## Typische Fehler
 
@@ -145,7 +164,7 @@ Die Lösung der Einstiegsaufgabe enthält die Zeile `base: './'`. Danach beginne
 | `index.html` aus dem Ordner direkt im Browser geöffnet, die Seite bleibt leer. | Die App mit `npm run dev` oder `npm run preview` öffnen. |
 | Im Code steht `process.env.VITE_CATALOG_URL`, und im Browser ist `process` nicht definiert. | In Vite heisst es `import.meta.env`. |
 | Eine Variable ohne `VITE_` am Anfang ist im Code `undefined`. | Den Namen mit `VITE_` beginnen. Nur solche Variablen gelangen in den Code. |
-| Ein Schlüssel für eine API steht in einer Variablen mit `VITE_`. | Geheimnisse nie in den Code im Browser geben, sie gehören auf einen Server. |
+| Ein API-Schlüssel steht in einer Variablen mit `VITE_`. | Geheimnisse nie in den Code im Browser geben, sie gehören auf einen Server. |
 | Die App fragt `/items` an, und Vite meldet im Terminal einen Fehler des Proxys. | Der kleine Server läuft nicht. Ihn mit `npm run server` starten. |
 | Auf GitHub Pages findet die gebaute App ihre Dateien nicht. | `base` setzen und neu bauen. |
 | Ein KI-Assistent schlägt Create React App oder die Vue CLI für ein neues Projekt vor. | Create React App ist eingestellt, und die Vue CLI wird nur noch gewartet. Neue Vue-Projekte entstehen mit create-vue, das auf Vite aufbaut. |
@@ -159,7 +178,7 @@ Die Lösung der Einstiegsaufgabe enthält die Zeile `base: './'`. Danach beginne
 4. Wozu dient die Option `base`?
 
 :::solution[Antworten]
-1. Während der Entwicklung liefert Vite die Module einzeln aus, wandelt sie wo nötig um und lädt Änderungen sofort. Beim Build fasst es alles zu wenigen Dateien in `dist` zusammen, mit einem Hash im Namen.
+1. Während der Entwicklung liefert Vite die Module einzeln aus, wandelt sie wo nötig um und lädt Änderungen sofort. Beim Build fasst es alles zu wenigen Dateien in `dist` zusammen, mit einer Prüfsumme des Inhalts im Namen.
 2. CSS kann Vite im laufenden Betrieb austauschen. Bei einem Modul mit JavaScript ohne Framework weiss es nicht, wie, und lädt deshalb die Seite neu.
 3. Nur Variablen, deren Name mit `VITE_` beginnt. Ihre Werte stehen im Code, den alle lesen können, darum gehören keine Geheimnisse hinein.
 4. Sie legt fest, unter welchem Pfad die App liegt, damit der Build seine Dateien auch in einem Unterordner wie auf GitHub Pages findet.
@@ -167,5 +186,5 @@ Die Lösung der Einstiegsaufgabe enthält die Zeile `base: './'`. Danach beginne
 ::::
 
 :::assignment
-Die App läuft mit Vite, lädt Änderungen sofort und lässt sich bauen. Martina Hostettler ist zufrieden, doch der Freiwillige hat eine Warnung angefügt. «Mit jeder neuen Funktion, mit Filtern, Reservationen und Favoriten, wird es schwieriger, die Seite von Hand im Takt mit den Daten zu halten.» In Teil 3 zieht der Katalog deshalb zu Vue um. Vorher prüfst du mit dem [Kompetenzraster](../competences/), ob du für Teil 3 bereit bist.
+Der Freiwillige warnt, dass es mit Filtern, Reservationen und Favoriten immer schwieriger wird, die Seite von Hand im Takt mit den Daten zu halten. In Teil 3 zieht der Katalog deshalb zu einem Framework um, und vorher prüfst du mit dem [Kompetenzraster](../competences/), ob du dafür bereit bist.
 :::

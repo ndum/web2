@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::assignment
-Martina Hostettler hat die Fragen vom Tresen in einen Auftrag gefasst.
+Martina Hostettler hat die Fragen von der Theke in einen Auftrag gefasst.
 
 > Als Mitglied möchte ich den Katalog nach dem Namen durchsuchen und nach Kategorie filtern, damit ich schnell finde, was ich brauche.
 
@@ -44,13 +44,13 @@ Ein Ref kann jeden Wert halten, Zahlen, Texte, Arrays und Objekte. Bei Arrays un
 
 ## reactive
 
-`reactive` macht ein Objekt selbst reaktiv. Seine Felder brauchen kein `.value`. Dahinter steckt ein Proxy, wie ihn der Exkurs [Proxy und Getter](../../javascript/proxies/) aus Teil 1 zeigt. Lies das Beispiel und überleg dir, was die letzte Zeile nach einem Klick auf «Nach ‹säge› suchen» zeigt.
+`reactive` macht ein Objekt selbst reaktiv. Seine Felder brauchen kein `.value`. Dahinter steckt ein `Proxy`, ein Objekt von JavaScript, das jeden Zugriff auf ein anderes Objekt abfängt. So erfährt Vue, welche Felder das Template liest und welche sich ändern. Mit dem Proxy des Entwicklungsservers aus Teil 2 teilt es nur den Namen. Wie es funktioniert, zeigt der freiwillige Exkurs [Proxy und Getter](../../javascript/proxies/) aus Teil 1. Lies das Beispiel und überleg dir, was die letzte Zeile nach einem Klick auf «Nach ‹säge› suchen» zeigt.
 
 ::playground{dir="examples/03-vue/reactive-filters"}
 
-In der letzten Zeile steht weiter `""`, der leere Text vom Anfang. `const { query } = filters` kopiert den Wert, den `query` in diesem Moment hat, und die Kopie folgt dem Objekt nicht. Dasselbe passiert, wenn du der Variablen ein neues Objekt zuweist. Das Template zeigt dann weiter das alte, darum ändert `reset` die Felder einzeln. `reactive` funktioniert ausserdem nur mit Objekten, nicht mit Zahlen oder Texten.
+In der letzten Zeile steht weiter `""`, der leere Text vom Anfang. `const { query } = filters` kopiert den Wert, den `query` in diesem Moment hat, und die Kopie folgt dem Objekt nicht. Ähnlich geht es, wenn du `filters` mit `let` deklarierst und der Variablen in `reset` ein neues reaktives Objekt zuweist. Die Seite zeigt dann weiter die Werte des alten Objekts und reagiert nicht mehr auf die Knöpfe, darum ändert `reset` die Felder einzeln. `reactive` funktioniert ausserdem nur mit Objekten, nicht mit Zahlen oder Texten.
 
-Die Dokumentation von Vue empfiehlt `ref` als erste Wahl, weil es für alle Werte gleich funktioniert und diese Fallen nicht kennt. Der Kurs folgt dem. `reactive` passt für eine Gruppe von Feldern, die zusammengehören, etwa die Felder eines Formulars.
+Vue [empfiehlt `ref` als erste Wahl](https://vuejs.org/guide/essentials/reactivity-fundamentals.html#limitations-of-reactive), weil es für alle Werte gleich funktioniert und diese Fallen nicht kennt. Der Kurs folgt dem. `reactive` passt für eine Gruppe von Feldern, die zusammengehören, etwa die Felder eines Formulars.
 
 ## computed
 
@@ -72,16 +72,23 @@ In den Vue DevTools zeigt der Bereich neben dem Baum der Komponenten den Zustand
 
 ## Im Code
 
-Arbeite mit dem Beispiel zur Suche. Lies den Code und schreib auf, was du erwartest, bevor du etwas änderst.
+Mit dem Beispiel zur Suche sagst du voraus, wann Vue einen berechneten Wert neu rechnet und was ohne `ref` geschieht.
 
 1. Wie viele Dinge zeigt die Liste bei der Suche nach «zelt»? Und wie viele, wenn zusätzlich «Nur verfügbare» aktiv ist?
 2. Ergänze in `visibleItems` die Zeile `console.log('neu berechnet')`. Wann erscheint die Meldung, und wann nicht?
 3. Mach aus `availableCount` eine gewöhnliche Funktion und passe das Template an. Was ändert sich für die Seite, und was für die Arbeit von Vue?
-4. Ersetze `const query = ref('')` durch `let query = ''`. Was passiert beim Tippen, und warum?
+4. Ersetze `const query = ref('')` durch `let query = ''` und schreib in `visibleItems` `query.trim()` statt `query.value.trim()`. Was passiert beim Tippen, und warum?
+
+:::solution[Antworten]
+1. Drei Dinge, das Zelt für vier Personen, das Zelt für zwei Personen und das Partyzelt, denn die Suche achtet nicht auf Gross- und Kleinschreibung. Mit «Nur verfügbare» bleibt das Zelt für zwei Personen, die beiden anderen sind ausgeliehen.
+2. Die Meldung erscheint einmal beim ersten Rendern und danach bei jeder Änderung des Suchtexts und bei jedem Klick auf «Nur verfügbare». Bleiben `query` und `onlyAvailable` gleich, rechnet Vue nicht neu und gibt das gemerkte Ergebnis zurück.
+3. Die Seite zeigt dieselbe Zahl, im Template steht jetzt `{{ availableCount() }}`. Vue ruft die Funktion aber bei jedem Rendern auf, also bei jedem Tastendruck im Suchfeld, obwohl sich die Zahl dabei nie ändert.
+4. Im Feld erscheint, was du tippst, aber die Liste bleibt vollständig. `query` ist eine gewöhnliche Variable, Vue erfährt nichts von der Änderung, rendert nicht neu und rechnet `visibleItems` nicht neu.
+:::
 
 ## Aufgaben
 
-Die Aufgaben machen den Katalog aus dem letzten Kapitel durchsuchbar. Du findest das Projekt im Kursrepo im Ordner `exercises/03-vue/reactive-state/de`. Kopiere den Ordner, installiere die Pakete und starte die Tests.
+In den Aufgaben machst du den Katalog aus dem letzten Kapitel durchsuchbar, im Projekt `exercises/03-vue/reactive-state/de` des Kursrepos. Kopiere den Ordner, installiere die Pakete und starte die Tests.
 
 ```bash
 npm install
@@ -104,9 +111,18 @@ Zeig über der Liste in einem Element mit der Klasse `summary`, wie viele Dinge 
 Ergänze ein Suchfeld `<input id="search" type="search">` mit einer Beschriftung und binde es mit `v-model` an ein Ref `query`. Die Liste zeigt nur Dinge, deren Name den Suchtext enthält, ohne auf Gross- und Kleinschreibung und auf Leerzeichen am Anfang und am Ende zu achten. Berechne die Liste mit `computed` und lass `v-for` über diese Liste laufen.
 
 :::solution[Lösung]
-::code{file="exercises/03-vue/reactive-state/solution/{lang}/src/App.vue" lines="17-22"}
+Im Script entstehen das Ref und der berechnete Wert.
 
-Die Bedingung mit `category` kommt erst in der Knobelei dazu. Ohne sie lautet der Filter `item.name.toLowerCase().includes(text)`. `trim` entfernt die Leerzeichen am Rand, `toLowerCase` gleicht die Schreibweise an. Ein leerer Suchtext ist in jedem Namen enthalten, darum zeigt die Liste dann alle Dinge. Im Template läuft `v-for` über `visibleItems` statt über `items`.
+```js
+const query = ref('')
+
+const visibleItems = computed(() => {
+  const text = query.value.trim().toLowerCase()
+  return items.filter((item) => item.name.toLowerCase().includes(text))
+})
+```
+
+`trim` entfernt die Leerzeichen am Rand, und `toLowerCase` gleicht die Schreibweise von Suchtext und Namen an, damit «ZELT» auch «Zelt» findet. Ein leerer Suchtext ist in jedem Namen enthalten, darum zeigt die Liste dann alle Dinge. Im Template steht das Feld mit `v-model="query"` und einem `label` mit `for="search"`, und `v-for` läuft über `visibleItems` statt über `items`.
 :::
 ::::
 
@@ -149,5 +165,5 @@ Ergänze eine Auswahl `<select id="category">`. Die erste Option «Alle Kategori
 ::::
 
 :::assignment
-Suche und Filter kommen am Tresen gut an. Jetzt fehlt Martina Hostettler noch das Wichtigste. «Die Mitglieder sollen ein Ding reservieren können, mit dem ersten und dem letzten Tag, und die App soll Fehler gleich melden.» Das nächste Kapitel baut das Formular dafür.
+Suche und Filter kommen an der Theke gut an. Als Nächstes sollen die Mitglieder ein Ding mit dem ersten und dem letzten Tag reservieren können, und Martina Hostettler wünscht sich, dass die App Fehler gleich meldet.
 :::

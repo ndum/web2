@@ -16,6 +16,7 @@ const item = items.find((entry) => entry.id === 1)
     <input id="from" type="date">
     <label for="to">[%Letzter Tag|Last day%]</label>
     <input id="to" type="date">
+    <label><input id="rules" type="checkbox"> [%Ich habe die Ausleihregeln gelesen.|I have read the loan rules.%]</label>
     <button type="submit">[%Anfrage senden|Send request%]</button>
   </form>
 </template>

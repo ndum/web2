@@ -13,11 +13,12 @@ afterEach(() => {
   vi.useRealTimers()
 })
 
-async function send({ member = '', from = '', to = '' } = {}) {
+async function send({ member = '', from = '', to = '', rules = true } = {}) {
   const wrapper = mount(App)
   await wrapper.find('#member').setValue(member)
   await wrapper.find('#from').setValue(from)
   await wrapper.find('#to').setValue(to)
+  await wrapper.find('#rules').setValue(rules)
   await wrapper.find('form').trigger('submit')
   return wrapper
 }
@@ -49,6 +50,14 @@ describe('Going further, errors in the input', () => {
   it('allows at most seven days', async () => {
     const wrapper = await send({ member: 'M-117', from: '2026-11-18', to: '2026-11-28' })
     expect(wrapper.find('#to-error').text()).toBe('A loan lasts at most seven days.')
+  })
+
+  it('requires the confirmation of the loan rules', async () => {
+    const wrapper = await send({ member: 'M-117', from: '2026-11-18', to: '2026-11-21', rules: false })
+    expect(wrapper.find('#rules-error').exists(), 'Show the message in the element with the id rules-error').toBe(true)
+    expect(wrapper.find('#rules-error').text()).toBe('Confirm that you have read the loan rules.')
+    expect(wrapper.find('#rules').attributes('aria-describedby')).toBe('rules-error')
+    expect(wrapper.find('.summary').text()).toBe('')
   })
 
   it('links the message to its field', async () => {

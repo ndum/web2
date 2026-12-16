@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::assignment
-Martina Hostettler hat die Wünsche vom Tresen gesammelt.
+Martina Hostettler hat die Wünsche von der Theke gesammelt.
 
 > Als Mitglied möchte ich ein Ding direkt auf seiner Karte reservieren und als Favorit markieren, damit ich schneller zum Formular komme und meine Lieblingsdinge wiederfinde.
 
@@ -40,7 +40,7 @@ Props tragen Daten von der Elternkomponente zum Kind. Für den Weg zurück löst
 
 ![Props nach unten, Events nach oben. Oben steht App. Links darunter ItemCard, App gibt ihr mit Props die id und den Namen, die Karte meldet mit dem Event reserve die id zurück. Rechts darunter SearchBar, App gibt ihr den Wert modelValue, das Suchfeld meldet Änderungen mit dem Event update\:modelValue. v-model verbindet beides.](../../../assets/figures/de/p4c3-props-events.svg)
 
-Ein Event heisst nach dem, was passiert ist, etwa `reserve` oder `toggleFavorite`, nicht nach dem, was die Elternkomponente damit tun soll. Im Script schreibst du die Namen in camelCase, im Template der Elternkomponente meist in kebab-case, `@toggle-favorite`. Vue setzt beide Schreibweisen gleich, wie bei Props.
+Ein Event heisst nach dem, was jemand in der Komponente tun will, etwa `reserve` für den Knopf «Reservieren» oder `toggleFavorite` für den Knopf «Favorit». Es heisst nicht nach dem, was die Elternkomponente daraufhin tut, wie `openItemPage`, denn die Karte weiss nicht, was danach geschieht. Im Script schreibst du die Namen in camelCase, im Template der Elternkomponente meist in kebab-case, `@toggle-favorite`. Vue setzt beide Schreibweisen gleich, wie bei Props.
 
 ## Events prüfen
 
@@ -48,7 +48,7 @@ Statt eines Arrays nimmt `defineEmits` auch ein Objekt. Zu jedem Event gehört d
 
 ::playground{dir="examples/04-components/emit-validate"}
 
-Die zweite Karte bekommt ihre id als Text «6», weil der Doppelpunkt fehlt. Beim Laden warnt Vue vor dem falschen Typ der Prop, beim Klick vor den Daten des Events mit `Invalid event arguments: event validation failed for event "reserve".`. Die Deklaration mit `defineEmits` dokumentiert ausserdem, welche Events eine Komponente kennt. Wer sie verwendet, sieht auf einen Blick, worauf sie hören kann.
+Die zweite Karte bekommt ihre id als Text «6», weil der Doppelpunkt fehlt. Beim Laden warnt Vue vor dem falschen Typ der Prop, beim Klick vor den Daten des Events mit `Invalid event arguments: event validation failed for event "reserve".`. Die Deklaration mit `defineEmits` dokumentiert ausserdem, welche Events eine Komponente kennt. Wer die Komponente verwendet, sieht in der Deklaration, auf welche Events sie hören kann.
 
 ## v-model auf eigenen Komponenten
 
@@ -81,16 +81,23 @@ Der Knopf «Favorit» ist ein Schalter. `:aria-pressed="favorite"` sagt einem Sc
 
 ## Im Code
 
-Arbeite mit dem Beispiel zur Prüfung der Events. Lies den Code und schreib auf, was du erwartest, bevor du etwas änderst.
+Mit dem Beispiel zur Prüfung der Events sagst du voraus, wann Vue warnt und welche Daten in `App` ankommen. Die letzte Frage gehört zum Beispiel mit `defineModel`.
 
 1. Klick auf beide Knöpfe «Reservieren». Was steht danach in der Konsole des Playgrounds, und welche Zeile stammt von `App`?
 2. Setz den Doppelpunkt vor `id="6"`. Welche Warnungen verschwinden?
 3. Ändere die Prüfung auf `(id) => id > 0` und nimm den Doppelpunkt wieder weg. Warum warnt Vue jetzt beim Klick nicht mehr?
 4. Wechsle zum Beispiel mit `defineModel` und setz in `App` den Startwert von `query` auf «säge». Was zeigen das Feld und die Liste?
 
+:::solution[Antworten]
+1. Schon beim Laden warnt Vue, dass die Prop `id` eine Zahl erwartet und den Text «6» bekommen hat. Nach den Klicks folgen `reserve 1` und `reserve 6`, beide von der Funktion `reserve` in `App`, die zweite mit dem Text «6» statt einer Zahl. Dazwischen warnt Vue mit `Invalid event arguments`, weil die Prüfung beim Beamer `false` liefert.
+2. Beide Warnungen verschwinden. Mit dem Doppelpunkt kommt die Zahl 6 an, die Prop hat den richtigen Typ, und `Number.isInteger(6)` ergibt `true`.
+3. Beim Vergleich `'6' > 0` wandelt JavaScript den Text in eine Zahl um, und die Prüfung ergibt `true`. Die Warnung zum Typ der Prop beim Laden bleibt, und `App` bekommt weiter einen Text.
+4. Das Feld zeigt «säge», und die Liste zeigt nur die Stichsäge und die Kreissäge. `SearchBar` liest den Wert über die Prop `modelValue` von `App`, und die Liste rechnet mit demselben Ref.
+:::
+
 ## Aufgaben
 
-Die Aufgaben bauen die Karte und den Katalog aus dem Auftrag. Du findest das Projekt im Kursrepo im Ordner `exercises/04-components/events/de`. Kopiere den Ordner, installiere die Pakete und starte die Tests.
+In den Aufgaben baust du den Knopf «Reservieren» und zerlegst die Filter des Katalogs in Komponenten, im Projekt `exercises/04-components/events/de` des Kursrepos. Kopiere den Ordner, installiere die Pakete und starte die Tests.
 
 ```bash
 npm install
@@ -103,35 +110,39 @@ Ergänze in `ItemCard` einen Knopf «Reservieren» mit der Klasse `reserve`. Ein
 :::solution[Lösung]
 `ItemCard` deklariert das Event und löst es beim Klick aus.
 
-::code{file="exercises/04-components/events/solution/{lang}/src/components/ItemCard.vue" lines="10-14"}
+::code{file="exercises/04-components/events/solution/{lang}/src/components/ItemCard.vue" lines="10-12"}
 
-::code{file="exercises/04-components/events/solution/{lang}/src/components/ItemCard.vue" lines="23-23"}
+::code{file="exercises/04-components/events/solution/{lang}/src/components/ItemCard.vue" lines="21-21"}
 
-`App` hört mit `@reserve="reserve"` zu und sucht das Ding zur id.
+`App` hört an der Karte mit `@reserve="reserve"` zu, sucht das Ding zur id und schreibt die Meldung in ein Ref `message`.
 
-::code{file="exercises/04-components/events/solution/{lang}/src/App.vue" lines="22-25"}
+::code{file="exercises/04-components/events/solution/{lang}/src/App.vue" lines="12-15"}
 
-Die Lösung deklariert schon das Event der Knobelei mit. Für den Einstieg genügt `defineEmits(['reserve'])`.
+Die Lösung prüft die id in der Objektschreibweise aus dem Abschnitt «Events prüfen». Für den Einstieg genügt auch `defineEmits(['reserve'])`.
 :::
 ::::
 
 ::::exercise[Vertiefung]
-Mach aus dem Suchfeld die Komponente `src/components/SearchBar.vue`. Sie bindet den Suchtext mit `defineModel`, und `App` verwendet sie mit `<SearchBar v-model="query" />` statt des Felds. Die Suche funktioniert danach wie vorher.
+Mach aus dem Suchfeld die Komponente `src/components/SearchBar.vue` und aus der Auswahl der Kategorie die Komponente `src/components/CategoryFilter.vue`. Beide binden ihren Wert mit `defineModel`, und `CategoryFilter` bekommt die Kategorien als Prop `categories`. `App` verwendet sie mit `<SearchBar v-model="query" />` und `<CategoryFilter v-model="category" :categories="categories" />`, und Suche und Filter funktionieren danach wie vorher.
 
 :::solution[Lösung]
 ::code{file="exercises/04-components/events/solution/{lang}/src/components/SearchBar.vue"}
 
-`query` ist das Ref aus `defineModel`, und das Feld bindet es mit `v-model` wie ein gewöhnliches Ref. `App` behält `const query = ref('')` und den berechneten Wert `visibleItems` und ersetzt nur Beschriftung und Feld durch `<SearchBar v-model="query" />`.
+::code{file="exercises/04-components/events/solution/{lang}/src/components/CategoryFilter.vue"}
+
+Beide Komponenten binden das Ref aus `defineModel` mit `v-model` an ihr Feld wie ein gewöhnliches Ref. `App` behält `query`, `category` und die berechneten Werte und ersetzt nur die Felder durch die beiden Komponenten. Die Kategorien bekommt `CategoryFilter` als Prop, weil sie aus den Daten von `App` entstehen.
 :::
 ::::
 
 ::::exercise[Knobelei]
-Ergänze auf der Karte einen Knopf «Favorit» mit der Klasse `favorite`. Die Karte bekommt die Prop `favorite`, zeigt sie mit `aria-pressed` an und meldet einen Klick mit dem Event `toggleFavorite` und der id. `App` besitzt die ids der Favoriten und zeigt in einem Element mit der Klasse `favorites`, wie viele es sind, «2 Favoriten» oder «1 Favorit».
+Fasse Überschrift, Filter und Karten in der Seite `src/views/CatalogView.vue` zusammen. Sie bekommt die Dinge als Prop `items` und bindet Suchtext und Kategorie mit zwei Models, `defineModel('query')` und `defineModel('category')`. `App` besitzt beide weiter und bindet sie mit `v-model:query` und `v-model:category`. Ein Klick auf «Reservieren» zeigt weiterhin die Meldung in `App`, obwohl die Karte jetzt in `CatalogView` steckt.
 
 :::solution[Lösung]
+::code{file="exercises/04-components/events/solution/{lang}/src/views/CatalogView.vue"}
+
 ::code{file="exercises/04-components/events/solution/{lang}/src/App.vue"}
 
-`toggleFavorite` ersetzt das Array durch ein neues, mit oder ohne die id. Ein Array mit `push` und `splice` zu ändern, ginge auch, das neue Array macht die Absicht aber deutlicher. Die Karte erfährt mit `favorites.includes(item.id)`, ob sie ein Favorit ist. Sie ändert ihre Prop nie selbst, sie meldet nur den Klick.
+`CatalogView` gibt die beiden Models mit `v-model` an `SearchBar` und `CategoryFilter` weiter. Tippt jemand, meldet `SearchBar` den Text an `CatalogView`, und `CatalogView` meldet ihn mit `update:query` an `App`, die das Ref ändert. Events steigen nicht weiter als bis zur Elternkomponente, darum gibt `CatalogView` das Event `reserve` mit `emit('reserve', $event)` an `App` weiter. Die Fallbeispiel-App ist genauso aufgebaut.
 :::
 ::::
 
@@ -163,5 +174,5 @@ Ergänze auf der Karte einen Knopf «Favorit» mit der Klasse `favorite`. Die Ka
 ::::
 
 :::assignment
-Reservieren und Favoriten funktionieren, und Martina Hostettler hat schon den nächsten Wunsch. «Bevor eine Anfrage abgeht, möchte ich sie noch einmal sehen und bestätigen.» Der Freiwillige ergänzt, dass alle Seiten denselben Rahmen mit Kopf und Fuss haben sollen. Für beides braucht es Slots, das nächste Kapitel.
+Martina Hostettler möchte eine Anfrage noch einmal sehen und bestätigen, bevor sie abgeht. Der Freiwillige wünscht sich dazu für alle Seiten denselben Rahmen mit Kopf und Fuss.
 :::

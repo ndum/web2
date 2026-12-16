@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::assignment
-Martina Hostettler möchte den Katalog in der neuen App sehen, so wie er in der Version von Hand aussah.
+Als Erstes zieht der Katalog in die neue App um.
 
 > Als Mitglied möchte ich im Katalog alle Dinge mit Kategorie und Verfügbarkeit sehen, damit ich weiss, was ich ausleihen kann.
 
@@ -35,11 +35,11 @@ Das Template einer Komponente ist HTML mit einigen Zusätzen. Der einfachste ist
 
 Zwischen den Klammern steht ein JavaScript-Ausdruck, also etwas, das einen Wert ergibt. Aufrufe wie `toUpperCase()`, Rechnungen und der Operator `? :` sind erlaubt, Anweisungen wie `if`, Schleifen oder `const` nicht. Für Längeres gibt es Funktionen im Script und die berechneten Werte aus dem nächsten Kapitel.
 
-Der letzte Absatz zeigt die Tags von `note` als Zeichen. Vue setzt Interpolation immer als Text ein und erledigt damit das, wofür du in Teil 2 `escapeHtml` gebraucht hast. Die Direktive `v-html` setzt dagegen HTML ein, ohne es zu prüfen. Sie gehört nur zu Inhalten, die du selbst geschrieben hast, nie zu Daten von Mitgliedern oder aus einer API.
+Der letzte Absatz zeigt die Tags von `note` als Zeichen. Vue setzt Interpolation immer als Text ein und erledigt damit das, wofür du in Teil 2 `escapeHtml` gebraucht hast. Attribute, die mit `v-` beginnen, heissen Direktiven. Sie sagen Vue, was es mit einem Element tun soll. Die Direktive `v-html` setzt HTML ein, ohne es zu prüfen, und öffnet damit die Tür für Cross-Site Scripting aus Teil 2. Sie gehört nur zu Inhalten, die du selbst geschrieben hast, nie zu Daten von Mitgliedern oder aus einer API.
 
 ## Attribute binden
 
-Interpolation funktioniert nur im Text, nicht in Attributen. Ein Attribut bindest du mit der Direktive `v-bind` an einen Ausdruck, meist in der Kurzform mit einem Doppelpunkt. `:href="'#/items/' + item.id"` setzt das Attribut `href` auf das Ergebnis des Ausdrucks. Direktiven sind Attribute, die mit `v-` beginnen und Vue sagen, was es mit einem Element tun soll.
+Interpolation funktioniert nur im Text, nicht in Attributen. Ein Attribut bindest du mit der Direktive `v-bind` an einen Ausdruck, meist in der Kurzform mit einem Doppelpunkt. `:href="'#/items/' + item.id"` setzt das Attribut `href` auf das Ergebnis des Ausdrucks.
 
 ![Die Teile einer Direktive. Die Direktive v-on\:click.prevent="reserve" in Teile zerlegt. v-on ist der Name der Direktive, click das Argument, prevent ein Modifikator und reserve der Wert, ein JavaScript-Ausdruck. Darunter die Kurzformen, @click.prevent="reserve" ist gleich v-on\:click.prevent="reserve", und \:href="link" ist gleich v-bind\:href="link".](../../../assets/figures/de/p3c3-directive.svg)
 
@@ -67,7 +67,7 @@ Für Klassen hat `:class` eine eigene Schreibweise. Du übergibst ein Objekt, de
 
 ::playground{dir="examples/03-vue/lists"}
 
-Das Attribut `:key` sagt Vue, welches Element zu welchem Eintrag gehört. Ändert sich die Liste, etwa durch einen Filter oder eine neue Sortierung, verschiebt Vue die vorhandenen Elemente anhand des Schlüssels, statt sie der Reihe nach neu zu befüllen. Ohne Schlüssel kann ein Eingabefeld oder ein offenes Detail beim falschen Ding landen. Der Schlüssel muss eindeutig und beständig sein, die id eines Dings eignet sich, die Position `index` nicht, denn sie ändert sich beim Filtern.
+Das Attribut `:key` sagt Vue, welches Element zu welchem Eintrag gehört. Ändert sich die Liste, etwa durch einen Filter oder eine neue Sortierung, verschiebt Vue die vorhandenen Elemente anhand des Schlüssels, statt sie der Reihe nach neu zu befüllen. Ohne Schlüssel kann ein Eingabefeld oder ein offenes Detail beim falschen Ding landen. Der Schlüssel muss eindeutig und beständig sein. Die id eines Dings eignet sich, die Position `index` nicht, denn sie ändert sich beim Filtern und beim Entfernen eines Eintrags. Die letzte Frage im Abschnitt «Im Code» zeigt, was dann passiert.
 
 Setze `v-if` und `v-for` nie an dasselbe Element. Vue wertet `v-if` zuerst aus, und die Variable der Schleife gibt es dann noch nicht. Für eine gefilterte Liste gibt es berechnete Werte aus dem nächsten Kapitel, oder du setzt `v-for` an ein umschliessendes `<template>`.
 
@@ -83,16 +83,25 @@ Modifikatoren hängen mit einem Punkt an der Direktive und erledigen häufige Au
 
 ## Im Code
 
-Arbeite mit dem Beispiel zur Liste. Lies den Code und schreib auf, was du erwartest, bevor du etwas änderst.
+Die ersten drei Fragen gehören zum Beispiel zur Liste im Abschnitt «Listen». Dort sagst du voraus, wie Vue Bedingungen und Schleifen zusammen rendert. Die vierte Frage gehört zu diesem Beispiel, in dem jedes Ding ein Feld für eine Notiz hat.
+
+::playground{dir="examples/03-vue/list-keys"}
 
 1. Was zeigt die Liste, wenn du beim Raclette-Ofen `availableFrom` auf `'2026-11-20'` setzt?
 2. Setz an das Element `li` zusätzlich `v-if="item.availableFrom === null"`. Was meldet der Playground, und warum?
 3. Löse das Problem aus Frage 2 mit einem `<template v-for="(item, index) in items" :key="item.id">` um das Element `li`, das nur noch `v-if` trägt.
-4. Ändere `:key="item.id"` in `:key="index"`. Was siehst du, und warum fällt der Unterschied in diesem Beispiel nicht auf?
+4. Tipp im Beispiel mit den Notizen beim Zelt «Heringe fehlen» ein und klick auf «Erstes Ding entfernen». Wo steht die Notiz danach? Ändere dann `:key="item.id"` in `:key="index"` und wiederhole es. Wo steht die Notiz jetzt, und warum?
+
+:::solution[Antworten]
+1. Der Raclette-Ofen bekommt die Klasse `on-loan` und erscheint wie das Zelt und die Festbankgarnitur in Rot. Nummer, Name und Kategorie bleiben gleich, denn die Liste zeigt das Datum nicht an.
+2. Vue warnt, `item` sei beim Rendern nicht definiert, und bricht danach mit `Cannot read properties of undefined (reading 'availableFrom')` ab. Vue wertet `v-if` vor `v-for` aus, und die Variable der Schleife gibt es in diesem Moment noch nicht.
+3. Das `<template>` übernimmt `v-for` und `:key`, das `li` darin trägt nur `v-if`. Jetzt läuft die Schleife zuerst, und die Liste zeigt nur die beiden Dinge, die da sind, als «1. Bohrmaschine» und «3. Raclette-Ofen», denn `index` zählt weiter alle Dinge. Das Element `<template>` selbst erscheint nicht in der Seite.
+4. Mit `:key="item.id"` bleibt die Notiz beim Zelt, denn Vue entfernt nur den Eintrag der Bohrmaschine. Mit `:key="index"` steht «Heringe fehlen» danach beim Raclette-Ofen. Vue ordnet die Elemente dann nach ihrer Position zu, das zweite Element behält sein Feld mit der Notiz und zeigt jetzt den Raclette-Ofen.
+:::
 
 ## Aufgaben
 
-Die Aufgaben bauen den Katalog aus dem Auftrag. Du findest das Projekt im Kursrepo im Ordner `exercises/03-vue/template-syntax/de`. Kopiere den Ordner, installiere die Pakete und starte die Tests.
+In den Aufgaben baust du den Katalog aus dem Auftrag im Projekt `exercises/03-vue/template-syntax/de` des Kursrepos. Kopiere den Ordner, installiere die Pakete und starte die Tests.
 
 ```bash
 npm install
@@ -105,7 +114,7 @@ Mit `npm run dev` siehst du den Katalog im Browser. Zu Beginn schlagen alle Test
 Zeig in `App.vue` alle Dinge als Liste `<ul class="catalog">`. Jeder Eintrag `li` enthält den Namen in einem Element mit der Klasse `name` und die Kategorie in einem Element mit der Klasse `category`. Gib jedem Eintrag die id als `key`.
 
 :::solution[Lösung]
-Die Liste entsteht mit `<li v-for="item in items" :key="item.id">`. Darin stehen `<span class="name">{{ item.name }}</span>` und `<span class="category">{{ item.category }}</span>`. Die Lösung der Knobelei macht aus dem Namen später einen Knopf, die Klasse `name` bleibt.
+Die Liste entsteht mit `<li v-for="item in items" :key="item.id">`. Darin stehen `<span class="name">{{ item.name }}</span>` und `<span class="category">{{ item.category }}</span>`. An den Klassen `name` und `category` finden die Tests die beiden Teile.
 :::
 ::::
 
@@ -163,5 +172,5 @@ Mach aus dem Namen einen Knopf `button` mit der Klasse `name`. Ein Klick darauf 
 ::::
 
 :::assignment
-Der Katalog steht, und am Tresen schauen schon die ersten Freiwilligen hinein. Mit 60 Dingen wird die Liste aber lang. «Kann man darin suchen und nach Kategorie filtern?», fragt Martina Hostettler. «Und am Tresen möchten wir sehen, wie viele Dinge gerade da sind.» Das nächste Kapitel macht den Katalog reaktiv.
+An der Theke schauen die ersten Freiwilligen in den Katalog, und mit 60 Dingen wird die Liste lang. Martina Hostettler fragt, ob man darin suchen und nach Kategorie filtern kann und ob die Theke sieht, wie viele Dinge gerade da sind.
 :::

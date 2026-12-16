@@ -24,6 +24,153 @@ Use this grid to judge whether you are ready for part 3. Read each row and solve
 
 For part 3 you mainly need the idea of state and render function and a Vite project that runs.
 
+## Review exercises
+
+These exercises go over part 2 again. Solve them without an editor and without looking anything up before you open the solution.
+
+::::exercise[Predict]
+What does the program print? Write down the five lines.
+
+::code{file="examples/02-spa/review/{lang}/routes.mjs" run="false"}
+
+:::solution[Solution]
+```text
+"" {"name":"catalog"}
+"#/items/6" {"name":"item","id":6}
+"#/items/06" {"name":"item","id":6}
+"#/items/6/" {"name":"notFound"}
+"#/about" {"name":"notFound"}
+```
+
+After `#/items/`, the regular expression accepts nothing but digits up to the end. That's why `#/items/06` matches, and `Number('06')` gives 6. With a trailing slash the `$` fails, and the router doesn't know `#/about`.
+:::
+::::
+
+::::exercise[Predict]
+What does the program print? And what does the browser show if the first line of output goes into a paragraph through `innerHTML`?
+
+::code{file="examples/02-spa/review/{lang}/escape.mjs" run="false"}
+
+:::solution[Solution]
+```text
+&lt;b&gt;Tent&lt;/b&gt; &amp; pegs
+<li title="Deposit &quot;50&quot;">
+```
+
+The paragraph then shows `<b>Tent</b> & pegs` as plain text, and nothing is bold. The browser displays every entity as its character instead of turning it into an element. In the second line, `&quot;` protects the attribute, because a plain `"` would end the value of `title` too early.
+:::
+::::
+
+::::exercise[Complete]
+The volunteers at the counter count the things that come back. Complete the listener so that "Returned" adds one to the number and "Reset" sets it to 0. The listener doesn't change the page directly.
+
+```js
+const state = { returned: 0 }
+
+function render() {
+  document.querySelector('#app').innerHTML = `
+    <p>${state.returned} things returned</p>
+    <button type="button" data-action="add">Returned</button>
+    <button type="button" data-action="reset">Reset</button>`
+}
+
+document.querySelector('#app').addEventListener('click', (event) => {
+  // ___
+})
+
+render()
+```
+
+:::solution[Solution]
+::code{file="examples/02-spa/review/{lang}/returns.html" run="false"}
+
+The listener reads from `data-action` which button was clicked, changes only `state.returned` and then draws the page again. It sits on the container `#app` because `render` replaces the buttons every time it draws. After two clicks on "Returned" the page says "2 things returned", and after "Reset" it says "0 things returned" again.
+:::
+::::
+
+::::exercise[Find the error]
+After three clicks on "Favorite" the page shows "Favorites 2". Find the two mistakes and fix them.
+
+::code{file="examples/02-spa/review/{lang}/favorites-bug.html" run="false"}
+
+:::solution[Solution]
+1. The listener sits on the button. The second `render` replaces the button with a new one that has no listener, so the third click no longer counts. The listener belongs on the container `#app`, which `render` never replaces.
+2. The handler changes the paragraph directly. As soon as a second part of the page depends on `favorites`, such as a number in the header, that part stops updating. So the handler changes only the state and calls `render`, and every part of the page shows the same value.
+
+::code{file="examples/02-spa/review/{lang}/favorites-fixed.html" run="false"}
+
+With both fixes, the page shows "Favorites 3" after three clicks.
+:::
+::::
+
+::::exercise[Find the error]
+The app should read the address of the catalog from an environment variable, but the browser shows an error message instead of the catalog. `.env.local` contains:
+
+```text
+CATALOG_URL=/items?delay=3000
+```
+
+`src/app.js` contains:
+
+```js
+state.items = await loadItems(process.env.CATALOG_URL ?? '/items')
+```
+
+Find the two mistakes.
+
+:::solution[Solution]
+1. There is no `process` in the browser. Accessing it fails with a `ReferenceError`, and the app shows its message. Vite provides the variables under `import.meta.env`.
+2. Only variables whose name starts with `VITE_` reach the code in the browser. So the variable is called `VITE_CATALOG_URL`, both in `.env.local` and in the code.
+
+```js
+state.items = await loadItems(import.meta.env.VITE_CATALOG_URL ?? '/items')
+```
+:::
+::::
+
+::::exercise[Complete]
+Complete `vite.config.js` so that requests to `/items` end up at the small server on port 3000 and the build gets the base path `/lorraine-commons/`, while `npm run dev` runs at `/`.
+
+```js
+import { defineConfig } from 'vite'
+
+export default defineConfig(({ mode }) => ({
+  base: ___,
+  server: {
+    ___: {
+      '/items': ___,
+    },
+  },
+}))
+```
+
+:::solution[Solution]
+::code{file="exercises/02-spa/vite/solution/{lang}/vite.config.js"}
+
+`base` depends on the mode, and `production` applies to the build and to `npm run preview`. The rule under `server.proxy` forwards `/items` to the small server, so to the browser the app and the catalog come from the same origin.
+:::
+::::
+
+::::exercise[Justify]
+A volunteer suggests building the SPA of this part with addresses without `#`, such as `/items/6`, and putting the files on a simple web server that only serves files. Explain why the addresses with `#` work there and what would happen with `/items/6`.
+
+:::solution[Solution]
+For example like this.
+
+> The browser never sends the hash to the server. For an address such as `/#/items/6` it only asks for the page `/`, the server delivers `index.html`, and the JavaScript then shows the projector. For `/items/6` the browser asks the server for `/items/6` when the page is opened or reloaded. That file doesn't exist, and a server that only serves files answers with status 404. Addresses without `#` therefore need a server that sends `index.html` for every address of the app.
+:::
+::::
+
+::::exercise[Justify]
+The neighborhood association wants to rebuild its website with events, opening hours and contact details and asks whether an SPA like the catalog of Lorraine Commons would suit it. Justify your recommendation in three sentences.
+
+:::solution[Solution]
+For example like this.
+
+> A statically generated website suits you better than an SPA. People who visit it mostly read and don't work with data the way members do in the catalog of Lorraine Commons. Finished HTML pages load faster and work without JavaScript, and search engines find the events reliably.
+:::
+::::
+
 ## The app after part 2
 
 What Martina Hostettler's assignments in this part added up to is in the course repo in the folder `case/02-spa/en`. The app shows the catalog with a search and a page of its own for every thing, built with Vite and without a framework. The tests in the folder `tests` check the wishes from the chapters "An SPA by hand" and "Tools".

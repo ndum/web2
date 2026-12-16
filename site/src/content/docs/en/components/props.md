@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::assignment
-Martina Hostettler wrote after the board meeting. Members at the counter keep asking whether the drill is in. The new card, however, still shows the same for each thing.
+Martina Hostettler would like a card for every thing that shows members whether it is in.
 
 > As a member, I want to see every thing in the catalog as a card with its name, category and availability, so that I can tell at a glance what I can borrow.
 
@@ -31,11 +31,11 @@ You need the template syntax from part 3 and the chapter on breaking down an int
 
 ## One card for every thing
 
-At the end of the last chapter, the card of a thing moved into its own component, `ItemCard`, and the catalog uses it three times. Look at both files once more and work out why the preview shows the same card three times before you open the example in the playground.
+The card of a thing repeats for every thing, so it is the next candidate for a component. In the example it has already moved into the component `ItemCard`, and the catalog uses it three times. Work out why the preview shows the same card three times before you open the example in the playground.
 
 ::playground{dir="examples/04-components/props-start"}
 
-All three cards show the drill. The catalog is not to blame. `ItemCard` has the name and the category written into its template, and every card renders the same template. For one component to show different things in different places, it needs input from outside. In Vue this input is called props, short for properties.
+All three cards show the drill, because `ItemCard` has the name and the category written into its template and every card renders the same template. For one component to show different things in different places, it needs input from outside. In Vue this input is called props, short for properties.
 
 ## Declaring props
 
@@ -61,7 +61,7 @@ The second acceptance criterion needs a third prop that says whether a thing is 
 
 ::code{file="examples/04-components/props-available/{lang}/ItemCard.vue" lines="1-16"}
 
-Passing it is where the most common mistake with props happens. An attribute without a colon always passes text. `available="false"` passes the text "false", and any text that isn't empty counts as true in JavaScript. Only with the colon does Vue evaluate the content as a JavaScript expression, so `:available="false"` passes the boolean `false`. The same goes for numbers, arrays, objects and variables. The colon is the shorthand for `v-bind` that you know from part 3.
+An attribute without a colon always passes text, and that is the source of the most common mistake with props. `available="false"` passes the text "false", and any text that isn't empty counts as true in JavaScript. Only with the colon does Vue evaluate the content as a JavaScript expression, so `:available="false"` passes the boolean `false`. The same goes for numbers, arrays, objects and variables. The colon is the shorthand for `v-bind` that you know from part 3.
 
 ::code{file="examples/04-components/props-available/{lang}/App.vue" lines="7-11"}
 
@@ -72,6 +72,8 @@ Passing it is where the most common mistake with props happens. An attribute wit
 | `:deposit="20"` | the number 20 |
 | `:name="item.name"` | the value of `item.name` |
 | `available` without a value | `true`, for props of type `Boolean` only |
+
+In the script, props are named in camelCase, such as `availableFrom` for the date from which a thing is back. In the template you may also write the same prop in kebab-case, in lower case with hyphens, so `available-from`, the way HTML attributes are written. Vue treats both spellings as the same, and [kebab-case is the convention in templates](https://vuejs.org/guide/components/props.html#prop-name-casing). The same rule applies to events in the next chapter.
 
 ## Required props and defaults
 
@@ -103,7 +105,7 @@ function reserve() {
 </script>
 ```
 
-During development, Vue blocks this assignment and warns in the console that the prop is readonly. The build leaves out this lock, but the rule still applies. The reason is traceability. If every card could change the catalog's data, soon nobody would know where a value came from. This way exactly one component owns and changes each value.
+During development, Vue blocks this assignment and warns in the console that the prop is readonly. The build leaves out this lock, but the rule still applies, because otherwise nobody could tell where a value came from. If every card could change the catalog's data, you would have to search all the cards for every wrong value. This way exactly one component owns and changes each value.
 
 If the card needs a value of its own that it changes, such as the number of days someone wants to borrow a thing, it keeps its own state with `ref`. If it needs to tell the parent something, such as that someone clicked "Reserve", it emits an event. That is the subject of the next chapter.
 
@@ -113,7 +115,7 @@ The catalog keeps its things in an array, and `v-for` creates a card for each of
 
 ::playground{dir="examples/04-components/props-item"}
 
-Both ways are common, and each has its strengths and weaknesses.
+The two ways differ in these points.
 
 | | Single props | One object as a prop |
 |---|---|---|
@@ -129,20 +131,25 @@ For small components that only display something, like the card, single props ar
 
 ## In code
 
-Work with the availability example. Read the code first and write down what you expect before you change anything.
+With the availability example you predict what arrives in the card when a colon, a value or a required prop is missing.
 
 ::playground{dir="examples/04-components/props-available"}
 
 1. What does the third card show if you remove `:available="true"` entirely? What does the second one show if you delete the colon there?
-2. Open the example in the playground and check your predictions.
+2. Write `available=""` instead of `:available="false"` on the second card. What does it show now, and does a warning appear?
 3. Remove the category from one card. Which warning appears in the playground's console, and what does the card show?
 4. Change the default of `available` to `false`. Which cards change, and why exactly those?
 
-After that you build things yourself in the exercises.
+:::solution[Answers]
+1. The third card still shows "Available", because without a value the default `true` applies. Without the colon the second card shows "Available" as well, because the text "false" counts as true. Vue warns that `available` expects a boolean and got a string.
+2. It shows "Available", without a warning. For a prop of type `Boolean`, an empty string counts as `true`, like an attribute `disabled` without a value in HTML.
+3. Vue reports `Missing required prop: "category"` and renders the card anyway. Where the category would be, the card stays empty.
+4. Only the drill switches to "On loan", because it is the only card without `available`. The other two cards get their value passed explicitly.
+:::
 
 ## Exercises
 
-The exercises build on a small project that shows the catalog of Lorraine Commons with six things. You find it in the course repository in the folder `exercises/04-components/props/en`. Copy the folder, install the packages and run the tests.
+In the exercises you give the cards in the project `exercises/04-components/props/en` of the course repo their data. It shows the catalog of Lorraine Commons with six things. Copy the folder, install the packages and run the tests.
 
 ```bash
 npm install
@@ -155,11 +162,19 @@ npm test
 Lorraine Commons asks for a deposit for every thing. Give `ItemCard` a required prop `deposit` of type `Number` and show the deposit below the category, for example "Deposit CHF 20.00". `toFixed(2)` gives a number two decimal places. Then pass the value in `App.vue`. The tests in `level-1.test.js` check both.
 
 :::solution[Solution]
-`ItemCard.vue` gets the new prop, and the template shows it.
+`ItemCard.vue` gets the new prop, and the template shows it below the category.
 
-::code{file="exercises/04-components/props/solution/{lang}/src/components/ItemCard.vue" lines="4-9"}
+```js
+defineProps({
+  name: { type: String, required: true },
+  category: { type: String, required: true },
+  deposit: { type: Number, required: true },
+})
+```
 
-::code{file="exercises/04-components/props/solution/{lang}/src/components/ItemCard.vue" lines="19-26"}
+```vue
+<p>Deposit CHF {{ deposit.toFixed(2) }}</p>
+```
 
 In `App.vue` the value needs a colon, `:deposit="item.deposit"`. Without it the card would receive the text "item.deposit", Vue would warn about the wrong type, and the first test would fail.
 :::
@@ -183,7 +198,7 @@ Create a new component `ItemList.vue`. It receives the array of things as the re
 
 ::code{file="exercises/04-components/props/solution/{lang}/src/App.vue"}
 
-In its template `ItemList` writes the prop as `available-from`. Vue treats it as the same prop as `availableFrom`, templates accept both. Because the card only knows single values, the favorites page can feed it with data from another source, such as a stored list of favorites, without that data having the same shape as the catalog.
+`ItemList` writes the prop as `available-from` in its template, as is usual there. Because the card only knows single values, the favorites page can feed it with data from another source, such as a stored list of favorites, without that data having the same shape as the catalog.
 :::
 ::::
 
@@ -216,5 +231,5 @@ In its template `ItemList` writes the prop as `available-from`. Vue treats it as
 ::::
 
 :::assignment
-Martina Hostettler likes the cards and already has her next wish. Members should be able to reserve a thing right on its card. The button for that lives in `ItemCard`, but `App` decides on the pages of the app. Props carry data downward only, the way back up needs events. That is what the next chapter is about.
+Next, members should be able to reserve a thing right on its card and mark it as a favorite. The buttons for that sit in `ItemCard`, but the decision belongs to `App`, which owns the data.
 :::

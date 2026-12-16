@@ -13,11 +13,12 @@ afterEach(() => {
   vi.useRealTimers()
 })
 
-async function send({ member = '', from = '', to = '' } = {}) {
+async function send({ member = '', from = '', to = '', rules = true } = {}) {
   const wrapper = mount(App)
   await wrapper.find('#member').setValue(member)
   await wrapper.find('#from').setValue(from)
   await wrapper.find('#to').setValue(to)
+  await wrapper.find('#rules').setValue(rules)
   await wrapper.find('form').trigger('submit')
   return wrapper
 }

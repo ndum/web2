@@ -9,22 +9,22 @@ import { describe, expect, it } from 'vitest'
 import config from '../vite.config.js'
 
 const project = fileURLToPath(new URL('..', import.meta.url))
-// A relative base works in every folder, an absolute one names the folder of the repo
-const fitsSubfolder = (path) => path.startsWith('./') || path.startsWith('/lorraine-commons/')
+// Vite passes the mode to a configuration that is a function, an object is the same in every mode
+const base = (mode, command) => (typeof config === 'function' ? config({ command, mode }) : config).base
 
-describe('[%Knobelei, die App in einem Unterordner|Challenge, the app in a subfolder%]', () => {
-  it('[%setzt einen Basispfad für einen Unterordner|sets a base path for a subfolder%]', () => {
-    expect(config.base, '[%Setze base in vite.config.js|Set base in vite.config.js%]').toBeDefined()
-    expect(fitsSubfolder(config.base)).toBe(true)
+describe('[%Knobelei, der absolute Basispfad nur für den Build|Challenge, the absolute base path for the build only%]', () => {
+  it('[%setzt den Basispfad /lorraine-commons/ nur im Modus production|sets the base path /lorraine-commons/ in the mode production only%]', () => {
+    expect(base('production', 'build'), '[%Setze base für den Build in vite.config.js|Set base for the build in vite.config.js%]').toBe('/lorraine-commons/')
+    expect(base('development', 'serve') ?? '/', '[%Der Server für die Entwicklung bleibt unter /|The dev server stays at /%]').toBe('/')
   })
 
-  it('[%baut eine Seite, die ihr Skript im Unterordner findet|builds a page that finds its script in the subfolder%]', async () => {
+  it('[%baut eine Seite, die ihr Skript unter /lorraine-commons/ sucht|builds a page that looks for its script below /lorraine-commons/%]', async () => {
     const outDir = await mkdtemp(join(tmpdir(), 'web2-build-'))
     try {
-      await build({ root: project, logLevel: 'silent', build: { outDir, emptyOutDir: true } })
+      await build({ root: project, mode: 'production', logLevel: 'silent', build: { outDir, emptyOutDir: true } })
       const page = await readFile(join(outDir, 'index.html'), 'utf8')
       const script = /<script type="module"[^>]*src="([^"]+)"/.exec(page)?.[1] ?? ''
-      expect(fitsSubfolder(script), script).toBe(true)
+      expect(script.startsWith('/lorraine-commons/assets/'), script).toBe(true)
     } finally {
       await rm(outDir, { recursive: true, force: true })
     }

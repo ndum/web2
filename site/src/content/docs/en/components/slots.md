@@ -1,12 +1,12 @@
 ---
 title: Slots
-description: Passing content to a component with slots, setting fallback content, using named and scoped slots, and building a page frame and an accessible dialog with them.
+description: Passing content to a component with slots, setting fallback content, using named and scoped slots, and building a page frame and a dialog that screen readers recognize.
 sidebar:
   order: 4
 ---
 
 :::assignment
-Martina Hostettler doesn't want to send anything she hasn't seen once more.
+Martina Hostettler has written her wish down as an assignment.
 
 > As a member, I want to see my request once more and confirm it before it is sent, so that I don't send wrong details.
 
@@ -23,8 +23,8 @@ After this chapter you can
 - pass content to a component with a default slot,
 - set fallback content for an empty slot,
 - use named slots for several places in a component,
-- pass data back to the parent with scoped slots,
-- build a page frame and an accessible dialog as components.
+- pass data of a component to the content of a slot with scoped slots,
+- build a page frame and a dialog as components that a screen reader recognizes as a dialog with a title.
 :::
 
 ## Passing content
@@ -53,11 +53,11 @@ The dialog for the request is a general building block, which is why it is calle
 
 So that a screen reader recognizes the dialog, it carries `role="dialog"` and `aria-modal="true"`. `aria-labelledby` points to the id of the title, and a screen reader reads it out as soon as the focus is in the dialog. The id comes from `useId()`, a function from Vue 3.5 that returns a unique id in every component. That way two dialogs don't get in each other's way.
 
-The dialog still lacks two features. The focus doesn't move into it when it opens, and the Escape key doesn't close it. That needs access to elements of the DOM, which part 5 shows with template refs. The HTML element `<dialog>` with its method `showModal()` handles both by itself and is an alternative that also needs a template ref.
+That doesn't make the dialog fully accessible yet. The focus doesn't move into it when it opens, and the Escape key doesn't close it. That needs access to elements of the DOM, which part 5 shows with template refs. The HTML element `<dialog>` with its method `showModal()` handles both by itself and is an alternative that also needs a template ref.
 
 ## Scoped slots
 
-Sometimes the component knows the data, but the parent should decide how they look. `ItemList` knows the things and builds the list. In the catalog the list should show cards, in a short overview only the names. For that, the component passes data to the slot, `<slot name="item" :item="item">`. The parent receives them with `<template #item="{ item }">`.
+Sometimes the component knows the data, but the parent should decide how they look. `ItemList` knows the things and builds the list. In the catalog the list should show cards, in a short overview only the names. For that, the component passes data to the slot, `<slot name="item" :item="item">`. These data are available in the content the parent writes for the slot. The parent receives them there with `<template #item="{ item }">`, and `item` exists only inside that `<template>`.
 
 ::playground{dir="examples/04-components/scoped-slot"}
 
@@ -65,16 +65,23 @@ In the first list, `App` shapes the entries, and the second shows the fallback c
 
 ## In code
 
-Work with the example on the dialog. Read the code and write down what you expect before you change anything.
+With the example on the dialog you predict which content ends up in which slot and when the fallback content appears.
 
 1. What does the dialog show if `App` leaves out the `<template #actions>`? And what if `#title` is missing too?
 2. Open the dialog and inspect it with the browser's developer tools. Which element does `aria-labelledby` point to?
 3. Put two `BaseDialog` components next to each other in `App`. Do their titles have the same id?
 4. Move the paragraph with the drill into a `<template #default>`. Does anything change, and why?
 
+:::solution[Answers]
+1. Without `#actions` the dialog shows the fallback content, the button "Close", which emits the event `close` and closes the dialog. If `#title` is missing too, the title says "Notice".
+2. To the heading `h2` of the dialog. Its id comes from `useId()` and looks like `v-0`.
+3. No. `useId()` returns a different id in every component, such as `v-0` and `v-1`, and every dialog points to its own title.
+4. Nothing changes. Content outside a named `<template>` ends up in the default slot anyway, and `#default` only spells out what Vue does by itself.
+:::
+
 ## Exercises
 
-The exercises build the frame of the page, the dialog and a list with a scoped slot. You find the project in the course repo in the folder `exercises/04-components/slots/en`. Copy the folder, install the packages and run the tests.
+In the exercises you build the frame of the page, the dialog for the request and a list with a scoped slot, in the project `exercises/04-components/slots/en` of the course repo. Copy the folder, install the packages and run the tests.
 
 ```bash
 npm install
@@ -87,9 +94,30 @@ Create `src/components/PageLayout.vue`. The component has a slot `header` in a `
 :::solution[Solution]
 ::code{file="exercises/04-components/slots/solution/{lang}/src/components/PageLayout.vue"}
 
-In `App.vue`, the content of the page sits between `<PageLayout>` and `</PageLayout>`, and header and footer sit in `<template #header>` and `<template #footer>`.
+In `App.vue`, the content of the page sits between `<PageLayout>` and `</PageLayout>`, and header and footer sit in `<template #header>` and `<template #footer>`. The import `import PageLayout from '@/components/PageLayout.vue'` comes with it.
 
-::code{file="exercises/04-components/slots/solution/{lang}/src/App.vue" lines="21-39"}
+```vue
+<template>
+  <PageLayout>
+    <template #header>
+      <a href="#/">Lorraine Commons</a>
+    </template>
+
+    <h1>{{ drill.name }}</h1>
+    <button type="button" class="send" @click="open = true">Send request</button>
+    <h2>More things</h2>
+    <ul class="catalog">
+      <li v-for="item in items.slice(0, 6)" :key="item.id">{{ item.name }}</li>
+    </ul>
+
+    <template #footer>
+      Wednesday 5 to 7 p.m., Saturday 10 a.m. to 1 p.m.
+    </template>
+  </PageLayout>
+</template>
+```
+
+Everything that isn't inside a named `<template>` ends up in the default slot and so in the element `main`.
 :::
 ::::
 
@@ -147,5 +175,5 @@ Create `src/components/ItemList.vue`. It gets the prop `items` and shows an entr
 ::::
 
 :::assignment
-The dialog goes down well. Martina Hostettler has noticed, though, that she types in her member number every time. "The app knows who's signed in, doesn't it?" The volunteer adds that the dialog should sit at the end of the page and not in the middle of the form. The next chapter solves both.
+Martina Hostettler types in her member number for every request, although the app knows who is signed in. The volunteer would also like the dialog to sit at the end of the page and not in the middle of the form.
 :::

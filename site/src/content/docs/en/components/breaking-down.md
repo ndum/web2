@@ -38,17 +38,17 @@ The easiest way is to start from a wireframe of the page, a sketch on paper or a
 
 ![The tree of components drawn from a wireframe. On the left a wireframe of the catalog page. The header is AppHeader, the search field SearchBar, the category select CategoryFilter, the list ItemList with an ItemCard for every item and the footer AppFooter. On the right the planned tree of the app. App contains AppHeader, CatalogView, ItemView and AppFooter. CatalogView contains SearchBar, CategoryFilter and ItemList with ItemCard, ItemView contains ReservationForm and BaseDialog, AppFooter contains OpeningHours. App owns catalog, favorites, search text and category, ReservationForm the request.](../../../../assets/figures/en/p4c1-component-tree.svg)
 
-`CatalogView` and `ItemView` are the two pages of the app. They put the building blocks below them together. In part 6, Vue Router takes over switching between them. `BaseDialog` only joins later in part 4, and the tree already shows it. `PageLayout`, a frame around all pages that the chapter on slots builds, also comes later.
+The two pages of the app are `CatalogView` and `ItemView`. They put the building blocks below them together, and in part 6 Vue Router takes over switching between them. With `BaseDialog`, the tree already shows a building block that only arrives in the chapter on slots. That chapter also builds `PageLayout`, a frame around all pages that the tree doesn't show yet.
 
 ## One task per component
 
 A good component can be described in one sentence without an "and". `ItemCard` shows a thing. `SearchBar` takes a search text. `ReservationForm` takes a reservation request. If a component needs an "and", such as "shows the catalog and the form", it holds more than one task.
 
-Too small isn't good either. A component for a single paragraph adds a file but no benefit. Good candidates are parts that repeat, like the card of a thing, and parts with logic of their own, like the form or the opening hours.
+A component can also be too small. One for a single paragraph adds a file but no benefit. Good candidates are parts that repeat, like the card of a thing, and parts with logic of their own, like the form or the opening hours.
 
 ## Names and files
 
-Components get multi-word names in PascalCase, so they can't be confused with HTML elements like `header` or `footer`. The Vue style guide recommends a few conventions for this.
+Components get multi-word names in PascalCase, so they can't be confused with HTML elements like `header` or `footer`. The [Vue style guide](https://vuejs.org/style-guide/) recommends a few conventions for this.
 
 1. Components that exist only once in the app share a prefix. The style guide suggests `The`, as in `TheWelcome` from the create-vue example. This course uses `App`, as in `AppHeader` and `AppFooter`.
 2. General building blocks without a connection to the app start with `Base`, like `BaseDialog`.
@@ -58,7 +58,7 @@ Every component gets a file of its own named after it. Building blocks live in `
 
 ## The place for state
 
-Every piece of state belongs to exactly one component. It holds it, changes it and passes it on to the components below. Which one that is follows from a rule. State belongs in the lowest component that sits above all the components that need it.
+Every piece of state belongs to exactly one component, which holds it, changes it and passes it on to the components below. If only one component needs it, it stays there. If several need it, it belongs in the lowest component above all the components that need it. For the association's app that means:
 
 1. Both `CatalogView` and `ItemView` need the catalog. The lowest component above both is `App`.
 2. Only `CatalogView` needs the search text. But it should survive when someone opens a thing and comes back. During that time `CatalogView` disappears, so the search text belongs to `App` as well.
@@ -73,28 +73,27 @@ The easiest parts to move out are the ones that need nothing from outside, the h
 
 ::playground{dir="examples/04-components/split-layout"}
 
-`App.vue` has become short and reads like a table of contents. `AppFooter` in turn uses `OpeningHours`, so components can be nested as deeply as you like. The style moves with the component into its file and applies only there thanks to `scoped`.
-
-## A card for a thing
-
-The card of a thing is the next candidate, because it repeats for every thing. But it needs data, the name, the category and the availability. Without a way to give it these data, its content is fixed in the template.
-
-::playground{dir="examples/04-components/props-start"}
-
-All three cards show the drill. The component has been moved out correctly, but it can't show anything different yet. The next chapter changes that.
+After that, `App.vue` is short and reads like a table of contents. The footer in turn uses `OpeningHours`, because components can be nested as deeply as you like. The style moves with the component into its file and applies only there thanks to `scoped`.
 
 ## In code
 
-Work with the example on the header and the footer. Read the files first and write down what you expect before you change anything.
+In the example with header and footer, you read the tree off the imports and check which file a change affects.
 
 1. Draw the tree of components of the example before you open the playground. Does it match what the preview shows?
 2. Change the opening hours on Saturday. In how many files do you have to change something, and in which not?
-3. Move the line with the address out of `AppFooter` into a new component `AppAddress.vue` and include it in the footer.
+3. Move the line below the opening hours out of `AppFooter` into a new component `AppAddress.vue` and include it in the footer.
 4. Think about why `OpeningHours` sits in `AppFooter` and not directly in `App`. When would `App` be the better place?
+
+:::solution[Answers]
+1. `App` is at the top, below it `AppHeader` and `AppFooter`, and `OpeningHours` hangs below `AppFooter`. The element `main` is no component, it is part of the template of `App`.
+2. Only in `OpeningHours.vue`. `App.vue` and `AppFooter.vue` just include the component and don't know what it shows.
+3. `AppAddress.vue` holds a template with the paragraph. `AppFooter.vue` imports it with `import AppAddress from './AppAddress.vue'` and puts `<AppAddress />` where the paragraph was.
+4. The opening hours belong to the footer, and `App` only puts the big parts together. If they should also appear outside the footer, next to the catalog for example, or if `App` had to show and hide them depending on the page, `App` would be the better place.
+:::
 
 ## Exercises
 
-The exercises split a shortened version of the app from part 3. You find the project in the course repo in the folder `exercises/04-components/breaking-down/en`. Copy the folder, install the packages and run the tests.
+In the exercises you break down a shortened version of the app from part 3, in the project `exercises/04-components/breaking-down/en` of the course repo. Copy the folder, install the packages and run the tests. You solve the challenge on paper, it has no tests.
 
 ```bash
 npm install
@@ -102,34 +101,53 @@ npm test
 ```
 
 ::::exercise[Getting started]
-Move the header out of `App.vue` into the component `src/components/AppHeader.vue` and include it in `App.vue` with the alias `@`. The page looks as before afterwards.
+Move the header out of `App.vue` into the component `src/components/AppHeader.vue` and the footer into `AppFooter.vue`. The opening hours in the footer become a component of their own, `OpeningHours.vue`, which `AppFooter` uses. Include header and footer in `App.vue` with the alias `@`. Afterwards `App.vue` contains neither a `header` nor a `footer` element, and the page looks as before.
 
 :::solution[Solution]
 ::code{file="exercises/04-components/breaking-down/solution/{lang}/src/components/AppHeader.vue"}
 
-`App.vue` then contains the import `import AppHeader from '@/components/AppHeader.vue'` and `<AppHeader />` where the header used to be. The style of the header now belongs to the component and applies only to it thanks to `scoped`.
+::code{file="exercises/04-components/breaking-down/solution/{lang}/src/components/AppFooter.vue"}
+
+`OpeningHours.vue` holds the heading and the two lines with the hours from `App.vue`. `App.vue` gets the imports `import AppHeader from '@/components/AppHeader.vue'` and `import AppFooter from '@/components/AppFooter.vue'`, and `<AppHeader />` and `<AppFooter />` take the place of header and footer. The style of header and footer now belongs to the components and applies only to them thanks to `scoped`.
 :::
 ::::
 
 ::::exercise[Going further]
-Move the footer into the component `AppFooter.vue`. The opening hours in it become a component of their own, `OpeningHours.vue`, which `AppFooter` uses. Afterwards `App.vue` contains neither a `header` nor a `footer` element.
+Move the catalog with its heading, search field and list into the page `src/views/CatalogView.vue`, so that `App.vue` only puts header, catalog and footer together. Decide by the rule from the section "The place for state" which component owns the search text and the data in this project. Justify your decision and explain why the association's app keeps the search text somewhere else.
 
 :::solution[Solution]
-::code{file="exercises/04-components/breaking-down/solution/{lang}/src/components/AppFooter.vue"}
+::code{file="exercises/04-components/breaking-down/solution/{lang}/src/views/CatalogView.vue"}
 
-`OpeningHours.vue` contains the heading and the two lines with the hours from `App.vue`. The template of `App.vue` then consists of three parts.
+::code{file="exercises/04-components/breaking-down/solution/{lang}/src/App.vue"}
 
-::code{file="exercises/04-components/breaking-down/solution/{lang}/src/App.vue" lines="16-30"}
+In this project only `CatalogView` needs the search text and the data, so it owns both, and `App` no longer holds any state. The import of the data now starts with `../../`, because the file sits one level deeper. The association's app, however, has a page for every thing. The search text should survive a visit there while `CatalogView` disappears, so in that app it lives in `App`. The next two chapters show how `App` hands it to `CatalogView`.
 :::
 ::::
 
 ::::exercise[Challenge]
-Below the hours, `OpeningHours` should say in an element with the class `today` whether the shop is open today. On Wednesday it says "Open today, 5 to 7 p.m.", on Saturday "Open today, 10 a.m. to 1 p.m.", and on all other days "Closed today, next opening on Wednesday" or "Closed today, next opening on Saturday". `new Date().getDay()` returns 0 for Sunday up to 6 for Saturday.
+For the page of a thing, the volunteer plans the page `ItemView` with the form `ReservationForm` and the dialog `BaseDialog`, which shows a request once more before it is recorded. Draw the tree of the app with this page, from `App` down to the building blocks of the page. Then decide for four pieces of state which component owns them, and justify each decision with the rule from the section "The place for state".
+
+1. the catalog
+2. the favorites, which the cards in the catalog and the header show
+3. the fields of the request
+4. the request that waits for confirmation in the dialog after it was sent
 
 :::solution[Solution]
-::code{file="exercises/04-components/breaking-down/solution/{lang}/src/components/OpeningHours.vue"}
+```text
+App
+├── AppHeader
+├── CatalogView
+├── ItemView
+│   ├── ReservationForm
+│   └── BaseDialog
+└── AppFooter
+    └── OpeningHours
+```
 
-The opening days live once in an array, and `v-for` creates the lines with the hours from it. `find` looks for today, and if none matches, for the next opening day in the same week. Since the week of `getDay` starts on Sunday, `find` finds a later opening day for every closed day. `??` only guards against a change of the opening days. `getDay` uses the time zone of the device here, because it is about today for the person who opens the page. All the logic sits in `OpeningHours`, and neither `AppFooter` nor `App` needs to know about it.
+1. `App`, because `CatalogView` and `ItemView` need the catalog, and `App` is the lowest component above both.
+2. `App`, because the cards in `CatalogView` and the header show the favorites, and the lowest component above them is `App` again.
+3. `ReservationForm`, because only the form needs the fields.
+4. `ItemView`. The form creates the request and the dialog shows it, so the component above both needs it. `ReservationForm` reports the finished request with an event, as the chapter "Events and v-model" shows, and `ItemView` holds it until someone confirms or goes back. The running case app does the same.
 :::
 ::::
 
@@ -155,11 +173,11 @@ The opening days live once in an array, and `v-for` creates the lines with the h
 :::solution[Answers]
 1. Its task can't be described in one sentence without an "and", its template is long, and it holds state that has nothing to do with each other.
 2. `App` for components that exist only once, such as `AppHeader`, and `Base` for general building blocks, such as `BaseDialog`.
-3. State belongs in the lowest component that sits above all the components that need it.
+3. If only one component needs a piece of state, it stays there. Otherwise it belongs in the lowest component above all the components that need it.
 4. `CatalogView` disappears when someone opens a thing. The search text should survive that, so it lives in `App`, which is always there.
 :::
 ::::
 
 :::assignment
-The page looks as before, and the volunteer finds his way around the files faster. The card of a thing is already a component of its own, but it shows the same details for every thing. In the next chapter it gets its data.
+Martina Hostettler gets in touch after the board meeting. At the counter, members keep asking whether the drill is in right now.
 :::

@@ -50,12 +50,13 @@ The key is a `Symbol` from the file `keys.js`. Two symbols are never equal, even
 
 ## Rules for components
 
-With props, events, slots and `provide`, you now know all the ways in which components work together. A few rules help to choose the right one.
+Props, events, slots and `provide` are the ways part 4 shows for components to work together. To choose between them, it helps to tell presentational and container components apart. A presentational component such as `ItemCard` shows only what it gets through props and slots and reports with events what happened. A container component such as `App` owns data of the app or computes them, like `CatalogView` computes the filtered list, and decides what happens on an event. Presentational components can be reused and are easy to test, because they depend only on their props.
+
+A presentational component may still hold state for its own controls. `ReservationForm` owns the fields of the request, because no other component needs them. What happens with the finished request, however, isn't the form's decision. It reports the request with an event, and `ItemView` holds it until someone confirms it in the dialog. Three more rules help with the design:
 
 1. Props go down, events go up. Every value has one component that owns it and changes it.
-2. Presentational components like `ItemCard`, `SearchBar` and `BaseDialog` only show what they get and report what happens. Container components like `App`, `CatalogView` and `ItemView` own data and decide. Presentational components can be reused and are easy to test.
-3. Interfaces stay small. A component gets only the values it needs and knows only the events it really emits.
-4. `provide` and `inject` fit values that many components deep in the tree need, such as the signed-in member, the language or a color scheme. Between parent and child, props stay clearer. For state that many parts of the app change, part 7 brings Pinia.
+2. Interfaces stay small. A component gets only the values it needs and knows only the events it really emits.
+3. `provide` and `inject` fit values that components deep in the tree need, such as the signed-in member, the language or a color scheme. If only a child needs a value, a prop is clearer. For state that many parts of the app change, part 7 brings Pinia.
 
 ## Teleport
 
@@ -75,16 +76,23 @@ Type a note, switch to the rules and back, and the note is still there. Without 
 
 ## In code
 
-Work with the example on `provide` and `inject`. Read the code and write down what you expect before you change anything.
+With the example on `provide` and `inject` you predict what the form shows without a provider. The last question belongs to the example with Teleport.
 
 1. What does the form show? Where do the name and the number come from?
 2. Comment out `provide` in `App`. What does the form show now, and why is there no warning?
 3. Also remove the default value `null` in `inject`. What does the console report?
 4. Switch to the example with Teleport, uncheck "With Teleport" and open the dialog. Where does it sit in the DOM now?
 
+:::solution[Answers]
+1. "Signed in as Martina Hostettler" and below it the field with M-117. Both come from the member that `App` makes available with `provide`, and `ItemView` in between knows nothing about it.
+2. Only the empty field, the line with the name is missing. `inject` returns the default value `null`, and Vue treats a default as intended, so it doesn't warn.
+3. Vue warns `injection "Symbol(member)" not found.`, because without a default the missing provider counts as a mistake. The form shows the same as in question 2, because `member?.value.number ?? ''` gives an empty string for `undefined` too.
+4. In the `div` with the class `card`, in the middle of the page. Because the card has `transform`, the backdrop with `position: fixed` is placed relative to the card instead of the window, and `overflow: hidden` clips the dialog.
+:::
+
 ## Exercises
 
-The exercises pass the test member through the tree and move the dialog. You find the project in the course repo in the folder `exercises/04-components/provide-inject/en`. Copy the folder, install the packages and run the tests. The key `memberKey` is already in `src/keys.js`.
+In the exercises you pass the test member through the tree and move the dialog, in the project `exercises/04-components/provide-inject/en` of the course repo. Copy the folder, install the packages and run the tests. The key `memberKey` is already in `src/keys.js`.
 
 ```bash
 npm install
@@ -92,34 +100,42 @@ npm test
 ```
 
 ::::exercise[Getting started]
-In `App.vue`, provide the member with `provide` and the key `memberKey`, read-only with `readonly`. `AppHeader` gets it with `inject` and the default value `null` and shows "Signed in as Martina Hostettler" in an element with the class `member`. Without a member, the line is missing.
+In `App.vue`, provide the member with `provide` and the key `memberKey`, read-only with `readonly`. `ReservationForm` gets it with `inject` and the default value `null` and fills in the field for the member number with it. Without a member, the field stays empty. `ItemView` sits between `App` and the form and gets no prop for the member.
 
 :::solution[Solution]
-::code{file="exercises/04-components/provide-inject/solution/{lang}/src/App.vue" lines="9-13"}
+::code{file="exercises/04-components/provide-inject/solution/{lang}/src/App.vue" lines="10-13"}
 
-::code{file="exercises/04-components/provide-inject/solution/{lang}/src/components/AppHeader.vue"}
+In `ReservationForm`, `inject` gets the member, and the ref for the field starts with its number.
 
-In the template Vue unwraps the ref, so `member.name` is enough. Without `App` above it, in a test for example, `inject` returns the default value `null`, and `v-if` leaves out the line. For the header alone a prop would be clearer, since `App` includes it directly. But the form deep in the tree needs the member too, so `App` provides it once for everyone.
+```js
+const member = inject(memberKey, null)
+// The field starts with the number of the signed-in member and stays editable
+const memberNumber = ref(member?.value.number ?? '')
+```
+
+`member?.value.number` reads the number if there is a member, otherwise `?? ''` steps in. The field only gets its initial value, after that its content belongs to the form, and a member reserving for someone else can change the number. `inject` pays off here because `ItemView` sits between `App` and the form and doesn't need the member itself.
 :::
 ::::
 
 ::::exercise[Going further]
-`ReservationForm` also gets the member with `inject` and fills in the field for the member number with it. Without a member, the field stays empty. `ItemView` gets no prop for the member.
-
-:::solution[Solution]
-::code{file="exercises/04-components/provide-inject/solution/{lang}/src/components/ReservationForm.vue" lines="9-11"}
-
-`member?.value.number` reads the number if there is a member, otherwise `?? ''` steps in. The field only gets its initial value, after that its content belongs to the form. A member reserving for someone else can therefore change the number.
-:::
-::::
-
-::::exercise[Challenge]
 The dialog after sending should sit at the end of the page in the DOM, not inside the form. Change `BaseDialog` so that it moves its content to the end of `body` with `Teleport`. The dialog still shows the thing and the member number and can be closed.
 
 :::solution[Solution]
 ::code{file="exercises/04-components/provide-inject/solution/{lang}/src/components/BaseDialog.vue" lines="10-27"}
 
 Because `Teleport` sits in `BaseDialog`, every dialog of the app ends up at the end of the page without the forms knowing about it. Slots, props and the event `close` work as before, because for Vue the content stays part of the component.
+:::
+::::
+
+::::exercise[Challenge]
+At the counter, several members sometimes reserve one after the other on the same device. So above the field for the member number, the form shows "Signed in as Martina Hostettler" in an element with the class `member`, together with a button "Sign out" with the class `logout`. For this, `App` provides the function `logout` next to the member, with the key `logoutKey` that you add to `src/keys.js`. It sets the member to `null`. After the click the line disappears, and the field for the member number is empty.
+
+:::solution[Solution]
+::code{file="exercises/04-components/provide-inject/solution/{lang}/src/App.vue" lines="15-18"}
+
+::code{file="exercises/04-components/provide-inject/solution/{lang}/src/components/ReservationForm.vue"}
+
+The form can't set the member to `null` itself, because `readonly` blocks every change and Vue only warns. It calls the function of `App`, and `App` changes the ref. Since the form holds the reactive value, the line disappears by itself. The form empties the field in `signOut` itself, because it owns the field's content. In the template Vue unwraps the ref `member`, so `v-if="member"` and `member.name` are enough.
 :::
 ::::
 
@@ -151,5 +167,5 @@ Because `Teleport` sits in `BaseDialog`, every dialog of the app ends up at the 
 ::::
 
 :::assignment
-The app is now made of components, and each one has a clear task. One annoyance remains at the counter, though. "After a reload my favorites are gone, and the search always starts from scratch," a member says. That's what part 5 is about. Before that, use the [competence grid](../competences/) to check whether you're ready for part 5.
+At the counter, a member complains that after a reload the favorites are gone and the search starts from scratch. That's what part 5 is about, and before that you use the [competence grid](../competences/) to check whether you're ready for it.
 :::

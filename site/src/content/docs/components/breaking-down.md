@@ -38,17 +38,17 @@ Am einfachsten geht das mit einem Entwurf der Seite, einer Skizze auf Papier ode
 
 ![Der Baum der Komponenten aus dem Entwurf. Links ein Entwurf der Seite mit dem Katalog. Der Kopf heisst AppHeader, das Suchfeld SearchBar, die Auswahl der Kategorie CategoryFilter, die Liste ItemList mit einer ItemCard für jedes Ding und der Fuss AppFooter. Rechts der geplante Baum der App. App enthält AppHeader, CatalogView, ItemView und AppFooter. CatalogView enthält SearchBar, CategoryFilter und ItemList mit ItemCard, ItemView enthält ReservationForm und BaseDialog, AppFooter enthält OpeningHours. App besitzt Katalog, Favoriten, Suchtext und Kategorie, ReservationForm die Anfrage.](../../../assets/figures/de/p4c1-component-tree.svg)
 
-`CatalogView` und `ItemView` sind die beiden Seiten der App. Sie setzen die Bausteine darunter zusammen. In Teil 6 übernimmt Vue Router den Wechsel zwischen ihnen. `BaseDialog` kommt in Teil 4 erst später dazu, der Baum zeigt ihn schon. Ebenfalls später folgt `PageLayout`, ein Rahmen um alle Seiten, den das Kapitel «Slots» baut.
+Die beiden Seiten der App heissen `CatalogView` und `ItemView`. Sie setzen die Bausteine darunter zusammen, und in Teil 6 übernimmt Vue Router den Wechsel zwischen ihnen. Mit `BaseDialog` zeigt der Baum schon einen Baustein, der erst im Kapitel «Slots» dazukommt. Dort entsteht auch `PageLayout`, ein Rahmen um alle Seiten, der im Baum noch fehlt.
 
 ## Eine Aufgabe pro Komponente
 
 Eine gute Komponente lässt sich in einem Satz ohne «und» beschreiben. `ItemCard` zeigt ein Ding. `SearchBar` nimmt einen Suchtext entgegen. `ReservationForm` nimmt eine Reservationsanfrage entgegen. Brauchst du für eine Komponente ein «und», etwa «zeigt den Katalog und das Formular», steckt darin mehr als eine Aufgabe.
 
-Zu klein ist auch nicht gut. Eine Komponente für einen einzelnen Absatz bringt eine Datei mehr, aber keinen Gewinn. Gute Kandidaten sind Teile, die sich wiederholen, wie die Karte eines Dings, und Teile mit eigener Logik, wie das Formular oder die Öffnungszeiten.
+Eine Komponente kann auch zu klein sein. Eine Komponente für einen einzelnen Absatz bringt eine Datei mehr, aber keinen Gewinn. Gute Kandidaten sind Teile, die sich wiederholen, wie die Karte eines Dings, und Teile mit eigener Logik, wie das Formular oder die Öffnungszeiten.
 
 ## Namen und Dateien
 
-Komponenten bekommen Namen aus mehreren Wörtern in PascalCase, damit sie sich nicht mit HTML-Elementen wie `header` oder `footer` verwechseln lassen. Der Styleguide von Vue empfiehlt dazu einige Konventionen.
+Komponenten bekommen Namen aus mehreren Wörtern in PascalCase, damit sie sich nicht mit HTML-Elementen wie `header` oder `footer` verwechseln lassen. Der [Styleguide von Vue](https://vuejs.org/style-guide/) empfiehlt dazu einige Konventionen.
 
 1. Komponenten, die es in der App nur einmal gibt, tragen ein gemeinsames Präfix. Der Styleguide nennt `The`, wie bei `TheWelcome` im Beispiel von create-vue. Der Kurs verwendet `App`, wie bei `AppHeader` und `AppFooter`.
 2. Allgemeine Bausteine ohne Bezug zur App beginnen mit `Base`, wie `BaseDialog`.
@@ -58,7 +58,7 @@ Jede Komponente bekommt eine eigene Datei mit ihrem Namen. Bausteine liegen in `
 
 ## Der Ort für den Zustand
 
-Jeder Zustand gehört genau einer Komponente. Sie hält ihn, ändert ihn und gibt ihn an die Komponenten darunter weiter. Welche das ist, folgt aus einer Regel. Der Zustand gehört in die tiefste Komponente, die über allen Komponenten liegt, die ihn brauchen.
+Jeder Zustand gehört genau einer Komponente, die ihn hält, ändert und an die Komponenten darunter weitergibt. Braucht ihn nur eine Komponente, bleibt er bei ihr. Brauchen ihn mehrere, gehört er in die tiefste Komponente über allen Komponenten, die ihn brauchen. Für die App des Vereins heisst das:
 
 1. Den Katalog brauchen `CatalogView` und `ItemView`. Die tiefste Komponente über beiden ist `App`.
 2. Den Suchtext braucht nur `CatalogView`. Er soll aber erhalten bleiben, wenn jemand ein Ding öffnet und zurückkehrt. In dieser Zeit verschwindet `CatalogView`, darum gehört auch der Suchtext zu `App`.
@@ -73,28 +73,27 @@ Am einfachsten lagerst du Teile aus, die nichts von aussen brauchen, den Kopf, d
 
 ::playground{dir="examples/04-components/split-layout"}
 
-`App.vue` ist kurz geworden und liest sich wie ein Inhaltsverzeichnis. `AppFooter` verwendet seinerseits `OpeningHours`, Komponenten lassen sich also beliebig tief verschachteln. Der Style wandert mit der Komponente in ihre Datei und gilt dank `scoped` nur dort.
-
-## Eine Karte für ein Ding
-
-Die Karte eines Dings ist der nächste Kandidat, denn sie wiederholt sich für jedes Ding. Sie braucht aber Daten, den Namen, die Kategorie und die Verfügbarkeit. Ohne einen Weg, ihr diese Daten zu geben, steht ihr Inhalt fest im Template.
-
-::playground{dir="examples/04-components/props-start"}
-
-Alle drei Karten zeigen die Bohrmaschine. Die Komponente ist richtig ausgelagert, aber sie kann noch nichts Verschiedenes zeigen. Das ändert das nächste Kapitel.
+Danach ist `App.vue` kurz und liest sich wie ein Inhaltsverzeichnis. Der Fuss verwendet seinerseits `OpeningHours`, denn Komponenten lassen sich beliebig tief verschachteln. Der Style wandert mit der Komponente in ihre Datei und gilt dank `scoped` nur dort.
 
 ## Im Code
 
-Arbeite mit dem Beispiel zum Kopf und zum Fuss. Lies zuerst die Dateien und schreib auf, was du erwartest, bevor du etwas änderst.
+Am Beispiel mit Kopf und Fuss liest du den Baum aus den Imports ab und prüfst, welche Datei eine Änderung betrifft.
 
 1. Zeichne den Baum der Komponenten des Beispiels, bevor du den Playground öffnest. Stimmt er mit dem überein, was die Vorschau zeigt?
 2. Ändere die Öffnungszeit am Samstag. In wie vielen Dateien musst du dafür etwas ändern, und in welchen nicht?
-3. Lagere die Zeile mit der Adresse aus `AppFooter` in eine neue Komponente `AppAddress.vue` aus und binde sie im Fuss ein.
+3. Lagere die Zeile unter den Öffnungszeiten aus `AppFooter` in eine neue Komponente `AppAddress.vue` aus und binde sie im Fuss ein.
 4. Überleg dir, warum `OpeningHours` in `AppFooter` steht und nicht direkt in `App`. Wann wäre `App` der bessere Ort?
+
+:::solution[Antworten]
+1. `App` steht an der Spitze, darunter `AppHeader` und `AppFooter`, und unter `AppFooter` hängt `OpeningHours`. Das Element `main` ist keine Komponente, es gehört zum Template von `App`.
+2. Nur in `OpeningHours.vue`. `App.vue` und `AppFooter.vue` binden die Komponente nur ein und wissen nicht, was sie zeigt.
+3. `AppAddress.vue` enthält ein Template mit dem Absatz. `AppFooter.vue` importiert sie mit `import AppAddress from './AppAddress.vue'` und setzt `<AppAddress />` an die Stelle des Absatzes.
+4. Die Öffnungszeiten gehören zum Fuss, und `App` setzt nur die grossen Teile zusammen. Sollten sie auch ausserhalb des Fusses erscheinen, etwa neben dem Katalog, oder müsste `App` sie je nach Seite ein- und ausblenden, wäre `App` der bessere Ort.
+:::
 
 ## Aufgaben
 
-Die Aufgaben zerlegen eine verkürzte Fassung der App aus Teil 3. Du findest das Projekt im Kursrepo im Ordner `exercises/04-components/breaking-down/de`. Kopiere den Ordner, installiere die Pakete und starte die Tests.
+In den Aufgaben zerlegst du eine verkürzte Fassung der App aus Teil 3, im Projekt `exercises/04-components/breaking-down/de` des Kursrepos. Kopiere den Ordner, installiere die Pakete und starte die Tests. Die Knobelei löst du auf Papier, für sie gibt es keine Tests.
 
 ```bash
 npm install
@@ -102,34 +101,53 @@ npm test
 ```
 
 ::::exercise[Einstieg]
-Lagere den Kopf aus `App.vue` in die Komponente `src/components/AppHeader.vue` aus und binde sie in `App.vue` mit dem Alias `@` ein. Die Seite sieht danach aus wie vorher.
+Lagere den Kopf aus `App.vue` in die Komponente `src/components/AppHeader.vue` aus und den Fuss in `AppFooter.vue`. Die Öffnungszeiten im Fuss werden zur eigenen Komponente `OpeningHours.vue`, die `AppFooter` verwendet. Binde Kopf und Fuss in `App.vue` mit dem Alias `@` ein. Danach enthält `App.vue` weder ein Element `header` noch ein Element `footer`, und die Seite sieht aus wie vorher.
 
 :::solution[Lösung]
 ::code{file="exercises/04-components/breaking-down/solution/{lang}/src/components/AppHeader.vue"}
 
-In `App.vue` stehen danach der Import `import AppHeader from '@/components/AppHeader.vue'` und an der Stelle des Kopfs `<AppHeader />`. Der Style des Kopfs gehört jetzt der Komponente und gilt dank `scoped` nur für sie.
+::code{file="exercises/04-components/breaking-down/solution/{lang}/src/components/AppFooter.vue"}
+
+`OpeningHours.vue` enthält die Überschrift und die beiden Zeilen mit den Zeiten aus `App.vue`. In `App.vue` kommen die Imports `import AppHeader from '@/components/AppHeader.vue'` und `import AppFooter from '@/components/AppFooter.vue'` dazu, und an der Stelle von Kopf und Fuss stehen `<AppHeader />` und `<AppFooter />`. Der Style von Kopf und Fuss gehört jetzt den Komponenten und gilt dank `scoped` nur für sie.
 :::
 ::::
 
 ::::exercise[Vertiefung]
-Lagere den Fuss in die Komponente `AppFooter.vue` aus. Die Öffnungszeiten darin werden zur eigenen Komponente `OpeningHours.vue`, die `AppFooter` verwendet. Danach enthält `App.vue` weder ein Element `header` noch ein Element `footer`.
+Lagere den Katalog mit Überschrift, Suchfeld und Liste in die Seite `src/views/CatalogView.vue` aus, sodass `App.vue` nur noch Kopf, Katalog und Fuss zusammensetzt. Entscheide nach der Regel aus dem Abschnitt «Der Ort für den Zustand», welche Komponente in diesem Projekt den Suchtext und die Daten besitzt. Begründe die Entscheidung und erkläre, warum die App des Vereins den Suchtext an einem anderen Ort hält.
 
 :::solution[Lösung]
-::code{file="exercises/04-components/breaking-down/solution/{lang}/src/components/AppFooter.vue"}
+::code{file="exercises/04-components/breaking-down/solution/{lang}/src/views/CatalogView.vue"}
 
-`OpeningHours.vue` enthält die Überschrift und die beiden Zeilen mit den Zeiten aus `App.vue`. Das Template von `App.vue` besteht danach aus drei Teilen.
+::code{file="exercises/04-components/breaking-down/solution/{lang}/src/App.vue"}
 
-::code{file="exercises/04-components/breaking-down/solution/{lang}/src/App.vue" lines="16-30"}
+In diesem Projekt braucht nur `CatalogView` den Suchtext und die Daten, darum besitzt sie beide, und `App` hält keinen Zustand mehr. Der Import der Daten beginnt jetzt mit `../../`, weil die Datei eine Ebene tiefer liegt. In der App des Vereins gibt es dagegen die Seite eines Dings. Der Suchtext soll einen Besuch dort überstehen, während `CatalogView` verschwindet, darum liegt er dort in `App`. Wie `App` ihn an `CatalogView` gibt, zeigen die nächsten beiden Kapitel.
 :::
 ::::
 
 ::::exercise[Knobelei]
-`OpeningHours` soll unter den Zeiten in einem Element mit der Klasse `today` sagen, ob heute offen ist. Am Mittwoch steht dort «Heute offen, 17 bis 19 Uhr», am Samstag «Heute offen, 10 bis 13 Uhr», an allen anderen Tagen «Heute geschlossen, nächste Öffnung am Mittwoch» oder «Heute geschlossen, nächste Öffnung am Samstag». `new Date().getDay()` liefert 0 für Sonntag bis 6 für Samstag.
+Für die Seite eines Dings plant der Freiwillige die Seite `ItemView` mit dem Formular `ReservationForm` und dem Dialog `BaseDialog`, der eine Anfrage vor dem Erfassen noch einmal zeigt. Zeichne den Baum der App mit dieser Seite, von `App` bis zu den Bausteinen der Seite. Lege danach für vier Zustände fest, welche Komponente sie besitzt, und begründe jede Entscheidung mit der Regel aus dem Abschnitt «Der Ort für den Zustand».
+
+1. der Katalog
+2. die Favoriten, die die Karten im Katalog und der Kopf anzeigen
+3. die Felder der Anfrage
+4. die Anfrage, die nach dem Senden auf die Bestätigung im Dialog wartet
 
 :::solution[Lösung]
-::code{file="exercises/04-components/breaking-down/solution/{lang}/src/components/OpeningHours.vue"}
+```text
+App
+├── AppHeader
+├── CatalogView
+├── ItemView
+│   ├── ReservationForm
+│   └── BaseDialog
+└── AppFooter
+    └── OpeningHours
+```
 
-Die Öffnungstage stehen einmal in einem Array, und die Zeilen mit den Zeiten entstehen mit `v-for` daraus. `find` sucht den heutigen Tag, und wenn keiner passt, den nächsten Öffnungstag in derselben Woche. Weil die Woche bei `getDay` mit dem Sonntag beginnt, findet `find` für jeden geschlossenen Tag einen späteren Öffnungstag. `??` sichert nur ab, falls sich die Öffnungstage ändern. Hier gilt `getDay` mit der Zeitzone des Geräts, denn es geht um den heutigen Tag der Person, die die Seite öffnet. Die ganze Logik steckt in `OpeningHours`, und weder `AppFooter` noch `App` müssen davon wissen.
+1. `App`, denn `CatalogView` und `ItemView` brauchen den Katalog, und `App` ist die tiefste Komponente über beiden.
+2. `App`, denn die Karten in `CatalogView` und der Kopf zeigen die Favoriten, und die tiefste Komponente über ihnen ist wieder `App`.
+3. `ReservationForm`, denn nur das Formular braucht die Felder.
+4. `ItemView`. Das Formular erzeugt die Anfrage, und der Dialog zeigt sie, also braucht die Komponente über beiden sie. `ReservationForm` meldet die fertige Anfrage mit einem Event, das Kapitel «Events und v-model» zeigt wie, und `ItemView` hält sie, bis jemand bestätigt oder zurückgeht. Die Fallbeispiel-App macht es genauso.
 :::
 ::::
 
@@ -155,11 +173,11 @@ Die Öffnungstage stehen einmal in einem Array, und die Zeilen mit den Zeiten en
 :::solution[Antworten]
 1. Ihre Aufgabe lässt sich nicht in einem Satz ohne «und» beschreiben, ihr Template ist lang, und sie hält Zustand, der nichts miteinander zu tun hat.
 2. `App` für Komponenten, die es nur einmal gibt, wie `AppHeader`, und `Base` für allgemeine Bausteine, wie `BaseDialog`.
-3. Der Zustand gehört in die tiefste Komponente, die über allen Komponenten liegt, die ihn brauchen.
+3. Braucht nur eine Komponente einen Zustand, bleibt er bei ihr. Sonst gehört er in die tiefste Komponente über allen Komponenten, die ihn brauchen.
 4. `CatalogView` verschwindet, wenn jemand ein Ding öffnet. Der Suchtext soll das überstehen, darum liegt er in `App`, die immer da ist.
 :::
 ::::
 
 :::assignment
-Die Seite sieht aus wie vorher, und der Freiwillige findet sich in den Dateien schneller zurecht. Die Karte eines Dings ist schon eine eigene Komponente, zeigt aber für jedes Ding dieselben Angaben. Im nächsten Kapitel bekommt sie ihre Daten.
+Martina Hostettler meldet sich nach der Vorstandssitzung. An der Theke fragen Mitglieder immer wieder, ob die Bohrmaschine gerade da ist.
 :::

@@ -1,25 +1,32 @@
 import { mount } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
-import { ref } from 'vue'
+import { afterEach, describe, expect, it } from 'vitest'
 
-import items from '../data/items.json'
 import App from '../src/App.vue'
-import ReservationForm from '../src/components/ReservationForm.vue'
-import { memberKey } from '../src/keys.js'
-import ItemView from '../src/views/ItemView.vue'
 
-const member = ref({ number: 'M-204', name: 'Mitglied M-204' })
+let wrapper
 
-describe('Vertiefung, die Mitgliedernummer tief im Baum', () => {
-  it('füllt die Mitgliedernummer aus dem bereitgestellten Mitglied', () => {
-    const form = mount(ReservationForm, { props: { item: items[0] }, global: { provide: { [memberKey]: member } } })
-    expect(form.find('#member').element.value).toBe('M-204')
-    // Without a member the field stays empty
-    expect(mount(ReservationForm, { props: { item: items[0] } }).find('#member').element.value).toBe('')
+afterEach(() => {
+  wrapper?.unmount()
+  document.body.innerHTML = ''
+})
+
+describe('Vertiefung, der Dialog am Ende der Seite', () => {
+  it('zeigt den Dialog ausserhalb des Formulars am Ende der Seite', async () => {
+    wrapper = mount(App, { attachTo: document.body })
+    await wrapper.find('form').trigger('submit')
+    const dialog = document.body.querySelector('[role="dialog"]')
+    expect(dialog).not.toBeNull()
+    expect(dialog.closest('main'), 'Der Dialog steht noch im Hauptteil').toBeNull()
+    expect(dialog.textContent).toContain('M-117')
   })
 
-  it('reicht das Mitglied nicht als Prop durch ItemView', () => {
-    expect(ItemView.props?.member).toBeUndefined()
-    expect(mount(App).find('#member').element.value).toBe('M-117')
+  it('verschwindet wieder beim Schliessen', async () => {
+    wrapper = mount(App, { attachTo: document.body })
+    await wrapper.find('form').trigger('submit')
+    const dialog = document.body.querySelector('[role="dialog"]')
+    expect(dialog.closest('main')).toBeNull()
+    dialog.querySelector('button').click()
+    await wrapper.vm.$nextTick()
+    expect(document.body.querySelector('[role="dialog"]')).toBeNull()
   })
 })

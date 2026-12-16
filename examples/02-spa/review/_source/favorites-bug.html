@@ -1,0 +1,25 @@
+<!doctype html>
+<div id="app"></div>
+<script>
+  const state = { favorites: 0 }
+
+  function render() {
+    document.querySelector('#app').innerHTML = `
+      <p>[%Favoriten|Favorites%] ${state.favorites}</p>
+      <button type="button" data-action="favorite">[%Favorit|Favorite%]</button>`
+  }
+
+  render()
+  const button = document.querySelector('[data-action="favorite"]')
+  button.addEventListener('click', () => {
+    state.favorites += 1
+    document.querySelector('#app p').textContent = `[%Favoriten|Favorites%] ${state.favorites}`
+  })
+
+  // Two clicks, then the page is drawn again, for example after loading, then a third click
+  button.click()
+  button.click()
+  render()
+  document.querySelector('[data-action="favorite"]').click()
+  console.log(document.querySelector('#app p').textContent)
+</script>

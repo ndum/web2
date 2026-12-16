@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::assignment
-Martina Hostettler hat nach der Vorstandssitzung geschrieben. Am Tresen fragen Mitglieder immer wieder, ob die Bohrmaschine gerade da ist. Die neue Karte zeigt aber noch für jedes Ding dasselbe.
+Martina Hostettler wünscht sich für jedes Ding eine Karte, auf der die Mitglieder sehen, ob es da ist.
 
 > Als Mitglied möchte ich im Katalog jedes Ding als Karte mit Name, Kategorie und Verfügbarkeit sehen, damit ich auf einen Blick weiss, was ich ausleihen kann.
 
@@ -31,11 +31,11 @@ Du brauchst dafür die Template-Syntax aus Teil 3 und das Kapitel «Oberfläche 
 
 ## Eine Karte für alle Dinge
 
-Am Ende des letzten Kapitels ist die Karte eines Dings in die Komponente `ItemCard` umgezogen, und der Katalog bindet sie dreimal ein. Schau dir die beiden Dateien noch einmal an und überleg dir, warum die Vorschau dreimal dasselbe zeigt, bevor du das Beispiel im Playground öffnest.
+Die Karte eines Dings wiederholt sich für jedes Ding und ist darum der nächste Kandidat für eine Komponente. Im Beispiel ist sie schon in die Komponente `ItemCard` ausgelagert, und der Katalog bindet sie dreimal ein. Überleg dir, warum die Vorschau dreimal dasselbe zeigt, bevor du das Beispiel im Playground öffnest.
 
 ::playground{dir="examples/04-components/props-start"}
 
-Alle drei Karten zeigen die Bohrmaschine. Am Katalog liegt das nicht. `ItemCard` hat Namen und Kategorie fest im Template stehen, und jede eingebundene Karte rendert dasselbe Template. Damit eine Komponente an verschiedenen Stellen Verschiedenes zeigen kann, braucht sie Eingaben von aussen. In Vue heissen diese Eingaben Props, kurz für Properties.
+Alle drei Karten zeigen die Bohrmaschine, weil `ItemCard` Namen und Kategorie fest im Template hat und jede eingebundene Karte dasselbe Template rendert. Damit eine Komponente an verschiedenen Stellen Verschiedenes zeigen kann, braucht sie Eingaben von aussen. In Vue heissen diese Eingaben Props, kurz für Properties.
 
 ## Props deklarieren
 
@@ -61,7 +61,7 @@ Für das zweite Akzeptanzkriterium braucht die Karte eine dritte Prop, die sagt,
 
 ::code{file="examples/04-components/props-available/{lang}/ItemCard.vue" lines="1-16"}
 
-Bei der Übergabe passiert der häufigste Fehler mit Props. Ein Attribut ohne Doppelpunkt übergibt immer Text. `available="false"` übergibt den Text «false», und ein Text, der nicht leer ist, gilt in JavaScript als wahr. Erst mit dem Doppelpunkt wertet Vue den Inhalt als JavaScript-Ausdruck aus, `:available="false"` übergibt den Wahrheitswert `false`. Dasselbe gilt für Zahlen, Arrays, Objekte und Variablen. Der Doppelpunkt ist die Kurzform von `v-bind`, die du aus Teil 3 kennst.
+Ein Attribut ohne Doppelpunkt übergibt immer Text, und daraus entsteht der häufigste Fehler mit Props. `available="false"` übergibt den Text «false», und ein Text, der nicht leer ist, gilt in JavaScript als wahr. Erst mit dem Doppelpunkt wertet Vue den Inhalt als JavaScript-Ausdruck aus, `:available="false"` übergibt den Wahrheitswert `false`. Dasselbe gilt für Zahlen, Arrays, Objekte und Variablen. Der Doppelpunkt ist die Kurzform von `v-bind`, die du aus Teil 3 kennst.
 
 ::code{file="examples/04-components/props-available/{lang}/App.vue" lines="7-11"}
 
@@ -72,6 +72,8 @@ Bei der Übergabe passiert der häufigste Fehler mit Props. Ein Attribut ohne Do
 | `:deposit="20"` | die Zahl 20 |
 | `:name="item.name"` | der Wert von `item.name` |
 | `available` ohne Wert | `true`, das gilt nur für Props vom Typ `Boolean` |
+
+Im Script heissen Props in camelCase, etwa `availableFrom` für das Datum, ab dem ein Ding wieder da ist. Im Template darfst du dieselbe Prop auch in kebab-case schreiben, klein und mit Bindestrichen, also `available-from`, so wie die Attribute von HTML geschrieben sind. Vue setzt beide Schreibweisen gleich, und [im Template ist kebab-case üblich](https://vuejs.org/guide/components/props.html#prop-name-casing). Bei Events im nächsten Kapitel gilt dieselbe Regel.
 
 ## Pflicht und Standardwert
 
@@ -103,7 +105,7 @@ function reserve() {
 </script>
 ```
 
-Während der Entwicklung blockiert Vue diese Zuweisung und warnt in der Konsole, dass die Prop schreibgeschützt ist. Im Build fehlt die Sperre, die Regel gilt trotzdem. Der Grund ist die Nachvollziehbarkeit. Könnte jede Karte die Daten des Katalogs ändern, wüsste bald niemand mehr, woher ein Wert kommt. So gibt es für jeden Wert genau eine Komponente, die ihn besitzt und ändert.
+Während der Entwicklung blockiert Vue diese Zuweisung und warnt in der Konsole, dass die Prop schreibgeschützt ist. Im Build fehlt die Sperre, die Regel gilt trotzdem, weil sonst niemand mehr nachvollziehen kann, woher ein Wert kommt. Könnte jede Karte die Daten des Katalogs ändern, müsste man bei jedem falschen Wert alle Karten durchsuchen. So gibt es für jeden Wert genau eine Komponente, die ihn besitzt und ändert.
 
 Braucht die Karte einen Wert, den sie selbst verändert, etwa die gewünschte Anzahl Tage, legt sie dafür einen eigenen Zustand mit `ref` an. Muss sie der Elternkomponente etwas mitteilen, etwa dass jemand auf «Reservieren» geklickt hat, löst sie ein Event aus. Das ist das Thema des nächsten Kapitels.
 
@@ -113,7 +115,7 @@ Im Katalog stehen die Dinge in einem Array, und mit `v-for` entsteht für jedes 
 
 ::playground{dir="examples/04-components/props-item"}
 
-Beide Wege sind verbreitet, und beide haben Vor- und Nachteile.
+Die beiden Wege unterscheiden sich in diesen Punkten.
 
 | | Einzelne Props | Ein Objekt als Prop |
 |---|---|---|
@@ -129,20 +131,25 @@ Für kleine Komponenten, die nur etwas anzeigen, wie die Karte, sind einzelne Pr
 
 ## Im Code
 
-Arbeite mit dem Beispiel zur Verfügbarkeit. Lies zuerst den Code und schreib auf, was du erwartest, bevor du etwas änderst.
+Mit dem Beispiel zur Verfügbarkeit sagst du voraus, was in der Karte ankommt, wenn ein Doppelpunkt, ein Wert oder eine Pflicht-Prop fehlt.
 
 ::playground{dir="examples/04-components/props-available"}
 
 1. Was zeigt die dritte Karte, wenn du `:available="true"` ganz weglässt? Was zeigt die zweite, wenn du dort den Doppelpunkt entfernst?
-2. Öffne das Beispiel im Playground und prüfe deine Vermutungen.
+2. Schreib bei der zweiten Karte `available=""` statt `:available="false"`. Was zeigt sie jetzt, und erscheint eine Warnung?
 3. Entferne bei einer Karte die Kategorie. Welche Warnung erscheint in der Konsole des Playgrounds, und was zeigt die Karte?
 4. Ändere den Standardwert von `available` auf `false`. Welche Karten ändern sich, und warum genau diese?
 
-Danach baust du in den Aufgaben selbst.
+:::solution[Antworten]
+1. Die dritte Karte zeigt weiter «Verfügbar», denn ohne Angabe gilt der Standardwert `true`. Die zweite zeigt ohne Doppelpunkt ebenfalls «Verfügbar», weil der Text «false» als wahr gilt. Vue warnt dabei, dass `available` einen Wahrheitswert erwartet und einen Text bekommen hat.
+2. Sie zeigt «Verfügbar», ohne Warnung. Bei einer Prop vom Typ `Boolean` zählt ein leerer Text als `true`, wie ein Attribut `disabled` ohne Wert in HTML.
+3. Vue meldet `Missing required prop: "category"` und rendert die Karte trotzdem. An der Stelle der Kategorie bleibt sie leer.
+4. Nur die Bohrmaschine wechselt zu «Ausgeliehen», denn nur bei ihr fehlt `available`. Die beiden anderen Karten bekommen den Wert ausdrücklich übergeben.
+:::
 
 ## Aufgaben
 
-Die Aufgaben bauen auf einem kleinen Projekt auf, das den Katalog von Lorraine Commons mit sechs Dingen zeigt. Du findest es im Kursrepo im Ordner `exercises/04-components/props/de`. Kopiere den Ordner, installiere die Pakete und starte die Tests.
+In den Aufgaben gibst du den Karten im Projekt `exercises/04-components/props/de` des Kursrepos ihre Daten. Es zeigt den Katalog von Lorraine Commons mit sechs Dingen. Kopiere den Ordner, installiere die Pakete und starte die Tests.
 
 ```bash
 npm install
@@ -155,13 +162,21 @@ Mit `npm run dev` siehst du den Katalog im Browser. Die Tests im Ordner `tests` 
 Für jedes Ding verlangt Lorraine Commons ein Pfand. Gib `ItemCard` eine Pflicht-Prop `deposit` vom Typ `Number` und zeig das Pfand unter der Kategorie an, zum Beispiel «Pfand CHF 20.00». Mit `toFixed(2)` bekommt eine Zahl zwei Stellen nach dem Punkt. Ergänze in `App.vue` die Übergabe. Die Tests in `level-1.test.js` prüfen beides.
 
 :::solution[Lösung]
-In `ItemCard.vue` kommt die Prop dazu, und das Template zeigt sie an.
+In `ItemCard.vue` kommt die Prop dazu, und das Template zeigt sie unter der Kategorie an.
 
-::code{file="exercises/04-components/props/solution/{lang}/src/components/ItemCard.vue" lines="4-9"}
+```js
+defineProps({
+  name: { type: String, required: true },
+  category: { type: String, required: true },
+  deposit: { type: Number, required: true },
+})
+```
 
-::code{file="exercises/04-components/props/solution/{lang}/src/components/ItemCard.vue" lines="19-26"}
+```vue
+<p>Pfand CHF {{ deposit.toFixed(2) }}</p>
+```
 
-In `App.vue` braucht die Übergabe einen Doppelpunkt, `:deposit="item.deposit"`. Ohne ihn käme der Text «item.deposit» an, Vue würde vor dem falschen Typ warnen, und der erste Test schlüge fehl.
+In `App.vue` braucht die Übergabe einen Doppelpunkt, `:deposit="item.deposit"`. Ohne ihn kommt der Text «item.deposit» an, Vue warnt vor dem falschen Typ, und der erste Test schlägt fehl.
 :::
 ::::
 
@@ -183,7 +198,7 @@ Lege eine neue Komponente `ItemList.vue` an. Sie bekommt das Array der Dinge als
 
 ::code{file="exercises/04-components/props/solution/{lang}/src/App.vue"}
 
-Im Template schreibt `ItemList` die Prop als `available-from`. Vue setzt diese Schreibweise mit `availableFrom` gleich, in Templates sind beide erlaubt. Weil die Karte nur einzelne Werte kennt, kann die Favoritenseite sie mit Daten aus einer anderen Quelle füttern, etwa aus einer gespeicherten Liste der Favoriten, ohne dass diese Daten genau wie der Katalog aufgebaut sein müssen.
+`ItemList` schreibt die Prop im Template als `available-from`, wie es dort üblich ist. Weil die Karte nur einzelne Werte kennt, kann die Favoritenseite sie mit Daten aus einer anderen Quelle füttern, etwa aus einer gespeicherten Liste der Favoriten, ohne dass diese Daten genau wie der Katalog aufgebaut sein müssen.
 :::
 ::::
 
@@ -216,5 +231,5 @@ Im Template schreibt `ItemList` die Prop als `available-from`. Vue setzt diese S
 ::::
 
 :::assignment
-Martina Hostettler gefallen die Karten, und sie hat gleich den nächsten Wunsch. Mitglieder sollen ein Ding direkt auf der Karte reservieren können. Der Knopf dafür sitzt in `ItemCard`, über die Seiten der App entscheidet aber `App`. Props tragen Daten nur nach unten, für den Weg zurück nach oben braucht es Events. Darum geht es im nächsten Kapitel.
+Als Nächstes sollen Mitglieder ein Ding direkt auf seiner Karte reservieren und als Favorit markieren können. Die Knöpfe dafür sitzen in `ItemCard`, entscheiden muss aber `App`, die die Daten besitzt.
 :::

@@ -32,48 +32,64 @@ After this chapter you can
 
 On a classic website, every address has a page of its own. When someone clicks a link, the browser requests the next page from the server, receives a complete HTML document and builds the display anew. Since such a website consists of many pages, it is called a multi-page application, MPA for short.
 
-The pages can sit on the server as files or be created on every request, for example with PHP, Java or Node. The browser takes care of a lot by itself. It keeps the list for the "Back" button, jumps to the top of the page when it loads and tells a screen reader about the new page and its title. An MPA also works without JavaScript, and every page has an address that search engines and previews in chats can read.
+The pages can sit on the server as files or be generated on every request, for example with PHP, Java or Node. The browser does a lot of the work on its own. It adds every page to the history that the "Back" button walks through, scrolls to the top when a page loads and announces the new page and its title to a screen reader. An MPA also works without JavaScript, and every page has an address that search engines and the link previews in chat apps can read.
 
 ![Requests of a multi-page website and of an SPA. On the left a multi-page website, on the right a single page application, each in three steps. When the catalog opens, the multi-page website loads a whole page, the SPA an almost empty page, its JavaScript and the data as JSON. When someone clicks the projector or goes back to the catalog, the multi-page website loads a whole page each time, while the SPA sends no request to the server and its JavaScript shows the projector and the catalog by itself.](../../../../assets/figures/en/p2c1-requests.svg)
 
 ## The single page application
 
-A single page application, SPA for short, loads one single, almost empty HTML page plus its JavaScript. The JavaScript loads the data as JSON, like the overview from part 1, and builds the display from it. When someone clicks a link, the browser doesn't request a new page. The JavaScript shows another view and changes the address while doing so, so that the "Back" button and links to single views keep working.
+A single page application, SPA for short, loads one almost empty HTML page plus its JavaScript. The JavaScript fetches the data as JSON, like the overview from part 1, and builds the display from it. When someone clicks a link, the browser doesn't request a new page. Instead, the JavaScript shows another view and updates the address, so the "Back" button and links to individual views keep working. Mapping addresses to views is called routing, and the part of the code that does it is the router.
 
-After the first load, an SPA feels like a program. A click shows the result right away, a search field filters while you type, and data such as a half-filled form stay around while someone looks something up in another view. Typical SPAs are webmail, maps, tools for working together and the interfaces of many administration systems.
+Once it has loaded, an SPA feels like a program installed on your computer. A click shows the result right away, a search field filters as you type, and a half-filled form stays intact while someone checks something in another view. Typical SPAs are webmail, maps, collaboration tools and the interfaces of many administration systems.
 
 ## Pages on the server and ahead of time
 
-Between MPA and SPA there are mixed forms. With server-side rendering, SSR for short, the server already creates the first page as finished HTML, with the same components that later run in the browser. Then the JavaScript takes over, and the page behaves like an SPA. For Vue, Nuxt does this, one of the optional topics of this course.
+There are hybrids between MPA and SPA. With server-side rendering, SSR for short, the server generates the first page as finished HTML, using the same code that later runs in the browser. Once the JavaScript has loaded, it takes over and the page behaves like an SPA. For Vue, Nuxt does this, and it is one of the optional topics of this course.
 
-With a statically generated website, static site generation or SSG for short, all pages are created as finished HTML files when the site is published. This course site is built that way. When it is published, the tool Astro creates an HTML page from every chapter, and only single parts such as the "Run" button bring JavaScript of their own. Such islands of JavaScript in static pages are another mixed form.
+With a statically generated website, static site generation or SSG for short, all pages are created as finished HTML files when the site is published. This course site is built that way. When it is published, the tool Astro creates an HTML page from every chapter, and only a few parts such as the "Run" button bring JavaScript of their own. Such islands of JavaScript in static pages are another hybrid.
+
+The four approaches differ in where and when the HTML is created. That determines what a click loads and what is left without JavaScript.
+
+| Approach | Where and when the HTML is created | What a click on a link loads | Without JavaScript |
+|---|---|---|---|
+| MPA | on the server, on every request or as a finished file | a whole page | works |
+| SPA | in the browser, from the data in the JSON | no page, at most data | empty page |
+| SSR | the first page on the server, then in the browser | the same as an SPA | the pages can be read |
+| SSG | at publication, as files | a whole page | works |
 
 ## The costs of an SPA
 
-An SPA has its price, and it falls where an MPA gets a lot for free.
+An SPA has to take on a lot of what the browser or the server handles for an MPA. That leads to five costs:
 
 1. The first load takes longer. Before anything appears, the browser has to load and run the JavaScript and fetch the data. Over a slow connection, members see an empty page or a loading notice until then.
-2. Search engines and previews see less. Google runs JavaScript, but with a delay and not always completely. Other search engines and the previews in chat apps often see only the almost empty page.
+2. Search engines and link previews see less. Google runs JavaScript, but with a delay and not always completely. Other search engines and the previews in chat apps often see only the almost empty page.
 3. Nothing works without JavaScript. If a browser blocks the script or it stops with an error, the page stays empty.
 4. Accessibility takes work. When the view changes without a new page, a screen reader doesn't notice, the focus stays where it was and the title doesn't change. The app has to handle this itself, and part 6 and part 8 show how.
-5. The structure gets more demanding. State, routing and build tools come in, which an MPA doesn't need.
+5. The structure gets more demanding. State in the browser, a router and build tools come into play.
 
 ## The right way to build
 
-For content that people mainly read, an SPA is usually the wrong choice. A blog, a newspaper, documentation or the page of an association with opening hours and address are faster, simpler and better for search engines as an MPA or a statically generated website. An SPA pays off where people do a lot with the data, search, filter, select and enter things, and where they open the app again and again.
+For content that people mainly read, an SPA is usually the wrong choice. A blog, a newspaper, documentation or the page of an association with its opening hours and address load faster as an MPA or a statically generated website, and they take less effort to build. Search engines find their content reliably, because it can be read without JavaScript. An SPA pays off where people do a lot with the data, search, filter, select and enter things, and where they come back to the app again and again.
 
 For Lorraine Commons both apply. The catalog with search, filters, reservations and an area for the team is an application that members and volunteers use often. The public information about the association, on the other hand, is read by people who don't know it yet and find it through a search engine. That's why many organizations separate the two parts, a static website for the information and an SPA for the application.
 
-## Common mistakes
+## In code
 
-| Mistake | What helps |
-|---|---|
-| An SPA is assumed to be faster than any website. | After the first load yes, on the first load usually not. Measure both, for example in the network panel from the chapter "Tools". |
-| Search engines are said to see an SPA exactly like an ordinary page. | Google runs JavaScript, but with a delay, and many other search engines and the previews in chats don't. For content that must be found, choose SSR or static pages. |
-| An SPA seems impossible without a framework. | The next chapter builds one by hand. A framework makes the work easier, it isn't what makes it possible. |
-| SSR is understood to mean that no JavaScript runs in the browser anymore. | With SSR the first page comes finished from the server, then JavaScript takes over as in an SPA. |
-| An SPA is said to need no server. | The files of the SPA sit on a server, and the data come from an API, even if no server creates pages. |
-| An AI assistant suggests an SPA framework for every website. | First clarify whether people mainly read the content or work with it. |
+What a browser shows without JavaScript is whatever the server sends as HTML. This is the page `index.html` of the SPA you build in the next chapter.
+
+::code{file="exercises/02-spa/spa-by-hand/{lang}/app/index.html"}
+
+1. What does a member see of this page if the browser blocks the script?
+2. Open this page of the course and turn off JavaScript. In Chrome and Edge you do this in the developer tools through the command menu, Ctrl+Shift+P and "Disable JavaScript", in Firefox in the settings of the developer tools. Then reload the page. What still works, and what is missing?
+3. Turn JavaScript back on, open the "Network" tab of the developer tools and click the next chapter in the navigation on the left. Which request appears for the new page?
+4. A search engine that doesn't run JavaScript reads the page from question 1 and a chapter of this course. Which words does it find in each?
+
+:::solution[Answers]
+1. Only the header with the link "Lorraine Commons". The element `<main id="app">` stays empty, because the script `main.js` is what puts the catalog into it.
+2. Text, figures, tables, links and the navigation work, and the solutions still open. The HTML of these pages was created at publication and needs no JavaScript. The "Run" buttons and the previews of the playgrounds are missing, and the search doesn't work, since all of these need JavaScript.
+3. A request of the type "document" for the whole next page as HTML. When you click, the course site behaves like an MPA, except that its pages already wait as files.
+4. In the page of the SPA it finds only "Lorraine Commons", because the names of the things only reach the page through JavaScript. In the chapter it finds the whole text.
+:::
 
 ## Exercises
 
@@ -105,11 +121,22 @@ Members should be able to share links to single things in chats, and people with
 2. When the view changes, the app has to update the title of the page.
 3. It has to put the focus at the start of the new view or have the change announced, so that a screen reader notices it.
 4. It has to jump to the top on a change and restore the old position on "Back".
-5. Previews in chats need information that is readable without JavaScript, for example with pages from the server or pages generated ahead of time for the things.
+5. Link previews in chats need information that can be read without JavaScript, for example from pages rendered on the server or pages generated ahead of time for the things.
 
-In part 6, Vue Router handles the first four points with little code. The fifth one is a reason for SSR, which the optional topic on Nuxt shows.
+In part 6, Vue Router takes care of the addresses and, with its option `scrollBehavior`, of the scroll position. The app sets the title and the focus there itself, in a function that runs after every navigation. The fifth point is a reason for SSR, which the optional topic on Nuxt shows.
 :::
 ::::
+
+## Common mistakes
+
+| Mistake | What helps |
+|---|---|
+| An SPA is assumed to be faster than any website. | After the first load yes, on the first load usually not. Measure both, for example in the network panel from the chapter "Tools". |
+| Search engines are said to see an SPA exactly like an ordinary page. | Google runs JavaScript, but with a delay, and many other search engines and the link previews in chats don't. For content that must be found, choose SSR or static pages. |
+| An SPA seems impossible without a framework. | The next chapter builds one by hand. A framework makes the work easier, it isn't what makes it possible. |
+| SSR is understood to mean that no JavaScript runs in the browser anymore. | With SSR the first page comes finished from the server, then JavaScript takes over as in an SPA. |
+| An SPA is said to need no server. | The files of the SPA sit on a server, and the data come from an API, even if no server creates pages. |
+| An AI assistant suggests an SPA framework for every website. | First clarify whether people mainly read the content or work with it. |
 
 ## Self-check
 
@@ -122,11 +149,11 @@ In part 6, Vue Router handles the first four points with little code. The fifth 
 :::solution[Answers]
 1. In a multi-page website the server sends a whole new page. In an SPA it often sends nothing at all on a click, at most data as JSON, and the JavaScript builds the display.
 2. With server-side rendering the page is created on the server for every request. Statically generated pages are created once when the site is published and then wait as files.
-3. For example a slower first load, less visibility for search engines and previews, an empty page without JavaScript, extra work for accessibility and a more demanding structure.
+3. For example a slower first load, less visibility for search engines and link previews, an empty page without JavaScript, extra work for accessibility and a more demanding structure.
 4. It pays off for the catalog with search, reservations and the area for the team. Not for the public information about the association, which search engines should find.
 :::
 ::::
 
 :::assignment
-The board agrees, the catalog becomes an app. Before the volunteers choose a tool, though, Martina Hostettler wants to see what makes an SPA work. "Why don't you build a first version without any tools, with the catalog and a page for every thing?" That's the next chapter.
+The board agrees, and the catalog becomes an app. Martina Hostettler asks you for a first version built without any tools, with the catalog and a page for every thing.
 :::

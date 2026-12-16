@@ -58,7 +58,7 @@ At `http://localhost:5173/` a page appears with the Vue logo and the words "You 
 
 ## The files of the project
 
-create-vue sets up more files than the SPA from part 2. You already know most of them.
+create-vue sets up more files than the SPA from part 2. You know `index.html`, `package.json` and `vite.config.js` from the Vite project, the others are new.
 
 | File or folder | Purpose |
 |---|---|
@@ -78,7 +78,7 @@ In the exercise projects of this part, the Vite configuration looks like this. C
 
 ::code{file="exercises/03-vue/first-project/{lang}/vite.config.js"}
 
-`vue()` teaches Vite to translate files ending in `.vue`. `vueDevTools()` adds the DevTools to the page during development. `resolve.alias` sets `@` to stand for the folder `src`.
+Without the plugin `vue()`, Vite couldn't translate files ending in `.vue`. The plugin `vueDevTools()` adds the DevTools to the page during development, and the build leaves them out. So that an import looks the same in every folder, `resolve.alias` makes `@` stand for the folder `src`.
 
 ## Single file components
 
@@ -130,16 +130,25 @@ The first message is about a variable that isn't used anywhere. The second conce
 
 ## In code
 
-Work with the example on the opening hours. Read both files first and write down what you expect before you change anything.
+In the example on the opening hours, you predict which heading gets which color before you change `scoped` and the imports. The last two questions need your create-vue project.
 
 1. What color is the heading "Catalog" if you remove the word `scoped` in `OpeningHours.vue`? Try it in the playground.
 2. Put `scoped` back and add a `<style>` block to `App.vue` with `h2 { color: blue; }`. Which heading turns blue, and why does the other one stay red?
 3. Change the import in `App.vue` to `import Hours from './OpeningHours.vue'`. What do you have to adjust in the template?
 4. Open the DevTools in your create-vue project and expand the component `TheWelcome` in the tree. How many `WelcomeItem` components does it contain, and where are they in `TheWelcome.vue`?
+5. In your project, add the line `const unused = 1` to the script of `src/components/HelloWorld.vue` and the list `<ul><li v-for="n in 3">{{ n }}</li></ul>` to its template. Run `npm run lint`. Which messages appear, and how do you fix them?
+
+:::solution[Answers]
+1. Red, like the heading of the opening hours. Without `scoped`, the rule for `h2` applies to the whole app, "Catalog" in `App.vue` included.
+2. "Catalog" turns blue, because the rule in `App.vue` has no `scoped` and applies to every `h2`. The heading of the opening hours stays red, because its selector with the attribute `data-v-` is more specific than `h2` alone and therefore wins.
+3. The template then needs `<Hours />` instead of `<OpeningHours />`. The tag name follows the name under which you import the component, otherwise Vue reports `Failed to resolve component: OpeningHours`.
+4. With the version of create-vue the course uses, `TheWelcome` contains five `WelcomeItem` components. In `TheWelcome.vue` the tags `<WelcomeItem>` follow one another in the template, each with content of its own, and the tree of the DevTools shows them in the same order.
+5. The two messages from the section "Linting" appear, `no-unused-vars` for the variable and `vue/require-v-for-key` for the list, each with file and line. You delete the variable and give the list a key, such as `:key="n"`. After that, `npm run lint` reports nothing.
+:::
 
 ## Exercises
 
-The exercises build on a project with the structure of create-vue. You find it in the course repo in the folder `exercises/03-vue/first-project/en`. Copy the folder, install the packages and run the tests.
+In the exercises you build the start page of the assignment in the project `exercises/03-vue/first-project/en` of the course repo, which is set up like a create-vue project. Copy the folder, install the packages and run the tests.
 
 ```bash
 npm install
@@ -208,5 +217,5 @@ Add a `footer` to `App.vue` that names the version of Vue and the mode in which 
 ::::
 
 :::assignment
-The start page is up, and the volunteer finds his way around the files. Next, Martina Hostettler wants to see the catalog. "Show all the things with their category and whether they're in right now, like in the version built by hand." That's what the next chapter is about.
+Next, Martina Hostettler wants to see the catalog in the new app. "Show all the things with their category and whether they're in right now, like in the version built by hand."
 :::

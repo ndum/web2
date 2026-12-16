@@ -58,7 +58,7 @@ Unter `http://localhost:5173/` erscheint eine Seite mit dem Logo von Vue und dem
 
 ## Die Dateien des Projekts
 
-create-vue legt mehr Dateien an als die SPA aus Teil 2. Die meisten kennst du aber schon.
+create-vue legt mehr Dateien an als die SPA aus Teil 2. Aus dem Projekt mit Vite kennst du `index.html`, `package.json` und `vite.config.js`, die übrigen sind neu.
 
 | Datei oder Ordner | Aufgabe |
 |---|---|
@@ -78,7 +78,7 @@ Die Konfiguration von Vite sieht in den Übungsprojekten dieses Teils so aus. Ge
 
 ::code{file="exercises/03-vue/first-project/{lang}/vite.config.js"}
 
-`vue()` bringt Vite bei, Dateien mit der Endung `.vue` zu übersetzen. `vueDevTools()` fügt während der Entwicklung die DevTools in die Seite ein. Unter `resolve.alias` ist festgelegt, dass `@` für den Ordner `src` steht.
+Ohne das Plugin `vue()` könnte Vite Dateien mit der Endung `.vue` nicht übersetzen. Das Plugin `vueDevTools()` fügt während der Entwicklung die DevTools in die Seite ein, im Build fehlen sie. Damit ein Import in jedem Ordner gleich aussieht, legt `resolve.alias` fest, dass `@` für den Ordner `src` steht.
 
 ## Single File Components
 
@@ -130,16 +130,25 @@ Die erste Meldung betrifft eine Variable, die nirgends verwendet wird. Die zweit
 
 ## Im Code
 
-Arbeite mit dem Beispiel zu den Öffnungszeiten. Lies zuerst beide Dateien und schreib auf, was du erwartest, bevor du etwas änderst.
+Im Beispiel zu den Öffnungszeiten sagst du voraus, welche Überschrift welche Farbe bekommt, bevor du `scoped` und die Imports änderst. Die letzten beiden Fragen brauchen dein Projekt von create-vue.
 
 1. Welche Farbe hat die Überschrift «Katalog», wenn du in `OpeningHours.vue` das Wort `scoped` entfernst? Probiere es im Playground aus.
 2. Setz `scoped` wieder ein und ergänze in `App.vue` einen Block `<style>` mit `h2 { color: blue; }`. Welche Überschrift wird blau, und warum bleibt die andere rot?
 3. Ändere den Import in `App.vue` auf `import Hours from './OpeningHours.vue'`. Was musst du im Template anpassen?
 4. Öffne in deinem Projekt von create-vue die DevTools und klappe im Baum die Komponente `TheWelcome` auf. Wie viele Komponenten `WelcomeItem` stecken darin, und wo stehen sie in `TheWelcome.vue`?
+5. Ergänze in deinem Projekt in `src/components/HelloWorld.vue` im Script die Zeile `const unused = 1` und im Template die Liste `<ul><li v-for="n in 3">{{ n }}</li></ul>`. Starte `npm run lint`. Welche Meldungen erscheinen, und wie behebst du sie?
+
+:::solution[Antworten]
+1. Rot wie die Überschrift der Öffnungszeiten. Ohne `scoped` gilt die Regel für `h2` in der ganzen App, auch für «Katalog» in `App.vue`.
+2. «Katalog» wird blau, denn die Regel in `App.vue` gilt ohne `scoped` für alle Überschriften `h2`. Die Überschrift der Öffnungszeiten bleibt rot, weil ihr Selektor mit dem Attribut `data-v-` genauer ist als `h2` allein und darum gewinnt.
+3. Im Template steht dann `<Hours />` statt `<OpeningHours />`. Der Name des Tags folgt dem Namen, unter dem du die Komponente importierst, sonst meldet Vue `Failed to resolve component: OpeningHours`.
+4. Mit der Version von create-vue, die der Kurs verwendet, stehen unter `TheWelcome` fünf `WelcomeItem`. In `TheWelcome.vue` folgen die Tags `<WelcomeItem>` im Template aufeinander, jedes mit eigenem Inhalt, und der Baum der DevTools zeigt sie in derselben Reihenfolge.
+5. Es erscheinen die beiden Meldungen aus dem Abschnitt «Linting», `no-unused-vars` für die Variable und `vue/require-v-for-key` für die Liste, jede mit Datei und Zeile. Du löschst die Variable und gibst der Liste einen Schlüssel, etwa `:key="n"`. Danach meldet `npm run lint` nichts mehr.
+:::
 
 ## Aufgaben
 
-Die Aufgaben bauen auf einem Projekt mit der Struktur von create-vue auf. Du findest es im Kursrepo im Ordner `exercises/03-vue/first-project/de`. Kopiere den Ordner, installiere die Pakete und starte die Tests.
+In den Aufgaben baust du die Startseite aus dem Auftrag im Projekt `exercises/03-vue/first-project/de` des Kursrepos, das wie ein Projekt von create-vue aufgebaut ist. Kopiere den Ordner, installiere die Pakete und starte die Tests.
 
 ```bash
 npm install
@@ -208,5 +217,5 @@ Ergänze in `App.vue` eine Fusszeile `footer`, die die Version von Vue und den M
 ::::
 
 :::assignment
-Die Startseite steht, und der Freiwillige findet sich in den Dateien zurecht. Martina Hostettler möchte als Nächstes den Katalog sehen. «Zeig alle Dinge mit Kategorie und ob sie gerade da sind, wie in der Version von Hand.» Darum geht es im nächsten Kapitel.
+Martina Hostettler möchte als Nächstes den Katalog in der neuen App sehen. «Zeig alle Dinge mit Kategorie und ob sie gerade da sind, wie in der Version von Hand.»
 :::

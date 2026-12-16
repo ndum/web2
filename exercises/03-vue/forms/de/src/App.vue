@@ -16,6 +16,7 @@ const item = items.find((entry) => entry.id === 1)
     <input id="from" type="date">
     <label for="to">Letzter Tag</label>
     <input id="to" type="date">
+    <label><input id="rules" type="checkbox"> Ich habe die Ausleihregeln gelesen.</label>
     <button type="submit">Anfrage senden</button>
   </form>
 </template>

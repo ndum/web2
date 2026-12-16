@@ -1,12 +1,12 @@
 ---
 title: Slots
-description: Inhalte mit Slots an eine Komponente übergeben, Ersatzinhalt festlegen, benannte und Scoped Slots verwenden und damit einen Seitenrahmen und einen zugänglichen Dialog bauen.
+description: Inhalte mit Slots an eine Komponente übergeben, Ersatzinhalt festlegen, benannte und Scoped Slots verwenden und damit einen Seitenrahmen und einen Dialog bauen, den ein Screenreader erkennt.
 sidebar:
   order: 4
 ---
 
 :::assignment
-Martina Hostettler möchte nichts mehr verschicken, was sie nicht noch einmal gesehen hat.
+Martina Hostettler hat ihren Wunsch als Auftrag formuliert.
 
 > Als Mitglied möchte ich meine Anfrage vor dem Senden noch einmal sehen und bestätigen, damit ich keine falschen Angaben schicke.
 
@@ -23,8 +23,8 @@ Nach diesem Kapitel kannst du
 - Inhalte mit einem Standard-Slot an eine Komponente übergeben,
 - Ersatzinhalt für einen leeren Slot festlegen,
 - benannte Slots für mehrere Stellen einer Komponente verwenden,
-- mit Scoped Slots Daten an die Elternkomponente zurückgeben,
-- einen Seitenrahmen und einen zugänglichen Dialog als Komponenten bauen.
+- mit Scoped Slots Daten einer Komponente an den Inhalt eines Slots geben,
+- einen Seitenrahmen und einen Dialog als Komponenten bauen, die ein Screenreader als Dialog mit Titel erkennt.
 :::
 
 ## Inhalte übergeben
@@ -53,11 +53,11 @@ Der Dialog für die Anfrage ist ein allgemeiner Baustein, darum heisst er `BaseD
 
 Damit ein Screenreader den Dialog erkennt, trägt er `role="dialog"` und `aria-modal="true"`. `aria-labelledby` verweist auf die id des Titels, und ein Screenreader liest ihn vor, sobald der Fokus im Dialog steht. Die id stammt von `useId()`, einer Funktion von Vue 3.5, die in jeder Komponente eine eindeutige id liefert. Zwei Dialoge kommen sich so nicht in die Quere.
 
-Dem Dialog fehlen noch zwei Funktionen. Der Fokus springt beim Öffnen nicht hinein, und die Taste Escape schliesst ihn nicht. Dafür braucht es Zugriff auf Elemente des DOM, den Teil 5 mit Template-Refs zeigt. Das HTML-Element `<dialog>` mit seiner Methode `showModal()` erledigt beides von selbst und ist eine Alternative, die ebenfalls ein Template-Ref braucht.
+Ganz zugänglich ist der Dialog damit noch nicht. Der Fokus springt beim Öffnen nicht hinein, und die Taste Escape schliesst ihn nicht. Dafür braucht es Zugriff auf Elemente des DOM, den Teil 5 mit Template-Refs zeigt. Das HTML-Element `<dialog>` mit seiner Methode `showModal()` erledigt beides von selbst und ist eine Alternative, die ebenfalls ein Template-Ref braucht.
 
 ## Scoped Slots
 
-Manchmal kennt die Komponente die Daten, aber die Elternkomponente soll entscheiden, wie sie aussehen. `ItemList` kennt die Dinge und baut die Liste. Im Katalog soll die Liste Karten zeigen, in einer kurzen Übersicht nur die Namen. Dafür gibt die Komponente dem Slot Daten mit, `<slot name="item" :item="item">`. Die Elternkomponente nimmt sie mit `<template #item="{ item }">` entgegen.
+Manchmal kennt die Komponente die Daten, aber die Elternkomponente soll entscheiden, wie sie aussehen. `ItemList` kennt die Dinge und baut die Liste. Im Katalog soll die Liste Karten zeigen, in einer kurzen Übersicht nur die Namen. Dafür gibt die Komponente dem Slot Daten mit, `<slot name="item" :item="item">`. Diese Daten stehen im Inhalt bereit, den die Elternkomponente für den Slot schreibt. Sie nimmt sie dort mit `<template #item="{ item }">` entgegen, und `item` gilt nur innerhalb dieses `<template>`.
 
 ::playground{dir="examples/04-components/scoped-slot"}
 
@@ -65,16 +65,23 @@ Bei der ersten Liste gestaltet `App` die Einträge, die zweite zeigt den Ersatzi
 
 ## Im Code
 
-Arbeite mit dem Beispiel zum Dialog. Lies den Code und schreib auf, was du erwartest, bevor du etwas änderst.
+Mit dem Beispiel zum Dialog sagst du voraus, welcher Inhalt in welchem Slot landet und wann der Ersatzinhalt erscheint.
 
 1. Was zeigt der Dialog, wenn `App` das `<template #actions>` weglässt? Und was, wenn auch `#title` fehlt?
 2. Öffne den Dialog und untersuche ihn mit den Entwicklertools des Browsers. Auf welches Element verweist `aria-labelledby`?
 3. Setz in `App` zwei `BaseDialog` nebeneinander. Haben ihre Titel dieselbe id?
 4. Verschiebe den Absatz mit der Bohrmaschine in ein `<template #default>`. Ändert sich etwas, und warum?
 
+:::solution[Antworten]
+1. Ohne `#actions` zeigt der Dialog den Ersatzinhalt, den Knopf «Schliessen», der das Event `close` auslöst und den Dialog schliesst. Fehlt auch `#title`, steht «Hinweis» als Titel da.
+2. Auf die Überschrift `h2` des Dialogs. Ihre id stammt von `useId()` und sieht etwa so aus, `v-0`.
+3. Nein. `useId()` liefert in jeder Komponente eine andere id, etwa `v-0` und `v-1`, und jeder Dialog verweist auf seinen eigenen Titel.
+4. Nichts ändert sich. Inhalt ausserhalb eines benannten `<template>` landet ohnehin im Standard-Slot, und `#default` schreibt nur ausdrücklich hin, was Vue sonst von selbst tut.
+:::
+
 ## Aufgaben
 
-Die Aufgaben bauen den Rahmen der Seite, den Dialog und eine Liste mit Scoped Slot. Du findest das Projekt im Kursrepo im Ordner `exercises/04-components/slots/de`. Kopiere den Ordner, installiere die Pakete und starte die Tests.
+In den Aufgaben baust du den Rahmen der Seite, den Dialog für die Anfrage und eine Liste mit Scoped Slot, im Projekt `exercises/04-components/slots/de` des Kursrepos. Kopiere den Ordner, installiere die Pakete und starte die Tests.
 
 ```bash
 npm install
@@ -87,9 +94,30 @@ Lege `src/components/PageLayout.vue` an. Die Komponente hat einen Slot `header` 
 :::solution[Lösung]
 ::code{file="exercises/04-components/slots/solution/{lang}/src/components/PageLayout.vue"}
 
-In `App.vue` steht der Inhalt der Seite zwischen `<PageLayout>` und `</PageLayout>`, Kopf und Fuss stehen in `<template #header>` und `<template #footer>`.
+In `App.vue` steht der Inhalt der Seite zwischen `<PageLayout>` und `</PageLayout>`, Kopf und Fuss stehen in `<template #header>` und `<template #footer>`. Dazu kommt der Import `import PageLayout from '@/components/PageLayout.vue'`.
 
-::code{file="exercises/04-components/slots/solution/{lang}/src/App.vue" lines="21-39"}
+```vue
+<template>
+  <PageLayout>
+    <template #header>
+      <a href="#/">Lorraine Commons</a>
+    </template>
+
+    <h1>{{ drill.name }}</h1>
+    <button type="button" class="send" @click="open = true">Anfrage senden</button>
+    <h2>Weitere Dinge</h2>
+    <ul class="catalog">
+      <li v-for="item in items.slice(0, 6)" :key="item.id">{{ item.name }}</li>
+    </ul>
+
+    <template #footer>
+      Mittwoch 17 bis 19 Uhr, Samstag 10 bis 13 Uhr
+    </template>
+  </PageLayout>
+</template>
+```
+
+Alles, was nicht in einem `<template>` mit Namen steht, landet im Standard-Slot und damit im Element `main`.
 :::
 ::::
 
@@ -147,5 +175,5 @@ Lege `src/components/ItemList.vue` an. Sie bekommt die Prop `items` und zeigt f�
 ::::
 
 :::assignment
-Der Dialog kommt gut an. Martina Hostettler hat aber bemerkt, dass sie ihre Mitgliedernummer jedes Mal neu eintippt. «Die App weiss doch, wer angemeldet ist.» Der Freiwillige fügt an, dass der Dialog am Ende der Seite stehen sollte und nicht mitten im Formular. Beides löst das nächste Kapitel.
+Martina Hostettler tippt ihre Mitgliedernummer bei jeder Anfrage neu ein, obwohl die App weiss, wer angemeldet ist. Der Freiwillige möchte ausserdem den Dialog am Ende der Seite haben und nicht mitten im Formular.
 :::
