@@ -48,7 +48,7 @@ Mit `import` holt ein anderes Modul diese Namen. In geschweiften Klammern stehen
 
 ::code{file="examples/01-javascript/modules/{lang}/main.mjs" run="false"}
 
-Die Beispiele importieren sich gegenseitig, darum laufen sie nicht mit dem Knopf «Ausführen», sondern mit Node. Im Kursrepo startest du sie im Ordner `examples/01-javascript/modules/de`.
+Die Beispiele importieren andere Dateien aus ihrem Ordner, darum laufen sie nicht mit dem Knopf «Ausführen», sondern mit Node. Im Kursrepo startest du sie im Ordner `examples/01-javascript/modules/de`.
 
 ```bash
 node main.mjs
@@ -58,11 +58,11 @@ Die Ausgabe lautet `3 von 4 Dingen sind da.` und `Beamer, Pfand CHF 80.00`. Ein 
 
 ## Namen beim Import
 
-Ein Name lässt sich beim Import umbenennen, etwa wenn zwei Module dieselbe Funktion `format` anbieten. `import { nextId as reservationId } from './ids.mjs'` holt `nextId` unter dem Namen `reservationId`. Mit `import * as catalog` kommen alle Exporte eines Moduls als ein Objekt.
+Ein Name lässt sich beim Import umbenennen, etwa wenn zwei Module je eine Funktion `format` anbieten. `import { nextId as reservationId } from './ids.mjs'` holt `nextId` unter dem Namen `reservationId`. Mit `import * as catalog` kommen alle Exporte eines Moduls als ein Objekt.
 
 ::code{file="examples/01-javascript/modules/{lang}/namespace.mjs" run="false"}
 
-`node namespace.mjs` gibt `[ 'countAvailable', 'findById' ]` aus und danach den Namen des Raclette-Ofens. Neben den benannten Exporten gibt es den Standardexport, `export default function formatDeposit(...)`, der ohne geschweifte Klammern importiert wird, `import formatDeposit from './format.mjs'`. Der Kurs verwendet benannte Exporte, weil der Name dann überall gleich lautet und der Editor ihn beim Umbenennen findet. Einen Standardexport siehst du bei Vue-Komponenten. Der Compiler macht aus jeder Datei `.vue` einen, darum importierst du `ItemCard` ohne geschweifte Klammern.
+`node namespace.mjs` gibt `[ 'countAvailable', 'findById' ]` aus und danach den Namen des Raclette-Ofens. Neben den benannten Exporten gibt es den Standardexport, `export default function formatDeposit(...)`, der ohne geschweifte Klammern importiert wird, `import formatDeposit from './format.mjs'`. Der Kurs verwendet benannte Exporte, weil der Name dann überall gleich lautet und der Editor ihn beim Umbenennen findet. Einen Standardexport siehst du bei Vue-Komponenten. Der Compiler von Vue macht aus jeder Datei `.vue` ein Modul, das die Komponente als Standardexport anbietet. Darum importierst du eine Komponente wie `ItemCard` ohne geschweifte Klammern, `import ItemCard from './ItemCard.vue'`.
 
 ## Ein Modul läuft einmal
 
@@ -78,7 +78,7 @@ Importieren mehrere Dateien dasselbe Modul, führt JavaScript dessen Code nur be
 
 Node behandelt eine Datei mit der Endung `.mjs` als ES-Modul. Eine Datei mit der Endung `.js` gilt als ES-Modul, wenn in der nächsten `package.json` der Eintrag `"type": "module"` steht. Fehlt er, erkennen aktuelle Versionen von Node `import` und `export` zwar selbst, ältere Versionen und manche Werkzeuge erwarten dann aber das ältere Modulsystem CommonJS mit `require` und `module.exports`. Mit dem Eintrag ist der Fall für alle eindeutig, darum steht er in jedem Projekt des Kurses. CommonJS findest du in älterem Code und in vielen Antworten von KI-Assistenten.
 
-Im Browser lädt `<script type="module" src="main.js"></script>` ein Modul. Es läuft erst, wenn die Seite gelesen ist, und es gilt immer der Strict Mode. Fehlt `type="module"`, meldet der Browser beim ersten `import` den Fehler `Cannot use import statement outside a module`. Module lädt der Browser über HTTP, öffnest du eine Seite direkt als Datei, blockieren die meisten Browser ihre Module. Auch einen Import wie `import { ref } from 'vue'` versteht der Browser ohne Hilfe nicht, weil er nicht weiss, wo das Paket `vue` liegt. Beides erledigt in Teil 2 Vite, ein Werkzeug, das während der Entwicklung als Server läuft und für die Veröffentlichung alle Module zusammenfasst.
+Im Browser lädt `<script type="module" src="main.js"></script>` ein Modul. Es läuft erst, wenn der Browser das HTML der Seite fertig gelesen hat, und in ihm gilt immer der Strict Mode. Fehlt `type="module"`, meldet der Browser beim ersten `import` den Fehler `Cannot use import statement outside a module`. Module lädt der Browser über HTTP. Öffnest du eine Seite direkt als Datei, blockieren die meisten Browser ihre Module. Auch einen Import wie `import { ref } from 'vue'` versteht der Browser ohne Hilfe nicht, weil er nicht weiss, wo das Paket `vue` liegt. Beides erledigt in Teil 2 Vite. Dieses Werkzeug läuft während der Entwicklung als Server und fasst für die Veröffentlichung alle Module zusammen.
 
 ## npm und package.json
 
@@ -88,19 +88,19 @@ npm installiert Pakete, also Code anderer, und startet Skripte. Was ein Projekt 
 
 `type` legt die Module fest, wie oben beschrieben. Unter `scripts` stehen Befehle mit einem Namen. `npm run test` startet den Befehl `vitest run`, für `test` und `start` darf das `run` auch fehlen. Unter `devDependencies` stehen Pakete, die nur während der Entwicklung nötig sind, hier Vitest für die Tests. Was die App selbst zum Laufen braucht, etwa Vue, steht unter `dependencies`. `private: true` verhindert, dass jemand das Projekt aus Versehen im öffentlichen Verzeichnis von npm veröffentlicht.
 
-`npm install` liest die Datei und lädt alle Pakete in den Ordner `node_modules`, auch die Pakete, die diese Pakete selbst brauchen. Ein neues Paket fügst du mit `npm install -D vitest` hinzu, das `-D` trägt es unter `devDependencies` ein. Werkzeuge aus `node_modules` startest du mit `npx`, zum Beispiel `npx vitest`.
+`npm install` liest die Datei und lädt alle Pakete in den Ordner `node_modules`, auch die Pakete, die diese Pakete selbst brauchen. Ein neues Paket fügst du mit `npm install -D -E vitest` hinzu, das `-D` trägt es unter `devDependencies` ein. Werkzeuge aus `node_modules` startest du mit `npx`, zum Beispiel `npx vitest`.
 
 ## Versionen und die Lock-Datei
 
-Versionen von Paketen haben drei Zahlen, etwa `5.0.5`. Die erste steigt bei Änderungen, die bestehenden Code brechen können, die zweite bei neuen Funktionen und die dritte bei Fehlerkorrekturen. Dieses Schema heisst Semantic Versioning. In `package.json` steht oft ein Bereich statt einer Version.
+Versionen von Paketen haben drei Zahlen, etwa `5.1.2`. Die erste steigt bei Änderungen, die bestehenden Code brechen können, die zweite bei neuen Funktionen und die dritte bei Fehlerkorrekturen. Dieses Schema heisst Semantic Versioning. In `package.json` steht oft ein Bereich statt einer Version.
 
 | Angabe | Erlaubt |
 |---|---|
-| `5.0.5` | genau diese Version |
-| `~5.0.5` | Fehlerkorrekturen, also `5.0.x` ab `5.0.5` |
-| `^5.0.5` | alles bis vor `6.0.0` |
+| `5.1.2` | genau diese Version |
+| `~5.1.2` | Fehlerkorrekturen, also `5.1.x` ab `5.1.2` |
+| `^5.1.2` | alles bis vor `6.0.0` |
 
-Der Kurs schreibt genaue Versionen, damit alle mit denselben Paketen arbeiten. Doch auch dann haben die Pakete selbst wieder Abhängigkeiten mit Bereichen. Darum schreibt `npm install` die Datei `package-lock.json`. Sie hält die genaue Version jedes installierten Pakets fest. Die Lock-Datei gehört ins Repo, `node_modules` dagegen nie. `npm ci` installiert genau, was in der Lock-Datei steht, und eignet sich für Server, die Tests ausführen.
+Der Kurs schreibt genaue Versionen, damit alle mit denselben Paketen arbeiten. Dafür sorgt beim Installieren die Option `-E`. Ohne sie trägt npm einen Bereich mit `^` ein. Doch auch dann haben die Pakete selbst wieder Abhängigkeiten mit Bereichen. Darum schreibt `npm install` die Datei `package-lock.json`. Sie hält die genaue Version jedes installierten Pakets fest. Die Lock-Datei gehört ins Repo, `node_modules` dagegen nie. `npm ci` installiert genau, was in der Lock-Datei steht, und eignet sich für Server, die Tests ausführen.
 
 ## Im Code
 
@@ -174,13 +174,13 @@ Die App soll später alle Funktionen von einer einzigen Stelle importieren könn
 1. Was ist der Unterschied zwischen einem benannten Export und einem Standardexport?
 2. Zwei Dateien importieren dasselbe Modul. Wie oft läuft sein Code, und was heisst das für seine Variablen?
 3. Wozu dient `package-lock.json`, und gehört die Datei ins Repo?
-4. Was erlaubt die Angabe `^5.0.5` in `package.json`?
+4. Was erlaubt die Angabe `^5.1.2` in `package.json`?
 
 :::solution[Antworten]
 1. Ein benannter Export hat einen festen Namen und wird mit geschweiften Klammern importiert. Ein Modul hat höchstens einen Standardexport, den der Import ohne Klammern unter einem beliebigen Namen holt.
 2. Nur einmal. Alle Dateien, die das Modul importieren, teilen seine Variablen.
 3. Sie hält die genaue Version jedes installierten Pakets fest, auch der Pakete, die andere Pakete brauchen. So installieren alle dasselbe. Die Datei gehört ins Repo.
-4. Jede Version ab `5.0.5` bis vor `6.0.0`, also neue Funktionen und Fehlerkorrekturen, aber keine Änderungen, die bestehenden Code brechen.
+4. Jede Version ab `5.1.2` bis vor `6.0.0`, also neue Funktionen und Fehlerkorrekturen, aber keine Änderungen, die bestehenden Code brechen.
 :::
 ::::
 

@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 338" role="img" aria-labelledby="j4-object-de-title j4-object-de-desc">
-<title id="j4-object-de-title">Ein Ding als Objekt im Array</title>
-<desc id="j4-object-de-desc">Links ein Objekt für den Raclette-Ofen mit den Schlüsseln id, name, deposit und availableFrom und ihren Werten 3, Raclette-Ofen, 30 und null. Ein Pfeil führt in ein Array mit den neun Dingen des Katalogs. Das Objekt steht dort an der dritten Stelle, items[2], nach der Bohrmaschine in items[0] und dem Zelt für vier Personen in items[1]. Die übrigen sechs Dinge stehen in items[3] bis items[8].</desc>
+<title id="j4-object-de-title">Der Raclette-Ofen als Objekt im Array</title>
+<desc id="j4-object-de-desc">Links ein Objekt für den Raclette-Ofen mit den Schlüsseln id, name, deposit und availableFrom und ihren Werten 3, Raclette-Ofen, 30 und null. Ein Pfeil führt in ein Array mit den neun Dingen vom Tresen. Das Objekt steht dort an der dritten Stelle, items[2], nach der Bohrmaschine in items[0] und dem Zelt für vier Personen in items[1]. Die übrigen sechs Dinge stehen in items[3] bis items[8].</desc>
 <defs><marker id="j4-object-de-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="j4-object-de-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-accent" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="j4-object-de-head-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-violet" d="M 0 1 L 9 5 L 0 9 z"/></marker></defs>
 <rect class="d-ground" x="0" y="0" width="680" height="338" rx="14"/>
 <rect class="d-band d-band-1" x="16" y="16" width="248" height="260" rx="12"/>
 <text class="d-label" x="32" y="40" text-anchor="start">OBJEKT</text>
-<text class="d-meta" x="96.8528" y="40" text-anchor="start">ein Ding</text>
+<text class="d-meta" x="96.8528" y="40" text-anchor="start">ein Eintrag des Katalogs</text>
 <rect class="d-band d-band-2" x="344" y="16" width="320" height="260" rx="12"/>
 <text class="d-label d-label-blue" x="360" y="40" text-anchor="start">ARRAY</text>
-<text class="d-meta" x="416.044" y="40" text-anchor="start">der Katalog mit neun Dingen</text>
+<text class="d-meta" x="416.044" y="40" text-anchor="start">die neun Dinge vom Tresen</text>
 <rect class="d-shadow" x="32" y="115.5" width="216" height="136" rx="10"/>
 <rect class="d-tile d-tile-accent" x="32" y="114" width="216" height="136" rx="10"/>
 <text class="d-code" x="48" y="148" text-anchor="start">id: 3</text>

@@ -1,4 +1,4 @@
-const basket = {
+const trip = {
   items: [
     { name: 'Zelt', deposit: 50 },
     { name: 'Schlafsack', deposit: 20 },
@@ -8,6 +8,6 @@ const basket = {
   },
 }
 
-console.log(basket.total)
-basket.items.push({ name: 'Isomatte', deposit: 10 })
-console.log(basket.total)
+console.log(trip.total)
+trip.items.push({ name: 'Isomatte', deposit: 10 })
+console.log(trip.total)

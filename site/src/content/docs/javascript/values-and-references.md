@@ -28,15 +28,13 @@ Nach diesem Kapitel kannst du
 
 ## Werte und Verweise
 
-Weist du eine Zahl einer zweiten Variablen zu, bekommt diese eine Kopie des Werts. Bei einem Objekt kopiert JavaScript dagegen nur den Verweis darauf, auf Englisch die Referenz. Beide Variablen zeigen danach auf dasselbe Objekt.
+Weist du eine Zahl einer zweiten Variablen zu, bekommt diese eine Kopie des Werts. Bei einem Objekt kopiert JavaScript dagegen nur den Verweis darauf, auch Referenz genannt. Beide Variablen zeigen danach auf dasselbe Objekt.
 
 ::code{file="examples/01-javascript/values-and-references/{lang}/references.mjs"}
 
 `copy += 1` ändert nur `copy`, `count` bleibt 3. `sameTent` ist dagegen kein zweites Zelt, sondern ein zweiter Name für dasselbe Objekt. Was du über den einen Namen änderst, siehst du über den anderen.
 
-![Zwei Variablen, ein Objekt. Links stehen die Variablen tent, sameTent und copy, rechts zwei Objekte im Speicher. Von tent und von sameTent führt je ein Pfeil zum selben Objekt, in dem availableFrom gleich 2026-11-14 steht. Von copy führt ein Pfeil zu einem zweiten Objekt, das mit dem Spread-Operator entstanden ist und in dem availableFrom noch null ist.](../../../assets/figures/de/p1c2-references.svg)
-
-So verhalten sich alle Objekte, also auch Arrays, Datumswerte und Funktionen. Kopiert werden nur die primitiven Werte, Strings, Zahlen, Wahrheitswerte, `null` und `undefined`.
+So verhalten sich alle Objekte, also auch Arrays, Datumswerte und Funktionen. Kopiert werden nur primitive Werte wie Strings, Zahlen, Wahrheitswerte, `null` und `undefined`.
 
 ## Objekte in Funktionen
 
@@ -44,7 +42,7 @@ Eine Funktion bekommt beim Aufruf dieselben Verweise wie die Variablen, die du �
 
 ::code{file="examples/01-javascript/values-and-references/{lang}/params.mjs"}
 
-`markAsLent` ändert das Objekt, auf das auch `drill` zeigt. `shout` weist ihrem Parameter `name` dagegen einen neuen Wert zu. Das ändert nur die Variable in der Funktion, die Variable `name` ausserhalb bleibt, wie sie war. Eine Funktion, die übergebene Objekte ändert, hat eine Nebenwirkung, die beim Aufruf niemand sieht. Solche Funktionen sind die häufigste Quelle für Fehler wie den mit den Zelten.
+`markAsLent` ändert das Objekt, auf das auch `drill` zeigt. `shout` weist ihrem Parameter `name` dagegen einen neuen Wert zu. Das ändert nur die Variable in der Funktion, die Variable `name` ausserhalb bleibt, wie sie war. Eine Funktion, die übergebene Objekte ändert, hat eine Nebenwirkung, die beim Aufruf niemand sieht. Solche Funktionen führen leicht zu Fehlern wie dem mit den Zelten.
 
 ## Der Fehler mit den Zelten
 
@@ -57,6 +55,10 @@ Die Schleife schiebt zweimal dasselbe Objekt ins Array. `items[0]` und `items[1]
 ## Kopien
 
 Der Spread-Operator `...` überträgt alle Felder eines Objekts in ein neues Objekt. Bei Arrays überträgt er alle Elemente in ein neues Array.
+
+Die Abbildung zeigt das Zelt aus dem ersten Beispiel mit einer Kopie, die vor dem Ausleihen mit `const tentCopy = { ...tent }` entstanden ist. `sameTent` zeigt auf dasselbe Objekt wie `tent`, `tentCopy` auf ein eigenes, in dem `availableFrom` noch `null` ist.
+
+![Zwei Variablen, ein Objekt. Links stehen die Variablen tent, sameTent und tentCopy, rechts zwei Objekte im Speicher. Von tent und von sameTent führt je ein Pfeil zum selben Objekt, in dem availableFrom gleich 2026-11-14 steht. Von tentCopy führt ein Pfeil zu einem zweiten Objekt, das mit dem Spread-Operator entstanden ist und in dem availableFrom noch null ist.](../../../assets/figures/de/p1c2-references.svg)
 
 ::code{file="examples/01-javascript/values-and-references/{lang}/copies.mjs"}
 
@@ -86,7 +88,7 @@ Arbeite mit dem Beispiel des Freiwilligen. Lies zuerst den Code und schreib auf,
 
 ::code{file="examples/01-javascript/values-and-references/{lang}/bug.mjs"}
 
-1. Was gibt `console.log(items.length)` am Schluss aus? Prüfe es mit «Bearbeiten» und «Ausführen».
+1. Füge am Schluss `console.log(items.length)` an. Was gibt die Zeile aus? Prüfe es mit «Bearbeiten» und «Ausführen».
 2. Ersetze `items.push(thing)` durch `items.push({ ...thing, id: items.length + 1 })` und lösche die Zeile davor. Was geben die beiden Zeilen jetzt aus?
 3. Gib dem Zelt ein Feld `parts: ['Heringe']` und hänge nach dem Aufruf bei `items[0].parts` ein weiteres Teil an. Was zeigt `items[1].parts`?
 4. Wie musst du die Zeile aus Schritt 2 ändern, damit auch die Teile nicht mehr geteilt werden?

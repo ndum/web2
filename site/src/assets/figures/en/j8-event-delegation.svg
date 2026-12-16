@@ -51,7 +51,7 @@
 <text class="d-badge-text" x="382" y="274" text-anchor="middle">3</text>
 <rect class="d-shadow" x="400" y="249.5" width="248" height="44" rx="10"/>
 <rect class="d-tile" x="400" y="248" width="248" height="44" rx="10"/>
-<text class="d-title" x="524" y="267" text-anchor="middle">Thing 6, the projector</text>
+<text class="d-title" x="524" y="267" text-anchor="middle">The number 6, the projector's id</text>
 <text class="d-code" x="524" y="283" text-anchor="middle">Number(button.dataset.id)</text>
 <rect class="d-strip" x="16" y="324" width="648" height="30" rx="8"/>
 <text class="d-sub" x="340" y="343" text-anchor="middle">One listener on the list serves every button, including buttons added later.</text>

@@ -9,7 +9,7 @@ const TEXT = {
   de: {
     title: 'Eine Anfrage durch checkRequest',
     desc:
-      'Links im Block try die drei Prüfungen von checkRequest untereinander, Mittwoch oder Samstag, höchstens sieben Tage und Ding noch frei, ' +
+      'Links im Block try die drei Prüfungen von checkRequest untereinander, Mittwoch oder Samstag, höchstens sieben Tage und noch nicht reserviert, ' +
       'darunter angenommen. Wer eine Prüfung besteht, geht mit ja zur nächsten. Von jeder Prüfung führt ein Pfeil mit throw nach rechts ' +
       'in den Block catch zu der Anfrage, die dort scheitert. Die Bohrmaschine vom 2026-11-09 bis 2026-11-11 scheitert an der ersten Prüfung, ' +
       'der Raclette-Ofen vom 2026-11-07 bis 2026-11-18 an der zweiten und der Beamer vom 2026-11-07 bis 2026-11-11 an der dritten. ' +
@@ -19,7 +19,7 @@ const TEXT = {
     checks: [
       ['Mittwoch oder Samstag', 'isOpenOn(from), isOpenOn(to)', 'calendar'],
       ['Höchstens sieben Tage', 'loanDays(from, to)', 'clock'],
-      ['Ding noch frei', 'for (const other of reservations)', 'box'],
+      ['Noch nicht reserviert', 'for (const other of reservations)', 'box'],
     ],
     accepted: ['Beamer angenommen', '2026-11-11 bis 2026-11-14'],
     declined: [
@@ -34,7 +34,7 @@ const TEXT = {
   en: {
     title: 'A request through checkRequest',
     desc:
-      'On the left, in the try block, the three checks of checkRequest one below the other, Wednesday or Saturday, at most seven days and thing still free, ' +
+      'On the left, in the try block, the three checks of checkRequest one below the other, Wednesday or Saturday, at most seven days and not reserved yet, ' +
       'with accepted below them. A request that passes a check goes on to the next one with yes. From every check an arrow marked throw leads right ' +
       'into the catch block to the request that fails there. The drill from 2026-11-09 to 2026-11-11 fails the first check, ' +
       'the raclette oven from 2026-11-07 to 2026-11-18 the second and the projector from 2026-11-07 to 2026-11-11 the third. ' +
@@ -44,7 +44,7 @@ const TEXT = {
     checks: [
       ['Wednesday or Saturday', 'isOpenOn(from), isOpenOn(to)', 'calendar'],
       ['At most seven days', 'loanDays(from, to)', 'clock'],
-      ['Thing still free', 'for (const other of reservations)', 'box'],
+      ['Not reserved yet', 'for (const other of reservations)', 'box'],
     ],
     accepted: ['Projector accepted', '2026-11-11 to 2026-11-14'],
     declined: [

@@ -10,15 +10,15 @@ const TEXT = {
     references: {
       title: 'Zwei Variablen, ein Objekt',
       desc:
-        'Links stehen die Variablen tent, sameTent und copy, rechts zwei Objekte im Speicher. ' +
+        'Links stehen die Variablen tent, sameTent und tentCopy, rechts zwei Objekte im Speicher. ' +
         'Von tent und von sameTent führt je ein Pfeil zum selben Objekt, in dem availableFrom gleich 2026-11-14 steht. ' +
-        'Von copy führt ein Pfeil zu einem zweiten Objekt, das mit dem Spread-Operator entstanden ist ' +
+        'Von tentCopy führt ein Pfeil zu einem zweiten Objekt, das mit dem Spread-Operator entstanden ist ' +
         'und in dem availableFrom noch null ist.',
       variables: 'Variablen',
       objects: 'Objekte im Speicher',
       name: 'Zelt für vier Personen',
       same: [['tent', true], [' und ', false], ['sameTent', true], [' zeigen auf dasselbe Objekt', false]],
-      copy: [['copy', true], [' zeigt auf eine Kopie, entstanden mit ', false], ['{ ...tent }', true]],
+      copy: [['tentCopy', true], [' zeigt auf eine Kopie, entstanden mit ', false], ['{ ...tent }', true]],
     },
     loop: {
       title: 'Die Ereignisschleife mit Task-Queue und Microtask-Queue',
@@ -45,15 +45,15 @@ const TEXT = {
     references: {
       title: 'Two variables, one object',
       desc:
-        'On the left are the variables tent, sameTent and copy, on the right two objects in memory. ' +
+        'On the left are the variables tent, sameTent and tentCopy, on the right two objects in memory. ' +
         'An arrow leads from tent and one from sameTent to the same object, in which availableFrom equals 2026-11-14. ' +
-        'An arrow leads from copy to a second object, which was made with the spread operator ' +
+        'An arrow leads from tentCopy to a second object, which was made with the spread operator ' +
         'and in which availableFrom is still null.',
       variables: 'Variables',
       objects: 'Objects in memory',
       name: 'Tent for four',
       same: [['tent', true], [' and ', false], ['sameTent', true], [' point to the same object', false]],
-      copy: [['copy', true], [' points to a copy made with ', false], ['{ ...tent }', true]],
+      copy: [['tentCopy', true], [' points to a copy made with ', false], ['{ ...tent }', true]],
     },
     loop: {
       title: 'The event loop with task queue and microtask queue',
@@ -126,7 +126,7 @@ function references(lang) {
     arrow(id, [[varX + varW, centre(copyY)], [objX - 4, centre(copyY)]]),
     tile(varX, rows[0], varW, CARD_H, 'tent'),
     tile(varX, rows[1], varW, CARD_H, 'sameTent'),
-    tile(varX, copyY, varW, CARD_H, 'copy'),
+    tile(varX, copyY, varW, CARD_H, 'tentCopy'),
     tile(objX, rows[0], objW, sharedBottom - rows[0], t.name, "availableFrom: '2026-11-14'", { accent: true, code: true, icon: 'box' }),
     mixedFitted(objX, sameNote, t.same, objW),
     tile(objX, copyY, objW, CARD_H, t.name, 'availableFrom: null', { code: true, icon: 'box' }),

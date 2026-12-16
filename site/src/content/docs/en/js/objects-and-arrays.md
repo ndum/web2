@@ -34,15 +34,21 @@ In step 1 the details of the drill sat in separate variables, and `isIn` from st
 
 ## The catalog as an array
 
-An array is an ordered list. Positions are counted from 0, `items[0]` is the first thing, and `items.length` tells you how many there are. The figure shows where the raclette oven ends up in the catalog.
+An array is an ordered list. Positions are counted from 0, `items[0]` is the first thing, and `items.length` tells you how many there are. The figure shows where the raclette oven ends up in the array of the nine things from the counter.
 
-![A thing as an object in the array. On the left an object for the raclette oven with the keys id, name, deposit and availableFrom and their values 3, Raclette oven, 30 and null. An arrow leads into an array with the nine things of the catalog. There the object stands in third place, at items\[2\], after the drill at items\[0\] and the tent for four at items\[1\]. The other six things stand at items\[3\] to items\[8\].](../../../../assets/figures/en/j4-object-in-array.svg)
+![The raclette oven as an object in the array. On the left an object for the raclette oven with the keys id, name, deposit and availableFrom and their values 3, Raclette oven, 30 and null. An arrow leads into an array with the nine things from the counter. There the object stands in third place, at items\[2\], after the drill at items\[0\] and the tent for four at items\[1\]. The other six things stand at items\[3\] to items\[8\].](../../../../assets/figures/en/j4-object-in-array.svg)
 
 In the counter helper the nine things from the counter sit in an array, one per line. A loop from step 2 walks through them in order, and `isIn` from step 3 tells whether a thing is in. `inStock` counts the things that are in, and `depositOut` adds up the deposits of the things on loan.
 
 ::code{file="examples/js/objects-and-arrays/{lang}/desk.mjs"}
 
-`for...of` hands you the next object in every round, which is why the variable is called `item` and not `i`. `push` adds a new thing at the end, and the length grows by one. `includes` checks whether a value is there, and `indexOf` returns its position or -1 when it is missing.
+`for...of` hands you the next object in every round, which is why the variable is called `item` and not `i`.
+
+Arrays come with methods that change an array or search it. The next example collects the ids of the things that are on loan.
+
+::code{file="examples/js/objects-and-arrays/{lang}/methods.mjs"}
+
+`push` adds a value at the end, and the length grows by one. `includes` checks whether a value is there. The projector with the `id` 6 is in, so `lent.includes(6)` returns `false`. `indexOf` returns the position of a value, or -1 when it is missing. `splice(start, count)` removes as many elements as `count` says, starting at the position `start`. Together with `indexOf` it takes the beer bench set off the list. `push` and `splice` change the array itself.
 
 ## References and copies
 

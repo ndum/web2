@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 292" role="img" aria-labelledby="p1c2-references-en-title p1c2-references-en-desc">
 <title id="p1c2-references-en-title">Two variables, one object</title>
-<desc id="p1c2-references-en-desc">On the left are the variables tent, sameTent and copy, on the right two objects in memory. An arrow leads from tent and one from sameTent to the same object, in which availableFrom equals 2026-11-14. An arrow leads from copy to a second object, which was made with the spread operator and in which availableFrom is still null.</desc>
+<desc id="p1c2-references-en-desc">On the left are the variables tent, sameTent and tentCopy, on the right two objects in memory. An arrow leads from tent and one from sameTent to the same object, in which availableFrom equals 2026-11-14. An arrow leads from tentCopy to a second object, which was made with the spread operator and in which availableFrom is still null.</desc>
 <defs><marker id="p1c2-references-en-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p1c2-references-en-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-accent" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p1c2-references-en-head-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-violet" d="M 0 1 L 9 5 L 0 9 z"/></marker></defs>
 <rect class="d-ground" x="0" y="0" width="680" height="292" rx="14"/>
 <rect class="d-band d-band-1" x="16" y="16" width="220" height="260" rx="12"/>
@@ -18,7 +18,7 @@
 <text class="d-title" x="126" y="138.5" text-anchor="middle">sameTent</text>
 <rect class="d-shadow" x="32" y="197.5" width="188" height="44" rx="10"/>
 <rect class="d-tile" x="32" y="196" width="188" height="44" rx="10"/>
-<text class="d-title" x="126" y="222.5" text-anchor="middle">copy</text>
+<text class="d-title" x="126" y="222.5" text-anchor="middle">tentCopy</text>
 <rect class="d-shadow" x="316" y="57.5" width="332" height="100" rx="10"/>
 <rect class="d-tile d-tile-accent" x="316" y="56" width="332" height="100" rx="10"/>
 <g class="d-icon d-icon-accent" transform="translate(328 97) scale(0.75)"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></g>
@@ -30,5 +30,5 @@
 <g class="d-icon" transform="translate(328 209) scale(0.75)"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></g>
 <text class="d-title" x="356" y="215" text-anchor="start">Tent for four</text>
 <text class="d-code" x="356" y="231" text-anchor="start">availableFrom: null</text>
-<text class="d-sub" x="316" y="262" text-anchor="start"><tspan class="d-code">copy</tspan> points to a copy made with <tspan class="d-code">{ ...tent }</tspan></text>
+<text class="d-sub" x="316" y="262" text-anchor="start"><tspan class="d-code">tentCopy</tspan> points to a copy made with <tspan class="d-code">{ ...tent }</tspan></text>
 </svg>

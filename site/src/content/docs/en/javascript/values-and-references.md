@@ -34,9 +34,7 @@ When you assign a number to a second variable, that variable gets a copy of the 
 
 `copy += 1` changes only `copy`, and `count` stays 3. `sameTent`, on the other hand, isn't a second tent but a second name for the same object. Whatever you change through one name shows up through the other.
 
-![Two variables, one object. On the left are the variables tent, sameTent and copy, on the right two objects in memory. An arrow leads from tent and one from sameTent to the same object, in which availableFrom equals 2026-11-14. An arrow leads from copy to a second object, which was made with the spread operator and in which availableFrom is still null.](../../../../assets/figures/en/p1c2-references.svg)
-
-All objects behave this way, including arrays, dates and functions. Only primitive values are copied, that is strings, numbers, booleans, `null` and `undefined`.
+All objects behave this way, including arrays, dates and functions. Only primitive values such as strings, numbers, booleans, `null` and `undefined` are copied.
 
 ## Objects in functions
 
@@ -44,7 +42,7 @@ When you call a function, it gets the same references as the variables you pass 
 
 ::code{file="examples/01-javascript/values-and-references/{lang}/params.mjs"}
 
-`markAsLent` changes the object that `drill` points to as well. `shout`, on the other hand, assigns a new value to its parameter `name`. That changes only the variable inside the function, and the variable `name` outside stays as it was. A function that changes objects passed to it has a side effect that nobody sees at the call. Such functions are the most common source of bugs like the one with the tents.
+`markAsLent` changes the object that `drill` points to as well. `shout`, on the other hand, assigns a new value to its parameter `name`. That changes only the variable inside the function, and the variable `name` outside stays as it was. A function that changes objects passed to it has a side effect that nobody sees at the call. Such functions easily lead to bugs like the one with the tents.
 
 ## The bug with the tents
 
@@ -57,6 +55,10 @@ The loop pushes the same object into the array twice. `items[0]` and `items[1]` 
 ## Copies
 
 The spread operator `...` carries all fields of an object over into a new object. With arrays, it carries all elements over into a new array.
+
+The figure shows the tent from the first example with a copy that `const tentCopy = { ...tent }` made before the tent was lent. `sameTent` points to the same object as `tent`, while `tentCopy` points to an object of its own, in which `availableFrom` is still `null`.
+
+![Two variables, one object. On the left are the variables tent, sameTent and tentCopy, on the right two objects in memory. An arrow leads from tent and one from sameTent to the same object, in which availableFrom equals 2026-11-14. An arrow leads from tentCopy to a second object, which was made with the spread operator and in which availableFrom is still null.](../../../../assets/figures/en/p1c2-references.svg)
 
 ::code{file="examples/01-javascript/values-and-references/{lang}/copies.mjs"}
 
@@ -86,7 +88,7 @@ Work with the volunteer's example. Read the code first and write down what you e
 
 ::code{file="examples/01-javascript/values-and-references/{lang}/bug.mjs"}
 
-1. What does `console.log(items.length)` print at the end? Check it with "Edit" and "Run".
+1. Add `console.log(items.length)` at the end. What does the line print? Check it with "Edit" and "Run".
 2. Replace `items.push(thing)` with `items.push({ ...thing, id: items.length + 1 })` and delete the line above it. What do the two lines print now?
 3. Give the tent a field `parts: ['Pegs']` and, after the call, add another part to `items[0].parts`. What does `items[1].parts` show?
 4. How do you have to change the line from step 2 so that the parts aren't shared anymore either?

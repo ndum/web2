@@ -64,10 +64,10 @@ A few rules have proven useful.
 1. Try it yourself first, for at least ten minutes. If you get stuck and then ask, you understand the answer better.
 2. Ask for a hint instead of the solution, for example "Explain why this test fails, but don't show me any code".
 3. Have code you don't understand explained to you, line by line.
-4. Check what the AI gives you. With Vue, assistants often write patterns from older versions, such as the Options API or Vuex. The "Common mistakes" tables in the chapters show the most frequent cases.
+4. Check what the AI gives you. With Vue, assistants often write patterns that the course doesn't use or that are outdated, such as the Options API instead of `<script setup>` or Vuex instead of Pinia. The "Common mistakes" tables in the chapters show the most frequent cases.
 5. Never enter passwords, keys or personal data into an AI tool.
 
-In the project you may use AI, for code as well. You state in the README what you used it for and show in the screencast that you understand your code. The [project assignment](../../project/assignment/) has the details.
+In the project you may use AI, for code as well. In an AI declaration in the README you state which tool you used for what, which parts it affected and what you checked or changed in its output. In the screencast you show that you understand your code. The [project assignment](../../project/assignment/) has the details.
 
 ## Exercises
 

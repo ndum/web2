@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::assignment
-Martina Hostettler schreibt, dass ein Vereinsmitglied, das als Informatiker arbeitet, gern einmal auf den Code schauen würde. «Er fragt, mit welchen Werkzeugen du arbeitest und ob er das Projekt bei sich starten kann.»
+Martina Hostettler möchte wissen, ob du loslegen kannst. «Mit welchen Werkzeugen arbeitest du, und läuft ein Projekt schon auf deinem Laptop?»
 :::
 
 :::goals
@@ -39,7 +39,7 @@ node --version
 npm --version
 ```
 
-Node.js muss mindestens Version 22 haben. Ein älteres Node.js reicht für die Werkzeuge des Kurses nicht mehr.
+Empfohlen ist Node.js 26, die aktuelle LTS-Version. Die Werkzeuge des Kurses unterstützen auch Node.js 24 ab 24.12 und Node.js 22 ab 22.18, ältere Versionen nicht. Node.js 22 bekommt ab Mai 2027 keine Korrekturen mehr.
 
 ## Ein Editor für Vue
 
@@ -47,9 +47,10 @@ Visual Studio Code ist kostenlos und für Vue gut ausgerüstet. Installiere dari
 
 ## Git und GitHub
 
-Git verwaltet die Versionen deines Codes. Installiere es von [git-scm.com](https://git-scm.com/) oder mit `winget install Git.Git` und setze deinen Namen und deine E-Mail-Adresse.
+Git verwaltet die Versionen deines Codes. Installiere es von [git-scm.com](https://git-scm.com/) oder mit `winget install Git.Git`. Prüfe danach in einem neuen Terminal mit `git --version`, ob Git bereit ist, und setze deinen Namen und deine E-Mail-Adresse.
 
 ```bash
+git --version
 git config --global user.name "Vorname Nachname"
 git config --global user.email "name@example.com"
 ```
@@ -66,7 +67,7 @@ Wenn du auf deinem Laptop nichts installieren darfst, arbeitest du im Browser mi
 
 ## Die DevTools des Browsers
 
-Jeder aktuelle Browser hat Entwicklerwerkzeuge eingebaut, du öffnest sie mit F12. Für den Kurs brauchst du vor allem drei Bereiche. Die Konsole zeigt Ausgaben und Fehlermeldungen von JavaScript. Unter «Elemente» oder «Inspektor» siehst du das HTML, das gerade angezeigt wird. Der Bereich «Netzwerk» listet jede Anfrage an einen Server. Für Vue gibt es zusätzlich die Vue DevTools, die du in Teil 3 kennenlernst.
+Jeder aktuelle Browser hat Entwicklerwerkzeuge eingebaut, du öffnest sie mit F12, auf dem Mac mit Cmd+Option+I. Für den Kurs brauchst du vor allem drei Bereiche. Die Konsole zeigt Ausgaben und Fehlermeldungen von JavaScript, und du kannst dort auch selbst JavaScript eintippen und mit der Eingabetaste ausführen. Unter «Elemente» oder «Inspektor» siehst du das HTML, das gerade angezeigt wird. Der Bereich «Netzwerk» listet jede Anfrage an einen Server. Für Vue gibt es zusätzlich die Vue DevTools, die du in Teil 3 kennenlernst.
 
 ## Das Setup-Projekt
 
@@ -87,7 +88,9 @@ Vite zeigt eine Adresse an, meist `http://localhost:5173/`. Öffne sie im Browse
 
 ## Aufgaben und Tests
 
-Die Übungsprojekte der Kapitel funktionieren wie das Setup-Projekt. Für jede Stufe gibt es im Ordner `tests` eine eigene Datei, `level-1.test.js` für den Einstieg, `level-2.test.js` für die Vertiefung und `level-3.test.js` für die Knobelei. `npm test` führt alle aus und zeigt für jeden Test ein Häkchen oder ein Kreuz. Bei einem Kreuz steht darunter, was erwartet wurde und was herauskam.
+Die Übungsprojekte der Kapitel funktionieren wie das Setup-Projekt. Die Kapitel bitten dich jeweils, den Ordner des Projekts zu kopieren, bevor du die Pakete installierst. Arbeite in dieser Kopie ausserhalb des Kursrepos. So bleibt das Kursrepo unverändert, und `git pull` holt spätere Korrekturen des Kurses, ohne mit deinen Lösungen in Konflikt zu geraten.
+
+Für jede Stufe gibt es im Ordner `tests` eine eigene Datei, `level-1.test.js` für den Einstieg, `level-2.test.js` für die Vertiefung und `level-3.test.js` für die Knobelei. `npm test` führt alle aus und zeigt für jeden Test ein Häkchen oder ein Kreuz. Bei einem Kreuz steht darunter, was erwartet wurde und was herauskam.
 
 Willst du nur eine Stufe prüfen, gibst du die Datei an, zum Beispiel `npx vitest run tests/level-1.test.js`. Mit `npx vitest` laufen die Tests bei jeder gespeicherten Änderung von selbst neu.
 
@@ -107,7 +110,7 @@ Willst du nur eine Stufe prüfen, gibst du die Datei an, zum Beispiel `npx vites
 Installiere das Setup-Projekt und führe die Tests aus, bis beide grün sind. Notiere dir die Versionen von Node.js und npm.
 
 :::solution[Lösung]
-`node --version` gibt eine Version aus, die mit `v` beginnt und deren erste Zahl mindestens 22 ist. `npm --version` gibt die Version von npm aus. `npm test` zeigt zwei grüne Tests. Schlägt der Test zur Version fehl, ist ein zu altes Node.js installiert.
+`node --version` gibt eine Version aus, die mit `v` beginnt. Ab Node.js 26 passt jede Version, mit Node.js 24 muss es mindestens `v24.12.0` sein und mit Node.js 22 mindestens `v22.18.0`. `npm --version` gibt die Version von npm aus. `npm test` zeigt zwei grüne Tests. Schlägt der Test zur Version fehl, installierst du die aktuelle LTS-Version.
 :::
 ::::
 

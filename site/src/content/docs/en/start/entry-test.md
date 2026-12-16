@@ -36,7 +36,7 @@ Which type does `typeof` report for `null`?
 ::::
 
 ::::question{answer="none 0|none, 0" unit="variables"}
-No thing of the category Kids is in right now, the field is 0. What does the program print?
+Of the nine things on the shelf behind the counter, none for kids is in, so `kidsIn` is 0. What does the program print?
 
 ::code{file="examples/js/entry-test/{lang}/q02.mjs" run="false"}
 
@@ -106,7 +106,7 @@ What is left of the text?
 ::::
 
 ::::question{answer="TypeError" unit="classes"}
-The method is called without an object in front of it. What does the program print?
+The method is called without an object in front of it, and the program is a module. What does the program print?
 
 ::code{file="examples/js/entry-test/{lang}/q09.mjs" run="false"}
 

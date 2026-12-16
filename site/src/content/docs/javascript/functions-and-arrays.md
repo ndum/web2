@@ -69,7 +69,7 @@ Die erste Zählung beginnt bei 0 und zählt alle Pfänder zusammen. Die zweite b
 
 ::code{file="examples/01-javascript/functions-and-arrays/{lang}/sort.mjs"}
 
-`localeCompare` vergleicht Text nach den Regeln einer Sprache und setzt Umlaute an die richtige Stelle. Für Zahlen genügt eine Subtraktion, `b.deposit - a.deposit` sortiert absteigend. Die letzte Zeile zeigt, dass das Original seine Reihenfolge behalten hat.
+`localeCompare` vergleicht Text nach den Regeln einer Sprache und setzt Umlaute an die richtige Stelle, der Häcksler kommt so vor die Heckenschere. Beim Vergleich der Zeichencodes käme er erst nach ihr, weil das ä einen höheren Code hat als das e. Für Zahlen genügt eine Subtraktion, `b.deposit - a.deposit` sortiert absteigend. Die letzte Zeile zeigt, dass das Original seine Reihenfolge behalten hat.
 
 ## Funktionen, die Funktionen bauen
 
@@ -124,12 +124,12 @@ Der Startwert ist ein leeres Objekt, und jede Runde zählt bei der Kategorie des
 ::::
 
 ::::exercise[Knobelei]
-Schreib die Funktion `createFilter(criteria)`. Sie bekommt ein Objekt mit den Kriterien `category`, `query` und `onlyAvailable`, jedes davon freiwillig, und liefert eine Funktion, die `filter` verwenden kann. Der Suchtext soll ohne Rücksicht auf Gross- und Kleinschreibung im Namen vorkommen.
+Schreib die Funktion `createFilter(criteria)`. Sie bekommt ein Objekt mit den Kriterien `category`, `query` und `onlyAvailable`, jedes davon optional, und liefert eine Funktion, die `filter` verwenden kann. Der Suchtext soll ohne Rücksicht auf Gross- und Kleinschreibung im Namen vorkommen.
 
 :::solution[Lösung]
 ::code{file="exercises/01-javascript/arrays/solution/{lang}/src/catalog.js" lines="17-24"}
 
-Die Kriterien zerlegt die Funktion schon in der Parameterliste. Den Suchtext bereitet sie einmal vor, nicht bei jedem Ding. Die zurückgegebene Funktion prüft jedes Kriterium nur, wenn es angegeben ist, `!category ||` lässt jedes Ding durch, solange keine Kategorie gesetzt ist. Diesen Filter brauchst du in Teil 3 wieder, wenn der Katalog in Vue ein Suchfeld bekommt.
+Die Funktion zerlegt das Objekt mit den Kriterien schon in der Parameterliste, und `= {}` erlaubt auch einen Aufruf ohne Argument. Den Suchtext bereitet sie einmal vor, nicht bei jedem Ding. Die zurückgegebene Funktion prüft jedes Kriterium nur, wenn es angegeben ist, `!category ||` lässt jedes Ding durch, solange keine Kategorie gesetzt ist. Einen solchen Filter brauchst du in Teil 3 wieder, wenn der Katalog in Vue ein Suchfeld bekommt.
 :::
 ::::
 

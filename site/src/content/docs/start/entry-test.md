@@ -36,7 +36,7 @@ Welchen Typ meldet `typeof` für `null`?
 ::::
 
 ::::question{answer="keine 0|keine, 0" unit="variables"}
-In der Kategorie Kinder ist gerade kein Ding da, das Feld steht auf 0. Was gibt das Programm aus?
+Von den neun Dingen auf dem Regal hinter dem Tresen ist keines für Kinder da, `kidsIn` ist 0. Was gibt das Programm aus?
 
 ::code{file="examples/js/entry-test/{lang}/q02.mjs" run="false"}
 
@@ -106,7 +106,7 @@ Was bleibt vom Text übrig?
 ::::
 
 ::::question{answer="TypeError" unit="classes"}
-Die Methode wird ohne Objekt davor aufgerufen. Was gibt das Programm aus?
+Die Methode wird ohne Objekt davor aufgerufen, das Programm ist ein Modul. Was gibt das Programm aus?
 
 ::code{file="examples/js/entry-test/{lang}/q09.mjs" run="false"}
 

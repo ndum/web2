@@ -64,10 +64,10 @@ Ein paar Regeln haben sich bewährt.
 1. Versuch es zuerst selbst, mindestens zehn Minuten. Wer hängen bleibt und dann fragt, versteht die Antwort besser.
 2. Frag nach einem Hinweis statt nach der Lösung, zum Beispiel «Erkläre mir, warum dieser Test fehlschlägt, aber zeig mir keinen Code».
 3. Lass dir Code erklären, den du nicht verstehst, Zeile für Zeile.
-4. Prüf, was die KI liefert. Assistenten schreiben bei Vue oft Muster aus älteren Versionen, etwa die Options API oder Vuex. Die Tabellen «Typische Fehler» in den Kapiteln zeigen die häufigsten Fälle.
+4. Prüf, was die KI liefert. Assistenten schreiben bei Vue oft Muster, die der Kurs nicht verwendet oder die veraltet sind, etwa die Options API statt `<script setup>` oder Vuex statt Pinia. Die Tabellen «Typische Fehler» in den Kapiteln zeigen die häufigsten Fälle.
 5. Gib nie Passwörter, Schlüssel oder Personendaten in ein KI-Werkzeug ein.
 
-Im Projekt darfst du KI einsetzen, auch für Code. Du hältst im README fest, wofür, und zeigst im Screencast, dass du deinen Code verstehst. Mehr dazu steht im [Projektauftrag](../../project/assignment/).
+Im Projekt darfst du KI einsetzen, auch für Code. Du hältst im README in einer KI-Deklaration fest, welches Werkzeug du wofür eingesetzt hast, welche Teile betroffen sind und was du am Ergebnis geprüft oder geändert hast. Im Screencast zeigst du, dass du deinen Code verstehst. Mehr dazu steht im [Projektauftrag](../../project/assignment/).
 
 ## Aufgaben
 

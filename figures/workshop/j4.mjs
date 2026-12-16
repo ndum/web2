@@ -6,13 +6,13 @@ import { arrow, band, figure, fitted, label, labelWidth, meta, placeholder, room
 
 const TEXT = {
   de: {
-    title: 'Ein Ding als Objekt im Array',
+    title: 'Der Raclette-Ofen als Objekt im Array',
     desc:
       'Links ein Objekt für den Raclette-Ofen mit den Schlüsseln id, name, deposit und availableFrom und ihren Werten 3, Raclette-Ofen, 30 und null. ' +
-      'Ein Pfeil führt in ein Array mit den neun Dingen des Katalogs. Das Objekt steht dort an der dritten Stelle, items[2], ' +
+      'Ein Pfeil führt in ein Array mit den neun Dingen vom Tresen. Das Objekt steht dort an der dritten Stelle, items[2], ' +
       'nach der Bohrmaschine in items[0] und dem Zelt für vier Personen in items[1]. Die übrigen sechs Dinge stehen in items[3] bis items[8].',
-    object: ['Objekt', 'ein Ding'],
-    array: ['Array', 'der Katalog mit neun Dingen'],
+    object: ['Objekt', 'ein Eintrag des Katalogs'],
+    array: ['Array', 'die neun Dinge vom Tresen'],
     fields: ['id: 3', "name: 'Raclette-Ofen'", 'deposit: 30', 'availableFrom: null'],
     into: 'ins Array',
     items: ['Bohrmaschine', 'Zelt für vier Personen', 'Raclette-Ofen'],
@@ -20,13 +20,13 @@ const TEXT = {
     note: 'Das Objekt kommt als drittes Element ins Array, an die Stelle items[2].',
   },
   en: {
-    title: 'A thing as an object in the array',
+    title: 'The raclette oven as an object in the array',
     desc:
       'On the left an object for the raclette oven with the keys id, name, deposit and availableFrom and their values 3, Raclette oven, 30 and null. ' +
-      'An arrow leads into an array with the nine things of the catalog. There the object stands in third place, at items[2], ' +
+      'An arrow leads into an array with the nine things from the counter. There the object stands in third place, at items[2], ' +
       'after the drill at items[0] and the tent for four at items[1]. The other six things stand at items[3] to items[8].',
-    object: ['Object', 'one thing'],
-    array: ['Array', 'the catalog with nine things'],
+    object: ['Object', 'one catalog item'],
+    array: ['Array', 'the nine things from the counter'],
     fields: ['id: 3', "name: 'Raclette oven'", 'deposit: 30', 'availableFrom: null'],
     into: 'into the array',
     items: ['Drill', 'Tent for four', 'Raclette oven'],

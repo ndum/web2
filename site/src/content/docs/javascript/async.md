@@ -33,11 +33,11 @@ Eine Anfrage an einen Server dauert, Millisekunden im besten Fall, Sekunden bei 
 
 ## Die Ereignisschleife
 
-Sag voraus, in welcher Reihenfolge die vier Zeilen erscheinen, bevor du das Beispiel ausführst.
+Wann welcher Code an die Reihe kommt, regelt die Ereignisschleife, auf Englisch Event Loop. Sag voraus, in welcher Reihenfolge die vier Zeilen erscheinen, bevor du das Beispiel ausführst.
 
 ::code{file="examples/01-javascript/async/{lang}/order.mjs"}
 
-Die Ziffern verraten die Reihenfolge. Zuerst läuft das Programm von oben nach unten durch, die Zeilen 1 und 2. Erst dann kommen die Callbacks an die Reihe, und das Promise vor dem Timer, obwohl der Timer 0 Millisekunden wartet.
+Die Ziffern verraten die Reihenfolge. Zuerst läuft das Programm von oben nach unten durch und gibt 1 und 2 aus. Erst dann kommen die Callbacks an die Reihe, zuerst der von `then`, danach der des Timers, obwohl der Timer 0 Millisekunden wartet.
 
 ![Die Ereignisschleife mit Task-Queue und Microtask-Queue. Links steht der Aufrufstapel mit den Funktionen, die gerade laufen. Zuunterst liegt main.mjs, darauf showCatalog. Von showCatalog führt ein Pfeil nach rechts zu Timern und Anfragen, die der Browser oder Node übernimmt, etwa setTimeout und fetch. Ist ein Timer abgelaufen, kommt sein Callback in die Task-Queue darüber, ebenso Klicks. Promises legen ihre Fortsetzungen mit then und await in die Microtask-Queue ganz oben. Zwei nummerierte Pfeile führen zurück zum Aufrufstapel, der erste von der Microtask-Queue, der zweite von der Task-Queue. Ist der Stapel leer, holt die Ereignisschleife zuerst alle Microtasks und danach einen Task.](../../../assets/figures/de/p1c4-event-loop.svg)
 
@@ -65,7 +65,7 @@ In einem Modul darf `await` auch ausserhalb einer Funktion stehen, wie in den le
 
 ## fetch
 
-`fetch` schickt eine Anfrage an einen Server und liefert ein Promise, das sich mit einer Antwort erfüllt, einem `Response`. Die Beispiele dieses Kapitels laufen im Browser ohne den Server des Vereins, darum antwortet ein Stellvertreter. Er liefert echte Objekte vom Typ `Response`, wie `fetch` es täte.
+`fetch` schickt eine Anfrage an einen Server und liefert ein Promise, das mit der Antwort erfüllt wird, einem Objekt vom Typ `Response`. Die Beispiele dieses Kapitels laufen ohne den Server des Vereins, darum antwortet ein Stellvertreter. Er liefert echte Objekte vom Typ `Response`, wie `fetch` es täte.
 
 ::code{file="examples/01-javascript/async/{lang}/fetch.mjs"}
 
@@ -103,6 +103,8 @@ Arbeite mit dem Beispiel zu Promises. Schreib auf, was du erwartest, bevor du et
 2. Entferne das `catch` am Schluss. Was meldet der Knopf «Ausführen», und was Node mit `node promise.mjs`?
 3. Schreib den ersten Teil mit `async` und `await` um, in einer Funktion mit `try` und `finally`.
 4. Was gibt `console.log(answerLater(300, 'x'))` aus, und warum nicht `x`?
+
+Ohne `catch` meldet der Knopf «Ausführen» das abgelehnte Promise als Fehler und zeigt die übrigen Zeilen trotzdem. Node beendet das Programm dagegen beim abgelehnten Promise, darum erscheint «Katalog geladen» dort nicht mehr. `answerLater` liefert sofort ein Promise, das noch offen ist. Seinen Wert bekommst du erst mit `then` oder `await`.
 
 ## Aufgaben
 

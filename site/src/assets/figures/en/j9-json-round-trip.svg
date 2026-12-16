@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 438" role="img" aria-labelledby="j9-json-en-title j9-json-en-desc">
 <title id="j9-json-en-title">A reservation through JSON and back</title>
-<desc id="j9-json-en-desc">At the top the reservation as an object with the fields itemId 6, member M-117, from as a Date for November 7, 2026, days 4 and note with the value undefined. JSON.stringify turns it into one single string, in which from is text in ISO 8601 format and note is missing. JSON.parse reads the string into a new object. There from is a string and no longer a Date, and the field note does not exist.</desc>
+<desc id="j9-json-en-desc">At the top the reservation as an object with the fields itemId 6, member M-117, from as a Date for November 7, 2026, days 4 and note with the value undefined. JSON.stringify turns it into a single string, in which from is text in ISO 8601 format and note is missing. JSON.parse reads the string into a new object. There from is a string and no longer a Date, and the field note does not exist.</desc>
 <defs><marker id="j9-json-en-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="j9-json-en-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-accent" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="j9-json-en-head-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-violet" d="M 0 1 L 9 5 L 0 9 z"/></marker></defs>
 <rect class="d-ground" x="0" y="0" width="680" height="438" rx="14"/>
 <rect class="d-band d-band-1" x="16" y="16" width="648" height="96" rx="12"/>
@@ -8,7 +8,7 @@
 <text class="d-meta" x="96.8528" y="40" text-anchor="start">the reservation in the program</text>
 <rect class="d-band d-band-2" x="16" y="148" width="648" height="96" rx="12"/>
 <text class="d-label d-label-blue" x="32" y="172" text-anchor="start">JSON</text>
-<text class="d-meta" x="79.2352" y="172" text-anchor="start">one single string</text>
+<text class="d-meta" x="79.2352" y="172" text-anchor="start">a single string</text>
 <rect class="d-band d-band-1" x="16" y="280" width="648" height="96" rx="12"/>
 <text class="d-label" x="32" y="304" text-anchor="start">NEW OBJECT</text>
 <text class="d-meta" x="129.756" y="304" text-anchor="start">read from the string</text>

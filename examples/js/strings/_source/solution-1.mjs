@@ -17,7 +17,7 @@ let width = 0
 for (const item of items) width = Math.max(width, item.name.length)
 
 function line(item) {
-  const state = isIn(item) ? '[%da|in%]' : `[%ab|back%] ${item.availableFrom}`
+  const state = isIn(item) ? '[%da|in%]' : `[%ab|from%] ${item.availableFrom}`
   return `${String(item.id).padStart(2)} ${item.name.padEnd(width)} CHF ${item.deposit} ${state}`
 }
 

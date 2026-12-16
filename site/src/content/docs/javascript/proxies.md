@@ -58,7 +58,7 @@ Daraus erklärt sich ein Fehler, den Teil 5 genauer zeigt. Zerlegst du ein reakt
 Die Aufgaben dieses Exkurses laufen direkt im Browser. Ihre Lösungen kannst du mit «Ausführen» starten und mit «Bearbeiten» verändern.
 
 ::::exercise[Einstieg]
-Ein Warenkorb hat eine Liste `items` mit Dingen und ihrem Pfand. Gib ihm einen Getter `total`, der die Summe der Pfänder liefert. Prüfe, dass `total` stimmt, nachdem ein weiteres Ding dazugekommen ist.
+Für einen Ausflug leiht ein Mitglied mehrere Dinge aus. Das Objekt `trip` hat eine Liste `items` mit diesen Dingen und ihrem Pfand. Gib ihm einen Getter `total`, der die Summe der Pfänder liefert. Prüfe, dass `total` stimmt, nachdem ein weiteres Ding dazugekommen ist.
 
 :::solution[Lösung]
 ::code{file="examples/01-javascript/proxies/{lang}/solution-1.mjs"}

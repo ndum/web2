@@ -80,7 +80,7 @@ Often a value is missing and you want a default in its place. Two operators do t
 
 ::code{file="examples/js/variables/{lang}/fallback.mjs"}
 
-`a || b` returns `b` as soon as `a` counts as false. For a count, that's a bug. The bike trailer is on loan, so none of the things for kids is in, and `kidsIn || 'unknown'` turns the valid 0 into "unknown". `a ?? b` returns `b` only if `a` is `null` or `undefined`. The note shows the difference from the other side. For `||` the empty string counts as missing, while for `??` it's a value, so the last line prints an empty line.
+`a || b` returns `b` as soon as `a` counts as false. For a count, that's a bug. Of the nine things from the counter, only the bike trailer is for kids, and it is on loan. So `kidsIn` is 0, and `kidsIn || 'unknown'` turns this valid 0 into "unknown". `a ?? b` returns `b` only if `a` is `null` or `undefined`. The note shows the difference from the other side. For `||` the empty string counts as missing, while for `??` it's a value, so the last line prints an empty line.
 
 Use `??` when 0 or an empty string are valid values, and `||` only when you want to replace every falsy value.
 

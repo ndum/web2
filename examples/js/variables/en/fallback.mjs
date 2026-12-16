@@ -1,4 +1,4 @@
-// The bike trailer is on loan, none of the things for kids is in
+// The bike trailer is the only thing for kids at the counter, and it is on loan
 const kidsIn = 0
 console.log(kidsIn || 'unknown')
 console.log(kidsIn ?? 'unknown')

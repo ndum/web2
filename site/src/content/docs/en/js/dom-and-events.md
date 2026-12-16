@@ -6,7 +6,7 @@ sidebar:
 ---
 
 ::::step{n="8"}
-It knows the nine things from the counter, writes a line for each one and checks a request before accepting it. So far everything ends up in the console. In this step the nine things move onto a page. Every thing that is in gets a button, and a click on it reserves the thing.
+It knows the nine things from the counter, writes a line for each one and checks a reservation request before accepting it. So far everything ends up in the console. In this step the nine things move onto a page. Every thing that is in gets a button, and a click on it reserves the thing.
 
 :::details[Code up to step 7]
 ::code{file="examples/js/errors/{lang}/desk.mjs"}
@@ -32,7 +32,7 @@ After this step you can
 
 The loop creates an `<li>` for every name, sets its text and appends it to the list. The list then has three children, and `querySelector('li')` finds the first of them, the drill. This page has no element with the id `count`, so `querySelector('#count')` returns `null`.
 
-`textContent` sets plain text. With `innerHTML` you could insert HTML as well, but that is dangerous as soon as the text comes from members. Someone who writes HTML with a script into a note would otherwise bring foreign code into the page. This hole is called cross-site scripting, XSS for short. The "Getting started" exercise shows the difference.
+`textContent` sets plain text. With `innerHTML` you could insert HTML as well, but that is dangerous as soon as the text comes from members. Someone who writes HTML with an attribute such as `onerror` into a note would otherwise bring foreign code into the page. This hole is called cross-site scripting, XSS for short. The "Getting started" exercise shows the difference.
 
 ## Reacting to events
 
@@ -60,7 +60,7 @@ One listener for many elements is called event delegation. It also serves button
 
 ## Forms
 
-A form normally sends its data to a server and then loads a new page. An SPA prevents this with `event.preventDefault()` and processes the data itself. At the counter, a form takes a request with the member number, the pickup day and the return day.
+A form normally sends its data to a server and then loads a new page. An SPA prevents this with `event.preventDefault()` and processes the data itself. At the counter, a form takes a reservation request with the member number, the pickup day and the return day.
 
 ::code{file="examples/js/dom-and-events/{lang}/form.html"}
 
@@ -69,7 +69,7 @@ The listener is attached to the form's `submit` event, not to the click on the b
 ## Exercises
 
 ::::exercise[Getting started]
-A member writes `<img src=x onerror=alert(1)> Tent` into the note of their request. Show the note in a paragraph without it turning into an element. How many child elements does the paragraph have afterwards?
+A member writes `<img src=x onerror=alert(1)> Tent` into the note of their reservation request. Show the note in a paragraph without it turning into an element. How many child elements does the paragraph have afterwards?
 
 :::solution[Solution]
 ::code{file="examples/js/dom-and-events/{lang}/solution-1.html"}
@@ -94,7 +94,7 @@ Bring the search from step 5 onto the page. On every input in the search field, 
 :::solution[Solution]
 ::code{file="examples/js/dom-and-events/{lang}/solution-3.html"}
 
-`replaceChildren()` without arguments empties the list, and then the loop inserts the matching entries. As in step 5, `render` compares everything in lower case and without spaces at the edges. The `input` event fires on every change in the field, not only when you leave it. At the end the script sets the search text "saw" and fires the event itself, which is why the output shows 9 first and then 1. Changing state and rebuilding the list is the work Vue takes off your hands in part 3.
+`replaceChildren()` without arguments empties the list, and then the loop inserts the matching entries. As in step 5, `render` removes the spaces at the edges of the search text and compares in lower case. The `input` event fires on every change in the field, not only when you leave it. At the end the script sets the search text "saw" and fires the event itself, which is why the output shows 9 first and then 1. In part 3, Vue keeps the list in step with the search text by itself.
 :::
 ::::
 

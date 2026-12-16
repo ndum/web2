@@ -30,7 +30,7 @@ After this step you can
 
 ::code{file="examples/js/json/{lang}/stringify.mjs"}
 
-The tent becomes one single string with no spaces between the fields, as `typeof` confirms. `JSON.parse` turns it back into an object, and the deposit is the number 50 again. It is a new object, though, so `back === tent` is false. With the third argument, here 2, `JSON.stringify` indents the text for reading.
+The tent becomes a single string with no spaces between the fields, as `typeof` confirms. `JSON.parse` turns it back into an object, and the deposit is the number 50 again. It is a new object, though, so `back === tent` is false. With the third argument, here 2, `JSON.stringify` indents the text for reading.
 
 With single quotes or a trailing comma, `JSON.parse` throws a `SyntaxError`. That's why you don't write JSON by hand but create it with `JSON.stringify`.
 
@@ -50,7 +50,7 @@ A reservation has a date, and a note is often missing. JSON knows neither of the
 
 `JSON.stringify` writes the date as text in ISO 8601 format. The field `note` is missing from the text entirely, because JSON doesn't know `undefined`, so the object read back has only four keys. After `JSON.parse`, `from` is a string. `new Date(back.from)` turns it into a date again, and `getUTCDay` returns 6, a Saturday. The figure follows the reservation on its way.
 
-![A reservation through JSON and back. At the top the reservation as an object with the fields itemId 6, member M-117, from as a Date for November 7, 2026, days 4 and note with the value undefined. JSON.stringify turns it into one single string, in which from is text in ISO 8601 format and note is missing. JSON.parse reads the string into a new object. There from is a string and no longer a Date, and the field note does not exist.](../../../../assets/figures/en/j9-json-round-trip.svg)
+![A reservation through JSON and back. At the top the reservation as an object with the fields itemId 6, member M-117, from as a Date for November 7, 2026, days 4 and note with the value undefined. JSON.stringify turns it into a single string, in which from is text in ISO 8601 format and note is missing. JSON.parse reads the string into a new object. There from is a string and no longer a Date, and the field note does not exist.](../../../../assets/figures/en/j9-json-round-trip.svg)
 
 The table lists what JSON makes of values it doesn't know.
 

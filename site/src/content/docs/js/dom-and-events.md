@@ -6,7 +6,7 @@ sidebar:
 ---
 
 ::::step{n="8"}
-Er kennt die neun Dinge vom Tresen, schreibt für jedes eine Zeile und prüft eine Anfrage, bevor er sie annimmt. Bisher zeigt er alles in der Konsole. In diesem Schritt kommen die neun Dinge auf eine Seite. Jedes Ding, das da ist, bekommt einen Knopf, und ein Klick darauf reserviert es.
+Er kennt die neun Dinge vom Tresen, schreibt für jedes eine Zeile und prüft eine Reservationsanfrage, bevor er sie annimmt. Bisher zeigt er alles in der Konsole. In diesem Schritt kommen die neun Dinge auf eine Seite. Jedes Ding, das da ist, bekommt einen Knopf, und ein Klick darauf reserviert es.
 
 :::details[Code bis Schritt 7]
 ::code{file="examples/js/errors/{lang}/desk.mjs"}
@@ -32,7 +32,7 @@ Nach diesem Schritt kannst du
 
 Die Schleife erzeugt für jeden Namen ein `<li>`, setzt seinen Text und hängt es an die Liste. Danach hat die Liste drei Kinder, und `querySelector('li')` findet das erste davon, die Bohrmaschine. Ein Element mit der id `count` gibt es auf dieser Seite nicht, darum liefert `querySelector('#count')` den Wert `null`.
 
-`textContent` setzt reinen Text. Mit `innerHTML` könntest du auch HTML einsetzen, doch das ist gefährlich, sobald der Text von Mitgliedern stammt. Wer in eine Bemerkung HTML mit Script schreibt, bringt sonst fremden Code in die Seite. Diese Lücke heisst Cross-Site Scripting, kurz XSS. Die Aufgabe «Einstieg» zeigt den Unterschied.
+`textContent` setzt reinen Text. Mit `innerHTML` könntest du auch HTML einsetzen, doch das ist gefährlich, sobald der Text von Mitgliedern stammt. Wer in eine Bemerkung HTML mit einem Attribut wie `onerror` schreibt, bringt sonst fremden Code in die Seite. Diese Lücke heisst Cross-Site Scripting, kurz XSS. Die Aufgabe «Einstieg» zeigt den Unterschied.
 
 ## Auf Events reagieren
 
@@ -60,7 +60,7 @@ Ein Listener für viele Elemente heisst Event-Delegation. Er bedient auch Knöpf
 
 ## Formulare
 
-Ein Formular schickt seine Daten normalerweise an einen Server und lädt dann eine neue Seite. Eine SPA verhindert das mit `event.preventDefault()` und verarbeitet die Daten selbst. Am Tresen nimmt ein Formular eine Anfrage mit Mitgliedernummer, Abholtag und Rückgabetag auf.
+Ein Formular schickt seine Daten normalerweise an einen Server und lädt dann eine neue Seite. Eine SPA verhindert das mit `event.preventDefault()` und verarbeitet die Daten selbst. Am Tresen nimmt ein Formular eine Reservationsanfrage mit Mitgliedernummer, Abholtag und Rückgabetag auf.
 
 ::code{file="examples/js/dom-and-events/{lang}/form.html"}
 
@@ -69,7 +69,7 @@ Der Listener hängt am `submit`-Event des Formulars, nicht am Klick auf den Knop
 ## Aufgaben
 
 ::::exercise[Einstieg]
-Ein Mitglied schreibt in die Bemerkung zu seiner Anfrage `<img src=x onerror=alert(1)> Zelt`. Zeig die Bemerkung in einem Absatz an, ohne dass daraus ein Element wird. Wie viele Kindelemente hat der Absatz danach?
+Ein Mitglied schreibt in die Bemerkung zu seiner Reservationsanfrage `<img src=x onerror=alert(1)> Zelt`. Zeig die Bemerkung in einem Absatz an, ohne dass daraus ein Element wird. Wie viele Kindelemente hat der Absatz danach?
 
 :::solution[Lösung]
 ::code{file="examples/js/dom-and-events/{lang}/solution-1.html"}
@@ -94,7 +94,7 @@ Bring die Suche aus Schritt 5 auf die Seite. Bei jeder Eingabe im Suchfeld zeigt
 :::solution[Lösung]
 ::code{file="examples/js/dom-and-events/{lang}/solution-3.html"}
 
-`replaceChildren()` ohne Argumente leert die Liste, danach fügt die Schleife die passenden Einträge ein. Wie in Schritt 5 vergleicht `render` alles in Kleinbuchstaben und ohne Leerzeichen am Rand. Das `input`-Event kommt bei jeder Änderung im Feld, nicht erst beim Verlassen. Am Schluss setzt das Script den Suchtext «säge» und löst das Event selbst aus, darum zeigt die Ausgabe zuerst 9 und dann 1. Den Zustand ändern und die Liste neu aufbauen, diese Arbeit nimmt dir Vue in Teil 3 ab.
+`replaceChildren()` ohne Argumente leert die Liste, danach fügt die Schleife die passenden Einträge ein. Wie in Schritt 5 entfernt `render` die Leerzeichen am Rand des Suchtexts und vergleicht in Kleinbuchstaben. Das `input`-Event kommt bei jeder Änderung im Feld, nicht erst beim Verlassen. Am Schluss setzt das Script den Suchtext «säge» und löst das Event selbst aus, darum zeigt die Ausgabe zuerst 9 und dann 1. In Teil 3 hält Vue die Liste selbst im Takt mit dem Suchtext.
 :::
 ::::
 

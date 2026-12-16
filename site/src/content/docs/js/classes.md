@@ -38,7 +38,7 @@ Eine Klasse ist ein Bauplan für Objekte. Der Konstruktor legt die Felder eines 
 
 Eine Reservation hält fest, wer welches Ding von wann bis wann ausleiht. Wie viele Tage das sind, muss sie nicht speichern, sie kann es aus den beiden Daten ausrechnen. Die Abbildung zeigt die Klasse `Reservation` und die zwei Objekte, die der Tresen-Helfer daraus erzeugt.
 
-![Eine Klasse, zwei Objekte. Links die Klasse Reservation als Bauplan mit dem Konstruktor, dem Getter days und der Methode toString. Zwei Pfeile mit new führen zu zwei Objekten. R-1 hält den Beamer für M-117 vom 2026-11-07 bis 2026-11-11, R-2 die Festbankgarnitur für M-117 vom 2026-11-07 bis 2026-11-14. Der Getter days liefert 4 Tage für R-1 und 7 Tage für R-2. Die Werte gehören jedem Objekt selbst, die Methoden und der Getter stehen nur einmal in der Klasse.](../../../assets/figures/de/j6-class-and-objects.svg)
+![Eine Klasse, zwei Objekte. Links die Klasse Reservation als Bauplan mit dem Konstruktor, dem Getter days und der Methode toString. Zwei Pfeile mit new führen zu zwei Objekten. R-1 reserviert den Beamer für M-117 vom 2026-11-07 bis 2026-11-11, R-2 die Festbankgarnitur für M-117 vom 2026-11-07 bis 2026-11-14. Der Getter days liefert 4 Tage für R-1 und 7 Tage für R-2. Die Werte gehören jedem Objekt selbst, die Methoden und der Getter stehen nur einmal in der Klasse.](../../../assets/figures/de/j6-class-and-objects.svg)
 
 Im Tresen-Helfer sieht die Klasse so aus.
 
@@ -126,5 +126,5 @@ M-117 hat drei Reservationen, R-1 und R-2 aus dem Tresen-Helfer und R-3 vom 11. 
 ::::
 
 :::next
-In Schritt 7 prüft der Tresen-Helfer eine Anfrage, bevor er sie annimmt, und lehnt sie mit einem Grund ab. Weiter geht es mit [J7 Fehler behandeln](../errors/).
+In Schritt 7 prüft der Tresen-Helfer eine Reservationsanfrage, bevor er sie annimmt, und lehnt sie mit einem Grund ab. Weiter geht es mit [J7 Fehler behandeln](../errors/).
 :::

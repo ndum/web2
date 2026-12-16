@@ -43,7 +43,7 @@ const TEXT = {
     scale: 20,
     rows: [
       { id: 1, name: 'Drill', deposit: 20, state: 'in' },
-      { id: 4, name: 'Beer bench set', deposit: 40, state: 'back 2026-11-03' },
+      { id: 4, name: 'Beer bench set', deposit: 40, state: 'from 2026-11-03' },
       { id: 6, name: 'Projector', deposit: 80, state: 'in' },
     ],
     note: 'padEnd fills every name with spaces up to 14 characters, so CHF starts at the same place in every line.',

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 394" role="img" aria-labelledby="j7-check-en-title j7-check-en-desc">
 <title id="j7-check-en-title">A request through checkRequest</title>
-<desc id="j7-check-en-desc">On the left, in the try block, the three checks of checkRequest one below the other, Wednesday or Saturday, at most seven days and thing still free, with accepted below them. A request that passes a check goes on to the next one with yes. From every check an arrow marked throw leads right into the catch block to the request that fails there. The drill from 2026-11-09 to 2026-11-11 fails the first check, the raclette oven from 2026-11-07 to 2026-11-18 the second and the projector from 2026-11-07 to 2026-11-11 the third. The projector from 2026-11-11 to 2026-11-14 passes all three and is accepted, catch stays empty for it.</desc>
+<desc id="j7-check-en-desc">On the left, in the try block, the three checks of checkRequest one below the other, Wednesday or Saturday, at most seven days and not reserved yet, with accepted below them. A request that passes a check goes on to the next one with yes. From every check an arrow marked throw leads right into the catch block to the request that fails there. The drill from 2026-11-09 to 2026-11-11 fails the first check, the raclette oven from 2026-11-07 to 2026-11-18 the second and the projector from 2026-11-07 to 2026-11-11 the third. The projector from 2026-11-11 to 2026-11-14 passes all three and is accepted, catch stays empty for it.</desc>
 <defs><marker id="j7-check-en-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="j7-check-en-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-accent" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="j7-check-en-head-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-violet" d="M 0 1 L 9 5 L 0 9 z"/></marker></defs>
 <rect class="d-ground" x="0" y="0" width="680" height="394" rx="14"/>
 <rect class="d-band d-band-2" x="16" y="16" width="320" height="316" rx="12"/>
@@ -44,7 +44,7 @@
 <rect class="d-shadow" x="32" y="201.5" width="288" height="44" rx="10"/>
 <rect class="d-tile" x="32" y="200" width="288" height="44" rx="10"/>
 <g class="d-icon" transform="translate(44 213) scale(0.75)"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></g>
-<text class="d-title" x="72" y="219" text-anchor="start">Thing still free</text>
+<text class="d-title" x="72" y="219" text-anchor="start">Not reserved yet</text>
 <text class="d-code" x="72" y="235" text-anchor="start">for (const other of reservations)</text>
 <rect class="d-shadow" x="400" y="201.5" width="248" height="44" rx="10"/>
 <rect class="d-tile d-tile-violet" x="400" y="200" width="248" height="44" rx="10"/>

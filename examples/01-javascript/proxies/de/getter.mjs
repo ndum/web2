@@ -1,12 +1,12 @@
 const reservation = {
-  from: new Date('2026-11-02'),
-  to: new Date('2026-11-04'),
+  from: new Date('2026-11-07'),
+  to: new Date('2026-11-11'),
   get days() {
-    return (this.to - this.from) / 86_400_000 + 1
+    return (this.to - this.from) / 86_400_000
   },
 }
 console.log(reservation.days)
-reservation.to = new Date('2026-11-06')
+reservation.to = new Date('2026-11-14')
 console.log(reservation.days)
 
 const item = {

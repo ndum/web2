@@ -28,7 +28,7 @@ const TEXT = {
     steps: [
       ['Ziel des Klicks', 'event.target'],
       ['Knopf oder null', "target.closest('button')"],
-      ['Ding 6, der Beamer', 'Number(button.dataset.id)'],
+      ['Die Zahl 6, id des Beamers', 'Number(button.dataset.id)'],
     ],
     note: 'Ein Listener auf der Liste bedient alle Knöpfe, auch solche, die später dazukommen.',
   },
@@ -54,7 +54,7 @@ const TEXT = {
     steps: [
       ['Target of the click', 'event.target'],
       ['Button or null', "target.closest('button')"],
-      ['Thing 6, the projector', 'Number(button.dataset.id)'],
+      ["The number 6, the projector's id", 'Number(button.dataset.id)'],
     ],
     note: 'One listener on the list serves every button, including buttons added later.',
   },

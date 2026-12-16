@@ -126,5 +126,5 @@ M-117 has three reservations, R-1 and R-2 from the counter helper and R-3 from N
 ::::
 
 :::next
-In step 7 the counter helper checks a request before it accepts it and declines it with a reason. Continue with [J7 Handling errors](../errors/).
+In step 7 the counter helper checks a reservation request before it accepts it and declines it with a reason. Continue with [J7 Handling errors](../errors/).
 :::

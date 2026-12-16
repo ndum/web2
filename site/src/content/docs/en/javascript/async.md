@@ -37,7 +37,7 @@ Predict in which order the four lines appear before you run the example.
 
 ::code{file="examples/01-javascript/async/{lang}/order.mjs"}
 
-The digits give away the order. First the program runs from top to bottom, lines 1 and 2. Only then do the callbacks get their turn, the promise before the timer, even though the timer waits 0 milliseconds.
+The digits give away the order. First the program runs from top to bottom and prints 1 and 2. Only then do the callbacks get their turn, first the one from `then`, then the one of the timer, even though the timer waits 0 milliseconds.
 
 ![The event loop with task queue and microtask queue. On the left is the call stack with the functions that are running. At the bottom lies main.mjs, with showCatalog on top of it. An arrow leads right from showCatalog to timers and requests, which the browser or Node takes over, such as setTimeout and fetch. When a timer has run out, its callback goes into the task queue above, and so do clicks. Promises put their continuations from then and await into the microtask queue at the top. Two numbered arrows lead back to the call stack, the first from the microtask queue, the second from the task queue. When the stack is empty, the event loop takes all microtasks first and then one task.](../../../../assets/figures/en/p1c4-event-loop.svg)
 
@@ -65,7 +65,7 @@ In a module, `await` may also stand outside a function, as in the last lines of 
 
 ## fetch
 
-`fetch` sends a request to a server and returns a promise that is fulfilled with a response, a `Response`. The examples of this chapter run in the browser without the association's server, so a stand-in answers. It returns real objects of type `Response`, just as `fetch` would.
+`fetch` sends a request to a server and returns a promise that is fulfilled with the answer, an object of type `Response`. The examples of this chapter run without the association's server, so a stand-in answers. It returns real objects of type `Response`, just as `fetch` would.
 
 ::code{file="examples/01-javascript/async/{lang}/fetch.mjs"}
 
@@ -103,6 +103,8 @@ Work with the example on promises. Write down what you expect before you change 
 2. Remove the `catch` at the end. What does the "Run" button report, and what does Node report with `node promise.mjs`?
 3. Rewrite the first part with `async` and `await`, in a function with `try` and `finally`.
 4. What does `console.log(answerLater(300, 'x'))` print, and why not `x`?
+
+Without `catch`, the "Run" button reports the rejected promise as an error and still shows the other lines. Node, on the other hand, ends the program at the rejected promise, so "Catalog loaded" no longer appears there. `answerLater` returns a promise right away, and that promise is still pending. You only get its value with `then` or `await`.
 
 ## Exercises
 

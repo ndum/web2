@@ -12,11 +12,11 @@ Mit diesem Raster schätzt du ein, ob du für Teil 2 bereit bist. Lies jede Zeil
 |---|---|---|
 | Code mit `export` und `import` auf Module verteilen | Erkläre, warum `node main.mjs` vor der ersten Ausgabe abbricht, wenn in `catalog.mjs` ein `export` fehlt. | [Module und Pakete](../modules/) |
 | ein Projekt mit `package.json` einrichten und Skripte starten | Füge einem Projekt ein Skript hinzu und starte es mit `npm run`. | [Module und Pakete](../modules/#npm-und-packagejson) |
-| Versionsangaben lesen und den Zweck der Lock-Datei erklären | Erkläre den Unterschied zwischen `5.0.5` und `^5.0.5` und sag, ob `package-lock.json` ins Repo gehört. | [Module und Pakete](../modules/#versionen-und-die-lock-datei) |
+| Versionsangaben lesen und den Zweck der Lock-Datei erklären | Erkläre den Unterschied zwischen `5.1.2` und `^5.1.2` und sag, ob `package-lock.json` ins Repo gehört. | [Module und Pakete](../modules/#versionen-und-die-lock-datei) |
 | erklären, warum zwei Variablen dasselbe Objekt ändern können | Erkläre den Fehler mit den Zelten an der Abbildung mit den zwei Variablen. | [Werte und Referenzen](../values-and-references/) |
 | Objekte flach und tief kopieren | Sag, wann `{ ...item }` genügt und wann es `structuredClone` braucht. | [Werte und Referenzen](../values-and-references/#kopien) |
 | Daten ändern, ohne das Original zu verändern | Schreib eine Funktion, die ein Ding in einer neuen Liste als ausgeliehen markiert. | [Werte und Referenzen](../values-and-references/#ändern-ohne-nebenwirkung) |
-| Listen mit `map`, `filter`, `find` und `some` auswerten | Liste die Namen der Dinge auf, die mehr als CHF 40 Pfand kosten und da sind. | [Funktionen und Arrays](../functions-and-arrays/) |
+| Listen mit `map`, `filter`, `find` und `some` auswerten | Liste die Namen der Dinge auf, die da sind und deren Pfand höher als CHF 40 ist. | [Funktionen und Arrays](../functions-and-arrays/) |
 | mit `reduce` zählen und Listen ohne Nebenwirkung sortieren | Zähle die ausgeliehenen Dinge pro Kategorie und sortiere ihre Namen mit `localeCompare`. | [Funktionen und Arrays](../functions-and-arrays/#reduce) |
 | die Reihenfolge von Code mit Promises und Timern vorhersagen | Sag die Ausgabe des Beispiels zur Ereignisschleife voraus und begründe sie. | [Asynchrones JavaScript](../async/#die-ereignisschleife) |
 | Daten mit `fetch` laden und Fehler verständlich melden | Erkläre, warum `fetch` bei Status 404 nicht ablehnt, und zeig, wie du den Fehler trotzdem bemerkst. | [Asynchrones JavaScript](../async/#fetch) |

@@ -12,11 +12,11 @@ Use this grid to judge whether you are ready for part 2. Read each row and solve
 |---|---|---|
 | split code into modules with `export` and `import` | Explain why `node main.mjs` stops before the first line of output when an `export` is missing in `catalog.mjs`. | [Modules and packages](../modules/) |
 | set up a project with `package.json` and run scripts | Add a script to a project and run it with `npm run`. | [Modules and packages](../modules/#npm-and-packagejson) |
-| read version ranges and explain what the lock file is for | Explain the difference between `5.0.5` and `^5.0.5` and say whether `package-lock.json` belongs in the repo. | [Modules and packages](../modules/#versions-and-the-lock-file) |
+| read version ranges and explain what the lock file is for | Explain the difference between `5.1.2` and `^5.1.2` and say whether `package-lock.json` belongs in the repo. | [Modules and packages](../modules/#versions-and-the-lock-file) |
 | explain why two variables can change the same object | Explain the bug with the tents using the figure with the two variables. | [Values and references](../values-and-references/) |
 | copy objects shallowly and deeply | Say when `{ ...item }` is enough and when you need `structuredClone`. | [Values and references](../values-and-references/#copies) |
 | change data without changing the original | Write a function that marks a thing as on loan in a new list. | [Values and references](../values-and-references/#changing-without-side-effects) |
-| analyze lists with `map`, `filter`, `find` and `some` | List the names of the things that are in and cost more than CHF 40 in deposit. | [Functions and arrays](../functions-and-arrays/) |
+| analyze lists with `map`, `filter`, `find` and `some` | List the names of the things that are in and whose deposit is higher than CHF 40. | [Functions and arrays](../functions-and-arrays/) |
 | count with `reduce` and sort lists without side effects | Count the things on loan per category and sort their names with `localeCompare`. | [Functions and arrays](../functions-and-arrays/#reduce) |
 | predict the order of code with promises and timers | Predict the output of the example on the event loop and explain it. | [Asynchronous JavaScript](../async/#the-event-loop) |
 | load data with `fetch` and report errors clearly | Explain why `fetch` doesn't reject for status 404, and show how you notice the error anyway. | [Asynchronous JavaScript](../async/#fetch) |

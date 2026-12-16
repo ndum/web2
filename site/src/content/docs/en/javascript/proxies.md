@@ -58,12 +58,12 @@ This explains a bug that part 5 shows in more detail. If you take a reactive obj
 The exercises of this deep dive run right in the browser. You can start their solutions with "Run" and change them with "Edit".
 
 ::::exercise[Getting started]
-A basket has a list `items` with things and their deposit. Give it a getter `total` that returns the sum of the deposits. Check that `total` is right after another thing has been added.
+For a trip, a member borrows several things. The object `trip` has a list `items` with these things and their deposit. Give it a getter `total` that returns the sum of the deposits. Check that `total` is right after another thing has been added.
 
 :::solution[Solution]
 ::code{file="examples/01-javascript/proxies/{lang}/solution-1.mjs"}
 
-The getter computes anew with `reduce` on every read, so the sum is right after `push` without any further steps. A field `total` that you compute once when creating the basket would be outdated afterwards.
+The getter computes anew with `reduce` on every read, so the sum is right after `push` without any further steps. A field `total` that you compute once when creating the object would be outdated afterwards.
 :::
 ::::
 

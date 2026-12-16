@@ -80,7 +80,7 @@ Oft fehlt ein Wert, und du willst an seiner Stelle einen Standardwert einsetzen.
 
 ::code{file="examples/js/variables/{lang}/fallback.mjs"}
 
-`a || b` liefert `b`, sobald `a` als falsch gilt. Bei einer Anzahl ist das ein Fehler. Der Velo-Anhänger ist ausgeliehen, darum ist von den Dingen für Kinder keines da, und `kidsIn || 'unbekannt'` macht aus der gültigen 0 den Text «unbekannt». `a ?? b` liefert `b` nur, wenn `a` `null` oder `undefined` ist. Bei der Bemerkung zeigt sich der Unterschied von der anderen Seite. Für `||` gilt der leere Text als fehlend, für `??` ist er ein Wert, darum gibt die letzte Zeile eine leere Zeile aus.
+`a || b` liefert `b`, sobald `a` als falsch gilt. Bei einer Anzahl ist das ein Fehler. Von den neun Dingen vom Tresen ist nur der Velo-Anhänger für Kinder, und er ist ausgeliehen. `kidsIn` ist darum 0, und `kidsIn || 'unbekannt'` macht aus dieser gültigen 0 den Text «unbekannt». `a ?? b` liefert `b` nur, wenn `a` `null` oder `undefined` ist. Bei der Bemerkung zeigt sich der Unterschied von der anderen Seite. Für `||` gilt der leere Text als fehlend, für `??` ist er ein Wert, darum gibt die letzte Zeile eine leere Zeile aus.
 
 Nimm `??`, wenn 0 oder ein leerer Text gültige Werte sind, und `||` nur dann, wenn du jeden falschen Wert ersetzen willst.
 

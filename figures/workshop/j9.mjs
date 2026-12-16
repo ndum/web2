@@ -22,10 +22,10 @@ const TEXT = {
     title: 'A reservation through JSON and back',
     desc:
       'At the top the reservation as an object with the fields itemId 6, member M-117, from as a Date for November 7, 2026, days 4 and note with the value undefined. ' +
-      'JSON.stringify turns it into one single string, in which from is text in ISO 8601 format and note is missing. ' +
+      'JSON.stringify turns it into a single string, in which from is text in ISO 8601 format and note is missing. ' +
       'JSON.parse reads the string into a new object. There from is a string and no longer a Date, and the field note does not exist.',
     object: ['Object', 'the reservation in the program'],
-    json: ['JSON', 'one single string'],
+    json: ['JSON', 'a single string'],
     back: ['New object', 'read from the string'],
     missing: 'note is gone',
     note: 'The Date turns into a string, and the field holding undefined is gone.',

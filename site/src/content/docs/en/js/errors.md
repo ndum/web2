@@ -1,12 +1,12 @@
 ---
 title: Handling errors
-description: The counter helper checks a request and declines it with a reason when it breaks a rule. Raising errors with throw, catching them with try, catch and finally, the built-in error types and error classes of your own.
+description: The counter helper checks a reservation request and declines it with a reason when it breaks a rule. Raising errors with throw, catching them with try, catch and finally, the built-in error types and error classes of your own.
 sidebar:
   order: 7
 ---
 
 ::::step{n="7"}
-It records reservations as objects of a class and works out their days. In this step it checks a request before accepting it. If the day doesn't fit, the loan is too long or the thing is already reserved, it declines the request with a reason.
+It records reservations as objects of a class and works out their days. In this step it checks a reservation request before accepting it. If the day doesn't fit, the loan is too long or the thing is already reserved, it declines the request with a reason.
 
 :::details[Code up to step 6]
 ::code{file="examples/js/classes/{lang}/desk.mjs"}
@@ -54,7 +54,7 @@ Every error has a field `name` with its type and a field `message` with its mess
 
 Before the counter helper accepts a request, it checks it against the rules of the association. Pickup and return only happen on Wednesday or Saturday, a loan lasts at most seven days, and the thing must not already be reserved during that time. Picking up on the return day of another loan gets in nobody's way. The figure shows which check stops each request of the counter helper and which one gets through.
 
-![A request through checkRequest. On the left, in the try block, the three checks of checkRequest one below the other, Wednesday or Saturday, at most seven days and thing still free, with accepted below them. A request that passes a check goes on to the next one with yes. From every check an arrow marked throw leads right into the catch block to the request that fails there. The drill from 2026-11-09 to 2026-11-11 fails the first check, the raclette oven from 2026-11-07 to 2026-11-18 the second and the projector from 2026-11-07 to 2026-11-11 the third. The projector from 2026-11-11 to 2026-11-14 passes all three and is accepted, catch stays empty for it.](../../../../assets/figures/en/j7-check-request.svg)
+![A request through checkRequest. On the left, in the try block, the three checks of checkRequest one below the other, Wednesday or Saturday, at most seven days and not reserved yet, with accepted below them. A request that passes a check goes on to the next one with yes. From every check an arrow marked throw leads right into the catch block to the request that fails there. The drill from 2026-11-09 to 2026-11-11 fails the first check, the raclette oven from 2026-11-07 to 2026-11-18 the second and the projector from 2026-11-07 to 2026-11-11 the third. The projector from 2026-11-11 to 2026-11-14 passes all three and is accepted, catch stays empty for it.](../../../../assets/figures/en/j7-check-request.svg)
 
 In the code, `checkRequest` throws an error with the reason for every rule a request breaks.
 

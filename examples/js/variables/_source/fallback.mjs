@@ -1,4 +1,4 @@
-// [%Der Velo-Anhänger ist ausgeliehen, von den Dingen für Kinder ist keines da|The bike trailer is on loan, none of the things for kids is in%]
+// [%Der Velo-Anhänger ist das einzige Ding für Kinder am Tresen und ausgeliehen|The bike trailer is the only thing for kids at the counter, and it is on loan%]
 const kidsIn = 0
 console.log(kidsIn || '[%unbekannt|unknown%]')
 console.log(kidsIn ?? '[%unbekannt|unknown%]')

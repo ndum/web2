@@ -35,7 +35,7 @@ Every step teaches the counter helper something new and practices one topic of J
 | [J4 Objects and arrays](objects-and-arrays/) | the nine things as objects in an array | objects, arrays, references, spread, destructuring, optional chaining | from part 1 |
 | [J5 Strings and template literals](strings/) | one line per thing, a search by name | template literals, methods for text, case-insensitive search, sorting | search and filters from part 3 |
 | [J6 Classes and this](classes/) | a reservation with member number and days | classes, private fields, getters, static methods, `this` and `bind` | custom error classes, reading code with `this` |
-| [J7 Handling errors](errors/) | checking a request and declining it with a reason | `throw`, `try`, `catch` and `finally`, error types, custom error classes | data from the server in part 1 and part 7 |
+| [J7 Handling errors](errors/) | checking a reservation request and declining it with a reason | `throw`, `try`, `catch` and `finally`, error types, custom error classes | data from the server in part 1 and part 7 |
 | [J8 The DOM and events](dom-and-events/) | the things on a page, reserving with a click | finding and creating elements, events, event delegation, forms | the SPA by hand in part 2 |
 | [J9 JSON and data formats](json/) | the catalog as an export, saving favorites | `JSON.stringify` and `JSON.parse`, dates, copies with `structuredClone` | data from the server, storing in the browser |
 | [J10 Formatting numbers and dates](formatting/) | deposits in francs, return dates in English | amounts in francs, date and time, time zones with `Intl` | wherever the app shows amounts and dates |

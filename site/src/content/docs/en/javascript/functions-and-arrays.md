@@ -129,7 +129,7 @@ Write the function `createFilter(criteria)`. It receives an object with the crit
 :::solution[Solution]
 ::code{file="exercises/01-javascript/arrays/solution/{lang}/src/catalog.js" lines="17-24"}
 
-The function takes the criteria apart right in its parameter list. It prepares the search text once, not for every thing. The returned function checks each criterion only if it is given, and `!category ||` lets every thing through as long as no category is set. You will need this filter again in part 3, when the catalog in Vue gets a search field.
+The function takes the object with the criteria apart right in its parameter list, and `= {}` also allows a call without an argument. It prepares the search text once, not for every thing. The returned function checks each criterion only if it is given, and `!category ||` lets every thing through as long as no category is set. You will need a filter like this again in part 3, when the catalog in Vue gets a search field.
 :::
 ::::
 

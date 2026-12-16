@@ -8,7 +8,7 @@ sidebar:
 
 Die JS-Werkstatt frischt das JavaScript auf, das der Kurs voraussetzt. In zehn Schritten baust du dabei ein kleines Programm für den Tresen von Lorraine Commons, den Tresen-Helfer. Er beginnt mit einem einzigen Ding in ein paar Variablen und zeigt in Schritt 8 die neun Dinge vom Tresen auf einer Seite, auf der ein Klick ein Ding reserviert. Am Schluss schreibt er Pfand und Rückgabedaten so, wie man sie in der Schweiz liest.
 
-Du kannst die Schritte der Reihe nach durcharbeiten oder nur die, die dir der [Einstiegstest](../start/entry-test/) empfiehlt. Jeder Schritt zeigt oben, was der Tresen-Helfer schon kann, und den Code bis dahin, so kannst du auch mitten drin einsteigen. Wenn ein Kapitel ein Thema voraussetzt, verweist es auf den passenden Schritt.
+Du kannst die Schritte der Reihe nach durcharbeiten oder nur die, die dir der [Einstiegstest](../start/entry-test/) empfiehlt. Jeder Schritt zeigt oben, was der Tresen-Helfer schon kann, und den Code bis dahin, so kannst du auch mittendrin einsteigen. Wenn ein Kapitel ein Thema voraussetzt, verweist es auf den passenden Schritt.
 
 ## Beispiele ausführen
 
@@ -35,7 +35,7 @@ Jeder Schritt bringt dem Tresen-Helfer etwas Neues bei und übt dabei ein Thema 
 | [J4 Objekte und Arrays](objects-and-arrays/) | die neun Dinge als Objekte in einem Array | Objekte, Arrays, Verweise, Spread, Destrukturieren, optionale Verkettung | ab Teil 1 |
 | [J5 Strings und Template Literals](strings/) | eine Zeile pro Ding, Suche nach Namen | Template Literals, Methoden für Text, Suchen ohne Rücksicht auf Gross- und Kleinschreibung, Sortieren | Suche und Filter ab Teil 3 |
 | [J6 Klassen und this](classes/) | eine Reservation mit Mitgliedernummer und Tagen | Klassen, private Felder, Getter, statische Methoden, `this` und `bind` | eigene Fehlerklassen, Code mit `this` lesen |
-| [J7 Fehler behandeln](errors/) | eine Anfrage prüfen und mit einem Grund ablehnen | `throw`, `try`, `catch` und `finally`, Fehlertypen, eigene Fehlerklassen | Daten vom Server in Teil 1 und Teil 7 |
+| [J7 Fehler behandeln](errors/) | eine Reservationsanfrage prüfen und mit einem Grund ablehnen | `throw`, `try`, `catch` und `finally`, Fehlertypen, eigene Fehlerklassen | Daten vom Server in Teil 1 und Teil 7 |
 | [J8 DOM und Events](dom-and-events/) | die Dinge auf einer Seite, reservieren per Klick | Elemente finden und erzeugen, Events, Event-Delegation, Formulare | die SPA von Hand in Teil 2 |
 | [J9 JSON und Datenformate](json/) | der Katalog als Export, Favoriten speichern | `JSON.stringify` und `JSON.parse`, Datumswerte, Kopien mit `structuredClone` | Daten vom Server, Speichern im Browser |
 | [J10 Zahlen und Daten formatieren](formatting/) | Pfand in Franken, Rückgabedaten auf Deutsch | Beträge in Franken, Datum und Uhrzeit, Zeitzonen mit `Intl` | überall, wo die App Beträge und Daten zeigt |

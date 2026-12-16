@@ -34,15 +34,21 @@ In Schritt 1 standen die Angaben zur Bohrmaschine in einzelnen Variablen, und `i
 
 ## Der Katalog als Array
 
-Ein Array ist eine geordnete Liste. Die Zählung der Stellen beginnt bei 0, `items[0]` ist das erste Ding, und `items.length` sagt, wie viele es sind. Die Abbildung zeigt, wo der Raclette-Ofen im Katalog landet.
+Ein Array ist eine geordnete Liste. Die Zählung der Stellen beginnt bei 0, `items[0]` ist das erste Ding, und `items.length` sagt, wie viele es sind. Die Abbildung zeigt, wo der Raclette-Ofen im Array der neun Dinge vom Tresen landet.
 
-![Ein Ding als Objekt im Array. Links ein Objekt für den Raclette-Ofen mit den Schlüsseln id, name, deposit und availableFrom und ihren Werten 3, Raclette-Ofen, 30 und null. Ein Pfeil führt in ein Array mit den neun Dingen des Katalogs. Das Objekt steht dort an der dritten Stelle, items\[2\], nach der Bohrmaschine in items\[0\] und dem Zelt für vier Personen in items\[1\]. Die übrigen sechs Dinge stehen in items\[3\] bis items\[8\].](../../../assets/figures/de/j4-object-in-array.svg)
+![Der Raclette-Ofen als Objekt im Array. Links ein Objekt für den Raclette-Ofen mit den Schlüsseln id, name, deposit und availableFrom und ihren Werten 3, Raclette-Ofen, 30 und null. Ein Pfeil führt in ein Array mit den neun Dingen vom Tresen. Das Objekt steht dort an der dritten Stelle, items\[2\], nach der Bohrmaschine in items\[0\] und dem Zelt für vier Personen in items\[1\]. Die übrigen sechs Dinge stehen in items\[3\] bis items\[8\].](../../../assets/figures/de/j4-object-in-array.svg)
 
 Im Tresen-Helfer stehen die neun Dinge vom Tresen in einem Array, eines pro Zeile. Eine Schleife aus Schritt 2 geht sie der Reihe nach durch, und `isIn` aus Schritt 3 sagt, ob ein Ding da ist. Was da ist, zählt `inStock`, das Pfand der ausgeliehenen Dinge zählt `depositOut`.
 
 ::code{file="examples/js/objects-and-arrays/{lang}/desk.mjs"}
 
-`for...of` liefert in jeder Runde das nächste Objekt, darum heisst die Variable `item` und nicht `i`. Ein neues Ding hängt `push` hinten an, und die Länge wächst um eins. `includes` prüft, ob ein Wert vorkommt, und `indexOf` liefert seine Stelle oder -1, wenn er fehlt.
+`for...of` liefert in jeder Runde das nächste Objekt, darum heisst die Variable `item` und nicht `i`.
+
+Arrays bringen Methoden mit, die ein Array ändern oder darin suchen. Das nächste Beispiel sammelt die ids der Dinge, die ausgeliehen sind.
+
+::code{file="examples/js/objects-and-arrays/{lang}/methods.mjs"}
+
+`push` hängt einen Wert hinten an, und die Länge wächst um eins. `includes` prüft, ob ein Wert vorkommt. Der Beamer mit der `id` 6 ist da, darum liefert `lent.includes(6)` den Wert `false`. `indexOf` liefert die Stelle eines Werts oder -1, wenn er fehlt. `splice(start, count)` entfernt ab der Stelle `start` so viele Elemente, wie `count` angibt. Zusammen mit `indexOf` nimmt es die Festbankgarnitur aus der Liste. `push` und `splice` ändern das Array selbst.
 
 ## Verweise und Kopien
 

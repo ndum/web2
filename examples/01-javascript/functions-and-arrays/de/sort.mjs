@@ -1,8 +1,8 @@
 const items = [
   { name: 'Stichsäge', deposit: 20 },
   { name: 'Zelt für vier Personen', deposit: 50 },
-  { name: 'Akkuschrauber', deposit: 20 },
-  { name: 'Beamer', deposit: 80 },
+  { name: 'Heckenschere', deposit: 30 },
+  { name: 'Häcksler', deposit: 60 },
 ]
 
 const byName = items.toSorted((a, b) => a.name.localeCompare(b.name, 'de-CH'))

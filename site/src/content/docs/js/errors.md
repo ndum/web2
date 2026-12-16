@@ -1,12 +1,12 @@
 ---
 title: Fehler behandeln
-description: Der Tresen-Helfer prüft eine Anfrage und lehnt sie mit einem Grund ab, wenn sie gegen eine Regel verstösst. Fehler mit throw auslösen, mit try, catch und finally abfangen, die eingebauten Fehlertypen und eigene Fehlerklassen.
+description: Der Tresen-Helfer prüft eine Reservationsanfrage und lehnt sie mit einem Grund ab, wenn sie gegen eine Regel verstösst. Fehler mit throw auslösen, mit try, catch und finally abfangen, die eingebauten Fehlertypen und eigene Fehlerklassen.
 sidebar:
   order: 7
 ---
 
 ::::step{n="7"}
-Er hält Reservationen als Objekte einer Klasse fest und rechnet ihre Tage aus. In diesem Schritt prüft er eine Anfrage, bevor er sie annimmt. Passt der Tag nicht, dauert die Ausleihe zu lang oder ist das Ding schon reserviert, lehnt er sie mit einem Grund ab.
+Er hält Reservationen als Objekte einer Klasse fest und rechnet ihre Tage aus. In diesem Schritt prüft er eine Reservationsanfrage, bevor er sie annimmt. Passt der Tag nicht, dauert die Ausleihe zu lang oder ist das Ding schon reserviert, lehnt er sie mit einem Grund ab.
 
 :::details[Code bis Schritt 6]
 ::code{file="examples/js/classes/{lang}/desk.mjs"}
@@ -54,7 +54,7 @@ Jeder Fehler hat ein Feld `name` mit dem Typ und ein Feld `message` mit der Meld
 
 Bevor der Tresen-Helfer eine Anfrage annimmt, prüft er sie gegen die Regeln des Vereins. Abholen und Zurückbringen gehen nur am Mittwoch oder Samstag, eine Ausleihe dauert höchstens sieben Tage, und das Ding darf in dieser Zeit nicht schon reserviert sein. Wer am Rückgabetag einer anderen Ausleihe abholt, kommt niemandem in die Quere. Die Abbildung zeigt, an welcher Prüfung jede Anfrage des Tresen-Helfers scheitert und welche durchkommt.
 
-![Eine Anfrage durch checkRequest. Links im Block try die drei Prüfungen von checkRequest untereinander, Mittwoch oder Samstag, höchstens sieben Tage und Ding noch frei, darunter angenommen. Wer eine Prüfung besteht, geht mit ja zur nächsten. Von jeder Prüfung führt ein Pfeil mit throw nach rechts in den Block catch zu der Anfrage, die dort scheitert. Die Bohrmaschine vom 2026-11-09 bis 2026-11-11 scheitert an der ersten Prüfung, der Raclette-Ofen vom 2026-11-07 bis 2026-11-18 an der zweiten und der Beamer vom 2026-11-07 bis 2026-11-11 an der dritten. Der Beamer vom 2026-11-11 bis 2026-11-14 besteht alle drei und wird angenommen, für ihn bleibt catch leer.](../../../assets/figures/de/j7-check-request.svg)
+![Eine Anfrage durch checkRequest. Links im Block try die drei Prüfungen von checkRequest untereinander, Mittwoch oder Samstag, höchstens sieben Tage und noch nicht reserviert, darunter angenommen. Wer eine Prüfung besteht, geht mit ja zur nächsten. Von jeder Prüfung führt ein Pfeil mit throw nach rechts in den Block catch zu der Anfrage, die dort scheitert. Die Bohrmaschine vom 2026-11-09 bis 2026-11-11 scheitert an der ersten Prüfung, der Raclette-Ofen vom 2026-11-07 bis 2026-11-18 an der zweiten und der Beamer vom 2026-11-07 bis 2026-11-11 an der dritten. Der Beamer vom 2026-11-11 bis 2026-11-14 besteht alle drei und wird angenommen, für ihn bleibt catch leer.](../../../assets/figures/de/j7-check-request.svg)
 
 Im Code wirft `checkRequest` für jede verletzte Regel einen Fehler mit dem Grund.
 
