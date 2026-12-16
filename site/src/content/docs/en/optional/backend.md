@@ -9,7 +9,7 @@ Since part 7, the case app gets its data from the course API in the folder `api`
 
 ## In your project
 
-According to the [project assignment](../../project/assignment/), a backend of your own earns four bonus points. Otherwise only the frontend is graded, so plan the SPA first and the server second. A backend pays off when your app creates or changes data that other people should see, or when it combines data from several sources. For an app that only reads, a public API or a JSON file is often enough.
+In the [project assignment](../../project/assignment/), a backend of your own counts in external interfaces. Still, plan the SPA first and the server second. A backend pays off when your app creates or changes data that other people should see, or when it combines data from several sources. For an app that only reads, a public API or a JSON file is often enough.
 
 ## A small example
 

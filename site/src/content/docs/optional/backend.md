@@ -9,7 +9,7 @@ Seit Teil 7 holt die Fallbeispiel-App ihre Daten von der Kurs-API im Ordner `api
 
 ## In deinem Projekt
 
-Laut [Projektauftrag](../../project/assignment/) bringt ein eigenes Backend vier Bonuspunkte. Bewertet wird sonst nur das Frontend, plane also zuerst die SPA und danach den Server. Ein Backend lohnt sich, wenn deine App Daten anlegt oder ändert, die andere Personen sehen sollen, oder wenn es Daten aus mehreren Quellen zusammenführt. Für eine App, die nur liest, genügen oft eine öffentliche API oder eine JSON-Datei.
+Im [Projektauftrag](../../project/assignment/) zählt ein eigenes Backend bei den externen Schnittstellen. Plane trotzdem zuerst die SPA und danach den Server. Ein Backend lohnt sich, wenn deine App Daten anlegt oder ändert, die andere Personen sehen sollen, oder wenn es Daten aus mehreren Quellen zusammenführt. Für eine App, die nur liest, genügen oft eine öffentliche API oder eine JSON-Datei.
 
 ## Ein kleines Beispiel
 

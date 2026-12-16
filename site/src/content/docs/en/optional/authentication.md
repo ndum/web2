@@ -9,7 +9,7 @@ Authentication answers the question of who sends a request to the server. The co
 
 ## In your project
 
-According to the [project assignment](../../project/assignment/), authentication earns two bonus points. It pays off as soon as certain data belongs only to signed-in people, for example their own entries or an area for a team. The sign-in belongs in the backend. An SPA on its own cannot sign anyone in securely, because a person can read and change everything that runs in their browser. Never store passwords in plain text, only as a hash made with a method such as Argon2id, as OWASP recommends. For a project, an identity provider is often the safer way.
+In the [project assignment](../../project/assignment/), sign-in raises your project in external interfaces and in navigation and workflows. It pays off as soon as certain data belongs only to signed-in people, for example their own entries or an area for a team. The sign-in belongs in the backend. An SPA on its own cannot sign anyone in securely, because a person can read and change everything that runs in their browser. Never store passwords in plain text, only as a hash made with a method such as Argon2id, as OWASP recommends. For a project, an identity provider is often the safer way.
 
 ## A small example
 

@@ -77,7 +77,7 @@ Die Abdeckung zeigt, welche Zeilen ein Test ausgeführt hat. Vitest misst sie mi
 
 ## In deinem Projekt
 
-Der Mindestumfang verlangt drei automatisierte Tests, zu zweit sechs. Wähl sie so, dass sie etwas Wichtiges prüfen, etwa eine Regel deiner App, eine Komponente mit Verhalten und einen Store mit ersetztem `fetch`. Schreib einen Test, sobald du einen Fehler behebst. Der Screencast fragt nach dem Fehler, der dich am längsten beschäftigt hat, und ein Test dazu zeigt, dass du ihn verstanden hast.
+Im Raster des Projekts zählen Tests zur Qualität, und Tests der wichtigen Abläufe sind ein Beispiel für die Stufe 3. Wähl sie so, dass sie etwas Wichtiges prüfen, etwa eine Regel deiner App, eine Komponente mit Verhalten und einen Store mit ersetztem `fetch`. Schreib einen Test, sobald du einen Fehler behebst, dann kommt er nicht unbemerkt zurück.
 
 ## Im Code
 

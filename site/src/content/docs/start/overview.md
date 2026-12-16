@@ -67,7 +67,7 @@ Ein paar Regeln haben sich bewährt.
 4. Prüf, was die KI liefert. Assistenten schreiben bei Vue oft Muster, die der Kurs nicht verwendet oder die veraltet sind, etwa die Options API statt `<script setup>` oder Vuex statt Pinia. Die Tabellen «Typische Fehler» in den Kapiteln zeigen die häufigsten Fälle.
 5. Gib nie Passwörter, Schlüssel oder Personendaten in ein KI-Werkzeug ein.
 
-Im Projekt darfst du KI einsetzen, auch für Code. Du hältst im README in einer KI-Deklaration fest, welches Werkzeug du wofür eingesetzt hast, welche Teile betroffen sind und was du am Ergebnis geprüft oder geändert hast. Im Screencast zeigst du, dass du deinen Code verstehst. Mehr dazu steht im [Projektauftrag](../../project/assignment/).
+Im Projekt darfst du KI einsetzen, auch für Code. Im Screencast zeigst du, dass du deinen Code verstehst. Mehr dazu steht im [Projektauftrag](../../project/assignment/).
 
 ## Aufgaben
 
@@ -111,13 +111,13 @@ Die Anfrage sagt, dass du lernst, gibt die Fehlermeldung mit und verlangt ausdr�
 1. In welcher Reihenfolge laufen die Teile eines Kapitels ab?
 2. Wozu dienen die Tests in den Übungsprojekten?
 3. Warum lohnt es sich, eine Lösung erst nach einem eigenen Versuch zu öffnen?
-4. Was hältst du im Projekt über deinen Einsatz von KI fest?
+4. Wie zeigst du im Projekt, dass du deinen Code verstehst?
 
 :::solution[Antworten]
 1. Auftrag, Lernziele, Idee, Beispiel, Code, Aufgaben, typische Fehler, Selbstcheck und der nächste Auftrag.
 2. Sie zeigen dir sofort, welche Aufgaben erfüllt sind und wo noch etwas fehlt.
 3. Wer selbst sucht, merkt, was er oder sie noch nicht versteht. Beim blossen Lesen einer Lösung bleibt davon wenig hängen.
-4. Im README steht für jedes Werkzeug, wofür du es eingesetzt hast, welche Teile betroffen sind und was du am Ergebnis geprüft oder geändert hast.
+4. Im Screencast erklärst du Eigenheiten deines Codes, jeweils mit der Datei, was die Stelle tut und warum du sie so gebaut hast.
 :::
 ::::
 

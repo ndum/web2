@@ -11,7 +11,6 @@ This glossary explains the terms of the course briefly and links to the chapter 
 | Action | A function in a store that changes its state, often after a request to the server. | [7.2](../state/pinia/) |
 | Adapter | A layer that hides an outside interface such as `fetch` behind functions of its own, so the implementation can be swapped. | [8.2](../architecture/design-patterns/) |
 | ADR | An architecture decision record keeps one decision about the architecture in a short file, with its title, status, context, decision and consequences. | [8.3](../architecture/architecture-decisions/) |
-| AI declaration | A section in the README of your project that states for every AI tool what you used it for, which parts are affected and what you checked or changed in the result. | [8.7](../architecture/reviewing-ai-code/) |
 | API | The interface an app uses to get data from a server and send data to it. In the course this is the course API, which serves JSON over HTTP. | [7.3](../state/data-from-an-api/) |
 | `async` and `await` | A way of writing asynchronous code so that it reads from top to bottom like ordinary code. `await` waits until a promise is fulfilled. | [1.4](../javascript/async/) |
 | Base path | The subfolder an app is published in, such as `/lorraine-commons/` on GitHub Pages. With the option `base`, Vite puts it at the start of every path in the build. | [2.3](../spa/tools/) |

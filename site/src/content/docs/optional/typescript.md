@@ -9,7 +9,7 @@ TypeScript erweitert JavaScript um Typen. Du schreibst dazu, welche Form ein Wer
 
 ## In deinem Projekt
 
-Laut [Projektauftrag](../../project/assignment/) bringt durchgehend TypeScript einen Bonuspunkt. Es lohnt sich, sobald dein Projekt mehr als eine Handvoll Komponenten hat oder Daten von einer API bekommt. Der Editor zeigt dir dann schon beim Tippen, wenn eine Prop fehlt, ein Event die falschen Daten mitgibt oder ein Feld der API anders heisst. Plane etwas mehr Zeit ein, denn die Typen beschreibst du einmal selbst. Vite übersetzt TypeScript nur und prüft keine Typen, das macht erst vue-tsc.
+Durchgehend TypeScript bringt im [Projektauftrag](../../project/assignment/) keine eigenen Punkte. Es lohnt sich, sobald dein Projekt mehr als eine Handvoll Komponenten hat oder Daten von einer API bekommt. Der Editor zeigt dir dann schon beim Tippen, wenn eine Prop fehlt, ein Event die falschen Daten mitgibt oder ein Feld der API anders heisst. Plane etwas mehr Zeit ein, denn die Typen beschreibst du einmal selbst. Vite übersetzt TypeScript nur und prüft keine Typen, das macht erst vue-tsc.
 
 ## Ein kleines Beispiel
 

@@ -87,7 +87,7 @@ Die [Entwicklertools von Chrome](https://developer.chrome.com/docs/devtools/acce
 
 ## In deinem Projekt
 
-Der Mindestumfang verlangt die Grundregeln der Barrierefreiheit. Prüf vor der Abgabe, dass jedes Feld beschriftet ist, dass Knöpfe handeln und Links navigieren, dass jedes Bedienelement einen Namen hat, dass der Fokus nach einer Navigation sinnvoll steht, dass Meldungen in Live-Regionen erscheinen und dass Text den Kontrast erreicht. Bedien die App einmal nur mit der Tastatur und lass Lighthouse laufen.
+Im Raster des Projekts gehört die Barrierefreiheit zur Qualität. Prüf vor der Abgabe, dass jedes Feld beschriftet ist, dass Knöpfe handeln und Links navigieren, dass jedes Bedienelement einen Namen hat, dass der Fokus nach einer Navigation sinnvoll steht, dass Meldungen in Live-Regionen erscheinen und dass Text den Kontrast erreicht. Bedien die App einmal nur mit der Tastatur und lass Lighthouse laufen.
 
 ## Im Code
 

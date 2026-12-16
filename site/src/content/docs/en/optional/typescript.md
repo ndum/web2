@@ -9,7 +9,7 @@ TypeScript adds types to JavaScript. You write down which shape a value has, and
 
 ## In your project
 
-According to the [project assignment](../../project/assignment/), TypeScript throughout earns one bonus point. It pays off as soon as your project has more than a handful of components or gets data from an API. The editor then tells you while you type when a prop is missing, an event passes the wrong data or a field of the API has a different name. Plan some extra time, because you describe the types yourself once. Vite only translates TypeScript and checks no types, that is the job of vue-tsc.
+In the [project assignment](../../project/assignment/), TypeScript throughout earns no points of its own. It pays off as soon as your project has more than a handful of components or gets data from an API. The editor then tells you while you type when a prop is missing, an event passes the wrong data or a field of the API has a different name. Plan some extra time, because you describe the types yourself once. Vite only translates TypeScript and checks no types, that is the job of vue-tsc.
 
 ## A small example
 

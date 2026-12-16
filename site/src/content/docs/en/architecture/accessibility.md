@@ -87,7 +87,7 @@ The [Chrome DevTools](https://developer.chrome.com/docs/devtools/accessibility/r
 
 ## In your project
 
-The minimum scope asks for the basic rules of accessibility. Before you hand in, check that every field has a label, that buttons act and links navigate, that every control has a name, that the focus lands in a sensible place after a navigation, that messages appear in live regions and that text reaches the contrast. Use the app once with the keyboard only and run Lighthouse.
+In the project rubric, accessibility is part of quality. Before you hand in, check that every field has a label, that buttons act and links navigate, that every control has a name, that the focus lands in a sensible place after a navigation, that messages appear in live regions and that text reaches the contrast. Use the app once with the keyboard only and run Lighthouse.
 
 ## In code
 

@@ -9,7 +9,7 @@ Authentifizierung beantwortet die Frage, wer eine Anfrage an den Server schickt.
 
 ## In deinem Projekt
 
-Laut [Projektauftrag](../../project/assignment/) bringt eine Authentifizierung zwei Bonuspunkte. Sie lohnt sich, sobald bestimmte Daten nur angemeldeten Personen gehören, etwa eigene Einträge oder ein Bereich für ein Team. Die Anmeldung gehört ins Backend. Eine SPA allein kann niemanden sicher anmelden, denn alles, was im Browser läuft, kann die Person dort lesen und ändern. Passwörter speicherst du nie im Klartext, sondern nur als Hash mit einem Verfahren wie Argon2id, wie es OWASP empfiehlt. Für ein Projekt ist ein Anbieter für Identitäten oft der sicherere Weg.
+Im [Projektauftrag](../../project/assignment/) hebt eine Anmeldung dein Projekt bei den externen Schnittstellen und bei Navigation und Abläufen. Sie lohnt sich, sobald bestimmte Daten nur angemeldeten Personen gehören, etwa eigene Einträge oder ein Bereich für ein Team. Die Anmeldung gehört ins Backend. Eine SPA allein kann niemanden sicher anmelden, denn alles, was im Browser läuft, kann die Person dort lesen und ändern. Passwörter speicherst du nie im Klartext, sondern nur als Hash mit einem Verfahren wie Argon2id, wie es OWASP empfiehlt. Für ein Projekt ist ein Anbieter für Identitäten oft der sicherere Weg.
 
 ## Ein kleines Beispiel
 

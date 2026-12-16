@@ -31,7 +31,6 @@ Das Glossar erklärt die Fachbegriffe des Kurses kurz und verweist auf das Kapit
 | Hash-Modus | Routing, bei dem der Pfad nach dem Zeichen `#` in der Adresse steht. Diesen Teil schickt der Browser nie an den Server. | [2.2](../spa/spa-by-hand/), [6.1](../routing/vue-router/) |
 | History-Modus | Routing mit gewöhnlichen Pfaden wie `/items/6`. Der Server muss dafür bei jeder Adresse die App ausliefern. | [6.1](../routing/vue-router/) |
 | Hot Module Replacement | Vite ersetzt geänderte Teile wie CSS oder eine Vue-Komponente im laufenden Browser, ohne die ganze Seite neu zu laden. | [2.3](../spa/tools/) |
-| KI-Deklaration | Ein Abschnitt im README deines Projekts, der für jedes KI-Werkzeug nennt, wofür du es eingesetzt hast, welche Teile betroffen sind und was du am Ergebnis geprüft oder geändert hast. | [8.7](../architecture/reviewing-ai-code/) |
 | Komponente | Ein Baustein der Oberfläche mit eigenem Template, eigener Logik und eigenem Stil. | [4.1](../components/breaking-down/) |
 | Lazy Loading | Der Code einer Route wird erst geladen, wenn jemand sie öffnet. | [6.5](../routing/lazy-loading-and-404/) |
 | Lebenszyklus | Die Phasen einer Komponente vom Erstellen über das Einhängen bis zum Entfernen. Hooks wie `onMounted` laufen in diesen Phasen. | [5.3](../reactivity/lifecycle/) |

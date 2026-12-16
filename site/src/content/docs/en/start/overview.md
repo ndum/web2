@@ -67,7 +67,7 @@ A few rules have proven useful.
 4. Check what the AI gives you. With Vue, assistants often write patterns that the course doesn't use or that are outdated, such as the Options API instead of `<script setup>` or Vuex instead of Pinia. The "Common mistakes" tables in the chapters show the most frequent cases.
 5. Never enter passwords, keys or personal data into an AI tool.
 
-In the project you may use AI, for code as well. In an AI declaration in the README you state which tool you used for what, which parts it affected and what you checked or changed in its output. In the screencast you show that you understand your code. The [project assignment](../../project/assignment/) has the details.
+In the project you may use AI, for code as well. In the screencast you show that you understand your code. The [project assignment](../../project/assignment/) has the details.
 
 ## Exercises
 
@@ -111,13 +111,13 @@ The request says that you are learning, includes the error message and explicitl
 1. In which order do the parts of a chapter come?
 2. What are the tests in the exercise projects for?
 3. Why is it worth opening a solution only after trying yourself?
-4. What do you record in the project about your use of AI?
+4. How do you show in the project that you understand your code?
 
 :::solution[Answers]
 1. Assignment, learning goals, idea, example, code, exercises, common mistakes, self-check and the next assignment.
 2. They show you right away which exercises are done and where something is still missing.
 3. When you search yourself, you notice what you don't understand yet. Merely reading a solution leaves little behind.
-4. The README states for every tool what you used it for, which parts it affected and what you checked or changed in its output.
+4. In the screencast you explain particular features of your code, each with the file, what it does and why you built it that way.
 :::
 ::::
 

@@ -22,4 +22,4 @@ The optional topics extend the course. You work through them on your own, usuall
 | [The same app in React](../same-app-in-react/) | you build your project with React |
 | [The same app in Angular](../same-app-in-angular/) | you build your project with Angular |
 
-Your own backend, authentication, end-to-end tests, TypeScript throughout and a PWA that works offline earn bonus points in the project, as the [project assignment](../../project/assignment/) describes. The runnable examples are in the folder `optional` of the course repo, the playground examples under `examples/optional`.
+A backend of your own, sign-in and end-to-end tests raise your project in the rubric of the [project assignment](../../project/assignment/) in external interfaces, workflows and quality. TypeScript and a PWA are optional and earn no points of their own. The runnable examples are in the course repo in the folder `optional`, the examples for the playground under `examples/optional`.

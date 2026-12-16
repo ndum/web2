@@ -71,7 +71,7 @@ Was schwer rückgängig zu machen ist oder eine neue Person überraschen würde,
 
 ## In deinem Projekt
 
-Dein README enthält laut [Projektauftrag](../../project/assignment/) die wichtigen Entscheide als kurze Architekturentscheide. Der Mindestumfang verlangt globalen Zustand für einen sinnvollen Bereich oder einen begründeten Verzicht darauf als Architekturentscheid. Halte einen Entscheid fest, sobald du ihn triffst, die Gründe kennst du dann noch. Die [README-Vorlage](../../project/readme-template/) enthält ein Beispiel.
+Der [Projektauftrag](../../project/assignment/) verlangt keine ADRs. Architektur und Entscheide sind aber ein eigenes Kriterium im Raster, und im Screencast begründest du deine Entscheide. Ein kurzes ADR hilft dir dabei, denn wenn du einen Entscheid festhältst, sobald du ihn triffst, kennst du die Gründe dann noch.
 
 ## Im Code
 

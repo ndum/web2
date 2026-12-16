@@ -77,7 +77,7 @@ The course site publishes the demo itself. The script `scripts/build_demo.mjs` i
 
 ## In your project
 
-The minimum scope asks for a public deployment. Set the base path, create `404.html` if your app uses history mode, and write the workflow as soon as the first page exists, not just before handing in. Describe in the README how the app is built and published, and put one line for every environment variable in `.env.example`, without secrets.
+Your project doesn't have to run publicly. A workflow that tests and builds is an example of level 3 in "Runs as described", though. If you want to publish the app, set the base path, create `404.html` if your app uses history mode, and write the workflow as soon as the first page exists, not just before the hand-in. Add a line to `.env.example` for every environment variable, without secrets.
 
 ## In code
 

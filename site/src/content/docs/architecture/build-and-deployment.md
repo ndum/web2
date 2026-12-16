@@ -77,7 +77,7 @@ Die Kursseite veröffentlicht die Demo selbst. Das Skript `scripts/build_demo.mj
 
 ## In deinem Projekt
 
-Der Mindestumfang verlangt ein öffentliches Deployment. Setz den Basispfad, lege `404.html` an, wenn deine App den History-Modus verwendet, und schreib den Workflow, sobald die erste Seite steht, nicht erst vor der Abgabe. Beschreib im README, wie die App gebaut und veröffentlicht wird, und leg für jede Umgebungsvariable eine Zeile in `.env.example` an, ohne Geheimnisse.
+Dein Projekt muss nicht öffentlich laufen. Ein Workflow, der testet und baut, ist aber ein Beispiel für die Stufe 3 bei der Lauffähigkeit. Willst du die App veröffentlichen, setz den Basispfad, leg `404.html` an, wenn deine App den History-Modus verwendet, und schreib den Workflow, sobald die erste Seite steht, nicht erst vor der Abgabe. Leg für jede Umgebungsvariable eine Zeile in `.env.example` an, ohne Geheimnisse.
 
 ## Im Code
 

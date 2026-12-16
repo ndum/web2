@@ -29,7 +29,7 @@ Nach diesem Kapitel kannst du
 
 ## Code prüfen, den du nicht geschrieben hast
 
-Kapitel 0.1 hat festgehalten, dass Assistenten bei Vue Muster vorschlagen können, die der Kurs nicht verwendet oder die veraltet sind. Was du committest, verantwortest du, egal wer es geschrieben hat. Lies vorgeschlagenen Code darum wie in einem Review, Zeile für Zeile, und such für jedes Muster, das dir fremd ist, die Stelle in der Dokumentation. Im Projekt hältst du in der KI-Deklaration fest, was du geprüft und geändert hast, und im Screencast zeigst du eine Stelle, an der ein Vorschlag falsch war.
+Kapitel 0.1 hat festgehalten, dass Assistenten bei Vue Muster vorschlagen können, die der Kurs nicht verwendet oder die veraltet sind. Was du committest, verantwortest du, egal wer es geschrieben hat. Lies vorgeschlagenen Code darum wie in einem Review, Zeile für Zeile, und such für jedes Muster, das dir fremd ist, die Stelle in der Dokumentation. Im Projekt erklärst du im Screencast Eigenheiten deines Codes, auch solche, die ein Werkzeug vorgeschlagen hat.
 
 ## Muster aus Vue 2
 
@@ -91,7 +91,7 @@ Ein Assistent kennt dein Projekt nicht. Nenn ihm die Versionen, etwa Vue 3 mit `
 
 ## In deinem Projekt
 
-In der KI-Deklaration deines README steht für jedes Werkzeug, wofür du es eingesetzt hast, welche Teile betroffen sind und was du am Ergebnis geprüft oder geändert hast. Notier dir während der Arbeit Stellen, an denen ein Vorschlag falsch war, mit dem Commit, der ihn korrigiert. Der Screencast fragt nach einer solchen Stelle.
+Im Projekt darfst du KI einsetzen. Im Screencast erklärst du Eigenheiten deines Codes, und dabei zeigt sich, ob du verstehst, was in deinem Repository steht. Prüf darum jeden Vorschlag, bevor du ihn übernimmst.
 
 ## Im Code
 

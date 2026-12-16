@@ -9,7 +9,7 @@ Die Tests aus dem Kapitel [Testen](../../architecture/testing/) laufen in happy-
 
 ## In deinem Projekt
 
-Laut [Projektauftrag](../../project/assignment/) bringen End-to-End-Tests einen Bonuspunkt. Sie sind langsamer und brechen leichter als Tests mit Vitest, schreib deshalb nur wenige, für die Abläufe, die nie kaputtgehen dürfen, etwa Suchen, Anmelden und Reservieren. Laut der Vue-Dokumentation finden sie Fehler im Router, im Zustand und bei Anfragen an den Server, die Tests einzelner Komponenten übersehen. Komponenten testest du weiterhin mit Vitest.
+Im [Projektauftrag](../../project/assignment/) zählen End-to-End-Tests bei der Qualität. Sie sind langsamer und brechen leichter als Tests mit Vitest, schreib deshalb nur wenige, für die Abläufe, die nie kaputtgehen dürfen, etwa Suchen, Anmelden und Reservieren. Laut der Vue-Dokumentation finden sie Fehler im Router, im Zustand und bei Anfragen an den Server, die Tests einzelner Komponenten übersehen. Komponenten testest du weiterhin mit Vitest.
 
 ## Ein kleines Beispiel
 

@@ -71,7 +71,7 @@ An ADR is worth it for anything that's hard to undo or that would surprise a new
 
 ## In your project
 
-According to the [project assignment](../../project/assignment/), your README contains the important decisions as short architecture decisions. The minimum scope asks for global state for a sensible area or a justified decision against it, recorded as an architecture decision. Record a decision as soon as you make it, while you still know the reasons. The [README template](../../project/readme-template/) contains an example.
+The [project assignment](../../project/assignment/) asks for no ADRs. Architecture and decisions are a criterion of their own in the rubric, though, and in the screencast you justify your decisions. A short ADR helps with that, because if you record a decision as soon as you make it, you still know the reasons.
 
 ## In code
 

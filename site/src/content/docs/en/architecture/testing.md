@@ -77,7 +77,7 @@ Coverage shows which lines a test ran. Vitest measures it with the package `@vit
 
 ## In your project
 
-The minimum scope asks for three automated tests, six for a pair. Choose them so that they check something important, such as a rule of your app, a component with behavior and a store with a replaced `fetch`. Write a test whenever you fix a bug. The screencast asks about the bug that kept you busy the longest, and a test for it shows that you understood it.
+In the project rubric, tests are part of quality, and tests of the important workflows are an example of level 3. Choose them so that they check something important, such as a rule of your app, a component with behavior and a store with a replaced `fetch`. Write a test as soon as you fix a bug, so it doesn't come back unnoticed.
 
 ## In code
 

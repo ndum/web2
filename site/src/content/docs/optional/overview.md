@@ -22,4 +22,4 @@ Die Wahlthemen ergänzen den Kurs. Du bearbeitest sie selbständig, meist dann, 
 | [Dieselbe App in React](../same-app-in-react/) | du dein Projekt mit React baust |
 | [Dieselbe App in Angular](../same-app-in-angular/) | du dein Projekt mit Angular baust |
 
-Für ein eigenes Backend, eine Authentifizierung, End-to-End-Tests, durchgehend TypeScript und eine PWA mit Offline-Betrieb gibt es im Projekt Bonuspunkte, wie der [Projektauftrag](../../project/assignment/) beschreibt. Die lauffähigen Beispiele liegen im Kursrepo im Ordner `optional`, die Beispiele für den Playground unter `examples/optional`.
+Ein eigenes Backend, eine Anmeldung und End-to-End-Tests heben dein Projekt im Raster des [Projektauftrags](../../project/assignment/) bei den externen Schnittstellen, den Abläufen und der Qualität. TypeScript und eine PWA sind freiwillig und bringen keine eigenen Punkte. Die lauffähigen Beispiele liegen im Kursrepo im Ordner `optional`, die Beispiele für den Playground unter `examples/optional`.

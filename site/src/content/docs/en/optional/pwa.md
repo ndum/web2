@@ -9,7 +9,7 @@ A progressive web app, PWA for short, is a web app that behaves like an installe
 
 ## In your project
 
-According to the [project assignment](../../project/assignment/), a PWA that works offline earns one bonus point. It pays off for an app people use on the go, for example a list someone opens in a basement without reception. Offline usually means that the app starts and shows the data it loaded last. Sending new data while the network is gone takes a lot more work. A service worker only runs in a secure context, which means HTTPS or `localhost`, and GitHub Pages serves HTTPS.
+In the [project assignment](../../project/assignment/), a PWA that works offline earns no points of its own. It pays off for an app people use on the go, for example a list someone opens in a basement without reception. Offline usually means that the app starts and shows the data it loaded last. Sending new data while the network is gone takes a lot more work. A service worker only runs in a secure context, which means HTTPS or `localhost`, and GitHub Pages serves HTTPS.
 
 ## A small example
 
