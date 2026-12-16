@@ -53,7 +53,7 @@ In der Fallbeispiel-App nach Teil 8 kennt nur `src/api/http.js` die Adressen und
 
 ::code{file="case/08-architecture/{lang}/src/api/http.js" lines="30-40"}
 
-Jede Funktion nennt nur Pfad und Methode. Die Funktion `call` weiter oben in der Datei setzt die Adresse der Kurs-API davor und macht aus jeder Antwort dasselbe Objekt mit `ok`, `status` und `data`. Benennt die API eine Adresse um, ändert sich darum eine Zeile in dieser Datei und kein Store merkt etwas davon. Wie die Stores an diese Schicht kommen, zeigt das nächste Kapitel.
+Jede Funktion nennt nur Pfad und Methode. Die Funktion `call` weiter oben in der Datei setzt die Adresse der Kurs-API davor und macht aus jeder Antwort dasselbe Objekt mit `ok`, `status` und `data`. Benennt die API eine Adresse um, ändert sich darum eine Zeile in dieser Datei und kein Store merkt etwas davon. Wie die Stores an diese Schicht kommen, zeigt das [nächste Kapitel](../design-patterns/).
 
 ## Gemeinsamer Code
 

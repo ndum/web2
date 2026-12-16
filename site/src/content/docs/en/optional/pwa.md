@@ -43,4 +43,4 @@ To put many files into the cache in advance, let vite-plugin-pwa generate the se
 - [MDN, Service Worker API](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API)
 - [MDN, web app manifest](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest)
 - [MDN, making PWAs installable](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable)
-- [vite-plugin-pwa](https://vite-pwa-org.netlify.app/guide/)
+- [Getting started with vite-plugin-pwa](https://vite-pwa-org.netlify.app/guide/)

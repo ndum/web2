@@ -29,10 +29,10 @@ Die Idee muss eigenständig sein. Eine nachgebaute Tutorial-App wie eine reine T
 
 Die Projekteingabe ist kurz, eine halbe Seite genügt. Sie beschreibt diese Punkte:
 
-- die Idee und für wen die App gedacht ist
-- die wichtigsten Funktionen
-- die Daten und die externen Schnittstellen, etwa eine öffentliche API, einen Dienst mit Anmeldung oder ein eigenes Backend
-- das Framework
+- Die Idee und für wen die App gedacht ist
+- Die wichtigsten Funktionen
+- Die Daten und die externen Schnittstellen, etwa eine öffentliche API, einen Dienst mit Anmeldung oder ein eigenes Backend
+- Das Framework
 
 Termine, Abgabekanal und die Regeln bei Verspätungen nennt dir deine Lehrperson.
 

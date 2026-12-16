@@ -25,7 +25,7 @@ Die Namen der Dinge kommen aus den Daten und bleiben beim Wechsel gleich. Eine A
 
 ## Offizielle Links
 
-- [vue-i18n, Composition API](https://vue-i18n.intlify.dev/guide/advanced/composition.html)
-- [vue-i18n, Pluralisierung](https://vue-i18n.intlify.dev/guide/essentials/pluralization.html)
+- [Vue I18n, Composition API](https://vue-i18n.intlify.dev/guide/advanced/composition.html)
+- [Vue I18n, Pluralisierung](https://vue-i18n.intlify.dev/guide/essentials/pluralization.html)
 - [MDN, das Attribut lang](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/lang)
 - [WCAG 2.2, Language of Page](https://www.w3.org/WAI/WCAG22/Understanding/language-of-page.html)

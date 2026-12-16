@@ -53,7 +53,7 @@ In the running case app after part 8, `src/api/http.js` is the only file that kn
 
 ::code{file="case/08-architecture/{lang}/src/api/http.js" lines="30-40"}
 
-Each function names nothing but a path and a method. Further up in the file, `call` puts the address of the course API in front and turns every response into the same object with `ok`, `status` and `data`. When the API renames an address, one line in this file changes, and no store notices. How the stores get hold of this layer is the subject of the next chapter.
+Each function names nothing but a path and a method. Further up in the file, `call` puts the address of the course API in front and turns every response into the same object with `ok`, `status` and `data`. When the API renames an address, one line in this file changes, and no store notices. How the stores get hold of this layer is the subject of the [next chapter](../design-patterns/).
 
 ## Shared code
 

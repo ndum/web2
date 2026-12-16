@@ -29,7 +29,7 @@ Der Test rendert die App mit `createRoot` in ein Element von happy-dom. `act` so
 
 ## Offizielle Links
 
-- [react.dev, Learn React](https://react.dev/learn)
-- [react.dev, eine React-App von Grund auf bauen](https://react.dev/learn/build-a-react-app-from-scratch)
-- [react.dev, act](https://react.dev/reference/react/act)
+- [React-Dokumentation, Learn React](https://react.dev/learn)
+- [React-Dokumentation, eine React-App von Grund auf bauen](https://react.dev/learn/build-a-react-app-from-scratch)
+- [React-Dokumentation, act](https://react.dev/reference/react/act)
 - [Vite, erste Schritte](https://vite.dev/guide/)

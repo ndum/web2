@@ -43,4 +43,4 @@ Wer viele Dateien vorab in den Cache legen will, lässt den Service Worker von v
 - [MDN, Service Worker API](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API)
 - [MDN, Web App Manifest](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest)
 - [MDN, PWAs installierbar machen](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable)
-- [vite-plugin-pwa](https://vite-pwa-org.netlify.app/guide/)
+- [Einstieg in vite-plugin-pwa](https://vite-pwa-org.netlify.app/guide/)

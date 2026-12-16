@@ -29,10 +29,10 @@ The idea has to be your own. Your teacher won't approve a rebuilt tutorial app s
 
 The project proposal is short, half a page is enough. It covers these points:
 
-- the idea and who the app is for
-- the most important functions
-- the data and the external interfaces, such as a public API, a service with sign-in or a backend of your own
-- the framework
+- The idea and who the app is for
+- The most important functions
+- The data and the external interfaces, such as a public API, a service with sign-in or a backend of your own
+- The framework
 
 Your teacher gives you the dates, the way to hand in your work and the rules on late submissions.
 
