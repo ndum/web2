@@ -64,7 +64,7 @@ Der Theken-Helfer formatiert jetzt, was er bisher roh ausgegeben hat. Für jedes
 
 ::code{file="examples/js/formatting/{lang}/desk.mjs"}
 
-Die beiden Formatierer entstehen einmal vor der Schleife. `dateStyle: 'long'` schreibt den Monat aus und `timeZone: 'UTC'` sorgt dafür, dass beim Zelt überall der 12. November steht. `continue` aus Schritt 2 überspringt die Dinge, die da sind. Aus der Zeile `Pfand ausgeliehen: 150` von Schritt 4 wird `Pfand ausgeliehen: CHF 150.00`. Die englische Seite zeigt die Daten auf Englisch, die Beträge bleiben in Schweizer Schreibweise, denn der Verein ist in Bern.
+Die beiden Formatierer entstehen einmal vor der Schleife. `dateStyle: 'long'` schreibt den Monat aus und `timeZone: 'UTC'` sorgt dafür, dass beim Zelt überall der 12. November steht. `continue` aus [Schritt 2](../control-flow/) überspringt die Dinge, die da sind. Aus der Zeile `Pfand ausgeliehen: 150` von [Schritt 4](../objects-and-arrays/) wird `Pfand ausgeliehen: CHF 150.00`. Die englische Seite zeigt die Daten auf Englisch, die Beträge bleiben in Schweizer Schreibweise, denn der Verein ist in Bern.
 
 ## Aufgaben
 
@@ -84,17 +84,17 @@ Der Theken-Helfer arbeitet am Samstag, 31. Oktober 2026. Gib für die drei ausge
 :::solution[Lösung]
 ::code{file="examples/js/formatting/{lang}/solution-2.mjs"}
 
-`daysBetween` rechnet wie `loanDays` aus Schritt 3 die Tage zwischen zwei Daten. `Intl.RelativeTimeFormat` macht aus der Zahl einen Text. Wäre ein Ding schon am 1. November zurück, würde `numeric: 'auto'` daraus «morgen» machen.
+`daysBetween` rechnet wie `loanDays` aus [Schritt 3](../functions/) die Tage zwischen zwei Daten. `Intl.RelativeTimeFormat` macht aus der Zahl einen Text. Wäre ein Ding schon am 1. November zurück, würde `numeric: 'auto'` daraus «morgen» machen.
 :::
 ::::
 
 ::::exercise[Knobelei]
-Bring Pfand und Datum auf die Seite aus Schritt 8. Jeder Eintrag der Liste zeigt den Namen, das Pfand in Franken und «da» oder das Datum, ab dem das Ding wieder verfügbar ist. Die Knöpfe zum Reservieren darfst du für diese Aufgabe weglassen.
+Bring Pfand und Datum auf die Seite aus [Schritt 8](../dom-and-events/). Jeder Eintrag der Liste zeigt den Namen, das Pfand in Franken und «da» oder das Datum, ab dem das Ding wieder verfügbar ist. Die Knöpfe zum Reservieren darfst du für diese Aufgabe weglassen.
 
 :::solution[Lösung]
 ::code{file="examples/js/formatting/{lang}/solution-3.html"}
 
-Die Formatierer funktionieren im Browser genauso wie in Node. `textContent` setzt den formatierten Text in jeden Eintrag. Die Ausgabe zeigt die Zahl der Einträge und den Eintrag des Zelts. Mit den Knöpfen und dem Listener aus Schritt 8 hast du den ganzen Theken-Helfer auf einer Seite.
+Die Formatierer funktionieren im Browser genauso wie in Node. `textContent` setzt den formatierten Text in jeden Eintrag. Die Ausgabe zeigt die Zahl der Einträge und den Eintrag des Zelts. Mit den Knöpfen und dem Listener aus [Schritt 8](../dom-and-events/) hast du den ganzen Theken-Helfer auf einer Seite.
 :::
 ::::
 

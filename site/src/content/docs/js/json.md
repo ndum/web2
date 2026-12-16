@@ -40,7 +40,7 @@ Der Theken-Helfer schreibt seine neun Dinge mit `JSON.stringify` in einen Text, 
 
 ::code{file="examples/js/json/{lang}/desk.mjs"}
 
-Die erste Zeile der Ausgabe ist der Export, ein einziger langer Text. Er lässt sich in eine Datei schreiben, an einen Server schicken oder im Browser speichern. `JSON.parse` liefert ein neues Array mit neuen Objekten. Die Schleife aus Schritt 4 zählt darin wie vorher 6 von 9 Dingen. Die Favoriten von M-117 werden zum Text `[3,6,8]`, so wie der Browser sie speichert. Nach `JSON.parse` sind es wieder Zahlen und `includes` findet die Dinge mit diesen ids.
+Die erste Zeile der Ausgabe ist der Export, ein einziger langer Text. Er lässt sich in eine Datei schreiben, an einen Server schicken oder im Browser speichern. `JSON.parse` liefert ein neues Array mit neuen Objekten. Die Schleife aus [Schritt 4](../objects-and-arrays/) zählt darin wie vorher 6 von 9 Dingen. Die Favoriten von M-117 werden zum Text `[3,6,8]`, so wie der Browser sie speichert. Nach `JSON.parse` sind es wieder Zahlen und `includes` findet die Dinge mit diesen ids.
 
 ## Datumswerte und fehlende Felder
 
@@ -68,7 +68,7 @@ Weil `JSON.parse` immer neue Objekte erzeugt, kopieren manche Programme Daten mi
 
 ::code{file="examples/js/json/{lang}/copy.mjs"}
 
-Der Spread-Operator aus Schritt 4 kopiert nur die oberste Ebene. `spread.parts` ist dasselbe Array wie `tent.parts`, darum hat nach dem `push` auch das Zelt drei Teile. Die Kopien mit `structuredClone` und über JSON haben je ein eigenes Array mit zwei Teilen. Nur bei `structuredClone` bleibt `availableFrom` ein `Date`, die Kopie über JSON hat dort einen Text.
+Der Spread-Operator aus [Schritt 4](../objects-and-arrays/) kopiert nur die oberste Ebene. `spread.parts` ist dasselbe Array wie `tent.parts`, darum hat nach dem `push` auch das Zelt drei Teile. Die Kopien mit `structuredClone` und über JSON haben je ein eigenes Array mit zwei Teilen. Nur bei `structuredClone` bleibt `availableFrom` ein `Date`, die Kopie über JSON hat dort einen Text.
 
 `structuredClone` kann keine Funktionen kopieren und wirft in diesem Fall einen Fehler. Für Daten, die von einem Server kommen, spielt das keine Rolle, denn sie enthalten keine Funktionen.
 
@@ -80,7 +80,7 @@ Lies den JSON-Text `'{"id": 6, "name": "Beamer", "deposit": 80, "availableFrom":
 :::solution[Lösung]
 ::code{file="examples/js/json/{lang}/solution-1.mjs"}
 
-Die Ausgabe ist `Beamer da 100`. Nach `JSON.parse` ist `deposit` die Zahl 80 und `availableFrom` der Wert `null`, darum funktionieren `isIn` aus Schritt 3 und die Addition direkt. Steht im Text `"80"` in Anführungszeichen, kommt `8020` heraus, weil `+` dann den Text und die Zahl aneinanderhängt.
+Die Ausgabe ist `Beamer da 100`. Nach `JSON.parse` ist `deposit` die Zahl 80 und `availableFrom` der Wert `null`, darum funktionieren `isIn` aus [Schritt 3](../functions/) und die Addition direkt. Steht im Text `"80"` in Anführungszeichen, kommt `8020` heraus, weil `+` dann den Text und die Zahl aneinanderhängt.
 :::
 ::::
 

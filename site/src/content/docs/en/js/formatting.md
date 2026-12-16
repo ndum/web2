@@ -64,7 +64,7 @@ The counter helper now formats what it used to print raw. For each thing on loan
 
 ::code{file="examples/js/formatting/{lang}/desk.mjs"}
 
-Both formatters are created once, before the loop. `dateStyle: 'long'` spells out the month, and `timeZone: 'UTC'` makes the tent show November 12 everywhere. `continue` from step 2 skips the things that are in. The line `Deposit on loan: 150` from step 4 becomes `Deposit on loan: CHF 150.00`. The dates come out in English, while the amounts keep the Swiss notation, since the association is in Bern.
+Both formatters are created once, before the loop. `dateStyle: 'long'` spells out the month, and `timeZone: 'UTC'` makes the tent show November 12 everywhere. `continue` from [step 2](../control-flow/) skips the things that are in. The line `Deposit on loan: 150` from [step 4](../objects-and-arrays/) becomes `Deposit on loan: CHF 150.00`. The dates come out in English, while the amounts keep the Swiss notation, since the association is in Bern.
 
 ## Exercises
 
@@ -84,17 +84,17 @@ The counter helper works on Saturday, October 31, 2026. For the three things on 
 :::solution[Solution]
 ::code{file="examples/js/formatting/{lang}/solution-2.mjs"}
 
-`daysBetween` counts the days between two dates, like `loanDays` from step 3, and `Intl.RelativeTimeFormat` turns the number into text. If a thing were back on November 1, `numeric: 'auto'` would make that "tomorrow".
+`daysBetween` counts the days between two dates, like `loanDays` from [step 3](../functions/), and `Intl.RelativeTimeFormat` turns the number into text. If a thing were back on November 1, `numeric: 'auto'` would make that "tomorrow".
 :::
 ::::
 
 ::::exercise[Challenge]
-Bring deposit and date onto the page from step 8. Every entry of the list shows the name, the deposit in francs and either "in" or the date from which the thing is available again. You may leave out the reserve buttons for this exercise.
+Bring deposit and date onto the page from [step 8](../dom-and-events/). Every entry of the list shows the name, the deposit in francs and either "in" or the date from which the thing is available again. You may leave out the reserve buttons for this exercise.
 
 :::solution[Solution]
 ::code{file="examples/js/formatting/{lang}/solution-3.html"}
 
-The formatters work in the browser just as in Node, and `textContent` puts the formatted text into every entry. The output shows the number of entries and the entry of the tent. Add the buttons and the listener from step 8, and the whole counter helper runs on one page.
+The formatters work in the browser just as in Node, and `textContent` puts the formatted text into every entry. The output shows the number of entries and the entry of the tent. Add the buttons and the listener from [step 8](../dom-and-events/), and the whole counter helper runs on one page.
 :::
 ::::
 

@@ -13,7 +13,7 @@ It writes a line for every thing and finds things by their name. In this step it
 :::
 ::::
 
-Vue code with `<script setup>` gets along almost entirely without classes and `this`. You still run into both, in error classes of your own in step 7, in libraries and in older Vue code written with the Options API. A class describes which data an object holds and what it can do with them. In the counter helper it turns a reservation into an object that works out its own days.
+Vue code with `<script setup>` gets along almost entirely without classes and `this`. You still run into both, in error classes of your own in [step 7](../errors/), in libraries and in older Vue code written with the Options API. A class describes which data an object holds and what it can do with them. In the counter helper it turns a reservation into an object that works out its own days.
 
 :::goals
 After this step you can
@@ -30,9 +30,9 @@ A class is a blueprint for objects. Its constructor sets up the fields of a new 
 
 ::code{file="examples/js/classes/{lang}/item.mjs"}
 
-`new Item(...)` calls the constructor, and inside it `this` points to the new object, so `this.name = name` creates a field on the tent. The function `isIn` from step 3 now lives in the class as a method. It needs no parameter anymore, because it reaches its thing through `this`. When a call leaves out the fourth argument, the default value sets `availableFrom` to `null`.
+`new Item(...)` calls the constructor, and inside it `this` points to the new object, so `this.name = name` creates a field on the tent. The function `isIn` from [step 3](../functions/) now lives in the class as a method. It needs no parameter anymore, because it reaches its thing through `this`. When a call leaves out the fourth argument, the default value sets `availableFrom` to `null`.
 
-`fromLine` is a static method, which belongs to the class itself rather than to a single thing, so you call it through the class name, `Item.fromLine(...)`. Static methods typically create objects from other data, here from a line of text. You have met two already, `Object.keys` in step 4 and `Math.max` in step 5. `instanceof` checks whether an object was built from a class, and `typeof Item` gives `function`, because a class in JavaScript is a special kind of function.
+`fromLine` is a static method, which belongs to the class itself rather than to a single thing, so you call it through the class name, `Item.fromLine(...)`. Static methods typically create objects from other data, here from a line of text. You have met two already, `Object.keys` in [step 4](../objects-and-arrays/) and `Math.max` in [step 5](../strings/). `instanceof` checks whether an object was built from a class, and `typeof Item` gives `function`, because a class in JavaScript is a special kind of function.
 
 ## Getters and toString
 
@@ -44,7 +44,7 @@ In the counter helper the class looks like this.
 
 ::code{file="examples/js/classes/{lang}/desk.mjs"}
 
-For each new reservation, the constructor fetches a number from `nextNumber`, the closure from step 3, and stores the thing, the member number and both dates. Pickup and return are kept as ISO dates such as `'2026-11-07'`, so `loanDays` can count with them and they can be compared as strings, which step 7 relies on.
+For each new reservation, the constructor fetches a number from `nextNumber`, the closure from [step 3](../functions/), and stores the thing, the member number and both dates. Pickup and return are kept as ISO dates such as `'2026-11-07'`, so `loanDays` can count with them and they can be compared as strings, which [step 7](../errors/) relies on.
 
 `days` is a getter. From outside you read it like a field, `reservation.days`, without parentheses. Behind it sits a function that computes the value afresh from `from` and `to` on every read, so the days are right as soon as the return date changes.
 
@@ -66,13 +66,13 @@ Inside a method, `this` points to the object the method was called on. What coun
 
 ::code{file="examples/js/classes/{lang}/this.mjs"}
 
-`desk.lend()` calls the method on `desk`, so `this` is `desk`, and 6 things become 5. `const lend = desk.lend` takes the function out of the object. When `lend()` is called, no object stands in front of it, and `this` is `undefined`. Reading `this.inStock` then throws a `TypeError`, which `try` and `catch` handle here, as step 7 explains.
+`desk.lend()` calls the method on `desk`, so `this` is `desk`, and 6 things become 5. `const lend = desk.lend` takes the function out of the object. When `lend()` is called, no object stands in front of it, and `this` is `undefined`. Reading `this.inStock` then throws a `TypeError`, which `try` and `catch` handle here, as [step 7](../errors/) explains.
 
 Strict mode is the reason `this` is `undefined` here. Strict mode is a stricter variant of JavaScript that always applies in modules and classes and can be switched on in an ordinary script with the line `'use strict'`. Without it, `this` points to the global object when a function is called without an object, and the bug often surfaces only much later. Strict mode reports it right away, and the same goes for assigning to a variable that was never declared.
 
 There are two ways to fix the call. `bind` creates a new function whose `this` always points to `desk`, and the arrow function `later` calls `lend` on `desk` again. Both count correctly, and at the end 3 things are left.
 
-A method often loses its `this` when it is passed on as a callback, for example to `addEventListener` in step 8 or to `setTimeout`, because the function is called later without its object. Arrow functions have no `this` of their own and use the `this` of the code around them. They therefore make good callbacks inside a method but poor methods of an object, since `this` then doesn't point to the object.
+A method often loses its `this` when it is passed on as a callback, for example to `addEventListener` in [step 8](../dom-and-events/) or to `setTimeout`, because the function is called later without its object. Arrow functions have no `this` of their own and use the `this` of the code around them. They therefore make good callbacks inside a method but poor methods of an object, since `this` then doesn't point to the object.
 
 ## Exercises
 

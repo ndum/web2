@@ -104,7 +104,7 @@ The form field for the days can hold `'4'`, `'four'` or nothing at all. Convert 
 :::solution[Solution]
 ::code{file="examples/js/variables/{lang}/solution-2.mjs"}
 
-`'4'` becomes the number 4 and `'four'` becomes `NaN`. The empty field gives 0 rather than `NaN`, so `Number.isNaN` accepts it as a number. Check for an empty field first, with a comparison such as `empty === ''`. Step 2 shows how to react to such cases with `if`.
+`'4'` becomes the number 4 and `'four'` becomes `NaN`. The empty field gives 0 rather than `NaN`, so `Number.isNaN` accepts it as a number. Check for an empty field first, with a comparison such as `empty === ''`. [Step 2](../control-flow/) shows how to react to such cases with `if`.
 :::
 ::::
 

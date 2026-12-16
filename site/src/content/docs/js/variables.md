@@ -104,7 +104,7 @@ Im Formularfeld für die Tage kann `'4'` stehen, `'vier'` oder gar nichts. Wandl
 :::solution[Lösung]
 ::code{file="examples/js/variables/{lang}/solution-2.mjs"}
 
-Aus `'4'` wird die Zahl 4 und aus `'vier'` der Wert `NaN`. Das leere Feld ergibt 0 und nicht `NaN`, `Number.isNaN` hält es darum für eine gültige Zahl. Ein leeres Feld prüfst du deshalb vorher mit einem Vergleich wie `empty === ''`. Wie du mit `if` auf solche Fälle reagierst, zeigt Schritt 2.
+Aus `'4'` wird die Zahl 4 und aus `'vier'` der Wert `NaN`. Das leere Feld ergibt 0 und nicht `NaN`, `Number.isNaN` hält es darum für eine gültige Zahl. Ein leeres Feld prüfst du deshalb vorher mit einem Vergleich wie `empty === ''`. Wie du mit `if` auf solche Fälle reagierst, zeigt [Schritt 2](../control-flow/).
 :::
 ::::
 

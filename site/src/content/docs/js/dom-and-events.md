@@ -48,11 +48,11 @@ Im Theken-Helfer bekommt jedes Ding, das da ist, einen Knopf «Reservieren». St
 
 ![Event-Delegation in der Liste. Links der Weg eines Klicks im DOM. Er trifft den Knopf Reservieren des Beamers mit data-id 6, steigt zu dessen Eintrag li auf, dann zur Liste ul mit der id items und weiter bis zum Dokument. Auf der Liste sitzt der einzige Listener. Rechts oben steht der Aufruf list.addEventListener, der ihn anmeldet, darunter in drei Schritten, was er mit dem Klick macht. event.target ist das angeklickte Element, closest liefert den Knopf oder null. Number macht aus dataset.id die Zahl 6 des Beamers. So bedient ein Listener alle Knöpfe der Liste.](../../../assets/figures/de/j8-event-delegation.svg)
 
-Der Theken-Helfer baut die Liste aus den neun Dingen von Schritt 4. Ein Ding, das da ist, bekommt einen Knopf mit seiner `id` im Attribut `data-id`, ein ausgeliehenes nur den Vermerk «ausgeliehen». `showCount` schreibt die Zeile über der Liste.
+Der Theken-Helfer baut die Liste aus den neun Dingen von [Schritt 4](../objects-and-arrays/). Ein Ding, das da ist, bekommt einen Knopf mit seiner `id` im Attribut `data-id`, ein ausgeliehenes nur den Vermerk «ausgeliehen». `showCount` schreibt die Zeile über der Liste.
 
 ::code{file="examples/js/dom-and-events/{lang}/desk.html"}
 
-Der Listener fragt mit `event.target.closest('button')` nach dem Knopf, von dem der Klick kam. Klickt jemand in der Liste neben einen Knopf, liefert `closest` den Wert `null`. Dann beendet `return` den Listener. `button.dataset.id` liest das Attribut `data-id`, allerdings als Text. Erst `Number` macht daraus die Zahl, die `===` mit der `id` im Array vergleichen kann. `find` liefert das erste Ding, für das die Pfeilfunktion `true` zurückgibt, wie `byId` aus den Aufgaben von Schritt 4.
+Der Listener fragt mit `event.target.closest('button')` nach dem Knopf, von dem der Klick kam. Klickt jemand in der Liste neben einen Knopf, liefert `closest` den Wert `null`. Dann beendet `return` den Listener. `button.dataset.id` liest das Attribut `data-id`, allerdings als Text. Erst `Number` macht daraus die Zahl, die `===` mit der `id` im Array vergleichen kann. `find` liefert das erste Ding, für das die Pfeilfunktion `true` zurückgibt, wie `byId` aus den Aufgaben von [Schritt 4](../objects-and-arrays/).
 
 Danach heisst der Knopf «reserviert», `disabled` sperrt ihn für weitere Klicks und `showCount` schreibt die Zeile neu. Am Schluss klickt das Script selbst auf den Knopf des Beamers, darum zeigt die Ausgabe `Reserviert: Beamer` und `6 von 9 Dingen sind da, 1 reserviert`. Ein reserviertes Ding steht bis zur Abholung weiter im Regal, darum bleiben es 6 von 9.
 
@@ -64,7 +64,7 @@ Ein Formular schickt seine Daten normalerweise an einen Server und lädt dann ei
 
 ::code{file="examples/js/dom-and-events/{lang}/form.html"}
 
-Der Listener hängt am `submit`-Event des Formulars, nicht am Klick auf den Knopf. So funktioniert das Absenden auch mit der Eingabetaste. `FormData` liest alle Felder mit einem `name` auf einmal und `data.get('from')` liefert den Wert als Text wie `2026-11-07`. Diesen Text versteht `loanDays` aus Schritt 3 direkt. Das Attribut `required` prüft der Browser selbst, bevor er das Event auslöst. Am Schluss trägt das Script die Mitgliedernummer M-117 ein und sendet das Formular mit `requestSubmit` ab, wie es ein Klick auf den Knopf tun würde. Die Ausgabe zeigt darum `M-117, 4 Tage`.
+Der Listener hängt am `submit`-Event des Formulars, nicht am Klick auf den Knopf. So funktioniert das Absenden auch mit der Eingabetaste. `FormData` liest alle Felder mit einem `name` auf einmal und `data.get('from')` liefert den Wert als Text wie `2026-11-07`. Diesen Text versteht `loanDays` aus [Schritt 3](../functions/) direkt. Das Attribut `required` prüft der Browser selbst, bevor er das Event auslöst. Am Schluss trägt das Script die Mitgliedernummer M-117 ein und sendet das Formular mit `requestSubmit` ab, wie es ein Klick auf den Knopf tun würde. Die Ausgabe zeigt darum `M-117, 4 Tage`.
 
 ## Aufgaben
 
@@ -89,12 +89,12 @@ Zu einer Reservationsanfrage gehört ein Feld für eine Bemerkung. Ein Mitglied 
 ::::
 
 ::::exercise[Knobelei]
-Bring die Suche aus Schritt 5 auf die Seite. Bei jeder Eingabe im Suchfeld zeigt die Liste nur die Dinge, deren Name den Suchtext enthält, ohne Rücksicht auf Gross- und Kleinschreibung. Schreib dafür eine Funktion `render(query)`, die die Liste jedes Mal neu aufbaut.
+Bring die Suche aus [Schritt 5](../strings/) auf die Seite. Bei jeder Eingabe im Suchfeld zeigt die Liste nur die Dinge, deren Name den Suchtext enthält, ohne Rücksicht auf Gross- und Kleinschreibung. Schreib dafür eine Funktion `render(query)`, die die Liste jedes Mal neu aufbaut.
 
 :::solution[Lösung]
 ::code{file="examples/js/dom-and-events/{lang}/solution-3.html"}
 
-`replaceChildren()` ohne Argumente leert die Liste, danach fügt die Schleife die passenden Einträge ein. Wie in Schritt 5 entfernt `render` die Leerzeichen am Rand des Suchtexts und vergleicht in Kleinbuchstaben. Das `input`-Event kommt bei jeder Änderung im Feld, nicht erst beim Verlassen. Am Schluss setzt das Script den Suchtext «säge» und löst das Event selbst aus, darum zeigt die Ausgabe zuerst 9 und dann 1. In Teil 3 hält Vue die Liste selbst im Takt mit dem Suchtext.
+`replaceChildren()` ohne Argumente leert die Liste, danach fügt die Schleife die passenden Einträge ein. Wie in [Schritt 5](../strings/) entfernt `render` die Leerzeichen am Rand des Suchtexts und vergleicht in Kleinbuchstaben. Das `input`-Event kommt bei jeder Änderung im Feld, nicht erst beim Verlassen. Am Schluss setzt das Script den Suchtext «säge» und löst das Event selbst aus, darum zeigt die Ausgabe zuerst 9 und dann 1. In Teil 3 hält Vue die Liste selbst im Takt mit dem Suchtext.
 :::
 ::::
 

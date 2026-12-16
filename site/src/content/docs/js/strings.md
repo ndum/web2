@@ -30,7 +30,7 @@ Ein Template Literal steht zwischen Backticks. Mit `${...}` setzt du einen Ausdr
 
 ::code{file="examples/js/strings/{lang}/template.mjs"}
 
-`glued` setzt dieselbe Zeile mit `+` zusammen. Das Ergebnis ist gleich, wie `true` zeigt, aber dort wechseln sich Text in Anführungszeichen und Werte ab. Ein vergessenes Leerzeichen fällt erst in der Ausgabe auf. Das Template Literal liest du so, wie die Zeile später aussieht. Zwischen `${` und `}` darf jeder Ausdruck stehen, in der dritten Ausgabe der Bedingungsoperator aus Schritt 2, der «da» oder «ausgeliehen» liefert. `hours` geht über zwei Zeilen. Die zweite Zeile beginnt im Code ganz links, denn ein Template Literal übernimmt auch die Leerzeichen am Anfang einer Zeile.
+`glued` setzt dieselbe Zeile mit `+` zusammen. Das Ergebnis ist gleich, wie `true` zeigt, aber dort wechseln sich Text in Anführungszeichen und Werte ab. Ein vergessenes Leerzeichen fällt erst in der Ausgabe auf. Das Template Literal liest du so, wie die Zeile später aussieht. Zwischen `${` und `}` darf jeder Ausdruck stehen, in der dritten Ausgabe der Bedingungsoperator aus [Schritt 2](../control-flow/), der «da» oder «ausgeliehen» liefert. `hours` geht über zwei Zeilen. Die zweite Zeile beginnt im Code ganz links, denn ein Template Literal übernimmt auch die Leerzeichen am Anfang einer Zeile.
 
 ## Methoden für Text
 

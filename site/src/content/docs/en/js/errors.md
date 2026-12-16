@@ -60,7 +60,7 @@ In the code, `checkRequest` throws an error with the reason for every rule a req
 
 ::code{file="examples/js/errors/{lang}/desk.mjs"}
 
-The check needs only the id of the thing and the two dates of each reservation, so the reservations are plain objects here. The single reservation in the array is R-1 from step 6.
+The check needs only the id of the thing and the two dates of each reservation, so the reservations are plain objects here. The single reservation in the array is R-1 from [step 6](../classes/).
 
 The first check needs the weekday of a date, which `isOpenOn` reads with `getUTCDay`, where 0 is Sunday, 3 Wednesday and 6 Saturday. `new Date('2026-11-09')` stands for midnight in UTC, Coordinated Universal Time, so `getUTCDay` returns the same day anywhere in the world.
 

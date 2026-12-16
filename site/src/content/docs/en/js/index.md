@@ -6,7 +6,7 @@ sidebar:
   order: 0
 ---
 
-The JS workshop refreshes the JavaScript the course takes for granted. Over ten steps you build a small program for the counter of Lorraine Commons, the counter helper. It starts out with a single thing in a few variables, and by step 8 it shows the nine things from the counter on a page where a click reserves one. In the last step it writes deposits in francs and return dates the way people read them.
+The JS workshop refreshes the JavaScript the course takes for granted. Over ten steps you build a small program for the counter of Lorraine Commons, the counter helper. It starts out with a single thing in a few variables, and by [step 8](dom-and-events/) it shows the nine things from the counter on a page where a click reserves one. In the last step it writes deposits in francs and return dates the way people read them.
 
 You can work through the steps in order or pick only the ones the [entry test](../start/entry-test/) recommends. The top of every step shows what the counter helper can already do, along with its code so far, so you can also start in the middle. Whenever a chapter takes a topic for granted, it points you to the matching step.
 

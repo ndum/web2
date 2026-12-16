@@ -30,7 +30,7 @@ A template literal stands between backticks. `${...}` inserts any expression int
 
 ::code{file="examples/js/strings/{lang}/template.mjs"}
 
-`glued` builds the same line with `+`. The result is identical, as the `true` confirms, but there quoted text and values alternate, and a forgotten space only shows up in the output. A template literal, in contrast, reads the way the finished line will look. Any expression fits between `${` and `}`, and the third output uses the conditional operator from step 2 to pick "in" or "on loan". `hours` spans two lines, and its second line starts at the far left of the code, because a template literal keeps the spaces at the start of a line too.
+`glued` builds the same line with `+`. The result is identical, as the `true` confirms, but there quoted text and values alternate, and a forgotten space only shows up in the output. A template literal, in contrast, reads the way the finished line will look. Any expression fits between `${` and `}`, and the third output uses the conditional operator from [step 2](../control-flow/) to pick "in" or "on loan". `hours` spans two lines, and its second line starts at the far left of the code, because a template literal keeps the spaces at the start of a line too.
 
 ## String methods
 

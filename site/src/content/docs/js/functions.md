@@ -62,7 +62,7 @@ Nach diesem Schritt stehen im Theken-Helfer drei Funktionen. Die ersten beiden b
 
 ::code{file="examples/js/functions/{lang}/desk.mjs" lines="2-3"}
 
-`isIn` bekommt ein Ding und prüft, ob sein `availableFrom` `null` ist. Die Bohrmaschine steht dafür in einem Objekt, das `name` und `availableFrom` zusammenfasst, Schritt 4 zeigt Objekte genauer. So braucht `isIn` nur einen Parameter, wie viele Angaben ein Ding auch hat.
+`isIn` bekommt ein Ding und prüft, ob sein `availableFrom` `null` ist. Die Bohrmaschine steht dafür in einem Objekt, das `name` und `availableFrom` zusammenfasst, [Schritt 4](../objects-and-arrays/) zeigt Objekte genauer. So braucht `isIn` nur einen Parameter, wie viele Angaben ein Ding auch hat.
 
 `loanDays` rechnet die Tage zwischen Abholen und Zurückbringen. Texte wie `'2026-11-11'` lassen sich nicht voneinander abziehen, darum macht `Date.parse` aus jedem Datum die Millisekunden seit dem 1. Januar 1970. Die Differenz geteilt durch die 86’400’000 Millisekunden eines Tages ergibt die Tage, von Samstag, 7. November bis Mittwoch, 11. November also 4. Die Unterstriche in `86_400_000` machen die Zahl nur lesbarer, JavaScript übergeht sie.
 
@@ -106,7 +106,7 @@ Die Freiwilligen wollen wissen, wie viele Nummern der Theken-Helfer schon vergeb
 :::solution[Lösung]
 ::code{file="examples/js/functions/{lang}/solution-3.mjs"}
 
-`{ next: ..., issued: ... }` legt ein Objekt mit zwei Schlüsseln an, Schritt 4 zeigt Objekte genauer. Beide Funktionen entstehen im selben Aufruf von `makeNumbering` und teilen sich darum dasselbe `count`. Das Objekt hat nur die Schlüssel `next` und `issued`, `numbers.count` ist `undefined`. Ändern lässt sich der Stand nur über `next`. Ein Composable in Teil 5 gibt auf dieselbe Weise ein Objekt mit Werten und Funktionen zurück.
+`{ next: ..., issued: ... }` legt ein Objekt mit zwei Schlüsseln an, [Schritt 4](../objects-and-arrays/) zeigt Objekte genauer. Beide Funktionen entstehen im selben Aufruf von `makeNumbering` und teilen sich darum dasselbe `count`. Das Objekt hat nur die Schlüssel `next` und `issued`, `numbers.count` ist `undefined`. Ändern lässt sich der Stand nur über `next`. Ein Composable in Teil 5 gibt auf dieselbe Weise ein Objekt mit Werten und Funktionen zurück.
 :::
 ::::
 

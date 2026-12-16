@@ -26,7 +26,7 @@ After this step you can
 
 ## A thing as an object
 
-In step 1 the details of the drill sat in separate variables, and `isIn` from step 3 already received a small object. An object bundles such values under names, its keys. You read a value with a dot, as in `item.deposit`, or with square brackets when the key is stored in a variable.
+In [step 1](../variables/) the details of the drill sat in separate variables, and `isIn` from [step 3](../functions/) already received a small object. An object bundles such values under names, its keys. You read a value with a dot, as in `item.deposit`, or with square brackets when the key is stored in a variable.
 
 ::code{file="examples/js/objects-and-arrays/{lang}/item.mjs"}
 
@@ -38,7 +38,7 @@ An array is an ordered list. Its positions count from 0, `items[0]` is the first
 
 ![The raclette oven as an object in the array. On the left an object for the raclette oven with the keys id, name, deposit and availableFrom and their values 3, Raclette oven, 30 and null. An arrow leads into an array with the nine things from the counter. There the object stands in third place, at items\[2\], after the drill at items\[0\] and the tent for four at items\[1\]. The other six things stand at items\[3\] to items\[8\].](../../../../assets/figures/en/j4-object-in-array.svg)
 
-The counter helper keeps the nine things from the counter in an array, one per line. A loop from step 2 goes through them in order, and `isIn` from step 3 says whether a thing is in. `inStock` counts the things that are in, and `depositOut` adds up the deposits of the things on loan.
+The counter helper keeps the nine things from the counter in an array, one per line. A loop from [step 2](../control-flow/) goes through them in order, and `isIn` from [step 3](../functions/) says whether a thing is in. `inStock` counts the things that are in, and `depositOut` adds up the deposits of the things on loan.
 
 ::code{file="examples/js/objects-and-arrays/{lang}/desk.mjs"}
 

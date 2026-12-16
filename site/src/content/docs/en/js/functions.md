@@ -62,7 +62,7 @@ After this step the counter helper has three functions. The first two answer one
 
 ::code{file="examples/js/functions/{lang}/desk.mjs" lines="2-3"}
 
-`isIn` receives a thing and checks whether its `availableFrom` is `null`. The drill therefore sits in an object that bundles `name` and `availableFrom`, and step 4 covers objects in detail. This way `isIn` needs a single parameter, however many details a thing has.
+`isIn` receives a thing and checks whether its `availableFrom` is `null`. The drill therefore sits in an object that bundles `name` and `availableFrom`, and [step 4](../objects-and-arrays/) covers objects in detail. This way `isIn` needs a single parameter, however many details a thing has.
 
 `loanDays` counts the days between pickup and return. Strings such as `'2026-11-11'` can't be subtracted from one another, so `Date.parse` turns each date into the milliseconds since January 1, 1970. Divided by the 86,400,000 milliseconds of a day, the difference gives the days, 4 from Saturday, November 7, to Wednesday, November 11. The underscores in `86_400_000` only make the number easier to read, and JavaScript ignores them.
 
@@ -106,7 +106,7 @@ The volunteers want to know how many numbers the counter helper has handed out s
 :::solution[Solution]
 ::code{file="examples/js/functions/{lang}/solution-3.mjs"}
 
-`{ next: ..., issued: ... }` creates an object with two keys, and step 4 covers objects in detail. Both functions come from the same call of `makeNumbering`, so they share the same `count`. The object has only the keys `next` and `issued`, and `numbers.count` is `undefined`, so the count can change only through `next`. A composable in part 5 returns an object with values and functions in the same way.
+`{ next: ..., issued: ... }` creates an object with two keys, and [step 4](../objects-and-arrays/) covers objects in detail. Both functions come from the same call of `makeNumbering`, so they share the same `count`. The object has only the keys `next` and `issued`, and `numbers.count` is `undefined`, so the count can change only through `next`. A composable in part 5 returns an object with values and functions in the same way.
 :::
 ::::
 

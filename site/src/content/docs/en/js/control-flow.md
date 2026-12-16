@@ -50,11 +50,11 @@ A loop repeats code. For a list of values, `for...of` is the simplest one, since
 
 `today` is the Saturday on which the counter helper works, October 31, 2026. The first condition joins two comparisons with `||` and is true as soon as one of them holds. For the drill, the conditional operator `condition ? ifTrue : ifFalse` does the job. It is an expression and produces a value, so it fits right into `console.log`. Vue templates use it a lot, for example as `{{ available ? 'in' : 'on loan' }}`.
 
-`week` holds the seven days in an array, a list of values in square brackets that step 4 covers in detail. `for (const day of week)` creates the constant `day` with the next day in every pass. The figure shows the seven passes.
+`week` holds the seven days in an array, a list of values in square brackets that [step 4](../objects-and-arrays/) covers in detail. `for (const day of week)` creates the constant `day` with the next day in every pass. The figure shows the seven passes.
 
 ![The loop over the week. On the left are the seven days of the week from Monday to Sunday, numbered 1 to 7 in the order in which the loop goes through them. On the right is what the counter helper prints. An arrow leads from Wednesday to "Open on Wednesday" and one from Saturday to "Open on Saturday". For the other five days a dashed frame says "no output".](../../../../assets/figures/en/j2-loop-over-week.svg)
 
-The condition `day === 'Wednesday' || day === 'Saturday'` now appears twice in the counter helper, and step 3 moves it into a function. `for...in` looks like `for...of`, but it loops over the keys of an object and isn't meant for arrays.
+The condition `day === 'Wednesday' || day === 'Saturday'` now appears twice in the counter helper, and [step 3](../functions/) moves it into a function. `for...in` looks like `for...of`, but it loops over the keys of an object and isn't meant for arrays.
 
 ## for and while
 

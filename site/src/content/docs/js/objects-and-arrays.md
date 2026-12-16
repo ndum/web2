@@ -26,7 +26,7 @@ Nach diesem Schritt kannst du
 
 ## Ein Ding als Objekt
 
-In Schritt 1 standen die Angaben zur Bohrmaschine in einzelnen Variablen und `isIn` aus Schritt 3 bekam schon ein kleines Objekt. Ein Objekt fasst solche Werte unter Namen zusammen, den Schlüsseln. Du liest einen Wert mit einem Punkt, `item.deposit`, oder mit eckigen Klammern, wenn der Schlüssel in einer Variablen steht.
+In [Schritt 1](../variables/) standen die Angaben zur Bohrmaschine in einzelnen Variablen und `isIn` aus [Schritt 3](../functions/) bekam schon ein kleines Objekt. Ein Objekt fasst solche Werte unter Namen zusammen, den Schlüsseln. Du liest einen Wert mit einem Punkt, `item.deposit`, oder mit eckigen Klammern, wenn der Schlüssel in einer Variablen steht.
 
 ::code{file="examples/js/objects-and-arrays/{lang}/item.mjs"}
 
@@ -38,7 +38,7 @@ Ein Array ist eine geordnete Liste. Die Zählung der Stellen beginnt bei 0, `ite
 
 ![Der Raclette-Ofen als Objekt im Array. Links ein Objekt für den Raclette-Ofen mit den Schlüsseln id, name, deposit und availableFrom und ihren Werten 3, Raclette-Ofen, 30 und null. Ein Pfeil führt in ein Array mit den neun Dingen von der Theke. Das Objekt steht dort an der dritten Stelle, items\[2\], nach der Bohrmaschine in items\[0\] und dem Zelt für vier Personen in items\[1\]. Die übrigen sechs Dinge stehen in items\[3\] bis items\[8\].](../../../assets/figures/de/j4-object-in-array.svg)
 
-Im Theken-Helfer stehen die neun Dinge von der Theke in einem Array, eines pro Zeile. Eine Schleife aus Schritt 2 geht sie der Reihe nach durch und `isIn` aus Schritt 3 sagt, ob ein Ding da ist. Was da ist, zählt `inStock`, das Pfand der ausgeliehenen Dinge zählt `depositOut`.
+Im Theken-Helfer stehen die neun Dinge von der Theke in einem Array, eines pro Zeile. Eine Schleife aus [Schritt 2](../control-flow/) geht sie der Reihe nach durch und `isIn` aus [Schritt 3](../functions/) sagt, ob ein Ding da ist. Was da ist, zählt `inStock`, das Pfand der ausgeliehenen Dinge zählt `depositOut`.
 
 ::code{file="examples/js/objects-and-arrays/{lang}/desk.mjs"}
 

@@ -60,7 +60,7 @@ Im Code wirft `checkRequest` für jede verletzte Regel einen Fehler mit dem Grun
 
 ::code{file="examples/js/errors/{lang}/desk.mjs"}
 
-Für die Prüfung braucht der Theken-Helfer von einer Reservation nur die Nummer des Dings und die beiden Daten, darum stehen die Reservationen hier als einfache Objekte. Die eine Reservation im Array ist R-1 aus Schritt 6.
+Für die Prüfung braucht der Theken-Helfer von einer Reservation nur die Nummer des Dings und die beiden Daten, darum stehen die Reservationen hier als einfache Objekte. Die eine Reservation im Array ist R-1 aus [Schritt 6](../classes/).
 
 Die erste Prüfung braucht den Wochentag eines Datums. Den liest `isOpenOn` mit `getUTCDay`, 0 ist der Sonntag, 3 der Mittwoch und 6 der Samstag. `new Date('2026-11-09')` steht für Mitternacht in UTC, der koordinierten Weltzeit, darum liefert `getUTCDay` überall auf der Welt denselben Tag.
 

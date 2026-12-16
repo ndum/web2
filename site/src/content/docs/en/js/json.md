@@ -40,7 +40,7 @@ The counter helper writes its nine things into a text with `JSON.stringify`, the
 
 ::code{file="examples/js/json/{lang}/desk.mjs"}
 
-The first line of the output is the export, one long string that could go into a file, to a server or into the browser's storage. `JSON.parse` returns a new array with new objects, and the loop from step 4 counts 6 of 9 things in it, as before. The favorites of M-117 become the text `[3,6,8]`, the way the browser stores them. After `JSON.parse` they are numbers again, and `includes` finds the things with these ids.
+The first line of the output is the export, one long string that could go into a file, to a server or into the browser's storage. `JSON.parse` returns a new array with new objects, and the loop from [step 4](../objects-and-arrays/) counts 6 of 9 things in it, as before. The favorites of M-117 become the text `[3,6,8]`, the way the browser stores them. After `JSON.parse` they are numbers again, and `includes` finds the things with these ids.
 
 ## Dates and missing fields
 
@@ -68,7 +68,7 @@ Because `JSON.parse` always creates new objects, some programs copy data with `J
 
 ::code{file="examples/js/json/{lang}/copy.mjs"}
 
-The spread operator from step 4 copies only the top level. `spread.parts` is the very array of `tent.parts`, so after the `push` the tent has three parts as well. The copies made with `structuredClone` and through JSON each get an array of their own with two parts. Only with `structuredClone` does `availableFrom` remain a `Date`, while the copy made through JSON holds a string there.
+The spread operator from [step 4](../objects-and-arrays/) copies only the top level. `spread.parts` is the very array of `tent.parts`, so after the `push` the tent has three parts as well. The copies made with `structuredClone` and through JSON each get an array of their own with two parts. Only with `structuredClone` does `availableFrom` remain a `Date`, while the copy made through JSON holds a string there.
 
 `structuredClone` can't copy functions and throws an error when it meets one. For data from a server that doesn't matter, since such data contains no functions.
 
@@ -80,7 +80,7 @@ Read the JSON text `'{"id": 6, "name": "Projector", "deposit": 80, "availableFro
 :::solution[Solution]
 ::code{file="examples/js/json/{lang}/solution-1.mjs"}
 
-The output is `Projector in 100`. After `JSON.parse`, `deposit` is the number 80 and `availableFrom` is `null`, so `isIn` from step 3 and the addition work right away. With `"80"` in quotes in the text, the result would be `8020`, because `+` would then join the string and the number.
+The output is `Projector in 100`. After `JSON.parse`, `deposit` is the number 80 and `availableFrom` is `null`, so `isIn` from [step 3](../functions/) and the addition work right away. With `"80"` in quotes in the text, the result would be `8020`, because `+` would then join the string and the number.
 :::
 ::::
 

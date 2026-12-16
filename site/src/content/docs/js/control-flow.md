@@ -50,11 +50,11 @@ Eine Schleife wiederholt Code. Für eine Liste von Werten ist `for...of` die ein
 
 `today` ist der Samstag, an dem der Theken-Helfer arbeitet, der 31. Oktober 2026. Die erste Bedingung verknüpft zwei Vergleiche mit `||` und ist wahr, sobald einer davon zutrifft. Für die Bohrmaschine reicht der Bedingungsoperator `bedingung ? wennWahr : wennFalsch`. Er ist ein Ausdruck und liefert einen Wert, darum passt er direkt in `console.log`. In Vue-Templates begegnet er dir oft, etwa als `{{ available ? 'da' : 'ausgeliehen' }}`.
 
-`week` hält die sieben Tage in einem Array, einer Liste von Werten in eckigen Klammern, mehr dazu in Schritt 4. `for (const day of week)` legt in jedem Durchgang die Konstante `day` mit dem nächsten Tag an. Die Abbildung zeigt die sieben Durchgänge.
+`week` hält die sieben Tage in einem Array, einer Liste von Werten in eckigen Klammern, mehr dazu in [Schritt 4](../objects-and-arrays/). `for (const day of week)` legt in jedem Durchgang die Konstante `day` mit dem nächsten Tag an. Die Abbildung zeigt die sieben Durchgänge.
 
 ![Die Schleife über die Woche. Links stehen die sieben Tage der Woche von Montag bis Sonntag, nummeriert von 1 bis 7 in der Reihenfolge, in der die Schleife sie durchgeht. Rechts steht, was der Theken-Helfer ausgibt. Vom Mittwoch und vom Samstag führt je ein Pfeil zu «Offen am Mittwoch» und «Offen am Samstag». Bei den anderen fünf Tagen steht «keine Ausgabe» in einem gestrichelten Rahmen.](../../../assets/figures/de/j2-loop-over-week.svg)
 
-Die Bedingung `day === 'Mittwoch' || day === 'Samstag'` steht zweimal im Theken-Helfer. In Schritt 3 fasst eine Funktion sie an einer Stelle zusammen. `for...in` sieht ähnlich aus wie `for...of`, läuft aber über die Schlüssel eines Objekts und ist für Arrays nicht gedacht.
+Die Bedingung `day === 'Mittwoch' || day === 'Samstag'` steht zweimal im Theken-Helfer. In [Schritt 3](../functions/) fasst eine Funktion sie an einer Stelle zusammen. `for...in` sieht ähnlich aus wie `for...of`, läuft aber über die Schlüssel eines Objekts und ist für Arrays nicht gedacht.
 
 ## for und while
 

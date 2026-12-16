@@ -6,7 +6,7 @@ sidebar:
   order: 0
 ---
 
-Die JS-Werkstatt frischt das JavaScript auf, das der Kurs voraussetzt. In zehn Schritten baust du dabei ein kleines Programm für die Theke von Lorraine Commons, den Theken-Helfer. Er beginnt mit einem einzigen Ding in ein paar Variablen und zeigt in Schritt 8 die neun Dinge von der Theke auf einer Seite, auf der ein Klick ein Ding reserviert. Am Schluss schreibt er Pfand und Rückgabedaten so, wie man sie in der Schweiz liest.
+Die JS-Werkstatt frischt das JavaScript auf, das der Kurs voraussetzt. In zehn Schritten baust du dabei ein kleines Programm für die Theke von Lorraine Commons, den Theken-Helfer. Er beginnt mit einem einzigen Ding in ein paar Variablen und zeigt in [Schritt 8](dom-and-events/) die neun Dinge von der Theke auf einer Seite, auf der ein Klick ein Ding reserviert. Am Schluss schreibt er Pfand und Rückgabedaten so, wie man sie in der Schweiz liest.
 
 Du kannst die Schritte der Reihe nach durcharbeiten oder nur die, die dir der [Einstiegstest](../start/entry-test/) empfiehlt. Jeder Schritt zeigt oben den Code bis dahin und was der Theken-Helfer schon kann, so kannst du auch mittendrin einsteigen. Wenn ein Kapitel ein Thema voraussetzt, verweist es auf den passenden Schritt.
 
