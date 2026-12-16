@@ -29,7 +29,7 @@ After this chapter you can
 
 ## Setting up Pinia
 
-[Pinia](https://pinia.vuejs.org/) is the library for stores that Vue recommends. According to the [Vue documentation](https://vuejs.org/guide/scaling-up/state-management.html), the Vue core team maintains it, and the older Vuex no longer gets new features. Compared with a module like the one in the last chapter, Pinia brings fixed conventions for working together and a connection to the Vue DevTools.
+[Pinia](https://pinia.vuejs.org/) is the library for stores [that Vue recommends](https://vuejs.org/guide/scaling-up/state-management.html#pinia). The Vue core team maintains it, and the older Vuex no longer gets new features. Compared with a module like the one in the last chapter, Pinia gives every store the same shape with an id, state, getters and actions. The Vue DevTools show every store and its changes, and tests can create each store from scratch.
 
 A create-vue project with the Pinia option already has everything it needs. Pinia is among the dependencies, an example store sits in `src/stores`, and `main.js` installs Pinia before the router.
 
@@ -44,11 +44,11 @@ app.mount('#app')
 
 ## Setup stores
 
-`defineStore` creates a store. The first argument is an id that has to be unique in the app. The second is a function like `<script setup>`. According to the [Pinia documentation](https://pinia.vuejs.org/core-concepts/), refs in it become state, computed values become getters and functions become actions. By convention the store is called `use` plus a name plus `Store`.
+`defineStore` creates a store. The first argument is an id that has to be unique in the app. The second is a function like `<script setup>`. In it, [refs become state](https://pinia.vuejs.org/core-concepts/#setup-stores), computed values become getters and functions become actions. By convention the store is called `use` plus a name plus `Store`.
 
 ::playground{dir="examples/07-state/first-store"}
 
-Every component that calls `useFavoritesStore()` gets the same store. A setup store has to return all of its state, otherwise Pinia and the developer tools miss it, according to the documentation. That's why private state doesn't exist. Besides setup stores, Pinia knows option stores with the fields `state`, `getters` and `actions`, like the Options API. This course uses setup stores, because they look like `<script setup>` and can use composables.
+Every component that calls `useFavoritesStore()` gets the same store. A setup store has to [return all of its state](https://pinia.vuejs.org/core-concepts/#setup-stores), because Pinia only recognizes as state what it returns. The developer tools don't show a missing ref, and plugins skip it. That's why private state doesn't exist. Besides setup stores, Pinia knows option stores with the fields `state`, `getters` and `actions`, like the Options API. This course uses setup stores, because they look like `<script setup>` and can use composables.
 
 ## Taking stores apart with storeToRefs
 
@@ -56,7 +56,7 @@ A store is a reactive object. Taking it apart directly gives you copies of the v
 
 ::playground{dir="examples/07-state/store-to-refs"}
 
-Actions can be destructured directly, because according to the documentation they are bound to the store. `storeToRefs` leaves them out.
+Actions can be destructured directly, because they are [bound to the store](https://pinia.vuejs.org/core-concepts/#destructuring-from-a-store). `storeToRefs` leaves them out.
 
 ## Stores that use other stores
 
@@ -68,7 +68,7 @@ Pinia hands out the same store on every call of `useAuthStore()`, inside the oth
 
 ## A store in a navigation guard
 
-A guard runs outside of components. According to the [Pinia documentation](https://pinia.vuejs.org/core-concepts/outside-component-usage.html), it therefore calls the store inside its function and not at the top of the module. There, depending on the order of the imports, the call could run before Pinia is installed and fail.
+A guard runs outside of components, so it calls the store [inside its function](https://pinia.vuejs.org/core-concepts/outside-component-usage.html), not at the top of the module. At the top of the module, depending on the order of the imports, the call would run before Pinia is installed and stop with an error.
 
 ::playground{dir="examples/07-state/store-in-guard"}
 
@@ -76,30 +76,39 @@ As in chapter 6.4, a member without a team account ends up on the login page, an
 
 ## Stores in the developer tools
 
-According to the Vue documentation, Pinia connects to the Vue DevTools, with a timeline of the changes and a view into the stores that a component uses. The id of a store is its name in the developer tools. A create-vue project comes with the Vue DevTools as a Vite plugin, and its button appears at the bottom of the page while `npm run dev` is running.
+Pinia [connects to the Vue DevTools](https://vuejs.org/guide/scaling-up/state-management.html#pinia), with a timeline of the changes and a view into the stores that a component uses. The id of a store is its name in the developer tools. A create-vue project comes with the Vue DevTools as a Vite plugin, and its button appears at the bottom of the page while `npm run dev` is running.
 
 ## Testing stores
 
-A store can be tested without a component. According to the [Pinia documentation](https://pinia.vuejs.org/cookbook/testing.html), `setActivePinia(createPinia())` sets up a fresh Pinia before every test, and `useAuthStore()` then returns a fresh store.
+A store can be tested without a component. `setActivePinia(createPinia())` [sets up a fresh Pinia](https://pinia.vuejs.org/cookbook/testing.html#unit-testing-a-store) before every test, and `useAuthStore()` then returns a fresh store.
 
 ::code{file="exercises/07-state/pinia/solution/{lang}/tests/level-2.test.js" lines="13-19"}
 
-For components there's `createTestingPinia` from the package `@pinia/testing`. It replaces every action with a spy from `vi.fn` that only records its calls, and it takes the state a test should start from. With Vitest without global functions, it needs `createSpy: vi.fn` for that. If the real actions should run, the test passes `stubActions: false`.
+For components there's `createTestingPinia` from the package `@pinia/testing`. It replaces every action with a spy from `vi.fn` that only records its calls, and it takes the state a test should start from. If the real actions should run, the test passes `stubActions: false`.
+
+Without the setting `globals`, Vitest doesn't provide `describe`, `it` and `vi` as globals, which is why the tests of this course import them from `vitest`. `createTestingPinia` then can't find `vi.fn` on its own and gets it passed as `createSpy: vi.fn`.
 
 ::code{file="exercises/07-state/pinia/solution/{lang}/tests/level-2.test.js" lines="55-66"}
 
 ## In code
 
-Work with the examples of this chapter. Read the code and write down what you expect before you change anything.
+The questions check what a store shows to the outside and when it exists. Write down what you expect for each one before you try it.
 
 1. In the first example, take `count` out of the `return` of the store. What does the header show now?
 2. In the example with `storeToRefs`, click "Favorite" several times. Which number stays where it was, and why?
 3. In the example with the two stores, sign in as M-117, request two things, then sign out and sign in as M-204. What does "My requests" show?
 4. In the example with the guard, move the line `const auth = useAuthStore()` to the top of the module, before `createRouter`. What happens on start?
 
+:::solution[Answers]
+1. No number follows "Favorites" anymore, not even after a click. The store no longer returns `count`, and `favorites.count` is `undefined`.
+2. "Destructured directly" stays at 0, while "With storeToRefs" keeps counting. Destructuring copied the number of that moment, whereas `storeToRefs` returns a ref that stays connected to the store.
+3. An empty list. The requests of M-117 are still in the store, but the getter `mine` only shows those of the signed-in member.
+4. The app doesn't start, and the console reports that `getActivePinia()` finds no active Pinia. `main.js` imports the router before it installs Pinia, and the call at the top of the module already runs during the import.
+:::
+
 ## Exercises
 
-The exercises build the two stores from the assignment. You'll find the project in the course repo in the folder `exercises/07-state/pinia/en`. The login still lives there as a module in `src/auth.js`, as in part 6. Copy the folder, install the packages and start the tests.
+In the exercises you put the login and the requests into two stores that work together on signing out. You'll find the project in the course repo in the folder `exercises/07-state/pinia/en`. The login still lives there as a module in `src/auth.js`, as in part 6. Copy the folder, install the packages and start the tests.
 
 ```bash
 npm install
@@ -110,11 +119,11 @@ npm test
 Turn `src/auth.js` into the store `useAuthStore` with the id `auth` in `src/stores/auth.js`. It has the state `member`, the getter `isTeam` and the actions `signIn(number)` and `signOut()`. `signIn` returns `true` when the number is known. The header, the login page and the guard use the store, and then you delete `src/auth.js`.
 
 :::solution[Solution]
-::code{file="exercises/07-state/pinia/solution/{lang}/src/stores/auth.js"}
+::code{file="exercises/07-state/pinia/solution/{lang}/src/stores/auth.js" lines="6-19"}
 
 ::code{file="exercises/07-state/pinia/solution/{lang}/src/router/index.js" lines="19-25"}
 
-With the line `useRequestsStore().$reset()`, the solution already contains the challenge. In the header, `storeToRefs(auth)` takes the store apart, and the action `signOut` is called through `auth.signOut()`.
+After `signIn` comes `signOut`, which sets `member.value` to `null`, and the store returns `{ member, isTeam, signIn, signOut }`. In the header, `storeToRefs(auth)` takes the store apart, and the action `signOut` is called through `auth.signOut()`.
 :::
 ::::
 
@@ -122,9 +131,9 @@ With the line `useRequestsStore().$reset()`, the solution already contains the c
 Create the store `useRequestsStore` with the id `requests` in `src/stores/requests.js`. It has the state `list`, the getter `mine` with the requests of the signed-in member and the action `add(itemId)`. Without a login, `add` accepts nothing, and every member requests a thing at most once. The "Request" button on the page of a thing calls `add`, and the header shows the number of the own requests.
 
 :::solution[Solution]
-::code{file="exercises/07-state/pinia/solution/{lang}/src/stores/requests.js"}
+::code{file="exercises/07-state/pinia/solution/{lang}/src/stores/requests.js" lines="1-15"}
 
-The store asks the store of the login inside its function. On the page of a thing, a computed value with `requests.mine` shows whether the thing has been requested already, and the button then reads "Requested".
+At the end, the store returns `{ list, mine, add }`. It asks the store of the login inside its function. On the page of a thing, a computed value with `requests.mine` shows whether the thing has been requested already, and the button then reads "Requested".
 :::
 ::::
 
@@ -136,7 +145,7 @@ At the counter, several members sign in one after the other. Give the store of t
 
 ::code{file="exercises/07-state/pinia/solution/{lang}/src/stores/auth.js" lines="21-25"}
 
-An option store gets `$reset` from Pinia, while a setup store needs an action of its own with that name, according to the documentation. The two stores import each other. That works because each one calls the other store only inside its functions.
+An option store gets `$reset` from Pinia, while a setup store needs [an action of its own with that name](https://pinia.vuejs.org/core-concepts/state.html#resetting-the-state). The two stores import each other. That works because each one calls the other store only inside its functions.
 :::
 ::::
 
@@ -167,5 +176,5 @@ An option store gets `$reset` from Pinia, while a setup store needs an action of
 ::::
 
 :::assignment
-The login and the requests have their stores, and at the counter nothing is left behind after signing out. For now, though, the requests only live in the memory of the app, and the login knows two members from the code. The team wants to see the requests, and the catalog should come from the association's server. That's what the next chapter is about.
+For now, the requests only live in the memory of the app, and the login knows two members from the code. The team, however, wants to see the requests on the association's server, and the catalog should come from there as well.
 :::

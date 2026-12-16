@@ -8,9 +8,9 @@ sidebar:
 :::assignment
 Martina Hostettler möchte, dass die Anfragen beim Verein ankommen.
 
-> Als Freiwillige oder Freiwilliger am Tresen möchte ich die Anfragen der Mitglieder auf dem Server des Vereins sehen, damit wir die Dinge bereitlegen können.
+> Als Freiwillige oder Freiwilliger an der Theke möchte ich die Anfragen der Mitglieder auf dem Server des Vereins sehen, damit wir die Dinge bereitlegen können.
 
-Der Freiwillige ergänzt, dass auch der Katalog vom Server kommen soll, damit eine Rückgabe am Tresen bei allen ankommt. Die Akzeptanzkriterien lauten:
+Der Freiwillige ergänzt, dass auch der Katalog vom Server kommen soll, damit eine Rückgabe an der Theke bei allen ankommt. Die Akzeptanzkriterien lauten:
 
 1. Der Katalog kommt von der Kurs-API. Die App zeigt, dass er lädt, und meldet Fehler verständlich.
 2. Eine Anfrage geht an die Kurs-API, und die App zeigt deren Antwort, auch eine Ablehnung.
@@ -54,19 +54,28 @@ Wie der kleine Server wartet die API mit `?delay=2000` zwei Sekunden und antwort
 
 ## Laden in einer Action
 
-Daten vom Server lädt eine Action des Stores. Der Store hält neben den Daten den Status des Ladens, und jede Seite zeigt für jeden Status etwas. `fetch` lehnt nur ab, wenn gar keine Antwort kommt, einen Status wie 503 prüft die Action selbst, wie in Kapitel 1.4.
+Daten vom Server lädt eine Action des Stores. Neben den Daten hält der Store den Status des Ladens, und die Seite zeigt für jeden Zustand etwas Eigenes. Ein Mitglied soll erkennen, ob noch etwas kommt, ob etwas schiefging oder ob es nichts zu zeigen gibt.
+
+| Zustand | Woran die Seite ihn erkennt | Was sie zeigt |
+|---|---|---|
+| Laden | `status` ist `loading` | einen Hinweis mit `role="status"`, etwa «Der Katalog wird geladen …» |
+| Fehler | `status` ist `error` | die Meldung mit `role="alert"` und einen Knopf für einen neuen Versuch |
+| leer | `status` ist `ready`, die Liste ist leer | einen Satz wie «Noch keine Anfragen.», damit niemand eine leere Fläche für einen Fehler hält |
+| Daten | `status` ist `ready` | die Liste |
+
+`fetch` lehnt nur ab, wenn gar keine Antwort kommt. Einen Status wie 503 prüft die Action selbst mit `response.ok`, wie in Kapitel 1.4.
 
 ::playground{dir="examples/07-state/load-in-action"}
 
 Der Playground hat keinen Server. Die Datei `mock-api.js` spielt darum die Kurs-API nach, sie fängt Aufrufe von `fetch` unter `/api/` ab und antwortet wie die API, mit `?delay` und `?status`. In einem Projekt fällt sie weg, dort antwortet die echte API.
 
-## Anfragen senden
+## Reservationsanfragen senden
 
-Eine Anfrage geht mit `method: 'POST'` an die API. Der Inhalt steht als JSON in `body`, und der Header `Content-Type` sagt der API, dass es JSON ist. Die Kurs-API nimmt nur JSON an und antwortet sonst mit 415.
+Eine Reservationsanfrage schickt die App mit `method: 'POST'` an die API. Der Inhalt steht als JSON in `body`, und der Header `Content-Type` sagt der API, dass es JSON ist. Die Kurs-API nimmt nur JSON an und antwortet sonst mit 415.
 
 ::playground{dir="examples/07-state/send-request"}
 
-Die Antwort sagt mit ihrem Status, wie es ausging. 201 heisst angelegt, 422 heisst, dass Felder nicht stimmen, und 409 meldet einen Konflikt, im Fall der Kurs-API Tage, die schon angefragt sind. Das Formular prüft die Regeln des Vereins schon vor dem Senden, wie seit Teil 3. Die API prüft sie trotzdem noch einmal, denn jeder kann eine Anfrage auch ohne die App senden, und Konflikte mit Anfragen anderer Mitglieder kennt nur der Server.
+Die Antwort sagt mit ihrem Status, wie es ausging. 201 heisst angelegt, 422 heisst, dass Felder nicht stimmen, und 409 meldet einen Konflikt, im Fall der Kurs-API Tage, die schon angefragt sind. Das Formular prüft die Regeln des Vereins schon vor dem Senden, wie seit Teil 3. Die API prüft sie trotzdem noch einmal, denn jeder kann ihr eine Reservationsanfrage auch ohne die App schicken, und Konflikte mit Anfragen anderer Mitglieder kennt nur der Server.
 
 ## Die Anmeldung bei der Kurs-API
 
@@ -92,20 +101,34 @@ Die Projekte dieses Teils lesen die Adresse der API aus `VITE_API_URL` und nehme
 
 ![Der Weg eines Aufrufs von fetch. Drei Bereiche von oben nach unten zeigen den Browser mit der Seite von localhost\:5173, Vite auf Port 5173 und die Kurs-API auf Port 3000. Im Browser ruft eine Komponente eine Action des Stores auf, und der Store schickt fetch an /api/de/items. Der Proxy von Vite nimmt den Aufruf an und leitet alles unter /api an die Kurs-API weiter. Die API beantwortet GET /de/items mit dem Katalog und hält Rückgaben und Reservationsanfragen in storage/state.json fest. Die Antwort nimmt denselben Weg zurück. Rechts führt ein gestrichelter Pfeil vom Store an Vite vorbei direkt an localhost\:3000. Dieser Weg geht an eine andere Origin und braucht darum CORS.](../../../assets/figures/de/p7c3-request-path.svg)
 
-Ruft die App die API direkt unter `http://localhost:3000/de` auf, geht der Aufruf an einen anderen Port und damit an eine andere Origin. Laut [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS) schränkt der Browser solche HTTP-Anfragen aus Skripten ein. Er gibt die Antwort nur heraus, wenn der Server die Origin der Seite mit dem Header `Access-Control-Allow-Origin` erlaubt. Für HTTP-Anfragen, die JSON mit `Content-Type: application/json` senden oder `DELETE` verwenden, fragt der Browser vorher mit `OPTIONS` nach, ob Methode und Header erlaubt sind. Eine einfache HTTP-Anfrage ohne diese Vorabfrage, etwa ein `GET` für den Katalog, bearbeitet der Server trotzdem, der Browser hält nur die Antwort zurück. Die Kurs-API erlaubt die Origins von Vite auf den Ports 5173 und 4173. Mit Cookies braucht es zusätzlich `credentials: 'include'` in `fetch` und die Erlaubnis des Servers, darum bleiben die Projekte beim Proxy.
+Ruft die App die API direkt unter `http://localhost:3000/de` auf, geht der Aufruf an einen anderen Port und damit an eine andere Origin. Der Browser schränkt solche [HTTP-Anfragen aus Skripten ein](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS). Er gibt eine Antwort nur heraus, wenn der Server die Origin der Seite mit dem Header `Access-Control-Allow-Origin` erlaubt.
+
+| HTTP-Anfrage | Was der Browser tut |
+|---|---|
+| einfach, etwa ein `GET` für den Katalog | Er schickt sie ab, und der Server bearbeitet sie. Ohne Erlaubnis hält der Browser nur die Antwort zurück. |
+| mit JSON und `Content-Type: application/json` oder mit `DELETE` | Er fragt vorher mit `OPTIONS` nach, ob Methode und Header erlaubt sind, und schickt die eigentliche Anfrage erst danach. |
+
+Die Kurs-API erlaubt die Origins von Vite auf den Ports 5173 und 4173. Cookies verlangen zusätzlich `credentials: 'include'` in `fetch` und die Erlaubnis des Servers. Darum bleiben die Projekte beim Proxy.
 
 ## Im Code
 
-Arbeite mit den Beispielen dieses Kapitels. Lies den Code und schreib auf, was du erwartest, bevor du etwas änderst.
+Die Beispiele sprechen mit einer Attrappe der Kurs-API, die mal schneller und mal langsamer antwortet. Achte bei jeder Frage darauf, welche Antwort zuletzt ankommt.
 
 1. Wähl im ersten Beispiel «langsam» und gleich danach «mit Fehler». Welcher Zustand bleibt am Ende stehen?
 2. Sende im Beispiel mit der Anfrage zweimal dieselben Tage. Was antwortet die Attrappe der API beim zweiten Mal?
 3. Nimm im selben Beispiel den Header `Content-Type` weg. Die Attrappe merkt es nicht, was würde die Kurs-API antworten?
 4. Nimm im Beispiel zum Abbrechen die Zeile mit `onWatcherCleanup` weg und klick schnell mehrmals. Welches Ding steht am Ende als Überschrift?
 
+:::solution[Antworten]
+1. Zuerst erscheint nach einer halben Sekunde die Meldung zum Status 503, drei Sekunden nach dem Start aber die Liste. `load` bricht den langsamen Aufruf nicht ab, und seine Antwort kommt zuletzt.
+2. Den Status 409 mit der Meldung «Das Ding ist an einigen dieser Tage schon angefragt.».
+3. Den Status 415 mit der Meldung «Die Kurs-API nimmt nur JSON an.». Ohne den Header schickt der Browser einen Text als `text/plain`.
+4. Das Ding, dessen Antwort zuletzt ankommt, und das ist oft nicht das gewählte. Die Attrappe antwortet nach einer zufälligen Zeit, und ohne Abbruch setzt jede Antwort die Überschrift. Die Konsole meldet dabei keinen Abbruch mehr.
+:::
+
 ## Aufgaben
 
-Die Aufgaben bauen den Katalog und die Anfragen aus dem Auftrag. Du findest das Projekt im Kursrepo im Ordner `exercises/07-state/api/de`. Der Store der Anmeldung spricht schon mit der Kurs-API. Kopiere den Ordner, installiere die Pakete und starte die Tests. Die Tests brauchen keinen Server, für die App im Browser startest du die Kurs-API in einem zweiten Terminal.
+In den Aufgaben holst du Katalog und Reservationsanfragen von der Kurs-API und zeigst jeden Zustand des Ladens. Du findest das Projekt im Kursrepo im Ordner `exercises/07-state/api/de`. Der Store der Anmeldung spricht schon mit der Kurs-API. Kopiere den Ordner, installiere die Pakete und starte die Tests. Die Tests brauchen keinen Server, für die App im Browser startest du die Kurs-API in einem zweiten Terminal.
 
 ```bash
 npm install
@@ -171,5 +194,5 @@ Ein Abbruch ist kein Fehler, darum setzt die Action dafür keinen Status. Ohne A
 ::::
 
 :::assignment
-Katalog, Anfragen und Rückgaben laufen über die Kurs-API. Nach dem Neuladen ist die Anmeldung im Store aber weg, und ein Mitglied, das im zweiten Tab Favoriten markiert, sieht sie im ersten nicht. Martina Hostettler meldet ausserdem, dass am Tresen halb ausgefüllte Anfragen verloren gehen, sobald jemand die Rückfrage beim Verlassen bestätigt, um kurz im Katalog nachzuschauen. Das nächste Kapitel klärt, was die App wo im Browser speichert.
+Nach dem Neuladen ist die Anmeldung im Store weg, Favoriten aus einem zweiten Tab fehlen im ersten, und an der Theke gehen halb ausgefüllte Anfragen verloren, sobald jemand kurz in den Katalog wechselt. Darum entscheidet das nächste Kapitel, was die App wo im Browser speichert.
 :::

@@ -43,7 +43,7 @@ A component that reads `useRoute` only works with a router. It's simpler when th
 
 ::playground{dir="examples/06-routing/params-as-props"}
 
-`ItemView` now gets a number and no longer knows anything about the router. A test can check the component with `mount(ItemView, { props: { id: 6 } })`, without an address and without a router. The [documentation](https://router.vuejs.org/guide/essentials/passing-props.html) advises writing the function without state of its own, because the router only calls it when the route changes.
+`ItemView` now gets a number and no longer knows anything about the router. A test can check the component with `mount(ItemView, { props: { id: 6 } })`, without an address and without a router. The function should [stay free of state of its own](https://router.vuejs.org/guide/essentials/passing-props.html), because the router only calls it when the route changes.
 
 ## Same component, new params
 
@@ -51,7 +51,7 @@ When a link leads from `/items/1` to `/items/2`, the router keeps the component 
 
 ::playground{dir="examples/06-routing/param-change"}
 
-The console reports "ItemView is created" only for the first thing. After that, only the watcher reports the new number. Whatever depends on the param therefore goes into `computed`, and whatever should happen on the change goes into a watcher. That's how the running case app resets the form when another thing appears. The documentation also mentions `onBeforeRouteUpdate`, which runs before the change and can cancel it as well.
+The console reports "ItemView is created" only for the first thing. After that, only the watcher reports the new number. Whatever depends on the param therefore goes into `computed`, and whatever should happen on the change goes into a watcher. That's how the running case app resets the form when another thing appears. For that, Vue Router also offers [`onBeforeRouteUpdate`](https://router.vuejs.org/guide/advanced/composition-api.html#navigation-guards), which runs before the change and can cancel it.
 
 ## The query
 
@@ -69,24 +69,31 @@ Sometimes the code itself changes the page, for example after a form has been se
 
 ::playground{dir="examples/06-routing/navigate-in-code"}
 
-`push` adds an entry to the history, `replace` replaces the current one, and `back` goes back one step like the button of the browser. According to the [documentation](https://router.vuejs.org/guide/essentials/navigation.html), the router ignores `params` when a target has a `path`, which is why the example uses the name of the route. `push` and `replace` return a promise that resolves once the navigation is over.
+`push` adds an entry to the history, `replace` replaces the current one, and `back` goes back one step like the button of the browser. When a target has a `path`, the router [ignores `params`](https://router.vuejs.org/guide/essentials/navigation.html), which is why the example uses the name of the route. `push` and `replace` return a promise that resolves once the navigation is over.
 
 ## Addresses for pages and for the server
 
-The page of a thing lives at `/items/6`. Until now, the development server of the running case app forwarded everything below `/items` to the small server, and this page with it. From this part on, the app fetches the catalog from `/api/items`. Vite now only forwards addresses below `/api` and removes the prefix, and all other addresses belong to the app.
+The page of a thing lives at `/items/6`. Up to part 5, the development server of the running case app forwarded everything below `/items` to the small server, this address included. Reloading `/items/6` therefore reached the small server, which answered with "Not Found" instead of the app. From this part on, the app fetches the catalog from `/api/items`. Vite now only forwards addresses below `/api` and removes the prefix, and all other addresses belong to the app.
 
 ## In code
 
-Work with the examples of this chapter. Read the code and write down what you expect before you change anything.
+For all four questions, keep an eye on the line "Address" that every example shows above the page.
 
 1. In the example with `useRoute`, remove the call to `Number()`. What does the page show for the drill, and why?
 2. In the example with the props, replace the function with `props: true`. What does Vue report in the console?
 3. In the example with the reused component, click "Next thing" several times. How often does "ItemView is created" appear?
 4. In the example with the query, replace `router.replace` with `router.push` and add a button that calls `router.back()`. Type a word and click the button several times. What happens to the search field?
 
+:::solution[Answers]
+1. "This thing does not exist.", with `route.params.id: "1"` above it. The param is the string `"1"`, the number in the array is the number `1`, and `===` treats them as different.
+2. `Invalid prop: type check failed for prop "id". Expected Number with value 6, got String with value "6".` The page finds no thing here either, because `props: true` passes the param on as a string.
+3. Only once, for the first thing. After that, only the watcher reports `new id` with the number, because the router keeps the component.
+4. Every click takes away one letter, "tent" turns into "ten", "te" and "t". `push` added an entry to the history for every keystroke, and `back` walks back through these entries.
+:::
+
 ## Exercises
 
-The exercises build the links from the assignment. You'll find the project in the course repo in the folder `exercises/06-routing/params-query/en`. Copy the folder, install the packages and start the tests.
+In the exercises you give every thing an address of its own and put the search and the sort order into the query. You'll find the project in the course repo in the folder `exercises/06-routing/params-query/en`. Copy the folder, install the packages and start the tests.
 
 ```bash
 npm install
@@ -153,5 +160,5 @@ Add a `<select id="sort">` with "Name" for the value `''` and "Deposit" for the 
 ::::
 
 :::assignment
-Members can now send each other links. At the counter, the team asks for an area of its own. "We need an overview of what's on loan, and a place where we record returns." Several pages under a shared address are what nested routes are for, and they come in the next chapter.
+In the next chapter, the team at the counter gets an area of its own with several pages under a shared address, built from nested routes.
 :::

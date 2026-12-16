@@ -29,24 +29,26 @@ Nach diesem Kapitel kannst du
 
 ## Logik mit Zustand auslagern
 
-Eine gewöhnliche Funktion wie `formatDate` aus Teil 3 nimmt Werte und gibt einen Wert zurück. Ein Composable ist laut [Dokumentation](https://vuejs.org/guide/reusability/composables.html) eine Funktion, die mit der Composition API Logik mit Zustand kapselt und wiederverwendbar macht. Es legt Refs an, berechnet Werte, startet Watcher oder registriert Hooks und gibt zurück, was die Komponente davon braucht.
+Eine gewöhnliche Funktion wie `formatDate` aus Teil 3 nimmt Werte und gibt einen Wert zurück. Ein [Composable](https://vuejs.org/guide/reusability/composables.html) ist eine Funktion, die mit der Composition API Logik mit Zustand kapselt und wiederverwendbar macht. Es legt Refs an, berechnet Werte, startet Watcher oder registriert Hooks und gibt zurück, was die Komponente davon braucht.
 
 ::playground{dir="examples/05-reactivity/use-local-storage"}
 
 `useLocalStorage` gibt ein Ref zurück, das sich wie jedes andere verwenden lässt, hier mit `v-model`. Ändert sich sein Wert, schreibt ein Watcher ihn in den Speicher. Beim nächsten Start liest das Composable den Wert zurück. Tipp eine Notiz und ändere danach etwas am Code, etwa ein Leerzeichen. Die Vorschau startet neu, und die Notiz ist noch da.
 
-`localStorage` kennt nur Texte. `JSON.stringify` macht aus jedem Wert einen Text, `JSON.parse` holt ihn zurück, so passen auch Listen wie die Favoriten hinein. Einen beschädigten Eintrag und einen Wert von einem anderen Typ als der Anfangswert behandelt `read` wie einen fehlenden Eintrag. Der Suchtext aus dem Kapitel «Watcher» liegt zum Beispiel als reiner Text unter dem Schlüssel `lorraine-commons-search`, den auch das Composable verwendet. `JSON.parse` scheitert an «zelt» und würde aus «123» eine Zahl machen, an der `trim` beim Suchen scheitert.
+`localStorage` kennt nur Texte. `JSON.stringify` macht aus jedem Wert einen Text, `JSON.parse` holt ihn zurück, so passen auch Listen wie die Favoriten hinein. `deep: true` lässt den Watcher auch auf Änderungen im Innern reagieren, etwa auf `push` in einer Liste.
+
+Im Kapitel «Watcher» hat die App den Suchtext ohne JSON unter `lorraine-commons-search` gespeichert, und das Composable liest denselben Schlüssel. Steht dort «zelt», scheitert `JSON.parse`, denn das ist kein gültiges JSON. Steht dort «123», macht `JSON.parse` daraus die Zahl 123, und die Suche scheitert später an `trim`, das es nur für Texte gibt. Darum behandelt `read` einen beschädigten Eintrag und einen Wert, dessen Typ nicht zum Anfangswert passt, wie einen fehlenden Eintrag.
 
 ## Regeln für Composables
 
-Die Dokumentation nennt einige Regeln, und die Composables des Kurses halten sich daran.
+Im Kurs liegt jedes Composable in einer eigenen Datei im Ordner `src/composables`, und alle folgen den [Regeln der Vue-Dokumentation](https://vuejs.org/guide/reusability/composables.html#conventions-and-best-practices).
 
 1. Der Name beginnt mit `use` und ist in camelCase geschrieben, etwa `useFavorites`.
 2. Ein Composable wird synchron in `<script setup>` aufgerufen, nicht in einer Funktion für ein Event oder in einem Callback wie `setTimeout`. Nur dort weiss Vue, zu welcher Komponente seine Hooks und Watcher gehören.
-3. Mehrere Werte gibt es als gewöhnliches Objekt mit Refs zurück, damit die Komponente das Ergebnis destrukturieren kann, ohne die Verbindung zu verlieren. Ein einzelner Wert darf ein Ref allein sein, wie bei `useLocalStorage`.
+3. Mehrere Werte gibt ein Composable als gewöhnliches Objekt mit Refs zurück, damit die Komponente das Ergebnis destrukturieren kann, ohne die Verbindung zu verlieren. Ein einzelner Wert darf ein Ref allein sein, wie bei `useLocalStorage`.
 4. Was es in `onMounted` anlegt, räumt es in `onUnmounted` wieder auf, wie eine Komponente.
 
-Im Kurs liegt jedes Composable in einer eigenen Datei im Ordner `src/composables`. Jeder Aufruf legt eigenen Zustand an. Rufen zwei Komponenten `useFavorites()` auf, hat jede ihre eigenen Favoriten, und nur beim Start lesen beide denselben Eintrag im Speicher. Darum ruft `App` im Fallbeispiel `useFavorites` einmal auf und gibt die Favoriten weiter, wie in Teil 4. Für Zustand, den viele Komponenten teilen, gibt es in Teil 7 Pinia.
+Jeder Aufruf eines Composables legt eigenen Zustand an. Rufen zwei Komponenten `useFavorites()` auf, hat jede ihre eigenen Favoriten, und nur beim Start lesen beide denselben Eintrag im Speicher. Darum ruft `App` im Fallbeispiel `useFavorites` einmal auf und gibt die Favoriten weiter, wie in Teil 4. Für Zustand, den viele Komponenten teilen, gibt es in Teil 7 Pinia.
 
 ## Composables kombinieren
 
@@ -62,7 +64,7 @@ Die Komponente sieht nur `isFavorite`, `toggle` und `count`. Wo die Favoriten li
 
 ::playground{dir="examples/05-reactivity/use-search"}
 
-Das Beispiel übergibt die Liste als gewöhnliches Array und den Suchtext als Ref. Mit einer Funktion wie `() => props.query` liesse sich auch eine Prop übergeben, ohne dass die Verbindung verloren geht. Übergäbe die Komponente `props.query` direkt, käme wie im ersten Kapitel nur der Text dieses Moments an.
+Das Beispiel übergibt die Liste als gewöhnliches Array und den Suchtext als Ref. Mit einer Funktion wie `() => props.query` liesse sich auch eine Prop übergeben, ohne dass die Verbindung verloren geht. Würde die Komponente `props.query` direkt übergeben, käme wie im ersten Kapitel nur der Text dieses Moments an.
 
 ## Die Bibliothek VueUse
 
@@ -70,16 +72,23 @@ Viele Composables braucht fast jede App, für den Speicher des Browsers, die Gr�
 
 ## Im Code
 
-Arbeite mit den Beispielen dieses Kapitels. Lies den Code und schreib auf, was du erwartest, bevor du etwas änderst.
+Die ersten drei Fragen prüfen, was ein Aufruf eines Composables zurückgibt und was er für sich behält. Die vierte bricht eine der Regeln von oben.
 
 1. Tipp im Beispiel mit `useLocalStorage` eine Notiz und such in den DevTools des Browsers bei «Application», auf Deutsch «Anwendung», unter «Local Storage» den Eintrag `example-note`. Wie sieht ein Text als JSON aus?
 2. Ruf im Beispiel mit den Favoriten `useFavorites()` ein zweites Mal auf und zeig den zweiten `count` neben dem ersten. Was passiert beim Markieren?
 3. Übergib im Beispiel mit `useSearch` statt `query` den Wert `query.value`. Was passiert beim Tippen, und warum?
 4. Lass `useSearch` statt des Objekts `{ visibleItems, hits }` ein `reactive({ visibleItems, hits })` zurückgeben. Was zeigt die Liste beim Tippen?
 
+:::solution[Antworten]
+1. Der Text steht in doppelten Anführungszeichen, etwa `"Bohrer abholen"`. So erkennt `JSON.parse` beim Lesen, dass es ein Text ist.
+2. Nur der erste Zähler steigt, der zweite bleibt bei seinem Startwert. Jeder Aufruf hat ein eigenes Ref, und der zweite liest den Speicher nur beim Start.
+3. Die Liste bleibt beim ersten Stand. `query.value` ist der leere Text dieses Moments, und `toValue` gibt ihn unverändert zurück, ohne dass Vue eine Abhängigkeit notiert.
+4. Die Liste bleibt beim ersten Stand. `reactive` packt die Refs aus, und beim Destrukturieren kommen das Array und die Zahl dieses Moments an.
+:::
+
 ## Aufgaben
 
-Die Aufgaben bauen die drei Composables aus diesem Kapitel. Du findest das Projekt im Kursrepo im Ordner `exercises/05-reactivity/composables/de`. Kopiere den Ordner, installiere die Pakete und starte die Tests.
+In den Aufgaben baust du `useLocalStorage`, `useFavorites` und `useSearch` in eine Übungsversion des Katalogs ein. Du findest das Projekt im Kursrepo im Ordner `exercises/05-reactivity/composables/de`. Kopiere den Ordner, installiere die Pakete und starte die Tests.
 
 ```bash
 npm install
@@ -87,19 +96,23 @@ npm test
 ```
 
 ::::exercise[Einstieg]
-Lege `src/composables/useLocalStorage.js` an. `useLocalStorage(key, initialValue)` gibt ein Ref zurück, das mit dem gespeicherten Wert oder dem Anfangswert beginnt und jede Änderung als JSON speichert, auch eine im Innern eines Arrays. Ein beschädigter Eintrag und ein Wert von einem anderen Typ als der Anfangswert zählen nicht. Verwende das Composable in `App` für den Suchtext unter dem Schlüssel `lorraine-commons-search`.
+Lege `src/composables/useLocalStorage.js` an. `useLocalStorage(key, initialValue)` gibt ein Ref zurück, das mit dem gespeicherten Wert oder dem Anfangswert beginnt und jede Änderung als JSON speichert, auch eine im Innern eines Arrays. Verwende das Composable in `App` für den Suchtext unter dem Schlüssel `lorraine-commons-search`.
 
 :::solution[Lösung]
-::code{file="exercises/05-reactivity/composables/solution/{lang}/src/composables/useLocalStorage.js"}
+::code{file="exercises/05-reactivity/composables/solution/{lang}/src/composables/useLocalStorage.js" lines="1-9"}
 
-`deep: true` lässt den Watcher auch auf `push` reagieren. `typeof` vergleicht den Typ des gelesenen Werts mit dem des Anfangswerts. Ein Array und ein Objekt haben beide den Typ `object`, für die App genügt diese Prüfung trotzdem. In `App` ersetzt `useLocalStorage('lorraine-commons-search', '')` das bisherige `ref('')`.
+Für den Einstieg steht an der Stelle von `parse(stored, initialValue)` einfach `JSON.parse(stored)`, die Funktion `parse` kommt erst in der Vertiefung dazu. `deep: true` lässt den Watcher auch auf `push` reagieren. In `App` ersetzt `useLocalStorage('lorraine-commons-search', '')` das bisherige `ref('')`.
 :::
 ::::
 
 ::::exercise[Vertiefung]
-Lege `src/composables/useFavorites.js` an. `useFavorites()` speichert die ids der Favoriten mit `useLocalStorage` unter dem Schlüssel `lorraine-commons-favorites` und gibt `favorites`, `isFavorite`, `toggle` und `count` zurück. `App` verwendet es statt des eigenen Codes für die Favoriten.
+Hast du die Aufgaben von Kapitel 5.2 gelöst, steht unter `lorraine-commons-search` noch ein reiner Text, an dem `JSON.parse` scheitert. Ergänze `useLocalStorage` so, dass ein beschädigter Eintrag und ein Wert von einem anderen Typ als der Anfangswert wie ein fehlender Eintrag zählen. Lege danach `src/composables/useFavorites.js` an. `useFavorites()` speichert die ids der Favoriten mit `useLocalStorage` unter dem Schlüssel `lorraine-commons-favorites` und gibt `favorites`, `isFavorite`, `toggle` und `count` zurück. `App` verwendet es statt des eigenen Codes für die Favoriten.
 
 :::solution[Lösung]
+::code{file="exercises/05-reactivity/composables/solution/{lang}/src/composables/useLocalStorage.js" lines="11-19"}
+
+`catch` fängt den `SyntaxError` ab, mit dem `JSON.parse` an «zelt» scheitert. «123» liest `JSON.parse` als Zahl, und `typeof` merkt, dass der Typ nicht zum leeren Text passt. Ein Array und ein Objekt haben beide den Typ `object`, für die App genügt diese Prüfung trotzdem.
+
 ::code{file="exercises/05-reactivity/composables/solution/{lang}/src/composables/useFavorites.js"}
 
 `toggle` ersetzt das Array durch ein neues, wie in Teil 4, und der Watcher in `useLocalStorage` speichert es. In `App` bleibt von den Favoriten eine einzige Zeile.
@@ -146,5 +159,5 @@ Lege `src/composables/useSearch.js` an. `useSearch(items, query)` gibt `visibleI
 ::::
 
 :::assignment
-Die App merkt sich jetzt, was die Mitglieder gesucht und markiert haben, und der Code dafür steht an einer Stelle. Martina Hostettler denkt schon weiter. «Die Favoriten sollen eine eigene Seite bekommen, und das Team am Tresen braucht einen Bereich, den nur es sieht.» Dafür braucht die App einen Router, das Thema von Teil 6. Vorher prüfst du mit dem [Kompetenzraster](../competences/), ob du für Teil 6 bereit bist.
+Martina Hostettler wünscht sich als Nächstes eine eigene Seite für die Favoriten und einen Bereich, den nur das Team an der Theke sieht, und dafür bekommt die App in Teil 6 einen Router. Vorher prüfst du mit dem [Kompetenzraster](../competences/), ob du für Teil 6 bereit bist.
 :::

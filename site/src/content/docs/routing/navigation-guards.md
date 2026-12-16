@@ -8,7 +8,7 @@ sidebar:
 :::assignment
 Martina Hostettler hat zwei Wünsche aufgeschrieben.
 
-> Als Freiwillige oder Freiwilliger am Tresen möchte ich mich anmelden, damit nur das Team den Bereich für Ausleihen und Rückgaben sieht.
+> Als Freiwillige oder Freiwilliger an der Theke möchte ich mich anmelden, damit nur das Team den Bereich für Ausleihen und Rückgaben sieht.
 
 > Als Mitglied möchte ich gewarnt werden, bevor ich ein halb ausgefülltes Formular verlasse, damit meine Eingaben nicht verloren gehen.
 
@@ -32,15 +32,23 @@ Nach diesem Kapitel kannst du
 
 ## Der Ablauf einer Navigation
 
-Zwischen dem Klick auf einen Link und der neuen Seite fragt der Router eine Reihe von Funktionen, ob die Navigation weitergehen darf. Diese Funktionen heissen Navigation Guards. Die [Dokumentation](https://router.vuejs.org/guide/advanced/navigation-guards.html) beschreibt die genaue Reihenfolge, die Abbildung zeigt die Schritte, die der Kurs braucht.
+Zwischen dem Klick auf einen Link und der neuen Seite fragt der Router eine Reihe von Funktionen, ob die Navigation weitergehen darf. Diese Funktionen heissen Navigation Guards. Die Abbildung zeigt die Schritte, die der Kurs braucht, die [vollständige Reihenfolge](https://router.vuejs.org/guide/advanced/navigation-guards.html#the-full-navigation-resolution-flow) steht in der Dokumentation von Vue Router.
 
 ![Der Ablauf einer Navigation. Eine Folge von oben nach unten in zwei Bändern. Eine Navigation beginnt mit einem RouterLink oder router.push. Im Band der Guards laufen onBeforeRouteLeave in der Seite, die man verlässt, beforeEach für jede Navigation, beforeEnter nur beim Betreten einer Route, das Laden der Komponenten und beforeResolve. Im zweiten Band ist die Navigation bestätigt, afterEach läuft, und das DOM zeigt die neue Seite. Rechts führen Pfeile von einer Klammer um die Guards zu zwei Karten. Jeder Guard kann die Navigation mit false abbrechen oder mit einer Route auf eine neue Navigation umleiten.](../../../assets/figures/de/p6c4-guard-flow.svg)
 
-Ein Guard bekommt das Ziel `to` und die bisherige Route `from`. Gibt er nichts zurück, geht es weiter. `false` bricht die Navigation ab, und eine Route leitet auf eine neue Navigation um. Ältere Beispiele verwenden ein drittes Argument `next`. Seit Vue Router 5.0.3 warnt die Konsole, dass `next` veraltet ist, und eine spätere Version entfernt es. Gib stattdessen `false`, eine Route, `true` oder nichts zurück.
+Ein Guard bekommt das Ziel `to` und die bisherige Route `from`. Was er zurückgibt, entscheidet über die Navigation.
+
+| Rückgabe | Wirkung |
+|---|---|
+| nichts oder `true` | Die Navigation geht weiter. |
+| `false` | Die Navigation bricht ab, und die bisherige Seite bleibt. |
+| eine Route, etwa `{ name: 'login' }` oder `'/login'` | Der Router bricht ab und beginnt eine neue Navigation zu dieser Route. |
+
+Ein Guard darf auch eine Funktion mit `async` sein, dann wartet der Router auf ihr Ergebnis. Ältere Beispiele verwenden ein drittes Argument `next`. Seit Vue Router 5.0.3 meldet die Konsole, dass `next` veraltet ist, und schlägt vor, den Wert stattdessen zurückzugeben.
 
 ## Globale Guards mit beforeEach
 
-`router.beforeEach` läuft vor jeder Navigation. Statt einer Liste von Pfaden prüft der Guard ein Feld in `meta`, das die Route selbst trägt. `to.meta` enthält laut Dokumentation die Felder aller passenden Routen, von der Elternroute bis zur Kindroute. Eine Markierung an `/team` gilt darum auch für `/team/returns`.
+`router.beforeEach` läuft vor jeder Navigation. Statt einer Liste von Pfaden prüft der Guard ein Feld in `meta`, das die Route selbst trägt. `to.meta` [enthält die Felder aller passenden Routen](https://router.vuejs.org/guide/advanced/meta.html), von der Elternroute bis zur Kindroute. Eine Markierung an `/team` gilt darum auch für `/team/returns`.
 
 ::playground{dir="examples/06-routing/team-guard"}
 
@@ -50,7 +58,9 @@ Ein Klick auf «Team» führt ohne Anmeldung zu `/login?redirect=/team`. Der Gua
 
 Eine Anmeldung muss ein Server prüfen, und der kommt in Teil 7. Bis dahin steht in der Fallbeispiel-App ein Platzhalter in `src/auth.js`. Er kennt zwei Mitglieder, Martina Hostettler mit der Nummer M-117 und einem Konto des Teams und das Mitglied M-204 ohne. Angemeldet wird nur mit der Mitgliedernummer, Passwörter stehen keine im Code. Den Zustand hält das Modul selbst, und nach dem Neuladen ist die Anmeldung weg.
 
-Ein Guard im Browser schützt keine Daten. Er sorgt dafür, dass Mitglieder nicht aus Versehen auf Seiten landen, die nicht für sie sind. Wer den Code im Browser ändert, kommt an ihm vorbei. Laut [OWASP Top 10:2025](https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/) wirkt eine Zugriffskontrolle nur in Code auf einem Server, den ein Angreifer nicht verändern kann. Die Daten des Teams muss darum der Server schützen.
+## Grenzen eines Guards
+
+Ein Guard im Browser schützt keine Daten. Er sorgt dafür, dass Mitglieder nicht aus Versehen auf Seiten landen, die nicht für sie sind. Wer den Code im Browser ändert, kommt an ihm vorbei. Eine Zugriffskontrolle wirkt nur in Code auf einem Server, den ein Angreifer nicht verändern kann ([OWASP Top 10:2025](https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/)). Die Daten des Teams muss darum der Server schützen.
 
 ## Zurück zum Ziel
 
@@ -58,7 +68,7 @@ Nach der Anmeldung liest die Seite das Ziel aus `route.query.redirect` und führ
 
 ## Guards für eine Route
 
-Ein Guard, der nur zu einer Route gehört, steht in ihr als `beforeEnter`. Laut Dokumentation läuft er nur beim Betreten der Route, nicht wenn sich Parameter, Query oder Hash ändern.
+Ein Guard, der nur zu einer Route gehört, steht in ihr als `beforeEnter`. Er läuft [nur beim Betreten der Route](https://router.vuejs.org/guide/advanced/navigation-guards.html#per-route-guard). Ändern sich bloss Parameter, Query oder Hash, bleibt er stumm.
 
 ::playground{dir="examples/06-routing/before-enter"}
 
@@ -66,7 +76,7 @@ Wer angemeldet ist, kommt mit «Anmelden» gleich in den Bereich des Teams. Für
 
 ## Warnen vor dem Verlassen
 
-`onBeforeRouteLeave` läuft, bevor jemand die Seite verlässt, auf der die Komponente steht. Laut Dokumentation funktioniert das in jeder Komponente, die innerhalb einer `RouterView` erscheint, auch tief verschachtelt, in der Fallbeispiel-App also im Formular für Reservationen.
+`onBeforeRouteLeave` läuft, bevor jemand die Seite verlässt, auf der die Komponente steht. Das [funktioniert in jeder Komponente](https://router.vuejs.org/guide/advanced/composition-api.html#navigation-guards), die innerhalb einer `RouterView` erscheint, auch tief verschachtelt, in der Fallbeispiel-App also im Formular für Reservationen.
 
 ::playground{dir="examples/06-routing/leave-guard"}
 
@@ -74,16 +84,23 @@ Steht etwas im Feld, fragt `window.confirm`, ob die Seite wirklich verlassen wer
 
 ## Im Code
 
-Arbeite mit den Beispielen dieses Kapitels. Lies den Code und schreib auf, was du erwartest, bevor du etwas änderst.
+Jede Frage ändert, was ein Guard zurückgibt, oder beobachtet, wohin seine Rückgabe führt. Die Tabelle oben hilft beim Vorhersagen.
 
 1. Klick im ersten Beispiel ohne Anmeldung auf «Team». Welche Adresse zeigt der Absatz, und was steht auf der Anmeldung?
 2. Lass den Guard statt der Route `false` zurückgeben. Was passiert jetzt beim Klick auf «Team»?
 3. Melde dich im Beispiel mit `beforeEnter` an, geh zurück zum Katalog und klick auf «Anmelden». Welche Seite erscheint, und warum?
 4. Schreib im Beispiel mit dem Formular eine Notiz und klick auf «Katalog». Antworte einmal mit «Abbrechen» und einmal mit «OK». Welche Adresse zeigt der Absatz nach jeder Antwort?
 
+:::solution[Antworten]
+1. Der Absatz zeigt `/login?redirect=/team`, und auf der Anmeldung steht «Danach geht es weiter zu /team». Der Guard hat auf die Anmeldung umgeleitet und das Ziel in die Query geschrieben.
+2. Nichts, die Adresse bleibt `/` und der Katalog offen. `false` bricht die Navigation ab, ohne eine neue zu beginnen.
+3. Der Bereich des Teams unter `/team`. `beforeEnter` der Anmeldung sieht ein angemeldetes Mitglied und leitet gleich weiter.
+4. Nach «Abbrechen» bleibt `/items/6`, denn der Guard gibt `false` zurück. Nach «OK» zeigt der Absatz `/`, der Guard gibt nichts zurück, und die Navigation geht weiter.
+:::
+
 ## Aufgaben
 
-Die Aufgaben bauen die Anmeldung und die Warnung aus dem Auftrag. Du findest das Projekt im Kursrepo im Ordner `exercises/06-routing/guards/de`. Der Platzhalter für die Anmeldung steht schon in `src/auth.js`. Kopiere den Ordner, installiere die Pakete und starte die Tests.
+In den Aufgaben schützt du den Bereich des Teams, führst nach der Anmeldung zum Ziel zurück und warnst vor dem Verlassen eines Formulars. Du findest das Projekt im Kursrepo im Ordner `exercises/06-routing/guards/de`. Der Platzhalter für die Anmeldung steht schon in `src/auth.js`. Kopiere den Ordner, installiere die Pakete und starte die Tests.
 
 ```bash
 npm install
@@ -147,5 +164,5 @@ Warne vor dem Verlassen der Seite eines Dings, wenn im Formular etwas steht. Fra
 ::::
 
 :::assignment
-Nur das Team kommt in seinen Bereich, und kein Formular geht mehr unbemerkt verloren. Der Freiwillige schaut sich zum Schluss an, was beim ersten Laden über das Netz kommt. «Jedes Mitglied lädt den Code für den Bereich des Teams mit, obwohl es ihn nie zu sehen bekommt. Und eine falsche Adresse zeigt eine leere Seite.» Beides löst das nächste Kapitel.
+Zum Schluss prüft der Freiwillige, was beim ersten Laden über das Netz kommt. Jedes Mitglied lädt den Code des Teambereichs mit, und eine falsche Adresse zeigt eine leere Seite.
 :::

@@ -10,7 +10,7 @@ Drei Rückmeldungen erreichen Martina Hostettler.
 
 > Als Mitglied möchte ich meine Favoriten in jedem Tab sehen, damit ich nicht nachdenken muss, wo ich sie markiert habe.
 
-> Als Freiwillige oder Freiwilliger am Tresen möchte ich nach dem Neuladen angemeldet bleiben, aber nicht über Nacht, damit am nächsten Tag niemand mit meiner Anmeldung arbeitet.
+> Als Freiwillige oder Freiwilliger an der Theke möchte ich nach dem Neuladen angemeldet bleiben, aber nicht über Nacht, damit am nächsten Tag niemand mit meiner Anmeldung arbeitet.
 
 > Als Mitglied möchte ich eine angefangene Anfrage wiederfinden, wenn ich kurz im Katalog nachschaue, damit ich nicht alles noch einmal eingeben muss.
 
@@ -33,7 +33,14 @@ Nach diesem Kapitel kannst du
 
 ## Speicher im Browser
 
-Ein Store lebt im Speicher der Seite und ist nach dem Neuladen leer. Für Werte, die länger halten sollen, hat der Browser die Web Storage API mit zwei Speichern. Laut [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API/Using_the_Web_Storage_API) teilen sich alle Tabs einer Origin denselben `localStorage`, und er bleibt auch, wenn der Browser schliesst. `sessionStorage` gehört dagegen zu einem Tab, übersteht das Neuladen und endet, wenn der Tab schliesst. Beide speichern nur Text, darum gehen Listen und Objekte mit `JSON.stringify` hinein und mit `JSON.parse` wieder heraus.
+Ein Store lebt im Speicher der Seite und ist nach dem Neuladen leer. Für Werte, die länger halten sollen, hat der Browser die [Web Storage API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API/Using_the_Web_Storage_API) mit zwei Speichern, die sich in Reichweite und Lebensdauer unterscheiden.
+
+| Speicher | Gilt für | Lebt bis |
+|---|---|---|
+| `localStorage` | alle Tabs einer Origin | jemand ihn löscht, er übersteht auch das Schliessen des Browsers |
+| `sessionStorage` | einen einzelnen Tab | der Tab schliesst, ein Neuladen übersteht er |
+
+Beide speichern nur Text, darum gehen Listen und Objekte mit `JSON.stringify` hinein und mit `JSON.parse` wieder heraus.
 
 Kapitel 5.2 hat den Suchtext im `localStorage` gespeichert und Kapitel 5.4 dafür das Composable `useLocalStorage` gebaut. Seit Teil 6 steht der Filter in der Adresse, im Speicher des Browsers bleiben die Favoriten.
 
@@ -43,17 +50,19 @@ Ein Setup Store liest beim Anlegen, was im Speicher steht, und schreibt jede Än
 
 ::playground{dir="examples/07-state/local-storage"}
 
-Die Fallbeispiel-App verwendet im Store das Composable `useLocalStorage` aus Kapitel 5.4. In diesem Teil folgt es auch Änderungen aus anderen Tabs. Laut [Pinia-Dokumentation](https://pinia.vuejs.org/cookbook/composables.html) kann ein Setup Store fast jedes Composable nutzen.
+Die Fallbeispiel-App verwendet im Store das Composable `useLocalStorage` aus Kapitel 5.4. In diesem Teil folgt es auch Änderungen aus anderen Tabs. Ein Setup Store [kann fast jedes Composable nutzen](https://pinia.vuejs.org/cookbook/composables.html).
 
 ::code{file="case/07-state/{lang}/src/stores/favorites.js"}
 
 ## Mehrere Tabs
 
-Ändert ein Tab einen Eintrag im `localStorage`, löst der Browser in den anderen Tabs derselben Origin das Event `storage` aus. Der Tab, der die Änderung macht, bekommt es laut MDN nicht. Das Event nennt den Schlüssel und den neuen Wert, und der Store liest ihn neu.
+Ändert ein Tab einen Eintrag im `localStorage`, löst der Browser in den anderen Tabs derselben Origin das Event `storage` aus. Der Tab, der die Änderung macht, [bekommt es nicht](https://developer.mozilla.org/en-US/docs/Web/API/Window/storage_event). Das Event nennt den Schlüssel und den neuen Wert, und der Store liest ihn neu.
 
 ::playground{dir="examples/07-state/storage-event"}
 
 Beide Beispiele dieser Seite laufen in derselben Origin und teilen sich darum den Speicher. Markierst du im ersten Beispiel einen Favoriten, folgt das zweite, denn es hört auf das Event. Das erste Beispiel folgt dem zweiten erst nach einem Neustart.
+
+Das Composable `useLocalStorage` der Fallbeispiel-App hört ebenfalls auf `storage` und meldet seinen Listener mit `onScopeDispose` wieder ab. Vue ruft die Funktion, die `onScopeDispose` registriert, auf, wenn der Bereich endet, in dem das Composable läuft. In einer Komponente ist das ihr Ende, in einem Store dessen Abbau mit `$dispose()`. `onUnmounted` gehört dagegen nur zu Komponenten, in einem Store warnt Vue, dass es keine aktive Komponente findet.
 
 ## Ein Entwurf pro Tab
 
@@ -65,9 +74,11 @@ Ein leeres Formular löscht den Entwurf, und nach dem Senden ist das Formular le
 
 ## Nichts Geheimes im Speicher
 
-Was im Speicher des Browsers steht, kann jedes Skript der Seite lesen. Das [HTML5 Security Cheat Sheet von OWASP](https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html) warnt, dass eine einzige Lücke für Cross-Site Scripting alle Daten dieser Speicher stehlen kann. Es rät, keine sensiblen Daten und keine Kennungen von Sitzungen darin abzulegen. Passwörter, Schlüssel für APIs und Kennungen von Sitzungen gehören darum nie hinein, auch nicht in den `sessionStorage`.
+Was im Speicher des Browsers steht, kann jedes Skript der Seite lesen. Das [HTML5 Security Cheat Sheet von OWASP](https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html) warnt, dass ein Angreifer über eine einzige XSS-Lücke alle Daten dieser Speicher auslesen kann, und rät, keine sensiblen Daten darin abzulegen. Passwörter, API-Schlüssel und Session-IDs gehören darum nie hinein, auch nicht in den `sessionStorage`.
 
-Die Kurs-API hält die Anmeldung deshalb in einem Cookie mit `HttpOnly`. Laut [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie) kann JavaScript ein solches Cookie nicht lesen, `fetch` schickt es aber mit. Ohne Ablaufdatum ist es ein Cookie für eine Sitzung, das endet, wenn der Browser schliesst. Viele Browser stellen Tabs beim nächsten Start wieder her und solche Cookies mit ihnen. Eine echte Anmeldung läuft darum zusätzlich auf dem Server nach einigen Stunden ab, die Kurs-API verzichtet darauf. `SameSite=Strict` schickt das Cookie nur bei HTTP-Anfragen von derselben Website mit.
+Die Kurs-API hält die Anmeldung deshalb in einem Cookie mit `HttpOnly`. JavaScript kann ein solches Cookie [nicht lesen](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie), `fetch` schickt es aber mit. Ohne Ablaufdatum ist es ein Session-Cookie, das endet, wenn der Browser schliesst. Viele Browser stellen Tabs beim nächsten Start wieder her und Session-Cookies mit ihnen. Eine echte Anmeldung läuft darum zusätzlich auf dem Server nach einigen Stunden ab, die Kurs-API verzichtet darauf.
+
+Das Attribut `SameSite=Strict` schickt das Cookie nur bei HTTP-Anfragen mit, die von derselben Website ausgehen. Eine fremde Seite kann so keine Anfrage an die Kurs-API auslösen, die mit der Anmeldung eines Mitglieds läuft, etwa eine Reservationsanfrage in seinem Namen. Diesen Angriff nennt man Cross-Site Request Forgery, kurz CSRF.
 
 ![Wie lange Daten im Browser bleiben. Vier Balken über einem Zeitstrahl mit sechs nummerierten Ereignissen, Seite laden, neu laden, zweiter Tab, Tab schliessen, Browser schliessen und Browser öffnen. Ein Store im Speicher reicht bis zum Neuladen. sessionStorage bleibt beim Neuladen, gehört nur zu diesem Tab und endet, wenn er sich schliesst. Ein Cookie ohne Ablauf gilt für alle Tabs und endet, wenn der Browser schliesst. localStorage gilt für alle Tabs und ist nach dem nächsten Öffnen noch da.](../../../assets/figures/de/p7c4-storage-lifetime.svg)
 
@@ -77,22 +88,29 @@ Nach dem Neuladen ist der Store der Anmeldung leer, das Cookie aber noch da. Die
 
 ::code{file="case/07-state/{lang}/src/stores/auth.js" lines="12-19"}
 
-Der Guard für den Bereich des Teams wartet auf diese Antwort. Sonst schickte er ein angemeldetes Teammitglied nach dem Neuladen von `/team` auf die Anmeldung, weil der Store die Antwort noch nicht kennt.
+Der Guard für den Bereich des Teams wartet auf diese Antwort. Sonst würde er ein angemeldetes Teammitglied nach dem Neuladen von `/team` auf die Anmeldung schicken, weil der Store die Antwort noch nicht kennt.
 
 ::code{file="case/07-state/{lang}/src/router/index.js" lines="48-56"}
 
 ## Im Code
 
-Arbeite mit den Beispielen dieses Kapitels. Lies den Code und schreib auf, was du erwartest, bevor du etwas änderst.
+Für diese Fragen brauchst du neben dem Playground die Entwicklertools und einen zweiten Tab. Überleg dir zu jeder, welcher Speicher beteiligt ist.
 
 1. Markiere im ersten Beispiel zwei Favoriten und ändere danach etwas im Code, damit die Vorschau neu startet. Was bleibt?
 2. Öffne diese Seite in einem zweiten Tab und markiere dort einen Favoriten. Was zeigen die Beispiele im ersten Tab?
 3. Tipp im Beispiel mit dem Entwurf eine Notiz, starte die Vorschau neu und öffne die Seite danach in einem neuen Tab. Wo steht die Notiz?
 4. Schreib im ersten Beispiel in den Entwicklertools unter «Application» den Wert `{` in den Eintrag `lorraine-commons-favorites` und starte die Vorschau neu. Was zeigt die Seite?
 
+:::solution[Antworten]
+1. Beide Favoriten bleiben markiert, und die Zahl steht auf 2. Der Store liest beim Anlegen den `localStorage`, in den der Watcher jede Änderung geschrieben hat.
+2. Das zweite Beispiel zeigt den neuen Favoriten sofort, denn es hört auf das Event `storage`. Das erste bleibt beim alten Stand, bis seine Vorschau neu startet.
+3. Nach dem Neustart steht die Notiz wieder im Formular, denn der `sessionStorage` übersteht das Neuladen. Im neuen Tab ist das Formular leer, der Entwurf gehört zum ersten Tab.
+4. `Favoriten: 0` und kein markierter Knopf. `JSON.parse` scheitert an `{`, und `read` nimmt dann die leere Liste.
+:::
+
 ## Aufgaben
 
-Die drei Aufgaben bauen die Wünsche zu Favoriten und Formular. Die Anmeldung zeigt die Fallbeispiel-App. Du findest das Projekt im Kursrepo im Ordner `exercises/07-state/persistence/de`. Kopiere den Ordner, installiere die Pakete und starte die Tests.
+In den Aufgaben erfüllst du die Wünsche zu den Favoriten und zum Formular, die Anmeldung nach dem Neuladen zeigt die Fallbeispiel-App. Du findest das Projekt im Kursrepo im Ordner `exercises/07-state/persistence/de`. Kopiere den Ordner, installiere die Pakete und starte die Tests.
 
 ```bash
 npm install
@@ -115,7 +133,7 @@ Ein zweiter Tab ändert die Favoriten, und der erste merkt es nicht. Lass den St
 :::solution[Lösung]
 ::code{file="exercises/07-state/persistence/solution/{lang}/src/stores/favorites.js" lines="23-26"}
 
-Ein Store lebt, solange die App läuft, darum muss er den Listener nicht wieder entfernen. Ein Composable, das auch in Komponenten läuft, entfernt ihn mit `onScopeDispose`, wie das Composable der Fallbeispiel-App. Anders als `onUnmounted` funktioniert das in einer Komponente und in einem Store.
+Ein Store lebt, solange die App läuft, darum muss er den Listener nicht wieder entfernen. Ein Composable, das auch in Komponenten läuft, entfernt ihn mit `onScopeDispose`, wie das Composable der Fallbeispiel-App.
 :::
 ::::
 
@@ -136,7 +154,7 @@ Der Router behält die Seite, wenn nur die Nummer wechselt, wie in Kapitel 6.2. 
 | Aus dem Speicher kommt `[object Object]`. | Der Speicher nimmt nur Text. Werte mit `JSON.stringify` speichern und mit `JSON.parse` lesen. |
 | Ein beschädigter Eintrag lässt die App beim Start abstürzen. | `JSON.parse` in `try` und `catch` setzen und die Form des Werts prüfen. |
 | Ein Tab merkt nichts von den Änderungen eines anderen. | Auf das Event `storage` hören. Der Tab, der schreibt, bekommt es nicht. |
-| Ein Kennwort oder eine Kennung der Sitzung steht im `localStorage`. | Nie. Eine Anmeldung gehört in ein Cookie mit `HttpOnly`, das der Server setzt. |
+| Ein Passwort oder eine Session-ID steht im `localStorage`. | Nie. Eine Anmeldung gehört in ein Cookie mit `HttpOnly`, das der Server setzt. |
 | Ein KI-Assistent speichert das ganze Mitglied im `localStorage`, damit es nach dem Neuladen angemeldet bleibt. | Ob jemand angemeldet ist, weiss der Server. Die App fragt ihn nach dem Neuladen. |
 
 ## Selbstcheck
@@ -144,17 +162,17 @@ Der Router behält die Seite, wenn nur die Nummer wechselt, wie in Kapitel 6.2. 
 ::::selfcheck
 1. Worin unterscheiden sich `localStorage` und `sessionStorage`?
 2. Wann löst der Browser das Event `storage` aus, und wann nicht?
-3. Warum gehört eine Kennung der Sitzung nicht in den Speicher des Browsers?
+3. Warum gehört eine Session-ID nicht in den Speicher des Browsers?
 4. Warum wartet der Guard nach dem Neuladen auf die Kurs-API?
 
 :::solution[Antworten]
 1. `localStorage` teilen alle Tabs einer Origin, und er übersteht das Schliessen des Browsers. `sessionStorage` gehört zu einem Tab und endet mit ihm.
 2. In den anderen Tabs derselben Origin, wenn ein Tab einen Eintrag ändert. Der Tab, der schreibt, bekommt es nicht.
-3. Jedes Skript der Seite kann den Speicher lesen, und eine einzige Lücke für Cross-Site Scripting reicht, um sie zu stehlen. Ein Cookie mit `HttpOnly` bleibt für Skripte unsichtbar.
+3. Jedes Skript der Seite kann den Speicher lesen, und eine einzige XSS-Lücke reicht, um sie zu stehlen. Ein Cookie mit `HttpOnly` bleibt für Skripte unsichtbar.
 4. Nach dem Neuladen ist der Store leer, und erst die Antwort auf `GET /session` sagt, wer angemeldet ist. Ohne Warten käme ein angemeldetes Teammitglied auf die Anmeldung.
 :::
 ::::
 
 :::assignment
-Die Favoriten bleiben, der Entwurf bleibt in seinem Tab, und die Anmeldung übersteht ein Neuladen, aber nicht das Schliessen des Browsers. Martina Hostettler will die App im Verein zeigen, sobald sie öffentlich läuft, und das zeigt der freiwillige Teil 8. Mit Teil 7 ist der Stoff der Prüfung komplett. Mit dem [Kompetenzraster](../competences/) prüfst du vorher, wo du stehst. Wer wissen will, wie Bibliotheken Daten vom Server zwischenspeichern, liest den [Exkurs zu Server-State-Bibliotheken](../server-state/).
+Martina Hostettler will die App im Verein zeigen, sobald sie öffentlich läuft, und dorthin führt der freiwillige Teil 8. Mit Teil 7 ist der Stoff der Prüfung komplett, und mit dem [Kompetenzraster](../competences/) prüfst du, wo du stehst. Wer wissen will, wie Bibliotheken Daten vom Server zwischenspeichern, liest den [Exkurs zu Server-State-Bibliotheken](../server-state/).
 :::

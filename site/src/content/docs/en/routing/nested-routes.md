@@ -33,7 +33,7 @@ A route can have child routes. They go into `children`, and their paths are appe
 
 ::playground{dir="examples/06-routing/nested-routes"}
 
-The child route with the empty path `''` belongs to the address `/team` itself and is the start page of the area. Without it, `/team` would only show the heading and an empty space. According to the [documentation](https://router.vuejs.org/guide/essentials/nested-routes.html), a child path that starts with `/` would count from the root, which is why child paths have no leading slash.
+The child route with the empty path `''` belongs to the address `/team` itself and is the start page of the area. Without it, `/team` would only show the heading and an empty space. A child path that starts with `/` [counts from the root](https://router.vuejs.org/guide/essentials/nested-routes.html), which is why child paths have no leading slash.
 
 ## Layouts
 
@@ -45,7 +45,15 @@ The figure shows all routes of the running case app after this part. The dashed 
 
 ## Active and exactly active links
 
-In the example, the "Team" link in the header is bold on both pages of the area. It's active because the current route lies below its route. The "Loans" link points to the empty child route and therefore counts as active on all pages of the area. Only the link to the page that's currently open is exactly active, and only that link gets `router-link-exact-active` and `aria-current="page"`. The navigation in the header therefore styles `router-link-active`, and the navigation of the area styles `router-link-exact-active`.
+Vue Router distinguishes two levels at which a link matches the current route.
+
+| Class or attribute | A link gets it when … | In the example, on the returns |
+|---|---|---|
+| `router-link-active` | the current route is its route or lies below it | "Team" in the header, "Loans" and "Returns" |
+| `router-link-exact-active` | the current route is exactly its route | only "Returns" |
+| `aria-current="page"` | it's exactly active | only "Returns" |
+
+"Loans" points to the empty child route and therefore counts as active on all pages of the area. The navigation in the header styles `router-link-active`, so "Team" stays highlighted across the whole area. The navigation of the area styles `router-link-exact-active` instead, otherwise "Loans" would stay highlighted on the returns as well.
 
 ## Named views
 
@@ -57,20 +65,31 @@ In the catalog, the column stays empty, because its route has nothing for it. Na
 
 ## Data for the pages of the router
 
-Up to part 5, `App` passed the pages their data as props. Now `RouterView` renders the pages, and `App` no longer passes them any props. In the running case app, `App` therefore provides the catalog, the favorites and the signed-in member with `provide`, like the member in chapter 4.5, and every page takes what it needs with `inject`. The catalog comes with the function `markReturned`, with which the page for returns marks a thing as available. Until part 7 this only holds in your own browser. Then every return goes to the server of the association, and Pinia holds the shared state.
+Up to part 5, `App` passed the pages their data as props. Now `RouterView` renders the pages, and `App` no longer passes them any props. In the running case app, `App` therefore provides the catalog, the favorites and the signed-in member with `provide`, like the member in chapter 4.5.
+
+::code{file="case/06-routing/{lang}/src/App.vue" lines="34-43"}
+
+Every page takes what it needs with `inject`. The page for returns, for example, reads the catalog and the function that marks a thing as available with `const { items, markReturned } = inject(catalogKey)`. Since `App` hands out the list with `readonly`, no page can change the catalog without going through `markReturned`. Until part 7, a return only holds in your own browser. Then it goes to the server of the association, and Pinia holds the shared state.
 
 ## In code
 
-Work with the examples of this chapter. Read the code and write down what you expect before you change anything.
+Three questions work with the example of the child routes, the fourth with the named views. In each case, keep track of which `RouterView` shows what.
 
 1. In the example with the child routes, open the returns. Which links are bold, which are underlined, and why?
 2. Remove `RouterView` from `TeamLayout`. What does `/team` show now?
 3. Write the path of the returns as `/returns` and adjust the link in the layout. At which address do the returns appear, and does the layout still appear?
 4. In the example with the named views, open the catalog and the team in turn. What happens to the column?
 
+:::solution[Answers]
+1. "Team" in the header is bold, because the returns lie below `/team` and the header styles `router-link-active`. Only "Returns" is underlined, the exactly active link. "Loans" carries `router-link-active` as well, but the layout only styles `router-link-exact-active`.
+2. Only the heading and the navigation of the area, the list of loans is missing. The child route still matches, but its component has no place to appear anymore.
+3. At `/returns`, and the layout still appears above them, because the route remains a child of `/team`. The address `/team/returns`, on the other hand, no longer finds a route, and the console reports `No match found for location`.
+4. For the team, the hints appear in the column, and for the catalog they disappear again, because only the route `/team` has a component for `aside`.
+:::
+
 ## Exercises
 
-The exercises build the team area from the assignment. You'll find the project in the course repo in the folder `exercises/06-routing/nested-routes/en`. Copy the folder, install the packages and start the tests.
+In the exercises you build the team area with its layout, two child pages and a column for hints. You'll find the project in the course repo in the folder `exercises/06-routing/nested-routes/en`. Copy the folder, install the packages and start the tests.
 
 ```bash
 npm install
@@ -81,9 +100,9 @@ npm test
 Turn the flat page `TeamView` into the layout `TeamLayout` with the heading "Team at the counter" and a `RouterView`. Move the list of loans and its heading into `TeamLoansView`. In `src/router/index.js`, `/team` gets the layout as its component and a child route with an empty path and the name `team-loans`.
 
 :::solution[Solution]
-::code{file="exercises/06-routing/nested-routes/solution/{lang}/src/router/index.js" lines="13-22"}
+::code{file="exercises/06-routing/nested-routes/solution/{lang}/src/views/TeamLoansView.vue"}
 
-The solution already contains the second child route and the column from the challenge. For getting started, the route has `component: TeamLayout` and only the child route with the empty path. `TeamLayout` holds the heading and a `RouterView`, and `TeamLoansView` holds the list.
+In `src/router/index.js`, the route `/team` gets the component `TeamLayout` and `children: [{ path: '', name: 'team-loans', component: TeamLoansView }]`. `TeamLayout` consists of the heading with `<RouterView />` below it, and that's where it shows `TeamLoansView`.
 :::
 ::::
 
@@ -93,7 +112,7 @@ Add the child route `returns` with the name `team-returns` for `TeamReturnsView`
 :::solution[Solution]
 ::code{file="exercises/06-routing/nested-routes/solution/{lang}/src/views/TeamLayout.vue"}
 
-The selector checks `aria-current`, which only the exactly active link has. With `router-link-active`, the link to the loans would be bold on the returns as well, because it points to the empty child route.
+`children` gets the entry `{ path: 'returns', name: 'team-returns', component: TeamReturnsView }`. The selector checks `aria-current`, which only the exactly active link has. With `router-link-active`, the link to the loans would be bold on the returns as well, because it points to the empty child route.
 :::
 ::::
 
@@ -134,5 +153,5 @@ In the route, `components: { default: TeamLayout, aside: TeamHints }` replaces t
 ::::
 
 :::assignment
-The team area is in place. Martina Hostettler still gets in touch. "Right now any member can open the area. And yesterday a member lost a half-filled form by clicking a link." Navigation guards cover both, and they come in the next chapter.
+Martina Hostettler reports two problems. Any member can open the new area, and a member lost a half-filled form by clicking a link.
 :::

@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::assignment
-The volunteer has found two problems, and Martina Hostettler turns them into an assignment.
+The volunteer has found two problems on the first load. While testing with the keyboard, he notices a third one. The title of the tab is the same on every page, and after a click on a link the focus stays in the header, so a screen reader doesn't announce the change of page. Martina Hostettler turns the three problems into an assignment.
 
 > As a member, I want a hint and a way back when I open a wrong address, so that I'm not left with an empty page.
 
@@ -29,17 +29,17 @@ After this chapter you can
 
 ## A page for unknown addresses
 
-If no route matches an address, `RouterView` shows nothing, and Vue Router reports `No match found for location` with the code `VUE_ROUTER_R0004` in the console. According to the [documentation](https://router.vuejs.org/guide/essentials/dynamic-matching.html), a route whose param has a regular expression of its own catches such addresses.
+If no route matches an address, `RouterView` shows nothing, and Vue Router reports `No match found for location` with the code `VUE_ROUTER_R0004` in the console. Such addresses are caught by a route whose param has a [regular expression of its own](https://router.vuejs.org/guide/essentials/dynamic-matching.html#catch-all-404-not-found-route). The usual path is `/:pathMatch(.*)*`.
 
 ::playground{dir="examples/06-routing/not-found"}
 
-`(.*)` matches any text, even across several segments of the address. The asterisk after it makes the param optional and repeatable, and `route.params.pathMatch` contains the segments as an array, which for `/club-night/2026` is `["club-night", "2026"]`. The route can go anywhere in the list, because according to the [documentation](https://router.vuejs.org/guide/essentials/route-matching-syntax.html) the order of the routes doesn't matter.
+`(.*)` matches any text, even across several segments of the address. The asterisk after it makes the param optional and repeatable, and `route.params.pathMatch` contains the segments as an array, which for `/club-night/2026` is `["club-night", "2026"]`. The route can go anywhere in the list, because [the order of the routes doesn't matter](https://router.vuejs.org/guide/essentials/route-matching-syntax.html).
 
 The same mechanism restricts a param. `/items/:id(\\d+)` only matches digits, and `/items/abc` ends up on the page for unknown addresses. The double backslashes are needed because the path sits in a JavaScript string. Only the page itself can detect a number without a thing, because the router doesn't know the list of things.
 
 ## Loading routes on demand
 
-An `import` at the top of a file loads a component when the app starts. If a route uses a function with `import()` instead, the router only loads the component on the first visit and keeps it after that. The [documentation](https://router.vuejs.org/guide/advanced/lazy-loading.html) recommends this for all routes.
+An `import` at the top of a file loads a component when the app starts. If a route uses a function with `import()` instead, the router only loads the component on the first visit and keeps it after that. Vue Router [recommends this for all routes](https://router.vuejs.org/guide/advanced/lazy-loading.html).
 
 ```js
 {
@@ -66,11 +66,11 @@ When the page changes, the browser leaves the scroll position where it was, beca
 
 ::playground{dir="examples/06-routing/scroll-behavior"}
 
-In the example, the page of a thing starts at the top, even if you clicked far down in the list. According to the [documentation](https://router.vuejs.org/guide/advanced/scroll-behavior.html), `savedPosition` only exists for back and forward in the history of the browser. Then a page returns to its old spot, and every other page starts at the top. The memory history of the playground keeps no positions, so you try the back button with the saved position in the running case app.
+In the example, the page of a thing starts at the top, even if you clicked far down in the list. `savedPosition` [only exists for back and forward](https://router.vuejs.org/guide/advanced/scroll-behavior.html) in the history of the browser. Then a page returns to its old spot, and every other page starts at the top. The memory history of the playground keeps no positions, so you try the back button with the saved position in the running case app.
 
 ## Title and focus after navigation
 
-`router.afterEach` runs after every navigation and can no longer stop it. The app uses it to set the title of the tab from a `title` field in `meta`. A third argument reports a navigation that was cancelled or led to the current page, and then the app changes nothing.
+`router.afterEach` runs after every navigation and can no longer stop it. The app uses it to set the title of the tab from a `title` field in `meta`. The third argument, `failure`, reports a navigation that was canceled or led to the current page, and then the app changes nothing.
 
 ::playground{dir="examples/06-routing/title-and-focus"}
 
@@ -80,16 +80,23 @@ The running case app first checks whether the new page has already put the focus
 
 ## In code
 
-Work with the examples of this chapter. Read the code and write down what you expect before you change anything.
+Each question removes something from an example that this chapter introduced, from the route for unknown addresses to `nextTick`. First work out what happens without that piece.
 
 1. In the first example, remove the route for unknown addresses and click "An old link". What does the console report, and what does the page show?
 2. In the same example, change the link to `/club-night`. What does `pathMatch` contain now?
 3. In the example with the long list, scroll down and open a thing. Then remove `scrollBehavior` and do it again. Where does the page of the thing start?
 4. In the example on title and focus, remove the line with `await nextTick()`. Where is the focus after a change of page?
 
+:::solution[Answers]
+1. The console reports `No match found for location` with the code `VUE_ROUTER_R0004`, and the page stays empty below the address, because no route matches.
+2. The array `["club-night"]` with a single segment.
+3. With `scrollBehavior`, it starts at the top. Without it, the scroll position of the list stays, and the page starts further down, because the browser doesn't reload on the change.
+4. On no element of the page, `document.activeElement` is `body` afterwards. Without `nextTick`, the code still finds the heading of the old page, which disappears right after, taking the focus with it. The title is right anyway, because it doesn't need the DOM.
+:::
+
 ## Exercises
 
-The exercises build the points from the assignment. You'll find the project in the course repo in the folder `exercises/06-routing/lazy-404/en`. Copy the folder, install the packages and start the tests.
+In the exercises you implement the three points from the assignment, from the page for unknown addresses to the focus. You'll find the project in the course repo in the folder `exercises/06-routing/lazy-404/en`. Copy the folder, install the packages and start the tests.
 
 ```bash
 npm install
@@ -117,7 +124,7 @@ The `import` of `TeamView` at the top of the file goes away, otherwise the compo
 ::::
 
 ::::exercise[Challenge]
-After every navigation, set the title of the tab to the title from `meta` followed by " · Lorraine Commons". Also set the focus on the `h1` heading of the new page, but not on the first load. For this, the headings need `tabindex="-1"`.
+After every navigation, set the title of the tab to the title from `meta` followed by ` · Lorraine Commons`. Also set the focus on the `h1` heading of the new page, but not on the first load. For this, the headings need `tabindex="-1"`.
 
 :::solution[Solution]
 ::code{file="exercises/06-routing/lazy-404/solution/{lang}/src/router/index.js" lines="31-41"}
@@ -130,9 +137,11 @@ After every navigation, set the title of the tab to the title from `meta` follow
 
 | Mistake | What helps |
 |---|---|
-| A route loads its component with `defineAsyncComponent`. | According to the documentation, a route takes a plain function with `import()`, not an async component. |
+| A route loads its component with `defineAsyncComponent`. | A route takes a plain function with `import()`, not an async component. |
 | After a change of page, the focus lands nowhere. | The heading needs `tabindex="-1"`, and the focus waits for the new page with `nextTick`. |
 | After the back button, the list is at the top instead of its old spot. | `scrollBehavior` returns `savedPosition` when there is one. |
+| The page of a thing starts far down, where the list was. | `scrollBehavior` returns `{ top: 0 }` for new pages. |
+| Despite `() => import(...)`, the build creates no file of its own for the team area. | An `import` of the same component at the top of the file pulls it into the first bundle. Remove that import. |
 | An AI assistant writes `path: '*'` from Vue Router 3 for unknown addresses, and Vue Router reports `Catch all routes ("*") must now be defined using a param with a custom regexp.` | Since Vue Router 4, the route for all unknown addresses is `/:pathMatch(.*)*`. |
 
 ## Self-check
@@ -152,5 +161,5 @@ After every navigation, set the title of the tab to the title from `meta` follow
 ::::
 
 :::assignment
-The app has pages, addresses to share and an area for the team. Its data still lives in the browser, though. Only someone working in the same browser sees a return at the counter, and after a reload it's gone. Part 7 fetches the data from the server of the association and keeps shared state with Pinia. Before that, check with the [competence grid](../competences/) whether you're ready for part 7.
+The data of the app still lives in the browser. Only someone working in the same browser sees a return at the counter, and only until the next reload, so part 7 fetches the data from the server of the association. Before that, check with the [competence grid](../competences/) whether you're ready for part 7.
 :::

@@ -35,13 +35,21 @@ A computed value should only compute. Some changes, however, should do something
 
 The watcher observes the ref `query`. Its function receives the new value, plus the old one as its second argument, and sets the title. Without options, it only runs after the first change. `immediate: true` runs it once right away, so the title is correct from the start. The playground shows its preview in a frame of its own, so the title of your tab doesn't change there, and the paragraph displays the value instead. In an app, the same code changes the title in the tab.
 
+## The browser's storage
+
+For the search text from the assignment, the app needs storage that survives a reload. The browser offers [`localStorage`](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage) for that, with entries made of a key and a string. `setItem` writes an entry, and `getItem` reads it and returns `null` as long as the key doesn't exist.
+
+```js
+localStorage.setItem('lorraine-commons-search', 'tent')
+localStorage.getItem('lorraine-commons-search') // 'tent'
+localStorage.getItem('lorraine-commons-sort') // null
+```
+
+`localStorage` only stores strings, so a number comes back as a string. It belongs to the origin of the page, the combination of protocol, host and port, and it survives closing the browser. That's why all projects running on `localhost:5173` share the same entries. You can find them in the browser's DevTools under "Application" and "Local Storage". A watcher on the search text writes every change into it, and on start the app reads the entry back with `getItem`. Chapter 7.4 returns to the storage and shows what doesn't belong in it.
+
 ## Sources
 
 The source can be a ref, a computed value, a reactive object, a function that reads values, or an array of such sources. To observe a single field, you pass a function such as `() => filters.value.category`. If you write just `filters.value.category`, `watch` gets the string of that moment and warns with `Invalid watch source`.
-
-::playground{dir="examples/05-reactivity/watch-sources"}
-
-The first letter in the search field prints "filters, deep" and "first search". After that, each letter only prints "filters, deep", because `once` stops the third watcher after its first call. When you pick a category, the first watcher reports the old and the new value. `deep: true` is needed because `filters` is a ref holding an object. Without the option, the watcher only reacts when `.value` receives a new object. With a reactive object as its source, `watch` observes all fields on its own.
 
 Several sources go into an array, and the function receives the new values in the same order.
 
@@ -51,6 +59,26 @@ watch([query, category], ([text, name]) => {
 })
 ```
 
+## Options
+
+A third argument with options controls when and how often a watcher runs.
+
+| Option | Effect |
+|---|---|
+| `immediate: true` | calls the function once when the watcher is created, not only after the first change |
+| `deep: true` | also reports changes inside an object that a ref holds |
+| `once: true` | stops the watcher after its first call |
+| `flush: 'post'` | calls the function only after Vue has updated the DOM |
+| `flush: 'sync'` | calls the function right away on every change, without batching |
+
+The example creates three watchers. The first one watches only the category through a function, the second one the whole object with `deep`, and the third one the search with `once`.
+
+::playground{dir="examples/05-reactivity/watch-sources"}
+
+The first letter in the search field prints "filters, deep" and "first search". After that, each letter only prints "filters, deep", because `once` has stopped the third watcher. When you pick a category, the first watcher reports the old and the new value.
+
+`deep: true` is needed because `filters` is a ref holding an object, and `.value` stays the same object while you type. Without the option, the watcher only reacts when `.value` receives a new object. With a reactive object as its source, `watch` observes all fields on its own.
+
 ## Cleaning up with onWatcherCleanup
 
 The list should follow the search field only after a pause. To get there, a watcher on `query` starts a timer on every keystroke. If the next keystroke comes before the timer has run out, the old timer must not fire anymore. `onWatcherCleanup` from Vue 3.5 registers a function that Vue calls before the watcher runs the next time and when it stops because the component goes away.
@@ -59,7 +87,7 @@ The list should follow the search field only after a pause. To get there, a watc
 
 Type a word quickly. The first line follows every letter, the second one only once you stop typing for 300 milliseconds. Each new run of the watcher first cancels the timer of the previous run, so in the end only the timer of the last letter runs out. This technique is called debouncing.
 
-According to the [documentation](https://vuejs.org/guide/essentials/watchers.html#side-effect-cleanup), `onWatcherCleanup` has to be called in the synchronous part of the function. After an `await`, Vue warns that it can't find an active watcher. In an `async` function, the call therefore comes before the first `await`. The same tool helps with server answers that arrive in the wrong order, as the challenge shows.
+`onWatcherCleanup` has to be [called in the synchronous part of the function](https://vuejs.org/guide/essentials/watchers.html#side-effect-cleanup). After an `await`, Vue warns that it can't find an active watcher. In an `async` function, the call therefore comes before the first `await`. The same tool helps with server answers that arrive in the wrong order, as the challenge shows.
 
 ## Timing with flush
 
@@ -75,7 +103,7 @@ watch(
 )
 ```
 
-`flush: 'sync'` calls the watcher immediately on every change, without collecting anything. The documentation advises against using it for data that changes many times in a row, such as arrays.
+`flush: 'sync'` calls the watcher immediately on every change, without collecting anything. When code changes an array several times in a row, such a watcher runs for every single change, so [`sync` only suits simple values](https://vuejs.org/guide/essentials/watchers.html#sync-watchers) such as a boolean.
 
 ## Automatic dependencies with watchEffect
 
@@ -91,20 +119,27 @@ Watchers that you create directly in `<script setup>` are stopped by Vue togethe
 
 ![computed or watch. A decision tree with two questions as cards. If a value is derived from other values, such as the number of hits, then computed. Otherwise, if a change should trigger something outside the component, such as saving, a new title for the tab or fetching from the server, then watch or watchEffect. If the code only reacts to an action, such as a click, then an event handler.](../../../../assets/figures/en/p5c2-computed-or-watch.svg)
 
-The figure boils the choice down to two questions. A watcher that derives a value from other refs and writes it into a ref of its own is almost always a computed value in disguise. It can get out of step, for example when it misses the initial value because `immediate` is missing. The pause in the search is an exception. The ref that the list filters by depends not only on the search text but also on time, and `computed` can't observe time.
+The figure boils the choice down to two questions. A watcher that derives a value from other refs and writes it into a ref of its own is almost always a computed value in disguise. It can get out of step, for example when it misses the initial value because `immediate` is missing. The pause in the search is an exception. The ref that the list filters by depends on the search text and on time, and `computed` can't observe time.
 
 ## In code
 
-Work with the examples of this chapter. Read the code and write down what you expect before you change anything.
+Each question takes an option or a line away from one of the examples. Write down when the watcher's function runs afterwards before you try it.
 
 1. In the title example, remove `immediate: true`. What does the paragraph show on start, and when does it change?
 2. In the example with the sources, replace the function `() => filters.value.category` with `filters.value.category`. What does the console report, and what happens when you pick a new category?
 3. In the cleanup example, remove the line with `onWatcherCleanup` and quickly type "tent". What does the second line show, one after the other?
 4. In the `watchEffect` example, wrap the line with `console.log` in the condition `if (query.value !== '')`. Does the effect report a new category while the search field is empty? And afterwards?
 
+:::solution[Answers]
+1. On start, nothing follows "Title of the tab". Only the first letter calls the function, and then it shows something like "t · Lorraine Commons".
+2. Vue warns with `Invalid watch source`, because `watch` receives the empty string of that moment. When you pick a new category, only the watcher with `deep` reports it, and the first one stays silent.
+3. "t", "te", "ten" and "tent", one after the other, each 300 milliseconds after its letter. Without the cleanup every timer runs out, and the second line jumps through all the intermediate states.
+4. While the search field is empty, the effect stays silent when the category changes, because it didn't read `category` during its last run. As soon as the search field holds something, it reads both values and reports every change of the category.
+:::
+
 ## Exercises
 
-The exercises build the search from the assignment. You'll find the project in the course repo in the folder `exercises/05-reactivity/watch/en`. Copy the folder, install the packages and start the tests.
+In the exercises you build the search from the assignment, which remembers its text and waits for a pause. You'll find the project in the course repo in the folder `exercises/05-reactivity/watch/en`. Copy the folder, install the packages and start the tests.
 
 ```bash
 npm install
@@ -117,7 +152,7 @@ Store the search text on every change with `localStorage.setItem` under the key 
 :::solution[Solution]
 ::code{file="exercises/05-reactivity/watch/solution/{lang}/src/App.vue" lines="7-15"}
 
-`getItem` returns `null` when the key doesn't exist, and `?? ''` turns that into an empty string. `localStorage` only stores strings, which suits the search text. The storage belongs to the origin of the page, which consists of protocol, host and port. All projects running on `localhost:5173` therefore share the same entries. You can see them in the browser's DevTools under "Application" and "Local Storage".
+`getItem` returns `null` as long as the key doesn't exist, and `?? ''` turns that into an empty string. The search text is a string already, so the watcher stores it without converting it.
 :::
 ::::
 
@@ -137,7 +172,7 @@ In the box "In right now?", you pick a thing, and the app asks `checkAvailabilit
 :::solution[Solution]
 ::code{file="exercises/05-reactivity/watch/solution/{lang}/src/App.vue" lines="33-50"}
 
-`outdated` belongs to a single run of the watcher. If someone picks another thing before the answer arrives, Vue calls the cleanup function of the old run, and its `outdated` becomes `true`. When the old answer arrives later, that run ends without changing anything. `onWatcherCleanup` comes before the `await`, as the documentation requires. With a real request made with `fetch`, an `AbortController` could even cancel the old request.
+`outdated` belongs to a single run of the watcher. If someone picks another thing before the answer arrives, Vue calls the cleanup function of the old run, and its `outdated` becomes `true`. When the old answer arrives later, that run ends without changing anything. `onWatcherCleanup` comes before the `await`, because after it Vue would no longer find an active watcher. With a real request made with `fetch`, an `AbortController` could even cancel the old request.
 :::
 ::::
 
@@ -170,5 +205,5 @@ In the box "In right now?", you pick a thing, and the app asks `checkAvailabilit
 ::::
 
 :::assignment
-The app remembers the search, and the list waits until someone has finished typing. Something else bothers the volunteers at the counter, and Martina Hostettler passes it on. "When you open the catalog, you have to click into the search field first. And the dialog doesn't close with Escape." For that, the app needs access to elements in the DOM and the right moment in the life of a component. The next chapter covers both.
+In the next chapter, the app puts the focus into the search field and closes its dialog with Escape, so the volunteers at the counter don't have to reach for the mouse.
 :::

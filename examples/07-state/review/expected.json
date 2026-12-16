@@ -1,0 +1,8 @@
+{
+  "de": {
+    "answers.mjs": "200 true 2 Dinge\n401 false Melde dich zuerst an.\n503 false Die Kurs-API antwortet mit dem Status 503.\nAbortError\n"
+  },
+  "en": {
+    "answers.mjs": "200 true 2 things\n401 false Sign in first.\n503 false The course API answers with the status 503.\nAbortError\n"
+  }
+}

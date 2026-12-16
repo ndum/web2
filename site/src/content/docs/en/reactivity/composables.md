@@ -29,24 +29,26 @@ After this chapter you can
 
 ## Moving stateful logic out
 
-An ordinary function like `formatDate` from part 3 takes values and returns a value. According to the [documentation](https://vuejs.org/guide/reusability/composables.html), a composable is a function that uses the Composition API to encapsulate and reuse stateful logic. It creates refs, computes values, starts watchers or registers hooks, and returns what the component needs from all that.
+An ordinary function like `formatDate` from part 3 takes values and returns a value. A [composable](https://vuejs.org/guide/reusability/composables.html) is a function that uses the Composition API to encapsulate and reuse stateful logic. It creates refs, computes values, starts watchers or registers hooks, and returns what the component needs from all that.
 
 ::playground{dir="examples/05-reactivity/use-local-storage"}
 
 `useLocalStorage` returns a ref that you can use like any other, here with `v-model`. When its value changes, a watcher writes it to the storage. On the next start, the composable reads the value back. Type a note and then change something in the code, such as adding a space. The preview restarts, and the note is still there.
 
-`localStorage` only knows strings. `JSON.stringify` turns any value into a string and `JSON.parse` brings it back, so lists like the favorites fit in as well. `read` treats a broken entry, and a value of a different type than the initial value, like a missing entry. The search text from the chapter on watchers, for example, sits as plain text under the key `lorraine-commons-search`, which the composable uses as well. `JSON.parse` fails on "tent" and would turn "123" into a number, and `trim` fails on that number during the search.
+`localStorage` only knows strings. `JSON.stringify` turns any value into a string and `JSON.parse` brings it back, so lists like the favorites fit in as well. `deep: true` makes the watcher react to changes inside the value too, such as `push` on a list.
+
+In the chapter on watchers, the app stored the search text without JSON under `lorraine-commons-search`, and the composable reads the same key. If it holds "tent", `JSON.parse` fails, because that isn't valid JSON. If it holds "123", `JSON.parse` turns it into the number 123, and the search fails later on `trim`, which only exists for strings. That's why `read` treats a broken entry, and a value whose type doesn't match the initial value, like a missing entry.
 
 ## Rules for composables
 
-The documentation names a few rules, and the composables of this course follow them.
+In this course, each composable lives in a file of its own in the folder `src/composables`, and all of them follow the [rules of the Vue documentation](https://vuejs.org/guide/reusability/composables.html#conventions-and-best-practices).
 
 1. The name starts with `use` and is written in camelCase, such as `useFavorites`.
 2. A composable is called synchronously in `<script setup>`, not in an event handler or in a callback such as `setTimeout`. Only there does Vue know which component its hooks and watchers belong to.
 3. If it returns several values, it returns them as a plain object of refs, so that the component can destructure the result without losing the connection. A single value may be a ref on its own, as with `useLocalStorage`.
 4. Whatever it sets up in `onMounted`, it cleans up in `onUnmounted`, just like a component.
 
-In this course, each composable lives in a file of its own in the folder `src/composables`. Every call creates state of its own. If two components call `useFavorites()`, each one gets its own favorites, and both read the same storage entry only at the start. That's why `App` in the running case calls `useFavorites` once and passes the favorites on, as in part 4. For state that many components share, part 7 brings Pinia.
+Every call of a composable creates state of its own. If two components call `useFavorites()`, each one gets its own favorites, and both read the same storage entry only at the start. That's why `App` in the running case calls `useFavorites` once and passes the favorites on, as in part 4. For state that many components share, part 7 brings Pinia.
 
 ## Combining composables
 
@@ -70,16 +72,23 @@ Almost every app needs some of the same composables, for the browser's storage, 
 
 ## In code
 
-Work with the examples of this chapter. Read the code and write down what you expect before you change anything.
+The first three questions check what a call of a composable returns and what it keeps to itself. The fourth one breaks one of the rules above.
 
 1. Type a note in the `useLocalStorage` example and look for the entry `example-note` in the browser's DevTools under "Application" and "Local Storage". What does a string look like as JSON?
 2. In the favorites example, call `useFavorites()` a second time and show the second `count` next to the first one. What happens when you mark a favorite?
 3. In the `useSearch` example, pass the value `query.value` instead of `query`. What happens when you type, and why?
 4. Let `useSearch` return `reactive({ visibleItems, hits })` instead of the object `{ visibleItems, hits }`. What does the list show when you type?
 
+:::solution[Answers]
+1. The string sits in double quotes, such as `"pick up the drill"`. That's how `JSON.parse` recognizes a string when it reads the entry.
+2. Only the first counter goes up, the second one stays at its initial value. Each call has its own ref, and the second one reads the storage only at the start.
+3. The list stays as it was. `query.value` is the empty string of that moment, and `toValue` hands it back unchanged without Vue recording a dependency.
+4. The list stays as it was. `reactive` unwraps the refs, so destructuring hands over the array and the number of that moment.
+:::
+
 ## Exercises
 
-The exercises build the three composables from this chapter. You'll find the project in the course repo in the folder `exercises/05-reactivity/composables/en`. Copy the folder, install the packages and start the tests.
+In the exercises you add `useLocalStorage`, `useFavorites` and `useSearch` to a practice version of the catalog. You'll find the project in the course repo in the folder `exercises/05-reactivity/composables/en`. Copy the folder, install the packages and start the tests.
 
 ```bash
 npm install
@@ -87,19 +96,23 @@ npm test
 ```
 
 ::::exercise[Getting started]
-Create `src/composables/useLocalStorage.js`. `useLocalStorage(key, initialValue)` returns a ref that starts with the stored value or the initial value and stores every change as JSON, including changes inside an array. A broken entry and a value of a different type than the initial value don't count. Use the composable in `App` for the search text under the key `lorraine-commons-search`.
+Create `src/composables/useLocalStorage.js`. `useLocalStorage(key, initialValue)` returns a ref that starts with the stored value or the initial value and stores every change as JSON, including changes inside an array. Use the composable in `App` for the search text under the key `lorraine-commons-search`.
 
 :::solution[Solution]
-::code{file="exercises/05-reactivity/composables/solution/{lang}/src/composables/useLocalStorage.js"}
+::code{file="exercises/05-reactivity/composables/solution/{lang}/src/composables/useLocalStorage.js" lines="1-9"}
 
-`deep: true` makes the watcher react to `push` as well. `typeof` compares the type of the value that was read with the type of the initial value. An array and an object both have the type `object`, but this check is enough for the app. In `App`, `useLocalStorage('lorraine-commons-search', '')` replaces the former `ref('')`.
+For getting started, a plain `JSON.parse(stored)` stands where the solution has `parse(stored, initialValue)`, and the function `parse` only comes with the next level. `deep: true` makes the watcher react to `push` as well. In `App`, `useLocalStorage('lorraine-commons-search', '')` replaces the former `ref('')`.
 :::
 ::::
 
 ::::exercise[Going further]
-Create `src/composables/useFavorites.js`. `useFavorites()` stores the ids of the favorites with `useLocalStorage` under the key `lorraine-commons-favorites` and returns `favorites`, `isFavorite`, `toggle` and `count`. `App` uses it instead of its own code for the favorites.
+If you solved the exercises of chapter 5.2, `lorraine-commons-search` still holds plain text, and `JSON.parse` fails on it. Extend `useLocalStorage` so that a broken entry and a value of a different type than the initial value count as a missing entry. Then create `src/composables/useFavorites.js`. `useFavorites()` stores the ids of the favorites with `useLocalStorage` under the key `lorraine-commons-favorites` and returns `favorites`, `isFavorite`, `toggle` and `count`. `App` uses it instead of its own code for the favorites.
 
 :::solution[Solution]
+::code{file="exercises/05-reactivity/composables/solution/{lang}/src/composables/useLocalStorage.js" lines="11-19"}
+
+`catch` handles the `SyntaxError` that `JSON.parse` throws on "tent". `JSON.parse` reads "123" as a number, and `typeof` notices that its type doesn't match the empty string. An array and an object both have the type `object`, but this check is enough for the app.
+
 ::code{file="exercises/05-reactivity/composables/solution/{lang}/src/composables/useFavorites.js"}
 
 `toggle` replaces the array with a new one, as in part 4, and the watcher in `useLocalStorage` stores it. In `App`, a single line remains for the favorites.
@@ -146,5 +159,5 @@ Create `src/composables/useSearch.js`. `useSearch(items, query)` returns `visibl
 ::::
 
 :::assignment
-The app now remembers what members searched for and marked, and the code for it sits in one place. Martina Hostettler is already thinking ahead. "The favorites should get a page of their own, and the team at the counter needs an area that only they can see." For that, the app needs a router, the topic of part 6. Before that, use the [competence grid](../competences/) to check whether you're ready for part 6.
+Next, Martina Hostettler wants a page of its own for the favorites and an area that only the team at the counter can see, so in part 6 the app gets a router. Before that, use the [competence grid](../competences/) to check whether you're ready for part 6.
 :::

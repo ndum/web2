@@ -28,7 +28,7 @@ After this chapter you can
 - explain why the server has to deliver `index.html` for every address in history mode.
 :::
 
-## Routes instead of a hash
+## Setting up the router
 
 In part 2 you built the routing by hand. The app listened to `hashchange`, took the address apart with `parseRoute` and decided with one condition per page what to show. [Vue Router](https://router.vuejs.org/) takes over this work. You describe each route with a path and a component, and the router shows the matching component in the place of `RouterView`. `RouterLink` renders an ordinary link whose click the router intercepts, so the browser doesn't reload the page.
 
@@ -57,7 +57,7 @@ export default router
 
 ::playground{dir="examples/06-routing/active-links"}
 
-According to the [documentation](https://router.vuejs.org/guide/essentials/active-links.html), a link is active when it points to the same route record as the current address and has the same params. The query doesn't count. For styling, the selector `[aria-current='page']` works well, because it describes the same information that a screen reader gets. The chapter [Nested routes and layouts](../nested-routes/) shows the difference between active and exactly active.
+A link is [active](https://router.vuejs.org/guide/essentials/active-links.html) when it points to the same route record as the current address and has the same params. The query doesn't count. For styling, the selector `[aria-current='page']` works well, because it describes the same information that a screen reader gets. The chapter [Nested routes and layouts](../nested-routes/) shows the difference between active and exactly active.
 
 ## Named routes
 
@@ -69,13 +69,21 @@ In the next chapter, routes carry params such as the number of a thing. The rout
 
 ## History and hash
 
-Vue Router knows three ways of keeping the address. `createWebHistory` writes addresses like `/favorites` with the browser's History API, and the [documentation](https://router.vuejs.org/guide/essentials/history-mode.html) recommends this mode. `createWebHashHistory` puts everything behind a hash, `/#/favorites`, like the routes from part 2. According to the documentation, this mode needs no setup on the server but is worse for search engines. `createMemoryHistory` keeps the address in memory only, for tests and for the playground.
+Vue Router has [three kinds of history](https://router.vuejs.org/guide/essentials/history-mode.html), and each one handles the address differently.
 
-In history mode, an address that someone opens directly or reloads goes to the server. There is no file called `favorites` there, and without help the server answers with 404. The documentation therefore asks for a fallback rule that delivers `index.html` for every unknown address. The app then starts, and the router shows the page for the address. The Vite development server does this by itself, because its [`appType` option](https://vite.dev/config/shared-options.html#apptype) is set to `spa`.
+| Function | Address | Server | Use |
+|---|---|---|---|
+| `createWebHistory` | `/favorites` through the browser's History API | has to deliver `index.html` for every unknown address | the recommended mode for apps in the browser |
+| `createWebHashHistory` | `/#/favorites`, like the routes from part 2 | needs no setup, because the part after the hash never reaches it | when the server can't be configured, worse for search engines |
+| `createMemoryHistory` | in memory only, the address bar stays as it is | isn't involved | tests and the playground |
+
+In history mode, an address that someone opens directly or reloads goes to the server. There is no file called `favorites` there, and without help the server answers with 404. So the server needs a fallback rule that delivers `index.html` for every unknown address. The app then starts, and the router shows the page for the address. The Vite development server does this by itself, because its [`appType` option](https://vite.dev/config/shared-options.html#apptype) is set to `spa`.
 
 GitHub Pages has no such rule. It does show the file `404.html` for pages that don't exist, though, if a project has one ([GitHub Docs](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-custom-404-page-for-your-github-pages-site)). A copy of `index.html` under that name starts the app there as well. Chapter 8.6 shows how this happens during the build and the deployment.
 
-`createWebHistory(import.meta.env.BASE_URL)` takes the base path from the `base` setting of Vite. For a project site on GitHub Pages, that's the name of the repo according to [Vite](https://vite.dev/guide/static-deploy.html#github-pages), such as `/lorraine-commons/`. The relative path `./` from part 2 no longer works in history mode. At `/items/6`, the browser would look for the files of the app below `/items/`. From this part on, the running case app therefore builds with the absolute path `/`.
+`createWebHistory(import.meta.env.BASE_URL)` takes the base path from the `base` setting of Vite. The base path tells in which folder of the server the app lives. If it runs right at the root of a domain, the base path is `/`. A project site on GitHub Pages, however, lives in a subfolder named after the repo, such as `https://name.github.io/lorraine-commons/`, and needs [the base path `/lorraine-commons/`](https://vite.dev/guide/static-deploy.html#github-pages).
+
+The relative path `./` from part 2 no longer works in history mode. At `/items/6`, the browser would look for the files of the app below `/items/`. From this part on, the running case app therefore builds with the absolute path `/`, and chapter 8.6 sets the path for a subfolder at deployment.
 
 :::deepdive[File-based routing]
 Since version 5, Vue Router can generate the routes from the files of a folder. The `VueRouter` plugin from `vue-router/vite` goes into `vite.config.js` before `vue()`, the pages live in `src/pages`, and the finished routes come from `vue-router/auto-routes`.
@@ -92,16 +100,23 @@ The names of the files determine the paths. `index.vue` stands for the empty pat
 
 ## In code
 
-Work with the examples of this chapter. Read the code and write down what you expect before you change anything.
+The first question works on the router itself, the others look at the links it creates.
 
 1. Add a third page for the favorites to the first example. Which files do you change or add?
-2. In the example with the active links, look at the classes and attributes of the links in the developer tools while you change the page.
+2. In the example with the active links, look at the classes and attributes of the links in the developer tools while you change the page. Which link carries what?
 3. In the same example, add a link to `/favorites?sort=deposit`. Is it active when the favorites are open?
 4. In the example with the named routes, change the path of the favorites to `/saved`. What does the address show, and do you have to change a link?
 
+:::solution[Answers]
+1. A new file `FavoritesView.vue`, the import and the route `{ path: '/favorites', component: FavoritesView }` in `router.js`, and a third `RouterLink` in `App.vue`. `main.js` stays as it is.
+2. Only the link to the open page carries `router-link-active`, `router-link-exact-active` and `aria-current="page"`, the other links have neither class nor attribute. The link to the catalog loses both as soon as you open the favorites, because `/` and `/favorites` are two separate routes.
+3. Yes, it gets the same classes and `aria-current="page"` as the link "Favorites". Active links depend on the route and the params, not on the query.
+4. After a click on "Favorites", the address shows `/saved`. No link has to change, because all of them link with the name `favorites`.
+:::
+
 ## Exercises
 
-The exercises build the pages from the assignment. You'll find the project in the course repo in the folder `exercises/06-routing/router/en`. Copy the folder, install the packages and start the tests.
+In the exercises you build the three pages from the assignment along with their navigation. You'll find the project in the course repo in the folder `exercises/06-routing/router/en`. Copy the folder, install the packages and start the tests.
 
 ```bash
 npm install
@@ -112,9 +127,9 @@ npm test
 Create `src/router/index.js`. The router uses `createWebHistory(import.meta.env.BASE_URL)` and the routes `/` for `CatalogView` and `/association` for `AssociationView`. Install it in `src/main.js` with `app.use(router)`, and replace the component `CatalogView` in `App.vue` with `RouterView`.
 
 :::solution[Solution]
-::code{file="exercises/06-routing/router/solution/{lang}/src/router/index.js"}
+::code{file="exercises/06-routing/router/solution/{lang}/src/router/index.js" lines="1-9"}
 
-The solution already contains the route and the names from the next exercises. For getting started, the routes for `/` and `/association` are enough. Afterwards `src/main.js` looks like the one in a create-vue project.
+Then comes `routes` with two entries, `{ path: '/', component: CatalogView }` and `{ path: '/association', component: AssociationView }`, and the file ends with `export default router`. You only need the import of `FavoritesView` in the next level. Afterwards `src/main.js` looks like the one in a create-vue project.
 
 ::code{file="exercises/06-routing/router/solution/{lang}/src/main.js"}
 :::
@@ -124,11 +139,9 @@ The solution already contains the route and the names from the next exercises. F
 Add the route `/favorites` for `FavoritesView` and, in `App.vue`, a `<nav>` with a `RouterLink` each to the catalog, the favorites and the association, in this order. The link to the current page stands out in bold.
 
 :::solution[Solution]
-::code{file="exercises/06-routing/router/solution/{lang}/src/App.vue" lines="5-18"}
-
 ::code{file="exercises/06-routing/router/solution/{lang}/src/App.vue" lines="42-46"}
 
-The links already use the names from the challenge. For going further, `to="/favorites"` is enough. The selector checks `aria-current`, which `RouterLink` sets by itself on the link to the current page.
+`routes` gets the entry `{ path: '/favorites', component: FavoritesView }`. In `App.vue`, the header gets a `<nav>` with three links after the name of the association, such as `<RouterLink to="/favorites">Favorites</RouterLink>`. The selector checks `aria-current`, which `RouterLink` sets by itself on the link to the current page.
 :::
 ::::
 
@@ -137,6 +150,8 @@ Give the routes the names `catalog`, `favorites` and `association`, and link onl
 
 :::solution[Solution]
 ::code{file="exercises/06-routing/router/solution/{lang}/src/router/index.js" lines="10-14"}
+
+::code{file="exercises/06-routing/router/solution/{lang}/src/App.vue" lines="8-12"}
 
 ::code{file="exercises/06-routing/router/solution/{lang}/src/views/AssociationView.vue"}
 
@@ -172,5 +187,5 @@ From the name, the router builds the same address `/` that was in the link befor
 ::::
 
 :::assignment
-The app now has pages with addresses of their own. While trying it out, Martina Hostettler already has the next question. "Can I send a member a link to the drill? And one to all the saws among the tools?" For that, the address needs params and a query, which come in the next chapter.
+While trying out the new pages, Martina Hostettler asks whether she can send a member a link to the drill or to all the saws among the tools. For that, the address gets params and a query in the next chapter.
 :::

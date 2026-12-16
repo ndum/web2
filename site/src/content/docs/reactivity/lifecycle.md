@@ -6,9 +6,9 @@ sidebar:
 ---
 
 :::assignment
-Am Tresen arbeiten die Freiwilligen meistens mit der Tastatur, und Martina Hostettler hat ihren Wunsch aufgeschrieben.
+An der Theke arbeiten die Freiwilligen meistens mit der Tastatur, und Martina Hostettler hat ihren Wunsch aufgeschrieben.
 
-> Als Freiwillige oder Freiwilliger am Tresen möchte ich den Katalog und den Dialog nur mit der Tastatur bedienen, damit ich beim Ausleihen nicht zur Maus greifen muss.
+> Als Freiwillige oder Freiwilliger an der Theke möchte ich den Katalog und den Dialog nur mit der Tastatur bedienen, damit ich beim Ausleihen nicht zur Maus greifen muss.
 
 Die Akzeptanzkriterien lauten:
 
@@ -37,7 +37,9 @@ Beim Laden erscheinen `setup`, `onBeforeMount` und `onMounted`. Ein Klick auf de
 
 ![Der Lebenszyklus einer Komponente. Eine Zeitachse von oben nach unten in drei Bändern. Beim Einhängen läuft zuerst setup, dann onBeforeMount, dann onMounted, ab hier steht die Komponente im DOM. Bei jeder Änderung des Zustands folgen onBeforeUpdate und onUpdated, ein Pfeil führt von onUpdated zurück zu onBeforeUpdate. Wenn die Komponente verschwindet, folgen onBeforeUnmount und onUnmounted. Rechts steht neben setup, dass dort der Zustand entsteht und es noch kein DOM gibt, neben onMounted, dass dort der Fokus, das Messen von Grössen und Listener hingehören, neben den beiden Hooks für Updates, dass sie bei jeder Änderung laufen, und neben onUnmounted, dass dort Listener und Timer aufgeräumt werden.](../../../assets/figures/de/p5c3-lifecycle.svg)
 
-Der Code direkt in `<script setup>` läuft, bevor es das DOM der Komponente gibt. Zustand, berechnete Werte und Watcher gehören dorthin. Alles, was das DOM braucht, etwa der Fokus oder die Grösse eines Elements, gehört in `onMounted`. Laut [Dokumentation](https://vuejs.org/api/composition-api-lifecycle.html#onmounted) gilt eine Komponente als eingehängt, wenn ihr DOM erzeugt und eingefügt ist und ihre Kindkomponenten eingehängt sind. `onUnmounted` ist der Ort, um Timer, Listener im DOM und Verbindungen zu Servern aufzuräumen. In `onUpdated` solltest du den Zustand nicht ändern, denn das führt laut Dokumentation leicht zu einer endlosen Folge von Updates.
+Der Code direkt in `<script setup>` läuft, bevor es das DOM der Komponente gibt. Zustand, berechnete Werte und Watcher gehören dorthin. Alles, was das DOM braucht, etwa der Fokus oder die Grösse eines Elements, gehört in `onMounted`. Eine Komponente [gilt als eingehängt](https://vuejs.org/api/composition-api-lifecycle.html#onmounted), wenn ihr DOM erzeugt und eingefügt ist und ihre Kindkomponenten eingehängt sind. Das `onMounted` einer Elternkomponente läuft darum erst nach dem `onMounted` ihrer Kinder.
+
+`onUnmounted` ist der Ort, um Timer, Listener im DOM und Verbindungen zu Servern aufzuräumen. In `onUpdated` solltest du den Zustand nicht ändern, denn jede Änderung löst ein weiteres Update aus, und daraus wird leicht eine [endlose Folge von Updates](https://vuejs.org/api/composition-api-lifecycle.html#onupdated).
 
 ## Template-Refs mit useTemplateRef
 
@@ -69,22 +71,33 @@ Für Dialoge gibt es Regeln im [Dialog-Muster der WAI-ARIA Authoring Practices](
 
 Für den Rückweg muss sich der Dialog merken, wo der Fokus vorher war. `document.activeElement` nennt das Element, das gerade den Fokus hat. In `onMounted` ist das noch das Element vor dem Dialog, denn der Fokus wandert erst durch den Aufruf von `focus` hinein. Ein Template-Ref funktioniert auch innerhalb von `Teleport`, obwohl das Element im DOM am Ende von `body` steht.
 
-Im Fallbeispiel kann das öffnende Element verschwinden. Nach dem Bestätigen einer Anfrage entsteht das Formular mit einem neuen `key` neu, und der Knopf «Anfrage senden», der den Dialog geöffnet hat, ist weg. `ItemView` setzt den Fokus darum auf die Überschrift des Formulars. Sie bekommt `tabindex="-1"`, damit sie den Fokus annehmen kann, ohne in der Reihenfolge der Tabulatortaste aufzutauchen. Erst nach dem nächsten Rendern sind Dialog und altes Formular weg, deshalb wartet `ItemView` vorher mit `await nextTick()`.
+Im Fallbeispiel kann das öffnende Element verschwinden. Nach dem Bestätigen einer Anfrage gibt `ItemView` dem Formular einen neuen `key`, damit es leer neu beginnt. Bei einem neuen `key` entfernt Vue die alte Komponente und hängt eine neue ein, und mit dem alten Formular verschwindet auch der Knopf «Anfrage senden», der den Dialog geöffnet hat.
+
+`ItemView` setzt den Fokus darum auf die Überschrift des Formulars. Sie bekommt `tabindex="-1"`, damit sie den Fokus annehmen kann, ohne in der Reihenfolge der Tabulatortaste aufzutauchen. Dialog und altes Formular sind erst nach dem nächsten Rendern weg, darum wartet `ItemView` mit `await nextTick()`, bevor es die Überschrift fokussiert.
 
 ::code{file="case/05-reactivity/{lang}/src/views/ItemView.vue" lines="17-29"}
 
 ## Im Code
 
-Arbeite mit den Beispielen dieses Kapitels. Lies den Code und schreib auf, was du erwartest, bevor du etwas änderst.
+Schreib bei jeder Frage zuerst auf, in welchem Moment des Lebenszyklus der geänderte Code läuft.
 
 1. Verschiebe im Beispiel zum Fokus `search.value.focus()` aus `onMounted` direkt in `<script setup>`. Was meldet die Konsole?
 2. Klick im Beispiel zum Lebenszyklus einige Male auf den Zähler, entferne die Karte und zeig sie wieder. Welchen Stand hat der Zähler, und welche Hooks laufen?
-3. Nimm im Beispiel mit der Uhr die Zeile mit `clearInterval` weg, entferne die Uhr und zeig sie wieder. Was erscheint jetzt in der Konsole?
-4. Ergänze im Beispiel mit Escape in `onKeydown` ein `console.log(event.key)` und nimm die Zeile mit `onUnmounted` weg. Was erscheint, wenn du nach dem Schliessen des Hinweises Tasten drückst?
+3. Ergänze im selben Beispiel in `App.vue` die Hooks `onBeforeMount` und `onMounted` mit den Meldungen «App onBeforeMount» und «App onMounted». In welcher Reihenfolge erscheinen beim Laden die Meldungen von App und Karte?
+4. Nimm im Beispiel mit der Uhr die Zeile mit `clearInterval` weg, entferne die Uhr und zeig sie wieder. Was erscheint jetzt in der Konsole?
+5. Ergänze im Beispiel mit Escape in `onKeydown` ein `console.log(event.key)` und nimm die Zeile mit `onUnmounted` weg. Was erscheint, wenn du nach dem Schliessen des Hinweises Tasten drückst, und was nach dem nächsten Öffnen?
+
+:::solution[Antworten]
+1. `TypeError: Cannot read properties of null (reading 'focus')`. In `<script setup>` gibt es das Element noch nicht, `search.value` ist `null`.
+2. Jeder Klick meldet `onBeforeUpdate` und `onUpdated`. Beim Entfernen laufen `onBeforeUnmount` und `onUnmounted`, beim Zeigen `setup`, `onBeforeMount` und `onMounted`, und der Zähler beginnt wieder bei 0, denn Vue legt eine neue Karte mit neuem Zustand an.
+3. «App onBeforeMount», `setup`, `onBeforeMount` und `onMounted` der Karte, zuletzt «App onMounted». Die Elternkomponente gilt erst als eingehängt, wenn ihre Kinder eingehängt sind.
+4. Die Meldungen `tick` laufen nach dem Entfernen weiter. Nach dem erneuten Zeigen kommen zwei pro Sekunde, denn der alte Timer läuft neben dem neuen.
+5. Nach dem Schliessen erscheint jede Taste weiter in der Konsole, denn der Listener hängt noch an `window`. Nach dem nächsten Öffnen erscheint jede Taste doppelt, weil ein zweiter Listener dazugekommen ist.
+:::
 
 ## Aufgaben
 
-Die Aufgaben setzen den Auftrag in der Übungsversion des Katalogs um. Du findest das Projekt im Kursrepo im Ordner `exercises/05-reactivity/lifecycle/de`. Kopiere den Ordner, installiere die Pakete und starte die Tests.
+In den Aufgaben machst du die Übungsversion des Katalogs mit der Tastatur bedienbar, vom Suchfeld bis zum Dialog. Du findest das Projekt im Kursrepo im Ordner `exercises/05-reactivity/lifecycle/de`. Kopiere den Ordner, installiere die Pakete und starte die Tests.
 
 ```bash
 npm install
@@ -150,5 +163,5 @@ Das Template-Ref `dialog` zeigt auf das Element mit `role="dialog"`, und `queryS
 ::::
 
 :::assignment
-Mit der Tastatur geht jetzt alles. Offen ist noch der zweite Teil des Wunsches aus Teil 4, die Favoriten nach dem Neuladen. Der Freiwillige möchte den Code aus dem Kapitel «Watcher» dafür nicht kopieren. «Speichern und Lesen sollte eine Funktion übernehmen, die jede Komponente verwenden kann.» Solche Funktionen heissen in Vue Composables, und das nächste Kapitel zeigt, wie du sie baust.
+Vom Wunsch aus Teil 4 fehlen noch die Favoriten und die Kategorie nach dem Neuladen. Den Code aus dem Kapitel «Watcher» will der Freiwillige dafür nicht kopieren, und so entstehen im nächsten Kapitel die ersten Composables.
 :::

@@ -37,7 +37,9 @@ On load, the console shows `setup`, `onBeforeMount` and `onMounted`. A click on 
 
 ![The lifecycle of a component. A timeline from top to bottom in three bands. On mounting, setup runs first, then onBeforeMount, then onMounted, from here on the component is in the DOM. Every change of the state is followed by onBeforeUpdate and onUpdated, an arrow leads from onUpdated back to onBeforeUpdate. When the component disappears, onBeforeUnmount and onUnmounted follow. On the right, next to setup it says that the state is created there and there is no DOM yet, next to onMounted that focus, measuring sizes and listeners belong there, next to the two update hooks that they run on every change, and next to onUnmounted that listeners and timers are cleaned up there.](../../../../assets/figures/en/p5c3-lifecycle.svg)
 
-The code directly in `<script setup>` runs before the DOM of the component exists. State, computed values and watchers belong there. Anything that needs the DOM, such as the focus or the size of an element, belongs in `onMounted`. According to the [documentation](https://vuejs.org/api/composition-api-lifecycle.html#onmounted), a component counts as mounted once its DOM has been created and inserted and its child components have been mounted. `onUnmounted` is the place to clean up timers, DOM listeners and connections to servers. Don't change the state in `onUpdated`, because according to the documentation that easily leads to an endless series of updates.
+The code directly in `<script setup>` runs before the DOM of the component exists. State, computed values and watchers belong there. Anything that needs the DOM, such as the focus or the size of an element, belongs in `onMounted`. A component [counts as mounted](https://vuejs.org/api/composition-api-lifecycle.html#onmounted) once its DOM has been created and inserted and its child components have been mounted. That's why the `onMounted` of a parent only runs after the `onMounted` of its children.
+
+`onUnmounted` is the place to clean up timers, DOM listeners and connections to servers. Don't change the state in `onUpdated`, because every change causes another update, which can easily turn into an [endless series of updates](https://vuejs.org/api/composition-api-lifecycle.html#onupdated).
 
 ## Template refs with useTemplateRef
 
@@ -69,22 +71,33 @@ Dialogs follow rules from the [dialog pattern of the WAI-ARIA Authoring Practice
 
 For the way back, the dialog has to remember where the focus was before. `document.activeElement` is the element that currently has the focus. In `onMounted`, that's still the element in front of the dialog, because the focus only moves inside when you call `focus`. A template ref also works inside `Teleport`, even though the element sits at the end of `body` in the DOM.
 
-In the running case, the opening element can disappear. After a request is confirmed, the form starts over with a new `key`, and the button "Send request" that opened the dialog is gone. So `ItemView` puts the focus on the heading of the form. The heading gets `tabindex="-1"`, so it can take the focus without showing up in the order of the Tab key. The dialog and the old form are only gone after the next render, which is why `ItemView` first waits with `await nextTick()`.
+In the running case, the opening element can disappear. After a request is confirmed, `ItemView` gives the form a new `key` so it starts over empty. With a new `key`, Vue removes the old component and mounts a new one, and the button "Send request" that opened the dialog goes away with the old form.
+
+So `ItemView` puts the focus on the heading of the form. The heading gets `tabindex="-1"`, so it can take the focus without showing up in the order of the Tab key. The dialog and the old form are only gone after the next render, which is why `ItemView` waits with `await nextTick()` before it focuses the heading.
 
 ::code{file="case/05-reactivity/{lang}/src/views/ItemView.vue" lines="17-29"}
 
 ## In code
 
-Work with the examples of this chapter. Read the code and write down what you expect before you change anything.
+For each question, first write down at which moment of the lifecycle the changed code runs.
 
 1. In the focus example, move `search.value.focus()` out of `onMounted` and directly into `<script setup>`. What does the console report?
 2. In the lifecycle example, click the counter a few times, remove the card and show it again. What does the counter say, and which hooks run?
-3. In the clock example, remove the line with `clearInterval`, remove the clock and show it again. What appears in the console now?
-4. In the Escape example, add `console.log(event.key)` to `onKeydown` and remove the line with `onUnmounted`. What appears when you press keys after closing the notice?
+3. In the same example, add the hooks `onBeforeMount` and `onMounted` to `App.vue`, logging "App onBeforeMount" and "App onMounted". In which order do the messages of the app and the card appear on load?
+4. In the clock example, remove the line with `clearInterval`, remove the clock and show it again. What appears in the console now?
+5. In the Escape example, add `console.log(event.key)` to `onKeydown` and remove the line with `onUnmounted`. What appears when you press keys after closing the notice, and what after opening it again?
+
+:::solution[Answers]
+1. `TypeError: Cannot read properties of null (reading 'focus')`. In `<script setup>` the element doesn't exist yet, so `search.value` is `null`.
+2. Every click reports `onBeforeUpdate` and `onUpdated`. Removing the card runs `onBeforeUnmount` and `onUnmounted`, showing it runs `setup`, `onBeforeMount` and `onMounted`, and the counter starts at 0 again, because Vue creates a new card with new state.
+3. "App onBeforeMount", then `setup`, `onBeforeMount` and `onMounted` of the card, and "App onMounted" last. The parent only counts as mounted once its children are mounted.
+4. The `tick` messages keep coming after the clock is removed. After showing it again there are two per second, because the old timer runs next to the new one.
+5. After closing, every key still shows up in the console, because the listener is still attached to `window`. After opening the notice again, every key shows up twice, because a second listener has been added.
+:::
 
 ## Exercises
 
-The exercises implement the assignment in the practice version of the catalog. You'll find the project in the course repo in the folder `exercises/05-reactivity/lifecycle/en`. Copy the folder, install the packages and start the tests.
+In the exercises you make the practice version of the catalog work with the keyboard, from the search field to the dialog. You'll find the project in the course repo in the folder `exercises/05-reactivity/lifecycle/en`. Copy the folder, install the packages and start the tests.
 
 ```bash
 npm install
@@ -150,5 +163,5 @@ The template ref `dialog` points to the element with `role="dialog"`, and `query
 ::::
 
 :::assignment
-Everything works with the keyboard now. The second half of the wish from part 4 is still open, the favorites after a reload. The volunteer doesn't want to copy the code from the chapter on watchers for that. "Storing and reading should be handled by a function that any component can use." In Vue, functions like that are called composables, and the next chapter shows how to build them.
+Of the wish from part 4, the favorites and the category after a reload are still missing. The volunteer doesn't want to copy the code from the chapter on watchers for them, and so the next chapter builds the first composables.
 :::

@@ -32,15 +32,23 @@ After this chapter you can
 
 ## The navigation flow
 
-Between the click on a link and the new page, the router asks a series of functions whether the navigation may go on. These functions are called navigation guards. The [documentation](https://router.vuejs.org/guide/advanced/navigation-guards.html) describes the exact order, and the figure shows the steps that this course needs.
+Between the click on a link and the new page, the router asks a series of functions whether the navigation may go on. These functions are called navigation guards. The figure shows the steps that this course needs, and the [full order](https://router.vuejs.org/guide/advanced/navigation-guards.html#the-full-navigation-resolution-flow) is in the Vue Router documentation.
 
 ![The navigation flow. A sequence from top to bottom in two bands. A navigation starts with a RouterLink or router.push. In the band of the guards, onBeforeRouteLeave runs in the page being left, beforeEach for every navigation, beforeEnter only when a route is entered, the components are loaded and beforeResolve runs. In the second band the navigation is confirmed, afterEach runs and the DOM shows the new page. On the right, arrows lead from a bracket around the guards to two cards. Every guard can cancel the navigation with false or redirect it with a route.](../../../../assets/figures/en/p6c4-guard-flow.svg)
 
-A guard gets the target `to` and the previous route `from`. If it returns nothing, the navigation goes on. `false` cancels the navigation, and a route redirects to a new navigation. Older examples use a third argument, `next`. Since Vue Router 5.0.3, the console warns that `next` is deprecated, and a later version removes it. Return `false`, a route, `true` or nothing instead.
+A guard gets the target `to` and the previous route `from`. What it returns decides the navigation.
+
+| Return value | Effect |
+|---|---|
+| nothing or `true` | The navigation goes on. |
+| `false` | The navigation is canceled, and the previous page stays. |
+| a route, such as `{ name: 'login' }` or `'/login'` | The router cancels and starts a new navigation to that route. |
+
+A guard may also be an `async` function, and the router then waits for its result. Older examples use a third argument, `next`. Since Vue Router 5.0.3, the console reports that `next` is deprecated and suggests returning the value instead.
 
 ## Global guards with beforeEach
 
-`router.beforeEach` runs before every navigation. Instead of a list of paths, the guard checks a field in `meta` that the route itself carries. According to the documentation, `to.meta` contains the fields of all matching routes, from the parent route down to the child route. A flag on `/team` therefore also applies to `/team/returns`.
+`router.beforeEach` runs before every navigation. Instead of a list of paths, the guard checks a field in `meta` that the route itself carries. `to.meta` [contains the fields of all matching routes](https://router.vuejs.org/guide/advanced/meta.html), from the parent route down to the child route. A flag on `/team` therefore also applies to `/team/returns`.
 
 ::playground{dir="examples/06-routing/team-guard"}
 
@@ -50,7 +58,9 @@ Without a login, a click on "Team" leads to `/login?redirect=/team`. The guard p
 
 A server has to check a login, and that comes in part 7. Until then, the running case app has a stand-in in `src/auth.js`. It knows two members, Martina Hostettler with the number M-117 and a team account, and member M-204 without one. Signing in only takes the member number, and the code contains no passwords. The module keeps the state itself, and the login is gone after a reload.
 
-A guard in the browser protects no data. It makes sure that members don't end up on pages that aren't meant for them by accident. Anyone who changes the code in the browser gets past it. According to the [OWASP Top 10:2025](https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/), access control only works in code on a server that an attacker can't modify. The server therefore has to protect the data of the team.
+## Limits of a guard
+
+A guard in the browser protects no data. It makes sure that members don't end up on pages that aren't meant for them by accident. Anyone who changes the code in the browser gets past it. Access control only works in code on a server that an attacker can't modify ([OWASP Top 10:2025](https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/)). The server therefore has to protect the data of the team.
 
 ## Back to the target
 
@@ -58,7 +68,7 @@ After the login, the page reads the target from `route.query.redirect` and goes 
 
 ## Guards for a single route
 
-A guard that belongs to only one route goes into that route as `beforeEnter`. According to the documentation, it only runs when someone enters the route, not when params, query or hash change.
+A guard that belongs to only one route goes into that route as `beforeEnter`. It [only runs when someone enters the route](https://router.vuejs.org/guide/advanced/navigation-guards.html#per-route-guard). If only the params, the query or the hash change, it stays silent.
 
 ::playground{dir="examples/06-routing/before-enter"}
 
@@ -66,7 +76,7 @@ Once you're signed in, "Sign in" takes you straight to the team area. For a guar
 
 ## Warning before leaving
 
-`onBeforeRouteLeave` runs before someone leaves the page that the component is on. According to the documentation, this works in any component that a `RouterView` renders, even deep inside the page, which in the running case app is the reservation form.
+`onBeforeRouteLeave` runs before someone leaves the page that the component is on. This [works in any component](https://router.vuejs.org/guide/advanced/composition-api.html#navigation-guards) that a `RouterView` renders, even deep inside the page, which in the running case app is the reservation form.
 
 ::playground{dir="examples/06-routing/leave-guard"}
 
@@ -74,16 +84,23 @@ If the field contains something, `window.confirm` asks whether to really leave t
 
 ## In code
 
-Work with the examples of this chapter. Read the code and write down what you expect before you change anything.
+Each question changes what a guard returns or watches where its return value leads. The table above helps you predict.
 
 1. In the first example, click "Team" without signing in. Which address does the paragraph show, and what does the login page say?
 2. Let the guard return `false` instead of the route. What happens now when you click "Team"?
 3. In the example with `beforeEnter`, sign in, go back to the catalog and click "Sign in". Which page appears, and why?
 4. In the example with the form, write a note and click "Catalog". Answer once with "Cancel" and once with "OK". Which address does the paragraph show after each answer?
 
+:::solution[Answers]
+1. The paragraph shows `/login?redirect=/team`, and the login page says "Afterwards you go on to /team". The guard redirected to the login and put the target into the query.
+2. Nothing happens, the address stays `/` and the catalog stays open. `false` cancels the navigation without starting a new one.
+3. The team area at `/team`. The `beforeEnter` of the login sees a signed-in member and redirects right away.
+4. After "Cancel", `/items/6` stays, because the guard returns `false`. After "OK", the paragraph shows `/`, the guard returns nothing, and the navigation goes on.
+:::
+
 ## Exercises
 
-The exercises build the login and the warning from the assignment. You'll find the project in the course repo in the folder `exercises/06-routing/guards/en`. The stand-in for the login is already in `src/auth.js`. Copy the folder, install the packages and start the tests.
+In the exercises you protect the team area, lead back to the target after signing in and warn before someone leaves a form. You'll find the project in the course repo in the folder `exercises/06-routing/guards/en`. The stand-in for the login is already in `src/auth.js`. Copy the folder, install the packages and start the tests.
 
 ```bash
 npm install
@@ -147,5 +164,5 @@ Warn before someone leaves the page of a thing while the form contains something
 ::::
 
 :::assignment
-Only the team gets into its area, and no form gets lost unnoticed anymore. At the end, the volunteer looks at what comes over the network on the first load. "Every member loads the code for the team area, even though they never get to see it. And a wrong address shows an empty page." The next chapter solves both.
+Finally, the volunteer checks what comes over the network on the first load. Every member loads the code of the team area, and a wrong address shows an empty page.
 :::

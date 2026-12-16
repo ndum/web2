@@ -43,7 +43,7 @@ Eine Komponente, die `useRoute` liest, funktioniert nur mit einem Router. Einfac
 
 ::playground{dir="examples/06-routing/params-as-props"}
 
-`ItemView` bekommt jetzt eine Zahl und weiss nichts mehr vom Router. Ein Test kann die Komponente mit `mount(ItemView, { props: { id: 6 } })` prüfen, ohne Adresse und ohne Router. Die [Dokumentation](https://router.vuejs.org/guide/essentials/passing-props.html) rät, die Funktion ohne eigenen Zustand zu schreiben, denn der Router ruft sie nur bei einem Wechsel der Route auf.
+`ItemView` bekommt jetzt eine Zahl und weiss nichts mehr vom Router. Ein Test kann die Komponente mit `mount(ItemView, { props: { id: 6 } })` prüfen, ohne Adresse und ohne Router. Die Funktion sollte [ohne eigenen Zustand auskommen](https://router.vuejs.org/guide/essentials/passing-props.html), denn der Router ruft sie nur bei einem Wechsel der Route auf.
 
 ## Dieselbe Komponente, neue Parameter
 
@@ -51,7 +51,7 @@ Führt ein Link von `/items/1` nach `/items/2`, behält der Router die Komponent
 
 ::playground{dir="examples/06-routing/param-change"}
 
-Die Konsole meldet «ItemView entsteht» nur beim ersten Ding. Danach meldet nur noch der Watcher die neue Nummer. Was aus dem Parameter berechnet wird, steht darum in `computed`, und was beim Wechsel geschehen soll, in einem Watcher. Die Fallbeispiel-App setzt auf diese Weise das Formular zurück, wenn ein anderes Ding erscheint. Die Dokumentation nennt ausserdem `onBeforeRouteUpdate`, das vor dem Wechsel läuft und ihn auch abbrechen kann.
+Die Konsole meldet «ItemView entsteht» nur beim ersten Ding. Danach meldet nur noch der Watcher die neue Nummer. Was aus dem Parameter berechnet wird, steht darum in `computed`, und was beim Wechsel geschehen soll, in einem Watcher. Die Fallbeispiel-App setzt auf diese Weise das Formular zurück, wenn ein anderes Ding erscheint. Vue Router bietet dafür ausserdem [`onBeforeRouteUpdate`](https://router.vuejs.org/guide/advanced/composition-api.html#navigation-guards), das vor dem Wechsel läuft und ihn abbrechen kann.
 
 ## Die Query
 
@@ -59,7 +59,7 @@ Was nach dem Fragezeichen steht, ist die Query. Sie passt zu Werten, die eine Se
 
 ::playground{dir="examples/06-routing/query-filter"}
 
-Das Suchfeld bindet einen berechneten Wert mit `get` und `set`. `get` liest den Text aus der Adresse, `set` schreibt jede Änderung mit `router.replace` zurück. `replace` ersetzt den aktuellen Eintrag der History, sonst legte jeder Tastendruck einen neuen an, und der Zurück-Knopf ginge Buchstabe für Buchstabe zurück. Ein Wert `undefined` nimmt den Schlüssel ganz aus der Adresse.
+Das Suchfeld bindet einen berechneten Wert mit `get` und `set`. `get` liest den Text aus der Adresse, `set` schreibt jede Änderung mit `router.replace` zurück. `replace` ersetzt den aktuellen Eintrag der History. Mit `push` würde jeder Tastendruck einen neuen Eintrag anlegen, und der Zurück-Knopf ginge Buchstabe für Buchstabe zurück. Ein Wert `undefined` nimmt den Schlüssel ganz aus der Adresse.
 
 In der Fallbeispiel-App wandern Suchtext, Kategorie und Sortierung in die Query. Das Suchfeld schreibt erst nach der Pause von 300 Millisekunden aus Kapitel 5.2 in die Adresse, Kategorie und Sortierung sofort. Suchtext und Kategorie brauchen den Speicher des Browsers aus Teil 5 nicht mehr. Ein Neuladen behält die Adresse, der Zurück-Knopf stellt sie wieder her, und ein Link gibt sie weiter.
 
@@ -69,24 +69,31 @@ Manchmal wechselt der Code selbst die Seite, etwa nach dem Senden eines Formular
 
 ::playground{dir="examples/06-routing/navigate-in-code"}
 
-`push` legt einen Eintrag in der History an, `replace` ersetzt den aktuellen, und `back` geht wie der Knopf des Browsers einen Schritt zurück. Laut [Dokumentation](https://router.vuejs.org/guide/essentials/navigation.html) ignoriert der Router `params`, wenn ein Ziel einen `path` hat, darum steht im Beispiel der Name der Route. `push` und `replace` geben ein Promise zurück, das sich erfüllt, wenn die Navigation vorbei ist.
+`push` legt einen Eintrag in der History an, `replace` ersetzt den aktuellen, und `back` geht wie der Knopf des Browsers einen Schritt zurück. Hat ein Ziel einen `path`, [ignoriert der Router `params`](https://router.vuejs.org/guide/essentials/navigation.html), darum steht im Beispiel der Name der Route. `push` und `replace` geben ein Promise zurück, das sich erfüllt, wenn die Navigation vorbei ist.
 
 ## Adressen für Seiten und für den Server
 
-Die Seite eines Dings liegt unter `/items/6`. Bisher leitete der Entwicklungsserver der Fallbeispiel-App alles unter `/items` an den kleinen Server weiter, und damit auch diese Seite. Ab diesem Teil holt die App den Katalog unter `/api/items`. Vite leitet nur noch Adressen unter `/api` weiter und entfernt das Präfix, alle anderen Adressen gehören der App.
+Die Seite eines Dings liegt unter `/items/6`. Bis Teil 5 leitete der Entwicklungsserver der Fallbeispiel-App alles unter `/items` an den kleinen Server weiter, und damit auch diese Adresse. Wer `/items/6` neu lud, landete beim kleinen Server und sah statt der App nur dessen Antwort «Not Found». Ab diesem Teil holt die App den Katalog unter `/api/items`. Vite leitet nur noch Adressen unter `/api` weiter und entfernt das Präfix, alle anderen Adressen gehören der App.
 
 ## Im Code
 
-Arbeite mit den Beispielen dieses Kapitels. Lies den Code und schreib auf, was du erwartest, bevor du etwas änderst.
+Bei allen vier Fragen hilft der Blick auf die Zeile «Adresse», die jedes Beispiel über der Seite zeigt.
 
 1. Nimm im Beispiel mit `useRoute` den Aufruf `Number()` weg. Was zeigt die Seite für die Bohrmaschine, und warum?
 2. Ersetze im Beispiel mit den Props die Funktion durch `props: true`. Was meldet Vue in der Konsole?
 3. Klick im Beispiel mit der wiederverwendeten Komponente mehrmals auf «Nächstes Ding». Wie oft erscheint «ItemView entsteht»?
 4. Ersetze im Beispiel mit der Query `router.replace` durch `router.push` und ergänze einen Knopf, der `router.back()` aufruft. Tipp ein Wort und klick mehrmals auf den Knopf. Was passiert mit dem Suchfeld?
 
+:::solution[Antworten]
+1. «Dieses Ding gibt es nicht.», darüber `route.params.id: "1"`. Der Parameter ist der Text `"1"`, die Nummer im Array die Zahl `1`, und `===` vergleicht beides als verschieden.
+2. `Invalid prop: type check failed for prop "id". Expected Number with value 6, got String with value "6".` Die Seite findet auch hier kein Ding, denn `props: true` gibt den Parameter als Text weiter.
+3. Nur einmal, beim ersten Ding. Danach meldet nur noch der Watcher `neue id` mit der Nummer, denn der Router behält die Komponente.
+4. Jeder Klick nimmt einen Buchstaben weg, aus «zelt» wird «zel», «ze» und «z». `push` hat für jeden Tastendruck einen Eintrag in der History angelegt, und `back` geht diese Einträge rückwärts durch.
+:::
+
 ## Aufgaben
 
-Die Aufgaben bauen die Links aus dem Auftrag. Du findest das Projekt im Kursrepo im Ordner `exercises/06-routing/params-query/de`. Kopiere den Ordner, installiere die Pakete und starte die Tests.
+In den Aufgaben gibst du jedem Ding eine eigene Adresse und legst Suche und Sortierung in die Query. Du findest das Projekt im Kursrepo im Ordner `exercises/06-routing/params-query/de`. Kopiere den Ordner, installiere die Pakete und starte die Tests.
 
 ```bash
 npm install
@@ -101,7 +108,7 @@ npm test
 
 ::code{file="exercises/06-routing/params-query/solution/{lang}/src/views/CatalogView.vue" lines="47-52"}
 
-Mit `props: true` käme die Nummer als Text an. `ItemView` fände dann kein Ding, weil `'6'` nicht gleich `6` ist, und Vue warnte vor dem falschen Typ der Prop.
+Mit `props: true` käme die Nummer als Text an. `ItemView` fände dann kein Ding, weil `'6'` nicht gleich `6` ist, und Vue würde vor dem falschen Typ der Prop warnen.
 :::
 ::::
 
@@ -153,5 +160,5 @@ Ergänze eine Auswahl `<select id="sort">` mit «Name» und dem Wert `''` und «
 ::::
 
 :::assignment
-Mitglieder können sich jetzt Links schicken. Am Tresen fragt das Team nach einem eigenen Bereich. «Wir brauchen eine Übersicht, was ausgeliehen ist, und einen Ort, an dem wir Rückgaben erfassen.» Für mehrere Seiten unter einer gemeinsamen Adresse gibt es verschachtelte Routen, um die es im nächsten Kapitel geht.
+Das Team an der Theke bekommt im nächsten Kapitel einen eigenen Bereich mit mehreren Seiten unter einer gemeinsamen Adresse, gebaut aus verschachtelten Routen.
 :::

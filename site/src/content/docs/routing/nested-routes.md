@@ -6,9 +6,9 @@ sidebar:
 ---
 
 :::assignment
-Das Team am Tresen braucht einen eigenen Bereich in der App.
+Das Team an der Theke braucht einen eigenen Bereich in der App.
 
-> Als Freiwillige oder Freiwilliger am Tresen möchte ich die Ausleihen und die Rückgaben unter einer gemeinsamen Adresse finden, damit ich schnell zwischen den beiden wechseln kann.
+> Als Freiwillige oder Freiwilliger an der Theke möchte ich die Ausleihen und die Rückgaben unter einer gemeinsamen Adresse finden, damit ich schnell zwischen den beiden wechseln kann.
 
 Die Akzeptanzkriterien lauten:
 
@@ -33,7 +33,7 @@ Eine Route kann Kindrouten haben. Sie stehen in `children`, und ihre Pfade häng
 
 ::playground{dir="examples/06-routing/nested-routes"}
 
-Die Kindroute mit dem leeren Pfad `''` gehört zur Adresse `/team` selbst und ist die Startseite des Bereichs. Ohne sie zeigte `/team` nur die Überschrift und eine leere Stelle. Ein Kindpfad mit `/` am Anfang gälte laut [Dokumentation](https://router.vuejs.org/guide/essentials/nested-routes.html) ab der Wurzel, darum stehen Kindpfade ohne Schrägstrich.
+Die Kindroute mit dem leeren Pfad `''` gehört zur Adresse `/team` selbst und ist die Startseite des Bereichs. Ohne sie würde `/team` nur die Überschrift und eine leere Stelle zeigen. Ein Kindpfad mit `/` am Anfang [gilt ab der Wurzel](https://router.vuejs.org/guide/essentials/nested-routes.html), darum stehen Kindpfade ohne Schrägstrich.
 
 ## Layouts
 
@@ -45,7 +45,15 @@ Die Abbildung zeigt alle Routen der Fallbeispiel-App nach diesem Teil. Die gestr
 
 ## Aktive und genau aktive Links
 
-Im Beispiel ist der Link «Team» im Kopf auf beiden Seiten des Bereichs fett. Er ist aktiv, weil die aktuelle Route unter seiner liegt. Der Link «Ausleihen» zeigt auf die leere Kindroute und gilt deshalb auf allen Seiten des Bereichs als aktiv. Genau aktiv ist dagegen nur der Link zur Seite, die gerade offen ist, und nur er bekommt `router-link-exact-active` und `aria-current="page"`. Die Navigation im Kopf gestaltet darum `router-link-active`, die Navigation im Bereich `router-link-exact-active`.
+Vue Router unterscheidet zwei Stufen, mit denen ein Link zur aktuellen Route passt.
+
+| Klasse oder Attribut | Der Link bekommt sie, wenn … | Im Beispiel auf den Rückgaben |
+|---|---|---|
+| `router-link-active` | die aktuelle Route seine Route ist oder unter ihr liegt | «Team» im Kopf, «Ausleihen» und «Rückgaben» |
+| `router-link-exact-active` | die aktuelle Route genau seine Route ist | nur «Rückgaben» |
+| `aria-current="page"` | er genau aktiv ist | nur «Rückgaben» |
+
+«Ausleihen» zeigt auf die leere Kindroute und gilt darum auf allen Seiten des Bereichs als aktiv. Die Navigation im Kopf gestaltet `router-link-active`, damit «Team» im ganzen Bereich hervorgehoben bleibt. Die Navigation im Bereich gestaltet dagegen `router-link-exact-active`, sonst wäre «Ausleihen» auch auf den Rückgaben hervorgehoben.
 
 ## Benannte Views
 
@@ -57,20 +65,31 @@ Im Katalog bleibt die Spalte leer, denn seine Route hat nichts für sie. Benannt
 
 ## Daten für die Seiten des Routers
 
-Bis Teil 5 gab `App` den Seiten ihre Daten als Props. Jetzt rendert `RouterView` die Seiten, und `App` reicht ihnen keine Props mehr weiter. In der Fallbeispiel-App stellt `App` darum den Katalog, die Favoriten und das angemeldete Mitglied mit `provide` bereit, wie das Mitglied in Kapitel 4.5, und jede Seite holt sich mit `inject`, was sie braucht. Zum Katalog gehört die Funktion `markReturned`, mit der die Seite für Rückgaben ein Ding als verfügbar markiert. Bis Teil 7 gilt das nur im eigenen Browser, dann geht jede Rückgabe an den Server des Vereins, und Pinia hält den gemeinsamen Zustand.
+Bis Teil 5 gab `App` den Seiten ihre Daten als Props. Jetzt rendert `RouterView` die Seiten, und `App` reicht ihnen keine Props mehr weiter. In der Fallbeispiel-App stellt `App` darum den Katalog, die Favoriten und das angemeldete Mitglied mit `provide` bereit, wie das Mitglied in Kapitel 4.5.
+
+::code{file="case/06-routing/{lang}/src/App.vue" lines="34-43"}
+
+Jede Seite holt sich mit `inject`, was sie braucht. Die Seite für Rückgaben liest etwa mit `const { items, markReturned } = inject(catalogKey)` den Katalog und die Funktion, mit der sie ein Ding als verfügbar markiert. Weil `App` die Liste mit `readonly` herausgibt, ändert keine Seite den Katalog an `markReturned` vorbei. Bis Teil 7 gilt eine Rückgabe nur im eigenen Browser, dann geht sie an den Server des Vereins, und Pinia hält den gemeinsamen Zustand.
 
 ## Im Code
 
-Arbeite mit den Beispielen dieses Kapitels. Lies den Code und schreib auf, was du erwartest, bevor du etwas änderst.
+Drei Fragen spielen mit dem Beispiel der Kindrouten, die vierte mit den benannten Views. Achte jeweils darauf, welche `RouterView` was zeigt.
 
 1. Öffne im Beispiel mit den Kindrouten die Rückgaben. Welche Links sind fett, welche unterstrichen, und warum?
 2. Nimm `RouterView` aus `TeamLayout`. Was zeigt `/team` jetzt?
 3. Schreib den Pfad der Rückgaben als `/returns` und pass den Link im Layout an. Unter welcher Adresse erscheinen die Rückgaben, und erscheint das Layout noch?
 4. Öffne im Beispiel mit den benannten Views abwechselnd den Katalog und das Team. Was geschieht mit der Spalte?
 
+:::solution[Antworten]
+1. Fett ist «Team» im Kopf, denn die Rückgaben liegen unter `/team`, und der Kopf gestaltet `router-link-active`. Unterstrichen ist nur «Rückgaben», der genau aktive Link. «Ausleihen» trägt zwar auch `router-link-active`, das Layout gestaltet aber nur `router-link-exact-active`.
+2. Nur die Überschrift und die Navigation des Bereichs, die Liste der Ausleihen fehlt. Die Kindroute passt weiterhin, aber ihre Komponente hat keinen Platz mehr.
+3. Unter `/returns`, und das Layout erscheint weiterhin darüber, denn die Route bleibt ein Kind von `/team`. Die Adresse `/team/returns` findet dagegen keine Route mehr, und die Konsole meldet `No match found for location`.
+4. Beim Team erscheinen die Hinweise in der Spalte, beim Katalog verschwinden sie wieder, denn nur die Route `/team` hat eine Komponente für `aside`.
+:::
+
 ## Aufgaben
 
-Die Aufgaben bauen den Bereich des Teams aus dem Auftrag. Du findest das Projekt im Kursrepo im Ordner `exercises/06-routing/nested-routes/de`. Kopiere den Ordner, installiere die Pakete und starte die Tests.
+In den Aufgaben baust du den Bereich des Teams mit seinem Layout, zwei Kindseiten und einer Spalte für Hinweise. Du findest das Projekt im Kursrepo im Ordner `exercises/06-routing/nested-routes/de`. Kopiere den Ordner, installiere die Pakete und starte die Tests.
 
 ```bash
 npm install
@@ -78,12 +97,12 @@ npm test
 ```
 
 ::::exercise[Einstieg]
-Mach aus der flachen Seite `TeamView` das Layout `TeamLayout` mit der Überschrift «Team am Tresen» und einer `RouterView`. Verschieb die Liste der Ausleihen mit ihrer Überschrift in `TeamLoansView`. In `src/router/index.js` bekommt `/team` das Layout als Komponente und eine Kindroute mit leerem Pfad und dem Namen `team-loans`.
+Mach aus der flachen Seite `TeamView` das Layout `TeamLayout` mit der Überschrift «Team an der Theke» und einer `RouterView`. Verschieb die Liste der Ausleihen mit ihrer Überschrift in `TeamLoansView`. In `src/router/index.js` bekommt `/team` das Layout als Komponente und eine Kindroute mit leerem Pfad und dem Namen `team-loans`.
 
 :::solution[Lösung]
-::code{file="exercises/06-routing/nested-routes/solution/{lang}/src/router/index.js" lines="13-22"}
+::code{file="exercises/06-routing/nested-routes/solution/{lang}/src/views/TeamLoansView.vue"}
 
-Die Lösung enthält schon die zweite Kindroute und die Spalte aus der Knobelei. Für den Einstieg steht dort `component: TeamLayout` und nur die Kindroute mit dem leeren Pfad. `TeamLayout` trägt die Überschrift und eine `RouterView`, `TeamLoansView` die Liste.
+In `src/router/index.js` bekommt die Route `/team` die Komponente `TeamLayout` und `children: [{ path: '', name: 'team-loans', component: TeamLoansView }]`. `TeamLayout` besteht aus der Überschrift und `<RouterView />` darunter, an dieser Stelle zeigt es `TeamLoansView`.
 :::
 ::::
 
@@ -93,7 +112,7 @@ Ergänze die Kindroute `returns` mit dem Namen `team-returns` für `TeamReturnsV
 :::solution[Lösung]
 ::code{file="exercises/06-routing/nested-routes/solution/{lang}/src/views/TeamLayout.vue"}
 
-Der Selektor prüft `aria-current`, das nur der genau aktive Link hat. Mit `router-link-active` wäre der Link zu den Ausleihen auch auf den Rückgaben fett, weil er auf die leere Kindroute zeigt.
+In `children` kommt `{ path: 'returns', name: 'team-returns', component: TeamReturnsView }` dazu. Der Selektor prüft `aria-current`, das nur der genau aktive Link hat. Mit `router-link-active` wäre der Link zu den Ausleihen auch auf den Rückgaben fett, weil er auf die leere Kindroute zeigt.
 :::
 ::::
 
@@ -134,5 +153,5 @@ In der Route ersetzt `components: { default: TeamLayout, aside: TeamHints }` die
 ::::
 
 :::assignment
-Der Bereich des Teams steht. Martina Hostettler meldet sich trotzdem. «Den Bereich kann im Moment jedes Mitglied öffnen. Und gestern hat ein Mitglied ein halb ausgefülltes Formular verloren, weil es auf einen Link geklickt hat.» Für beides gibt es Navigation Guards, die das nächste Kapitel zeigt.
+Martina Hostettler meldet zwei Probleme. Den neuen Bereich kann jedes Mitglied öffnen, und ein Mitglied hat ein halb ausgefülltes Formular verloren, weil es auf einen Link geklickt hat.
 :::

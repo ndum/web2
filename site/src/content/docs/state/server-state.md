@@ -21,7 +21,7 @@ Nach diesem Kapitel kannst du
 
 ## Server State
 
-Die Daten vom Server sind im Browser nur eine Kopie. Die Dokumentation von [TanStack Query](https://tanstack.com/query/latest/docs/framework/vue/overview) beschreibt solchen Server State mit vier Eigenschaften. Er liegt an einem Ort, den die App nicht besitzt, die App erreicht ihn nur über asynchrone Zugriffe, andere können ihn ohne ihr Wissen ändern, und ihre Kopie kann veralten.
+Die Daten vom Server sind im Browser nur eine Kopie. [TanStack Query](https://tanstack.com/query/latest/docs/framework/vue/overview) beschreibt solchen Server State mit vier Eigenschaften. Er liegt an einem Ort, den die App nicht besitzt, die App erreicht ihn nur über asynchrone Zugriffe, andere können ihn ohne ihr Wissen ändern, und ihre Kopie kann veralten.
 
 Mit einem Store wie in Kapitel 7.3 kümmerst du dich um all das selbst. Er lädt, merkt sich den Status, lädt nach einer Änderung neu und weiss nicht, ob eine andere Seite dieselben Daten gerade auch lädt. Bibliotheken für Server State übernehmen diese Arbeit und halten die Antworten in einem Cache.
 
@@ -33,11 +33,11 @@ Mit einem Store wie in Kapitel 7.3 kümmerst du dich um all das selbst. Er lädt
 
 ## Abfragen mit useQuery
 
-`useQuery` bekommt einen Schlüssel und eine Funktion, die die Daten holt. Unter dem Schlüssel legt Pinia Colada die Antwort in den Cache. Laut [Dokumentation](https://pinia-colada.esm.dev/guide/queries.html) teilen sich alle Abfragen mit demselben Schlüssel denselben Eintrag, und laufen sie gleichzeitig, geht nur ein Aufruf an den Server.
+`useQuery` bekommt einen Schlüssel und eine Funktion, die die Daten holt. Unter dem Schlüssel legt Pinia Colada die Antwort in den Cache. Alle Abfragen mit demselben Schlüssel [teilen sich diesen Eintrag](https://pinia-colada.esm.dev/guide/queries.html), und laufen sie gleichzeitig, geht nur ein Aufruf an den Server.
 
 ::code{file="exercises/07-state/server-state/solution/{lang}/src/views/CatalogView.vue" lines="7-11"}
 
-`useQuery` gibt unter anderem `data`, `error` und `isPending` zurück. Laut [Quelltext](https://github.com/posva/pinia-colada/blob/main/src/query-options.ts) gelten Daten fünf Sekunden lang als frisch. Danach sind sie veraltet, und Pinia Colada lädt sie neu, wenn eine Komponente sie wieder braucht, wenn das Fenster den Fokus zurückbekommt oder wenn das Netz zurückkehrt. Einträge, die keine Komponente mehr braucht, räumt es nach fünf Minuten weg. `staleTime` und `gcTime` ändern beides. Die Funktion bekommt ein `signal`, mit dem Pinia Colada einen überholten Aufruf abbricht.
+`useQuery` gibt unter anderem `data`, `error` und `isPending` zurück. Nach den [Standardwerten im Quelltext](https://github.com/posva/pinia-colada/blob/main/src/query-options.ts) gelten Daten fünf Sekunden lang als frisch. Danach sind sie veraltet, und Pinia Colada lädt sie neu, wenn eine Komponente sie wieder braucht, wenn das Fenster den Fokus zurückbekommt oder wenn das Netz zurückkehrt. Einträge, die keine Komponente mehr braucht, räumt es nach fünf Minuten weg. `staleTime` und `gcTime` ändern beides. Die Funktion bekommt ein `signal`, mit dem Pinia Colada einen überholten Aufruf abbricht.
 
 ## Ein Schlüssel pro Ding
 
@@ -62,11 +62,11 @@ const { data, error, isPending } = useQuery({
 })
 ```
 
-Laut [Dokumentation](https://tanstack.com/query/latest/docs/framework/vue/guides/important-defaults) gelten Daten bei TanStack Query sofort als veraltet, und eine Abfrage mit Fehler versucht es dreimal, bevor sie den Fehler zeigt. Für ein Projekt, das schon Pinia verwendet, liegt Pinia Colada nahe. TanStack Query kennt, wer auch mit React arbeitet.
+Bei TanStack Query gelten Daten [sofort als veraltet](https://tanstack.com/query/latest/docs/framework/vue/guides/important-defaults), und eine Abfrage mit Fehler versucht es dreimal, bevor sie den Fehler zeigt. Für ein Projekt, das schon Pinia verwendet, liegt Pinia Colada nahe. TanStack Query passt eher zu einem Team, das auch Apps mit React baut, denn dort heisst die Bibliothek gleich und verwendet dieselben Begriffe.
 
 ## Aufgaben
 
-Die Aufgaben stehen im Projekt `exercises/07-state/server-state/de` im Kursrepo. Die Tests brauchen keinen Server. Für die App im Browser startest du die Kurs-API und meldest dich mit dem Knopf im Kopf an.
+Für die Aufgaben nimmst du das Projekt `exercises/07-state/server-state/de` aus dem Kursrepo. Die Tests brauchen keinen Server. Für die App im Browser startest du die Kurs-API und meldest dich mit dem Knopf im Kopf an.
 
 ```bash
 npm install
@@ -89,7 +89,7 @@ Kehrt jemand innerhalb von fünf Sekunden zum Katalog zurück, fragt Pinia Colad
 :::solution[Lösung]
 ::code{file="exercises/07-state/server-state/solution/{lang}/src/views/ItemView.vue" lines="11-15"}
 
-Ohne Funktion bliebe der Schlüssel beim ersten Ding stehen, und die Seite zeigte nach einem Wechsel noch das alte Ding.
+Ohne Funktion bliebe der Schlüssel beim ersten Ding stehen, und die Seite würde nach einem Wechsel noch das alte Ding zeigen.
 :::
 ::::
 

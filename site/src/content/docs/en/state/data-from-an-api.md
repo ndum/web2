@@ -54,19 +54,28 @@ Like the small server, the API waits two seconds with `?delay=2000` and answers 
 
 ## Loading in an action
 
-An action of the store loads the data from the server. Next to the data, the store keeps the loading status, and every page shows something for every status. `fetch` only rejects when no answer arrives at all, and the action checks a status like 503 itself, as in chapter 1.4.
+An action of the store loads the data from the server. Next to the data, the store keeps the loading status, and the page shows something of its own for each state. A member should be able to tell whether more is coming, whether something went wrong or whether there's simply nothing to show.
+
+| State | How the page recognizes it | What it shows |
+|---|---|---|
+| loading | `status` is `loading` | a hint with `role="status"`, such as "Loading the catalog …" |
+| error | `status` is `error` | the message with `role="alert"` and a button to try again |
+| empty | `status` is `ready`, and the list is empty | a sentence like "No requests yet.", so nobody takes an empty area for an error |
+| data | `status` is `ready` | the list |
+
+`fetch` only rejects when no answer arrives at all. The action checks a status like 503 itself with `response.ok`, as in chapter 1.4.
 
 ::playground{dir="examples/07-state/load-in-action"}
 
 The playground has no server. That's why the file `mock-api.js` plays the course API. It intercepts calls of `fetch` below `/api/` and answers like the API, with `?delay` and `?status`. In a project it goes away, and the real API answers.
 
-## Sending requests
+## Sending reservation requests
 
-A request goes to the API with `method: 'POST'`. Its content sits as JSON in `body`, and the `Content-Type` header tells the API that it is JSON. The course API only accepts JSON and answers with 415 otherwise.
+The app sends a reservation request to the API with `method: 'POST'`. Its content sits as JSON in `body`, and the `Content-Type` header tells the API that it is JSON. The course API only accepts JSON and answers with 415 otherwise.
 
 ::playground{dir="examples/07-state/send-request"}
 
-The status of the answer tells how things turned out. 201 means created, 422 means that fields are wrong, and 409 reports a conflict, which for the course API means days that are already requested. The form already checks the rules of the association before sending, as it has since part 3. The API checks them once more anyway, because anyone can send a request without the app, and only the server knows about conflicts with other members' requests.
+The status of the answer tells how things turned out. 201 means created, 422 means that fields are wrong, and 409 reports a conflict, which for the course API means days that are already requested. The form already checks the rules of the association before sending, as it has since part 3. The API checks them once more anyway, because anyone can send it a reservation request without the app, and only the server knows about conflicts with other members' requests.
 
 ## Signing in at the course API
 
@@ -92,20 +101,34 @@ The projects of this part read the address of the API from `VITE_API_URL` and ot
 
 ![The path of a fetch call. Three areas from top to bottom show the browser with the page from localhost\:5173, Vite on port 5173 and the course API on port 3000. In the browser, a component calls an action of the store, and the store sends fetch to /api/en/items. The proxy of Vite takes the call and forwards everything below /api to the course API. The API answers GET /en/items with the catalog and keeps returns and reservation requests in storage/state.json. The answer takes the same way back. On the right, a dashed arrow leads from the store past Vite directly to localhost\:3000. That path goes to another origin and therefore needs CORS.](../../../../assets/figures/en/p7c3-request-path.svg)
 
-If the app calls the API directly at `http://localhost:3000/en`, the call goes to another port and thus to another origin. According to [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS), the browser restricts such HTTP requests from scripts. It only hands out the answer when the server allows the origin of the page with the `Access-Control-Allow-Origin` header. For HTTP requests that send JSON with `Content-Type: application/json` or use `DELETE`, the browser first asks with `OPTIONS` whether the method and the headers are allowed. A simple request without this preflight, such as a `GET` for the catalog, still gets processed by the server, and the browser only withholds the answer. The course API allows the origins of Vite on the ports 5173 and 4173. With cookies, it also takes `credentials: 'include'` in `fetch` and the server's permission, which is why the projects stick with the proxy.
+If the app calls the API directly at `http://localhost:3000/en`, the call goes to another port and thus to another origin. The browser [restricts such HTTP requests from scripts](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS). It only hands out an answer when the server allows the origin of the page with the `Access-Control-Allow-Origin` header.
+
+| HTTP request | What the browser does |
+|---|---|
+| simple, such as a `GET` for the catalog | It sends the request, and the server processes it. Without permission, the browser only withholds the answer. |
+| with JSON and `Content-Type: application/json`, or with `DELETE` | It first asks with `OPTIONS` whether the method and the headers are allowed, and only then sends the actual request. |
+
+The course API allows the origins of Vite on the ports 5173 and 4173. Cookies also need `credentials: 'include'` in `fetch` and the server's permission. That's why the projects stick with the proxy.
 
 ## In code
 
-Work with the examples of this chapter. Read the code and write down what you expect before you change anything.
+The examples talk to a stand-in for the course API that answers sometimes faster and sometimes slower. For each question, watch which answer arrives last.
 
 1. In the first example, choose "slow" and right afterwards "with an error". Which state stays in the end?
 2. In the example with the request, send the same days twice. What does the stand-in for the API answer the second time?
 3. In the same example, remove the `Content-Type` header. The stand-in doesn't notice, but what would the course API answer?
 4. In the example on aborting, remove the line with `onWatcherCleanup` and click quickly several times. Which thing ends up as the heading?
 
+:::solution[Answers]
+1. After half a second, the message for the status 503 appears first, but three seconds after the start the list shows up. `load` doesn't cancel the slow call, and its answer arrives last.
+2. The status 409 with the message "The thing is already requested for some of these days.".
+3. The status 415 with the message "The course API only accepts JSON.". Without the header, the browser sends the string as `text/plain`.
+4. The thing whose answer arrives last, which is often not the one you chose. The stand-in answers after a random time, and without the abort every answer sets the heading. The console no longer reports any cancellation either.
+:::
+
 ## Exercises
 
-The exercises build the catalog and the requests from the assignment. You'll find the project in the course repo in the folder `exercises/07-state/api/en`. The store of the login already talks to the course API. Copy the folder, install the packages and start the tests. The tests need no server, and for the app in the browser you start the course API in a second terminal.
+In the exercises you fetch the catalog and the reservation requests from the course API and show every state of loading. You'll find the project in the course repo in the folder `exercises/07-state/api/en`. The store of the login already talks to the course API. Copy the folder, install the packages and start the tests. The tests need no server, and for the app in the browser you start the course API in a second terminal.
 
 ```bash
 npm install
@@ -171,5 +194,5 @@ An abort is no error, so the action sets no status for it. Without a login, the 
 ::::
 
 :::assignment
-The catalog, the requests and the returns all go through the course API. After a reload, though, the login is gone from the store, and a member who marks favorites in a second tab doesn't see them in the first one. Martina Hostettler also reports that half-filled requests get lost at the counter as soon as someone confirms the question on leaving to check the catalog quickly. The next chapter settles what the app keeps where in the browser.
+After a reload, the login is gone from the store, favorites from a second tab are missing in the first one, and at the counter half-filled requests get lost as soon as someone switches to the catalog for a moment. So the next chapter decides what the app keeps where in the browser.
 :::

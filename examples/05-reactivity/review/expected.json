@@ -1,0 +1,8 @@
+{
+  "de": {
+    "read-entry.mjs": "\"\"\n\"zelt\"\n\"\"\n\"\"\n[1,6]\n{\"id\":6}\n"
+  },
+  "en": {
+    "read-entry.mjs": "\"\"\n\"tent\"\n\"\"\n\"\"\n[1,6]\n{\"id\":6}\n"
+  }
+}

@@ -29,7 +29,9 @@ Nach diesem Kapitel kannst du
 
 ## Arten von Zustand
 
-Zustand sind die Daten, die sich ändern, während jemand mit der App arbeitet, und die die Seite zeigt. Die Fallbeispiel-App hat davon schon einiges. Das Suchfeld hält seinen Text, der Dialog weiss, ob er offen ist, `App` hält Katalog, Favoriten und Mitglied, und Suche, Kategorie und Sortierung stehen seit Teil 6 in der Adresse. Die Orte unterscheiden sich darin, wer den Zustand braucht und wie lange er leben soll.
+Zustand sind die Daten, die sich ändern, während jemand mit der App arbeitet, und die auf der Seite erscheinen. Die Fallbeispiel-App hat davon schon einiges. Das Suchfeld hält seinen Text, der Dialog weiss, ob er offen ist, `App` hält Katalog, Favoriten und Mitglied, und Suche, Kategorie und Sortierung stehen seit Teil 6 in der Adresse. Die Orte unterscheiden sich darin, wer den Zustand braucht und wie lange er leben soll.
+
+Für Zustand, den viele Teile der App brauchen, gibt es Stores. Ein Store ist ein Objekt ausserhalb der Komponenten, das Zustand hält und eigene Funktionen zum Ändern mitbringt. Diese Funktionen heissen Actions, und eine Action darf auch Daten vom Server holen. Kapitel 7.2 baut Stores mit der Bibliothek Pinia.
 
 | Art | Beispiel in der Fallbeispiel-App | Ort |
 |---|---|---|
@@ -39,7 +41,7 @@ Zustand sind die Daten, die sich ändern, während jemand mit der App arbeitet, 
 | vom Server | Katalog und Anfragen | der Server, im Browser eine Kopie |
 | in der Adresse | Suche, Kategorie und Sortierung | Parameter und Query |
 
-Die Abbildung stellt die Fragen in einer Reihenfolge, die zu einer Antwort führt. Zuerst kommt die Adresse, denn was jemand teilen oder neu laden will, muss dort stehen. Dann folgt der Server, denn Daten, die anderen gehören, kann die App nur abfragen. Erst danach geht es darum, wie viele Komponenten einen Wert brauchen.
+Die Abbildung fragt zuerst nach der Adresse, denn was jemand teilen oder neu laden will, muss dort stehen. Danach fragt sie nach dem Server, denn Daten, die anderen gehören, kann die App nur abfragen. Erst dann zählt, wie viele Komponenten einen Wert brauchen.
 
 ![Wohin ein Zustand gehört. Ein Entscheidungsbaum mit vier nummerierten Fragen links von oben nach unten und den Orten für den Zustand rechts. Ein Ja führt zum Ort rechts, ein Nein zur nächsten Frage. Soll eine Adresse den Wert festhalten, zum Teilen und Neuladen, gehört er in die Adresse, als route.params oder route.query. Liegt er sonst auf dem Server, holt ihn ein Store mit fetch in einer Action. Braucht ihn sonst nur eine Komponente, bleibt er lokal als ref in der Komponente. Brauchen ihn sonst wenige Komponenten mit gemeinsamer Elternkomponente, kommt er in die Elternkomponente und geht mit Props und Events weiter. In allen anderen Fällen gehört er in einen Store mit Pinia.](../../../assets/figures/de/p7c1-state-decision.svg)
 
@@ -49,7 +51,7 @@ Brauchen zwei Geschwister denselben Zustand, gehört er in ihre gemeinsame Elter
 
 ::playground{dir="examples/07-state/lift-state-up"}
 
-Laut [Vue-Dokumentation](https://vuejs.org/guide/scaling-up/state-management.html) wird das in tiefen Bäumen mühsam, weil die Props durch Komponenten wandern, die sie selbst nicht brauchen. Das nennt man Prop Drilling. Für einen Teilbaum helfen `provide` und `inject` aus Kapitel 4.5, und so hält es die Fallbeispiel-App seit Teil 6.
+In tiefen Bäumen [wird das mühsam](https://vuejs.org/guide/scaling-up/state-management.html), weil die Props durch Komponenten wandern, die sie selbst nicht brauchen. Das nennt man Prop Drilling. Für einen Teilbaum helfen `provide` und `inject` aus Kapitel 4.5, und so hält es die Fallbeispiel-App seit Teil 6.
 
 ## Ein Modul für geteilten Zustand
 
@@ -57,7 +59,7 @@ Ein JavaScript-Modul läuft nur einmal, und jede Komponente, die es importiert, 
 
 ::playground{dir="examples/07-state/reactive-module"}
 
-Die Vue-Dokumentation nennt den Haken. Jede Komponente, die das Modul importiert, kann den Zustand beliebig ändern, und in einer grossen App weiss bald niemand mehr, wer was geändert hat. Das Modul im Beispiel gibt die Anfragen darum mit `readonly` heraus und ändert sie nur in seinen Funktionen `add` und `remove`. Für Apps, die auf einem Server gerendert werden, taugt ein solches Modul nicht, weil sich dort alle Besucherinnen und Besucher denselben Zustand teilen würden. Eine SPA wie die des Kurses betrifft das nicht.
+Jede Komponente, die das Modul importiert, kann den Zustand beliebig ändern, und in einer grossen App weiss bald niemand mehr, wer was geändert hat. Davor [warnt die Vue-Dokumentation](https://vuejs.org/guide/scaling-up/state-management.html#simple-state-management-with-reactivity-api). Das Modul im Beispiel gibt die Anfragen darum mit `readonly` heraus und ändert sie nur in seinen Funktionen `add` und `remove`. Für Apps, die auf einem Server gerendert werden, taugt ein solches Modul nicht, weil sich dort alle Besucherinnen und Besucher denselben Zustand teilen würden. Eine SPA wie die des Kurses betrifft das nicht.
 
 ## Ohne Store auskommen
 
@@ -72,16 +74,23 @@ Für die Fallbeispiel-App ergibt das diese Zuordnung.
 
 ## Im Code
 
-Arbeite mit den Beispielen dieses Kapitels. Lies den Code und schreib auf, was du erwartest, bevor du etwas änderst.
+Die ersten drei Fragen verschieben Zustand an einen anderen Ort und zeigen, was dabei kaputtgeht. Die vierte löst du mit der Abbildung auf Papier.
 
 1. Gib im ersten Beispiel `ItemList` wieder eine eigene Liste der Favoriten und nimm die Props weg. Was zeigt der Kopf jetzt?
 2. Versuch im Beispiel mit dem Modul, die Anfragen in `AppHeader` mit `requests.value.push({ id: 1 })` zu ändern. Was meldet die Konsole?
 3. Ersetze im Modul `readonly(list)` durch `list` und wiederhole den Versuch.
 4. Ordne die drei Felder des Formulars für Reservationen mit der Abbildung ein. Ändert sich etwas, wenn jemand die halb ausgefüllte Anfrage auch nach dem Neuladen wiederfinden soll?
 
+:::solution[Antworten]
+1. Der Kopf bleibt bei `Favoriten: 0`, während die Knöpfe in der Liste markiert erscheinen. Die Liste ändert nur ihre eigene Kopie, von der die Elternkomponente nichts weiss.
+2. Vue warnt zweimal, `Set operation on key "0" failed: target is readonly.` und dasselbe für `length`. Die Liste bleibt leer, und der Kopf zeigt weiter 0.
+3. Jetzt klappt das Schreiben ohne Warnung. Der Kopf zeigt eine Anfrage, und «Meine Anfragen» zeigt einen Eintrag ohne Namen mit dem Knopf «Zurückziehen». Jede Komponente kann die Liste so an `add` vorbei ändern, auch mit unvollständigen Einträgen.
+4. Erster Tag, letzter Tag und Notiz braucht nur das Formular, sie bleiben lokal in der Komponente. Soll ein Entwurf das Neuladen überstehen, reicht das nicht mehr, dann kommt er zusätzlich in den Speicher des Browsers, wie Kapitel 7.4 zeigt.
+:::
+
 ## Aufgaben
 
-Die Aufgaben bauen die Favoriten und die Anfragen aus dem Auftrag. Du findest das Projekt im Kursrepo im Ordner `exercises/07-state/where-state/de`. Kopiere den Ordner, installiere die Pakete und starte die Tests.
+In den Aufgaben hebst du die Favoriten in die Elternkomponente und legst die Anfragen in ein eigenes Modul. Du findest das Projekt im Kursrepo im Ordner `exercises/07-state/where-state/de`. Kopiere den Ordner, installiere die Pakete und starte die Tests.
 
 ```bash
 npm install
@@ -102,9 +111,9 @@ npm test
 Lege `src/requests.js` an. Es exportiert die Anfragen als Ref `requests` mit einem Array und die Funktionen `add(item)` und `remove(id)`. Der Knopf «Anfragen» in der Liste ruft `add` auf, der Kopf zeigt die Zahl der Anfragen, und `RequestList` zeigt sie mit einem Knopf «Zurückziehen».
 
 :::solution[Lösung]
-::code{file="exercises/07-state/where-state/solution/{lang}/src/requests.js"}
+::code{file="exercises/07-state/where-state/solution/{lang}/src/components/RequestList.vue" lines="1-16"}
 
-Die Lösung enthält schon die Knobelei. Für die Vertiefung genügt `export const requests = ref([])` mit den beiden Funktionen. Die Komponenten importieren, was sie brauchen, `AppHeader` etwa nur `requests`.
+Das Modul `src/requests.js` exportiert für die Vertiefung `const requests = ref([])` und zwei Funktionen. `add(item)` ergänzt mit `requests.value.push({ id: item.id, name: item.name })` einen Eintrag, `remove(id)` ersetzt die Liste durch eine gefilterte, `requests.value = requests.value.filter((request) => request.id !== id)`. Die Komponenten importieren, was sie brauchen, `RequestList` die Liste und `remove`, `AppHeader` nur `requests`.
 :::
 ::::
 
@@ -145,5 +154,5 @@ Das Modul behält das beschreibbare `list` für sich und exportiert nur die Ansi
 ::::
 
 :::assignment
-Die Zuordnung steht. Für Anmeldung und Anfragen will der Freiwillige aber mehr als ein Modul. «Ich möchte in den Entwicklertools sehen, was sich wann ändert, und den Zustand in Tests leicht vorbereiten können.» Das bietet Pinia, die Bibliothek für Stores, die das nächste Kapitel vorstellt.
+Für Anmeldung und Anfragen will der Freiwillige mehr als ein Modul. Er möchte in den Entwicklertools sehen, was sich wann ändert, und den Zustand in Tests leicht vorbereiten, und darum nimmt er im nächsten Kapitel Pinia.
 :::

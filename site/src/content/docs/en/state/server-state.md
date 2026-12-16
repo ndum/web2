@@ -21,7 +21,7 @@ After this chapter you can
 
 ## Server state
 
-The data from the server is only a copy in the browser. The documentation of [TanStack Query](https://tanstack.com/query/latest/docs/framework/vue/overview) describes such server state with four properties. It lives in a place the app doesn't own, the app only reaches it through asynchronous calls, others can change it without the app knowing, and the app's copy can go out of date.
+The data from the server is only a copy in the browser. [TanStack Query](https://tanstack.com/query/latest/docs/framework/vue/overview) describes such server state with four properties. It lives in a place the app doesn't own, the app only reaches it through asynchronous calls, others can change it without the app knowing, and the app's copy can go out of date.
 
 With a store like the one in chapter 7.3, you handle all of that yourself. It loads, keeps the status, loads again after a change and doesn't know whether another page is loading the same data right now. Libraries for server state take over this work and keep the answers in a cache.
 
@@ -33,11 +33,11 @@ With a store like the one in chapter 7.3, you handle all of that yourself. It lo
 
 ## Queries with useQuery
 
-`useQuery` gets a key and a function that fetches the data. Pinia Colada puts the answer into the cache under the key. According to the [documentation](https://pinia-colada.esm.dev/guide/queries.html), all queries with the same key share the same entry, and when they run at the same time, only one call goes to the server.
+`useQuery` gets a key and a function that fetches the data. Pinia Colada puts the answer into the cache under the key. All queries with the same key [share this entry](https://pinia-colada.esm.dev/guide/queries.html), and when they run at the same time, only one call goes to the server.
 
 ::code{file="exercises/07-state/server-state/solution/{lang}/src/views/CatalogView.vue" lines="7-11"}
 
-Among other things, `useQuery` returns `data`, `error` and `isPending`. According to the [source code](https://github.com/posva/pinia-colada/blob/main/src/query-options.ts), data counts as fresh for five seconds. After that it is stale, and Pinia Colada loads it again when a component needs it again, when the window gets the focus back or when the network comes back. Entries that no component needs anymore are cleared after five minutes. `staleTime` and `gcTime` change both. The function gets a `signal`, with which Pinia Colada aborts a call that has been overtaken.
+Among other things, `useQuery` returns `data`, `error` and `isPending`. Going by the [defaults in the source code](https://github.com/posva/pinia-colada/blob/main/src/query-options.ts), data counts as fresh for five seconds. After that it is stale, and Pinia Colada loads it again when a component needs it again, when the window gets the focus back or when the network comes back. Entries that no component needs anymore are cleared after five minutes. `staleTime` and `gcTime` change both. The function gets a `signal`, with which Pinia Colada aborts a call that has been overtaken.
 
 ## A key per thing
 
@@ -62,11 +62,11 @@ const { data, error, isPending } = useQuery({
 })
 ```
 
-According to the [documentation](https://tanstack.com/query/latest/docs/framework/vue/guides/important-defaults), data counts as stale right away in TanStack Query, and a failing query tries three times before it shows the error. For a project that already uses Pinia, Pinia Colada is the natural choice. People who also work with React know TanStack Query.
+In TanStack Query, data counts as [stale right away](https://tanstack.com/query/latest/docs/framework/vue/guides/important-defaults), and a failing query tries three times before it shows the error. For a project that already uses Pinia, Pinia Colada is the natural choice. TanStack Query suits a team that also builds apps with React better, because there the library has the same name and uses the same terms.
 
 ## Exercises
 
-The exercises are in the project `exercises/07-state/server-state/en` in the course repo. The tests need no server. For the app in the browser, start the course API and sign in with the button in the header.
+For the exercises you use the project `exercises/07-state/server-state/en` from the course repo. The tests need no server. For the app in the browser, start the course API and sign in with the button in the header.
 
 ```bash
 npm install

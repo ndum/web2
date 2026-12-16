@@ -30,7 +30,9 @@ After this chapter you can
 
 ## Effects and dependencies
 
-In part 3 you saw that Vue renders a component again as soon as a ref changes that its template reads. The deep dive [Proxies and getters](../../javascript/proxies/) in part 1 showed how something like that can work. Vue calls a function that it runs and observes an effect. While an effect runs, Vue records every reactive value it reads. Vue calls this step `track`. When one of those values changes later, Vue runs the effects that read it again. Vue calls this step `trigger`.
+In part 3 you saw that Vue renders a component again as soon as a ref changes that its template reads. A function that Vue runs while watching what it reads is called an effect. While an effect runs, Vue notes every reactive value it reads, a step called `track`. When one of those values changes later, Vue runs every effect that read it again. That step is `trigger`.
+
+Vue notices reads and writes through proxies. A proxy is a JavaScript object that wraps another object and intercepts every access to its fields. `reactive` returns such a proxy, and a ref intercepts reads and writes of `.value`. The deep dive [Proxies and getters](../../javascript/proxies/) in part 1 builds a small version of this.
 
 A component has several effects. The render function that the compiler builds from the template is one of them. Every computed value is another one, and the watchers from the next chapter belong to the same family.
 
@@ -40,7 +42,7 @@ The figure shows the favorites counter. The render function of `AppHeader` reads
 
 ## Making dependencies visible
 
-Vue offers two debugging hooks that show which values a component reads while rendering. `onRenderTracked` reports every value the render function reads, and `onRenderTriggered` reports every change that makes it run again. According to the [documentation](https://vuejs.org/api/composition-api-lifecycle.html#onrendertracked), both only work in development. Read the example, open the playground console and then click both buttons.
+Vue offers two debugging hooks that show which values a component reads while rendering. `onRenderTracked` reports every value the render function reads, and `onRenderTriggered` reports every change that makes it run again. Both hooks [only work in development](https://vuejs.org/api/composition-api-lifecycle.html#onrendertracked) and stay silent in the built app. Read the example, open the playground console and then click both buttons.
 
 ::playground{dir="examples/05-reactivity/render-tracking"}
 
@@ -48,7 +50,7 @@ The first render prints two lines. The template reads `value` of the ref `favori
 
 ## Copied values
 
-That explains the bug in the header. The volunteer computed the number of favorites once and stored it in a constant.
+The bug in the header comes from a line the volunteer wrote during the rework. It computes the number of favorites once and keeps it in a constant.
 
 ```js
 const count = props.favorites.length
@@ -84,11 +86,11 @@ function resetFilter() {
 }
 ```
 
-With `const`, JavaScript doesn't allow a new assignment, which is why `reactive` always goes with `const`. A ref works the other way around. A new value for `.value` is allowed and triggers updates, because Vue tracks writes to `value`.
+With `const`, JavaScript doesn't allow a new assignment, which is why `reactive` always goes with `const`. A ref works the other way around. A new value for `.value` is allowed, the ref intercepts the write, and Vue then runs every effect that read `.value`.
 
 ## Single fields with toRef and toRefs
 
-Destructuring copies too, as you saw in part 3. When you need a single field as a variable of its own, `toRef` gives you a ref that reads and writes the field of the object. `toRefs` does the same for every field of an object at once, and you can destructure the result safely.
+Destructuring copies too, as you saw in part 3. When you need a single field as a variable of its own, `toRef(filters, 'category')` gives you a ref that reads and writes that field of the object. `toRefs` does the same for every field of an object at once, and you can destructure the result safely.
 
 ::playground{dir="examples/05-reactivity/to-refs"}
 
@@ -96,15 +98,15 @@ After both clicks, the copy of `query` still shows an empty string, while the re
 
 ## Large data with shallowRef
 
-A ref holding an array of objects also makes the objects inside reactive as soon as someone reads them. Every access to a field then goes through a proxy that records dependencies. The [documentation](https://vuejs.org/guide/best-practices/performance.html#reduce-reactivity-overhead-for-large-immutable-structures) says the overhead becomes noticeable when a single render reads more than 100,000 fields of large, nested arrays. For data like that, there's `shallowRef`. It only tracks `.value` itself, and whatever is inside stays an ordinary object.
+A ref holding an array of objects also makes the objects inside reactive as soon as someone reads them. Every access to a field then goes through a proxy that records dependencies. The overhead becomes noticeable with large, nested arrays, when a single render [reads more than 100,000 fields](https://vuejs.org/guide/best-practices/performance.html#reduce-reactivity-overhead-for-large-immutable-structures). For data like that, there's `shallowRef`. It only tracks `.value` itself, and whatever is inside stays an ordinary object.
 
 ::playground{dir="examples/05-reactivity/shallow-ref"}
 
-A click on "Add inside the array" changes the array, but the list stays the same, because `push` doesn't give `.value` a new value. "Replace the array" does, and the list shows every entry, including the one from `push`. After a change inside, `triggerRef` triggers the effects by hand. In the template, `items` would already arrive unwrapped, so the example calls `triggerRef` from a function in the script. With `shallowRef`, you treat the data inside as immutable and replace it on every change.
+A click on "Add inside the array" changes the array, but the list stays the same, because `push` doesn't give `.value` a new value. "Replace the array" does, and the list shows every entry, including the one from `push`. After a change inside, `triggerRef` runs the effects by hand. In the template, `items` would already arrive unwrapped, so the example calls `triggerRef` from a function in the script. A forgotten call to `triggerRef` fails silently, so it's safest to treat the data in a `shallowRef` as immutable. Every change then builds a new array and assigns it to `.value`, just like the button "Replace the array".
 
 ## Waiting for the DOM with nextTick
 
-Vue doesn't update the page after every single change. It collects the triggered effects and runs them together once the current code has finished. If a function changes three refs, the component renders once instead of three times. The [documentation](https://vuejs.org/guide/essentials/reactivity-fundamentals.html#dom-update-timing) explains that this way every component updates only once. Code that needs to work with the updated page after a change waits with `await nextTick()`.
+Vue doesn't update the page after every single change. It collects the triggered effects and runs them together once the current code has finished. If a function changes three refs, the component renders [once instead of three times](https://vuejs.org/guide/essentials/reactivity-fundamentals.html#dom-update-timing). Code that needs to work with the updated page after a change waits with `await nextTick()`.
 
 ::playground{dir="examples/05-reactivity/next-tick"}
 
@@ -112,16 +114,25 @@ After a click, the log says "before nextTick 0, after nextTick 1". Right after `
 
 ## In code
 
-Work with the examples of this chapter. Read the code and write down what you expect before you change anything.
+Each question changes one of the examples above. Before you try it, work out which effects Vue will run again after the change.
 
 1. In the debugging example, add a paragraph with `{{ query }}` to the template. What does the console report now when you click "Change the search text"?
 2. In the example with the copy, turn `copiedCount` into a function that returns the length and call it in the template. What does the line show after two clicks, and why?
-3. In the example with `shallowRef`, replace the call with `ref`. What changes for the button "Add inside the array"?
-4. In the `nextTick` example, increase the counter three times in a row with `count.value++` inside `add`. What does the log say afterwards?
+3. In the `toRefs` example, get `query` from `toRefs(filters)` as well. What does "Copy of query" show after a click on "Set the search text"?
+4. In the example with `shallowRef`, replace the call with `ref`. What changes for the button "Add inside the array"?
+5. In the `nextTick` example, increase the counter three times in a row with `count.value++` inside `add`. What does the log say afterwards?
+
+:::solution[Answers]
+1. First `triggered set value`, then the lines for reading, now with an extra `read get value` for `query`. Since the template reads `query`, rendering depends on it, and the change runs the render function again.
+2. It shows 4. The render function calls the function on every run and reads `state.favorites.length` itself, so Vue records the dependency.
+3. It shows `"saw"`. The ref from `toRefs` reads the field of the object anew on every access and copies nothing.
+4. The ladder shows up in the list right away. `ref` makes the array deeply reactive, and `push` runs the render function.
+5. "before nextTick 0, after nextTick 3". Vue collects the three changes and renders once with the last value.
+:::
 
 ## Exercises
 
-The exercises fix the practice version of the app from the assignment. You'll find the project in the course repo in the folder `exercises/05-reactivity/reactivity/en`. Copy the folder, install the packages and start the tests.
+In the exercises you fix the three bugs from the assignment in a practice version of the app. You'll find the project in the course repo in the folder `exercises/05-reactivity/reactivity/en`. Copy the folder, install the packages and start the tests.
 
 ```bash
 npm install
@@ -129,7 +140,7 @@ npm test
 ```
 
 ::::exercise[Getting started]
-The counter in the header stays at "0 favorites", even when buttons are pressed. Find the line in `src/components/AppHeader.vue` that copies the value and turn the text into a computed value. Afterwards the header shows "1 favorite" or "2 favorites".
+The counter in the header stays at "0 favorites", even when you mark favorites. Find the line in `src/components/AppHeader.vue` that copies the value and turn the text into a computed value. Afterwards the header shows "1 favorite" or "2 favorites".
 
 :::solution[Solution]
 ::code{file="exercises/05-reactivity/reactivity/solution/{lang}/src/components/AppHeader.vue" lines="1-11"}
@@ -146,7 +157,7 @@ After "Reset the filter", the search text and the category stay where they were,
 
 ::code{file="exercises/05-reactivity/reactivity/solution/{lang}/src/App.vue" lines="37-40"}
 
-`Object.assign` writes both fields into the existing object, and Vue triggers for each field. Two assignments to `filter.query` and `filter.category` do the same. With `const` instead of `let`, the old line fails right away with an error, because you can't assign anything new to a constant.
+`Object.assign` writes both fields into the existing object, and each change runs the effects that read that field. Two assignments to `filter.query` and `filter.category` do the same. With `const` instead of `let`, the old line fails right away with an error, because you can't assign anything new to a constant.
 :::
 ::::
 
@@ -158,7 +169,7 @@ The catalog only changes as a whole when a thing comes back. Put `catalog` in `s
 
 ::code{file="exercises/05-reactivity/reactivity/solution/{lang}/src/App.vue" lines="42-45"}
 
-`map` returns a new array in which the returned thing is a copy with `availableFrom: null`. The assignment to `.value` triggers, and Vue renders the card and recalculates the number above the list. Copying with `...item` leaves the object from the data untouched. A solution that calls `triggerRef(catalog)` after changing the inside passes the tests as well, but it depends on nobody forgetting that call.
+`map` returns a new array in which the returned thing is a copy with `availableFrom: null`. The assignment to `.value` runs the effects of the `shallowRef`, and Vue renders the card and recalculates the number above the list. Copying with `...item` leaves the object from the data untouched. A solution that calls `triggerRef(catalog)` after changing the inside passes the tests as well, but it depends on nobody forgetting that call.
 :::
 ::::
 
@@ -193,5 +204,5 @@ The catalog only changes as a whole when a thing comes back. Put `catalog` in `s
 ::::
 
 :::assignment
-The counter is right again, and the app keeps its connection to its state. The wish from part 4 is still waiting at the counter, though. "After a reload, the search always starts from scratch." For the app to remember the search, it has to do something outside the component on every change and write to the browser's storage. That's what watchers are for, and the next chapter introduces them.
+The wish from part 4 is still waiting at the counter. After a reload, the app should still know the last search. For that it has to write to the browser's storage on every change, and in the next chapter a watcher takes on that job.
 :::

@@ -29,7 +29,9 @@ After this chapter you can
 
 ## Kinds of state
 
-State is the data that changes while someone works with the app and that the page shows. The running case app already has plenty of it. The search field holds its text, the dialog knows whether it is open, `App` holds the catalog, the favorites and the member, and since part 6 search, category and sort order live in the address. These places differ in who needs the state and how long it should live.
+State is the data that changes while someone works with the app and that shows up on the page. The running case app already has plenty of it. The search field holds its text, the dialog knows whether it is open, `App` holds the catalog, the favorites and the member, and since part 6 search, category and sort order live in the address. These places differ in who needs the state and how long it should live.
+
+For state that many parts of the app need, there are stores. A store is an object outside the components that holds state and brings its own functions for changing it. These functions are called actions, and an action may also fetch data from the server. Chapter 7.2 builds stores with the library Pinia.
 
 | Kind | Example in the running case app | Place |
 |---|---|---|
@@ -39,7 +41,7 @@ State is the data that changes while someone works with the app and that the pag
 | from the server | catalog and requests | the server, a copy in the browser |
 | in the address | search, category and sort order | params and query |
 
-The figure asks its questions in an order that leads to an answer. The address comes first, because whatever someone wants to share or reload has to live there. The server follows, because the app can only ask for data that belongs to others. Only after that does it matter how many components need a value.
+The figure asks about the address first, because whatever someone wants to share or reload has to live there. Next it asks about the server, because the app can only ask for data that belongs to others. Only then does it matter how many components need a value.
 
 ![Where a piece of state belongs. A decision tree with four numbered questions on the left from top to bottom and the places for the state on the right. A yes leads to the place on the right, a no to the next question. If an address should keep the value, to share and reload, it goes into the address, as route.params or route.query. If it lives on the server instead, a store fetches it in an action. If only one component needs it, it stays local as a ref in the component. If a few components with a common parent need it, it goes into the parent and travels with props and events. In every other case it belongs in a store with Pinia.](../../../../assets/figures/en/p7c1-state-decision.svg)
 
@@ -49,7 +51,7 @@ When two siblings need the same state, it belongs in their common parent. The pa
 
 ::playground{dir="examples/07-state/lift-state-up"}
 
-According to the [Vue documentation](https://vuejs.org/guide/scaling-up/state-management.html), this gets tedious in deep trees, because the props travel through components that don't need them. This is called prop drilling. For a subtree, `provide` and `inject` from chapter 4.5 help, and that's how the running case app has handled it since part 6.
+In deep trees, this [gets tedious](https://vuejs.org/guide/scaling-up/state-management.html), because the props travel through components that don't need them. This is called prop drilling. For a subtree, `provide` and `inject` from chapter 4.5 help, and that's how the running case app has handled it since part 6.
 
 ## A module for shared state
 
@@ -57,7 +59,7 @@ A JavaScript module runs only once, and every component that imports it gets the
 
 ::playground{dir="examples/07-state/reactive-module"}
 
-The Vue documentation names the catch. Every component that imports the module can change the state any way it likes, and in a large app nobody knows who changed what after a while. The module in the example therefore hands out the requests through `readonly` and only changes them in its functions `add` and `remove`. For apps that are rendered on a server, such a module doesn't work, because all visitors would share the same state there. An SPA like the one in this course isn't affected.
+Every component that imports the module can change the state any way it likes, and in a large app nobody knows who changed what after a while. The [Vue documentation warns about this](https://vuejs.org/guide/scaling-up/state-management.html#simple-state-management-with-reactivity-api). The module in the example therefore hands out the requests through `readonly` and only changes them in its functions `add` and `remove`. For apps that are rendered on a server, such a module doesn't work, because all visitors would share the same state there. An SPA like the one in this course isn't affected.
 
 ## Getting by without a store
 
@@ -72,16 +74,23 @@ For the running case app, this leads to the following arrangement.
 
 ## In code
 
-Work with the examples of this chapter. Read the code and write down what you expect before you change anything.
+The first three questions move state to a different place and show what breaks along the way. You solve the fourth one on paper with the figure.
 
 1. In the first example, give `ItemList` its own list of favorites again and remove the props. What does the header show now?
 2. In the example with the module, try to change the requests in `AppHeader` with `requests.value.push({ id: 1 })`. What does the console report?
 3. Replace `readonly(list)` with `list` in the module and try again.
 4. Use the figure to place the three fields of the reservation form. Does anything change if someone should find a half-filled request again after a reload?
 
+:::solution[Answers]
+1. The header stays at `Favorites: 0`, while the buttons in the list appear marked. The list only changes its own copy, which the parent knows nothing about.
+2. Vue warns twice, `Set operation on key "0" failed: target is readonly.` and the same for `length`. The list stays empty, and the header still shows 0.
+3. Now the write works without a warning. The header shows one request, and "My requests" shows an entry without a name, with the button "Withdraw". This way any component can change the list without going through `add`, even with incomplete entries.
+4. Only the form needs the first day, the last day and the note, so they stay local in the component. If a draft should survive a reload, that's no longer enough, and it also goes into the browser's storage, as chapter 7.4 shows.
+:::
+
 ## Exercises
 
-The exercises build the favorites and the requests from the assignment. You'll find the project in the course repo in the folder `exercises/07-state/where-state/en`. Copy the folder, install the packages and start the tests.
+In the exercises you lift the favorites into the parent and put the requests into a module of their own. You'll find the project in the course repo in the folder `exercises/07-state/where-state/en`. Copy the folder, install the packages and start the tests.
 
 ```bash
 npm install
@@ -102,9 +111,9 @@ npm test
 Create `src/requests.js`. It exports the requests as the ref `requests` holding an array, plus the functions `add(item)` and `remove(id)`. The "Request" button in the list calls `add`, the header shows the number of requests, and `RequestList` shows them with a "Withdraw" button.
 
 :::solution[Solution]
-::code{file="exercises/07-state/where-state/solution/{lang}/src/requests.js"}
+::code{file="exercises/07-state/where-state/solution/{lang}/src/components/RequestList.vue" lines="1-16"}
 
-The solution already contains the challenge. For going further, `export const requests = ref([])` with the two functions is enough. The components import what they need, `AppHeader` for example only `requests`.
+For going further, the module `src/requests.js` exports `const requests = ref([])` and two functions. `add(item)` adds an entry with `requests.value.push({ id: item.id, name: item.name })`, and `remove(id)` replaces the list with a filtered one, `requests.value = requests.value.filter((request) => request.id !== id)`. The components import what they need, `RequestList` the list and `remove`, `AppHeader` only `requests`.
 :::
 ::::
 
@@ -145,5 +154,5 @@ The module keeps the writable `list` to itself and only exports the view from `r
 ::::
 
 :::assignment
-The arrangement is settled. For the login and the requests, though, the volunteer wants more than a module. "I'd like to see in the developer tools what changes when, and to prepare the state easily in tests." That is what Pinia offers, the library for stores that the next chapter introduces.
+For the login and the requests, the volunteer wants more than a module. He'd like to see in the developer tools what changes when and to prepare the state easily in tests, so in the next chapter he turns to Pinia.
 :::
