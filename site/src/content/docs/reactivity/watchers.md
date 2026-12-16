@@ -33,7 +33,7 @@ Ein berechneter Wert soll nur rechnen. Manche Änderungen sollen aber etwas auss
 
 ::playground{dir="examples/05-reactivity/watch-title"}
 
-Der Watcher beobachtet das Ref `query`. Seine Funktion bekommt den neuen Wert, als zweites Argument auch den alten, und setzt den Titel. Ohne Option läuft sie erst nach der ersten Änderung. `immediate: true` lässt sie einmal sofort laufen, damit der Titel von Anfang an stimmt. Der Playground zeigt seine Vorschau in einem eigenen Rahmen, darum ändert sich dort nicht der Titel deines Tabs, und der Absatz zeigt den Wert an. In einer App ändert derselbe Code den Titel im Tab.
+Der Watcher beobachtet das Ref `query`. Seine Funktion bekommt den neuen Wert und als zweites Argument auch den alten. Sie setzt den Titel. Ohne Option läuft sie erst nach der ersten Änderung. `immediate: true` lässt sie einmal sofort laufen, damit der Titel von Anfang an stimmt. Der Playground zeigt seine Vorschau in einem eigenen Rahmen, darum ändert sich dort nicht der Titel deines Tabs. Der Absatz zeigt den Wert an. In einer App ändert derselbe Code den Titel im Tab.
 
 ## Der Speicher des Browsers
 
@@ -45,13 +45,13 @@ localStorage.getItem('lorraine-commons-search') // 'zelt'
 localStorage.getItem('lorraine-commons-sort') // null
 ```
 
-Der `localStorage` speichert nur Texte, eine Zahl kommt als Text zurück. Er gehört zur Origin der Seite, also zur Kombination aus Protokoll, Host und Port, und bleibt erhalten, wenn der Browser schliesst. Alle Projekte, die auf `localhost:5173` laufen, teilen sich darum dieselben Einträge. In den DevTools des Browsers findest du sie bei «Application», auf Deutsch «Anwendung», unter «Local Storage». Ein Watcher auf den Suchtext schreibt jede Änderung hinein, und beim Start liest die App den Eintrag mit `getItem` zurück. [Kapitel 7.4](../../state/persistence/) kommt auf den Speicher zurück und zeigt, was nicht hineingehört.
+Der `localStorage` speichert nur Texte, eine Zahl kommt als Text zurück. Er gehört zur Origin der Seite, also zur Kombination aus Protokoll, Host und Port. Auch wenn der Browser schliesst, bleibt er erhalten. Alle Projekte, die auf `localhost:5173` laufen, teilen sich darum dieselben Einträge. In den DevTools des Browsers findest du sie bei «Application», auf Deutsch «Anwendung», unter «Local Storage». Ein Watcher auf den Suchtext schreibt jede Änderung hinein und beim Start liest die App den Eintrag mit `getItem` zurück. [Kapitel 7.4](../../state/persistence/) kommt auf den Speicher zurück und zeigt, was nicht hineingehört.
 
 ## Quellen
 
 Die Quelle kann ein Ref sein, ein berechneter Wert, ein reaktives Objekt, eine Funktion, die Werte liest, oder ein Array aus solchen Quellen. Ein einzelnes Feld beobachtest du über eine Funktion, etwa `() => filters.value.category`. Schreibst du nur `filters.value.category`, bekommt `watch` den Text dieses Moments und warnt mit `Invalid watch source`.
 
-Mehrere Quellen stehen in einem Array, und die Funktion bekommt die neuen Werte in derselben Reihenfolge.
+Mehrere Quellen stehen in einem Array und die Funktion bekommt die neuen Werte in derselben Reihenfolge.
 
 ```js
 watch([query, category], ([text, name]) => {
@@ -85,7 +85,7 @@ Die Liste soll dem Suchfeld erst nach einer Pause folgen. Ein Watcher auf `query
 
 ::playground{dir="examples/05-reactivity/watch-cleanup"}
 
-Tipp schnell ein Wort. Die erste Zeile folgt jedem Buchstaben, die zweite erst, wenn du 300 Millisekunden lang nichts tippst. Jeder neue Aufruf des Watchers bricht vorher den Timer des letzten ab, und am Ende läuft nur der Timer des letzten Buchstabens ab. Diese Technik heisst Debouncing, auf Deutsch auch Entprellen.
+Tipp schnell ein Wort. Die erste Zeile folgt jedem Buchstaben, die zweite erst, wenn du 300 Millisekunden lang nichts tippst. Jeder neue Aufruf des Watchers bricht vorher den Timer des letzten ab. Am Ende läuft nur der Timer des letzten Buchstabens ab. Diese Technik heisst Debouncing, auf Deutsch auch Entprellen.
 
 `onWatcherCleanup` muss [im synchronen Teil der Funktion stehen](https://vuejs.org/guide/essentials/watchers.html#side-effect-cleanup). Nach einem `await` warnt Vue, dass es keinen aktiven Watcher findet. In einer Funktion mit `async` steht der Aufruf darum vor dem ersten `await`. Dasselbe Werkzeug hilft bei Antworten eines Servers, die in der falschen Reihenfolge ankommen, die Knobelei zeigt das.
 
@@ -119,21 +119,21 @@ Watcher, die du direkt in `<script setup>` anlegst, beendet Vue mit ihrer Kompon
 
 ![computed oder watch. Ein Entscheidungsbaum mit zwei Fragen als Karten. Entsteht ein Wert aus anderen Werten, wie die Zahl der Treffer, dann computed. Soll eine Änderung sonst etwas ausserhalb der Komponente auslösen, etwa das Speichern, einen neuen Titel für den Tab oder das Laden vom Server, dann watch oder watchEffect. Reagiert der Code nur auf eine Handlung, wie einen Klick, dann eine Funktion für das Event.](../../../assets/figures/de/p5c2-computed-or-watch.svg)
 
-Die Abbildung fasst die Wahl in zwei Fragen. Ein Watcher, der aus anderen Refs einen Wert berechnet und in ein eigenes Ref schreibt, ist fast immer ein versteckter berechneter Wert. Er kann aus dem Takt geraten, etwa wenn er ohne `immediate` den Startwert verpasst. Die Pause bei der Suche ist eine Ausnahme. Das Ref, nach dem die Liste filtert, hängt vom Suchtext und von der Zeit ab, und die Zeit kann `computed` nicht beobachten.
+Die Abbildung fasst die Wahl in zwei Fragen. Ein Watcher, der aus anderen Refs einen Wert berechnet und in ein eigenes Ref schreibt, ist fast immer ein versteckter berechneter Wert. Er kann aus dem Takt geraten, etwa wenn er ohne `immediate` den Startwert verpasst. Die Pause bei der Suche ist eine Ausnahme. Das Ref, nach dem die Liste filtert, hängt vom Suchtext und von der Zeit ab. Die Zeit kann `computed` nicht beobachten.
 
 ## Im Code
 
 Die Fragen nehmen den Beispielen je eine Option oder eine Zeile weg. Schreib auf, wann die Funktion des Watchers danach läuft, bevor du es ausprobierst.
 
-1. Nimm im Beispiel zum Titel `immediate: true` weg. Was zeigt der Absatz beim Start, und wann ändert er sich?
-2. Ersetze im Beispiel mit den Quellen die Funktion `() => filters.value.category` durch `filters.value.category`. Was meldet die Konsole, und was passiert bei einer neuen Kategorie?
+1. Nimm im Beispiel zum Titel `immediate: true` weg. Was zeigt der Absatz beim Start und wann ändert er sich?
+2. Ersetze im Beispiel mit den Quellen die Funktion `() => filters.value.category` durch `filters.value.category`. Was meldet die Konsole und was passiert bei einer neuen Kategorie?
 3. Nimm im Beispiel zum Aufräumen die Zeile mit `onWatcherCleanup` weg und tipp schnell «zelt». Was zeigt die zweite Zeile nacheinander?
 4. Setz im Beispiel mit `watchEffect` die Zeile mit `console.log` in die Bedingung `if (query.value !== '')`. Meldet sich der Effekt bei einer neuen Kategorie, solange das Suchfeld leer ist? Und danach?
 
 :::solution[Antworten]
 1. Beim Start steht nach «Titel des Tabs» nichts. Erst der erste Buchstabe ruft die Funktion auf, dann steht dort etwa «z · Lorraine Commons».
 2. Vue warnt mit `Invalid watch source`, denn `watch` bekommt den leeren Text dieses Moments. Bei einer neuen Kategorie meldet sich nur noch der Watcher mit `deep`, der erste bleibt stumm.
-3. Nacheinander «z», «ze», «zel» und «zelt», je 300 Millisekunden nach dem Buchstaben. Ohne Aufräumen läuft jeder Timer ab, und die zweite Zeile springt durch alle Zwischenstände.
+3. Nacheinander «z», «ze», «zel» und «zelt», je 300 Millisekunden nach dem Buchstaben. Ohne Aufräumen läuft jeder Timer ab und die zweite Zeile springt durch alle Zwischenstände.
 4. Solange das Suchfeld leer ist, bleibt der Effekt bei einer neuen Kategorie stumm, denn im letzten Durchlauf hat er `category` nicht gelesen. Sobald im Suchfeld etwas steht, liest er beide Werte und meldet sich bei jeder Änderung der Kategorie.
 :::
 
@@ -152,27 +152,27 @@ Speichere den Suchtext bei jeder Änderung mit `localStorage.setItem` unter dem 
 :::solution[Lösung]
 ::code{file="exercises/05-reactivity/watch/solution/{lang}/src/App.vue" lines="7-15"}
 
-`getItem` liefert `null`, solange es den Schlüssel nicht gibt, und `?? ''` macht daraus einen leeren Text. Weil der Suchtext selbst ein Text ist, speichert ihn der Watcher ohne Umwandlung.
+`getItem` liefert `null`, solange es den Schlüssel nicht gibt. `?? ''` macht daraus einen leeren Text. Weil der Suchtext selbst ein Text ist, speichert ihn der Watcher ohne Umwandlung.
 :::
 ::::
 
 ::::exercise[Vertiefung]
-Die Liste soll dem Suchfeld erst folgen, wenn 300 Millisekunden lang nichts getippt wurde. Lege dafür ein zweites Ref `settledQuery` an, nach dem die Liste filtert, und setze es in einem Watcher mit `setTimeout`. Jeder neue Tastendruck bricht den Timer des vorherigen ab. Ein gespeicherter Suchtext gilt beim Start sofort.
+Die Liste soll dem Suchfeld erst folgen, wenn 300 Millisekunden lang nichts getippt wurde. Lege dafür ein zweites Ref `settledQuery` an, nach dem die Liste filtert. Setze es in einem Watcher mit `setTimeout`. Jeder neue Tastendruck bricht den Timer des vorherigen ab. Ein gespeicherter Suchtext gilt beim Start sofort.
 
 :::solution[Lösung]
 ::code{file="exercises/05-reactivity/watch/solution/{lang}/src/App.vue" lines="17-31"}
 
-Der Startwert `ref(query.value)` sorgt dafür, dass eine gespeicherte Suche beim Start ohne Pause gilt. `onWatcherCleanup` bricht den Timer ab, bevor der Watcher für den nächsten Buchstaben läuft. Ohne diese Zeile läuft jeder Timer ab, und die Liste springt nacheinander durch alle Zwischenstände.
+Der Startwert `ref(query.value)` sorgt dafür, dass eine gespeicherte Suche beim Start ohne Pause gilt. `onWatcherCleanup` bricht den Timer ab, bevor der Watcher für den nächsten Buchstaben läuft. Ohne diese Zeile läuft jeder Timer ab und die Liste springt nacheinander durch alle Zwischenstände.
 :::
 ::::
 
 ::::exercise[Knobelei]
-Im Kasten «Jetzt da?» wählst du ein Ding, und die App fragt mit `checkAvailability` aus `src/availability.js` nach, ob es gerade da ist. Die Funktion vertritt den Server des Vereins und antwortet mal schnell, mal langsam. Wählst du schnell nacheinander zwei Dinge, zeigt die App manchmal die Antwort für das erste. Sorge dafür, dass nur die Antwort für das zuletzt gewählte Ding zählt.
+Im Kasten «Jetzt da?» wählst du ein Ding und die App fragt mit `checkAvailability` aus `src/availability.js` nach, ob es gerade da ist. Die Funktion vertritt den Server des Vereins und antwortet mal schnell, mal langsam. Wählst du schnell nacheinander zwei Dinge, zeigt die App manchmal die Antwort für das erste. Sorge dafür, dass nur die Antwort für das zuletzt gewählte Ding zählt.
 
 :::solution[Lösung]
 ::code{file="exercises/05-reactivity/watch/solution/{lang}/src/App.vue" lines="33-50"}
 
-`outdated` gehört zu einem einzigen Aufruf des Watchers. Wählt jemand ein anderes Ding, bevor die Antwort da ist, ruft Vue die Aufräumfunktion des alten Aufrufs auf, und dessen `outdated` wird `true`. Kommt die alte Antwort danach an, endet der Aufruf ohne Änderung. `onWatcherCleanup` steht vor dem `await`, sonst fände Vue beim Aufruf keinen aktiven Watcher mehr. Bei einer echten Anfrage mit `fetch` liesse sich die alte Anfrage mit einem `AbortController` sogar abbrechen.
+`outdated` gehört zu einem einzigen Aufruf des Watchers. Wählt jemand ein anderes Ding, bevor die Antwort da ist, ruft Vue die Aufräumfunktion des alten Aufrufs auf. Dessen `outdated` wird `true`. Kommt die alte Antwort danach an, endet der Aufruf ohne Änderung. `onWatcherCleanup` steht vor dem `await`, sonst fände Vue beim Aufruf keinen aktiven Watcher mehr. Bei einer echten Anfrage mit `fetch` liesse sich die alte Anfrage mit einem `AbortController` sogar abbrechen.
 :::
 ::::
 
@@ -183,7 +183,7 @@ Im Kasten «Jetzt da?» wählst du ein Ding, und die App fragt mit `checkAvailab
 | `watch(filters.category, …)` meldet `Invalid watch source`. | Das Feld über eine Funktion beobachten, `watch(() => filters.category, …)`. |
 | Ein Watcher auf ein Ref mit einem Objekt meldet sich bei Änderungen im Innern nicht. | `deep: true` angeben oder das Feld über eine Funktion beobachten. |
 | Ein Wert stimmt erst nach der ersten Änderung, nicht schon beim Start. | Den Watcher mit `immediate: true` anlegen. |
-| Nach schnellem Tippen läuft jeder Timer ab, und die Liste springt durch alle Zwischenstände. | Den Timer mit `onWatcherCleanup` abbrechen. |
+| Nach schnellem Tippen läuft jeder Timer ab und die Liste springt durch alle Zwischenstände. | Den Timer mit `onWatcherCleanup` abbrechen. |
 | Vue warnt, dass `onWatcherCleanup()` keinen aktiven Watcher findet. | Den Aufruf vor das erste `await` stellen. |
 | Ein Watcher berechnet einen Wert und schreibt ihn in ein eigenes Ref. | `computed` verwenden, ausser der Wert hängt wie bei der Pause von der Zeit ab. |
 | Ein KI-Assistent schreibt `this.$watch` oder die Option `watch` in einem Objekt. | Das ist die Options API. In `<script setup>` importierst du `watch` aus `vue`. |
@@ -191,13 +191,13 @@ Im Kasten «Jetzt da?» wählst du ein Ding, und die App fragt mit `checkAvailab
 ## Selbstcheck
 
 ::::selfcheck
-1. Was ist ein Nebeneffekt, und warum gehört er nicht in `computed`?
+1. Was ist ein Nebeneffekt und warum gehört er nicht in `computed`?
 2. Welche Quellen nimmt `watch` an?
 3. Wann ruft Vue die Funktion auf, die du mit `onWatcherCleanup` registrierst?
 4. Worin unterscheiden sich `watch` und `watchEffect`?
 
 :::solution[Antworten]
-1. Eine Wirkung ausserhalb der Komponente, etwa ein Eintrag im Speicher des Browsers. Ein berechneter Wert soll nur aus seinen Abhängigkeiten rechnen, und Vue entscheidet selbst, wann und wie oft es ihn rechnet.
+1. Eine Wirkung ausserhalb der Komponente, etwa ein Eintrag im Speicher des Browsers. Ein berechneter Wert soll nur aus seinen Abhängigkeiten rechnen. Vue entscheidet selbst, wann und wie oft es ihn rechnet.
 2. Ein Ref oder einen berechneten Wert, ein reaktives Objekt, eine Funktion, die Werte liest, oder ein Array aus solchen Quellen.
 3. Bevor der Watcher das nächste Mal läuft und wenn er endet, etwa weil seine Komponente verschwindet.
 4. `watch` reagiert nur auf die angegebene Quelle, läuft erst nach einer Änderung und liefert den alten Wert. `watchEffect` läuft sofort und reagiert auf alles, was seine Funktion liest.

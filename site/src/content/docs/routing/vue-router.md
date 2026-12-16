@@ -30,7 +30,7 @@ Nach diesem Kapitel kannst du
 
 ## Den Router einrichten
 
-In Teil 2 hast du das Routing von Hand gebaut. Die App hörte auf `hashchange`, zerlegte die Adresse mit `parseRoute` und entschied in einer Bedingung pro Seite, was erscheint. [Vue Router](https://router.vuejs.org/) übernimmt diese Arbeit. Du beschreibst jede Route mit einem Pfad und einer Komponente, und der Router zeigt die passende Komponente an der Stelle von `RouterView`. `RouterLink` erzeugt einen gewöhnlichen Link, dessen Klick der Router abfängt, damit der Browser die Seite nicht neu lädt.
+In Teil 2 hast du das Routing von Hand gebaut. Die App hörte auf `hashchange`, zerlegte die Adresse mit `parseRoute` und entschied in einer Bedingung pro Seite, was erscheint. [Vue Router](https://router.vuejs.org/) übernimmt diese Arbeit. Du beschreibst jede Route mit einem Pfad und einer Komponente. Der Router zeigt die passende Komponente an der Stelle von `RouterView`. `RouterLink` erzeugt einen gewöhnlichen Link, dessen Klick der Router abfängt, damit der Browser die Seite nicht neu lädt.
 
 ::playground{dir="examples/06-routing/router-start"}
 
@@ -53,7 +53,7 @@ export default router
 
 ## Links und aktive Links
 
-`RouterLink` rendert ein Element `a` mit einem echten `href`. Ein Klick wechselt die Seite ohne neues Laden, und ein Klick mit gedrückter Taste für einen neuen Tab funktioniert trotzdem, weil der Link eine richtige Adresse hat. Der Link zur aktuellen Route bekommt die Klassen `router-link-active` und `router-link-exact-active`. Der genau passende Link bekommt ausserdem `aria-current="page"`, und ein Screenreader liest ihn als aktuelle Seite vor.
+`RouterLink` rendert ein Element `a` mit einem echten `href`. Ein Klick wechselt die Seite ohne neues Laden. Ein Klick mit gedrückter Taste für einen neuen Tab funktioniert trotzdem, weil der Link eine richtige Adresse hat. Der Link zur aktuellen Route bekommt die Klassen `router-link-active` und `router-link-exact-active`. Der genau passende Link bekommt ausserdem `aria-current="page"` und ein Screenreader liest ihn als aktuelle Seite vor.
 
 ::playground{dir="examples/06-routing/active-links"}
 
@@ -65,11 +65,11 @@ Eine Route kann einen Namen haben. Ein Link mit `:to="{ name: 'favorites' }"` su
 
 ::playground{dir="examples/06-routing/named-routes"}
 
-Im nächsten Kapitel tragen Routen Parameter wie die Nummer eines Dings. Dann übernimmt der Router mit Namen und Parametern auch das Zusammensetzen der Adresse, und kein Link enthält mehr einen zusammengeklebten Text wie `'/items/' + id`.
+Im nächsten Kapitel tragen Routen Parameter wie die Nummer eines Dings. Dann übernimmt der Router mit Namen und Parametern auch das Zusammensetzen der Adresse. Kein Link enthält mehr einen zusammengeklebten Text wie `'/items/' + id`.
 
 ## History und Hash
 
-Vue Router kennt [drei Arten von History](https://router.vuejs.org/guide/essentials/history-mode.html), und jede führt die Adresse anders.
+Vue Router kennt [drei Arten von History](https://router.vuejs.org/guide/essentials/history-mode.html) und jede führt die Adresse anders.
 
 | Funktion | Adresse | Server | Einsatz |
 |---|---|---|---|
@@ -77,16 +77,16 @@ Vue Router kennt [drei Arten von History](https://router.vuejs.org/guide/essenti
 | `createWebHashHistory` | `/#/favorites`, wie die Routen aus Teil 2 | braucht keine Einstellung, denn der Teil hinter der Raute erreicht ihn nie | wenn sich der Server nicht einstellen lässt, schlechter für Suchmaschinen |
 | `createMemoryHistory` | nur im Speicher, die Adresszeile bleibt unverändert | ist nicht beteiligt | Tests und der Playground |
 
-Im History-Modus geht eine Adresse, die jemand direkt öffnet oder neu lädt, an den Server. Eine Datei `favorites` gibt es dort nicht, und ohne Hilfe antwortet der Server mit 404. Der Server braucht darum eine Rückfallregel, die für jede unbekannte Adresse `index.html` ausliefert. Dann startet die App, und der Router zeigt die Seite zur Adresse. Der Entwicklungsserver von Vite tut das von selbst, denn seine [Option `appType`](https://vite.dev/config/shared-options.html#apptype) steht auf `spa`.
+Im History-Modus geht eine Adresse, die jemand direkt öffnet oder neu lädt, an den Server. Eine Datei `favorites` gibt es dort nicht und ohne Hilfe antwortet der Server mit 404. Der Server braucht darum eine Rückfallregel, die für jede unbekannte Adresse `index.html` ausliefert. Dann startet die App und der Router zeigt die Seite zur Adresse. Der Entwicklungsserver von Vite tut das von selbst, denn seine [Option `appType`](https://vite.dev/config/shared-options.html#apptype) steht auf `spa`.
 
 GitHub Pages kennt keine solche Regel. Es zeigt aber für Seiten, die es nicht gibt, die Datei `404.html`, wenn ein Projekt eine hat ([GitHub Docs](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-custom-404-page-for-your-github-pages-site)). Eine Kopie von `index.html` unter diesem Namen startet also auch dort die App. Wie das beim Build und beim Veröffentlichen geschieht, zeigt [Kapitel 8.6](../../architecture/build-and-deployment/).
 
-`createWebHistory(import.meta.env.BASE_URL)` übernimmt den Basispfad aus der Einstellung `base` von Vite. Der Basispfad sagt, in welchem Ordner des Servers die App liegt. Läuft sie direkt unter einer Domain, ist er `/`. Eine Projektseite auf GitHub Pages liegt dagegen in einem Unterordner mit dem Namen des Repos, etwa unter `https://name.github.io/lorraine-commons/`, und braucht [den Basispfad `/lorraine-commons/`](https://vite.dev/guide/static-deploy.html#github-pages).
+`createWebHistory(import.meta.env.BASE_URL)` übernimmt den Basispfad aus der Einstellung `base` von Vite. Der Basispfad sagt, in welchem Ordner des Servers die App liegt. Läuft sie direkt unter einer Domain, ist er `/`. Eine Projektseite auf GitHub Pages liegt dagegen in einem Unterordner mit dem Namen des Repos, etwa unter `https://name.github.io/lorraine-commons/`. Sie braucht [den Basispfad `/lorraine-commons/`](https://vite.dev/guide/static-deploy.html#github-pages).
 
-Der relative Pfad `./` aus Teil 2 funktioniert im History-Modus nicht mehr. Unter `/items/6` würde der Browser die Dateien der App unter `/items/` suchen. Die Fallbeispiel-App baut darum ab diesem Teil mit dem absoluten Pfad `/`, und den Pfad für einen Unterordner setzt [Kapitel 8.6](../../architecture/build-and-deployment/) beim Veröffentlichen.
+Der relative Pfad `./` aus Teil 2 funktioniert im History-Modus nicht mehr. Unter `/items/6` würde der Browser die Dateien der App unter `/items/` suchen. Die Fallbeispiel-App baut darum ab diesem Teil mit dem absoluten Pfad `/`. Den Pfad für einen Unterordner setzt [Kapitel 8.6](../../architecture/build-and-deployment/) beim Veröffentlichen.
 
 :::deepdive[Dateibasiertes Routing]
-Seit Version 5 kann Vue Router die Routen aus den Dateien eines Ordners erzeugen. Das Plugin `VueRouter` aus `vue-router/vite` steht in `vite.config.js` vor `vue()`, die Seiten liegen in `src/pages`, und die fertigen Routen kommen aus `vue-router/auto-routes`.
+Seit Version 5 kann Vue Router die Routen aus den Dateien eines Ordners erzeugen. Das Plugin `VueRouter` aus `vue-router/vite` steht in `vite.config.js` vor `vue()`, die Seiten liegen in `src/pages` und die fertigen Routen kommen aus `vue-router/auto-routes`.
 
 ```js
 import { createRouter, createWebHistory } from 'vue-router'
@@ -95,7 +95,7 @@ import { routes } from 'vue-router/auto-routes'
 const router = createRouter({ history: createWebHistory(import.meta.env.BASE_URL), routes })
 ```
 
-Die Namen der Dateien bestimmen die Pfade. `index.vue` steht für den leeren Pfad, `[id].vue` für einen Parameter, `[...path].vue` für alle übrigen Adressen, und eine Datei `_parent.vue` im Ordner wird zur Elternroute der Seiten darin ([Dokumentation](https://router.vuejs.org/file-based-routing/file-based-routing.html)). Der Kurs schreibt die Routen von Hand. So stehen alle Routen in einer Datei, und du siehst, was der Router aus jeder macht.
+Die Namen der Dateien bestimmen die Pfade. `index.vue` steht für den leeren Pfad, `[id].vue` für einen Parameter und `[...path].vue` für alle übrigen Adressen. Eine Datei `_parent.vue` im Ordner wird zur Elternroute der Seiten darin ([Dokumentation](https://router.vuejs.org/file-based-routing/file-based-routing.html)). Der Kurs schreibt die Routen von Hand. So stehen alle Routen in einer Datei und du siehst, was der Router aus jeder macht.
 :::
 
 ## Im Code
@@ -105,7 +105,7 @@ Die erste Frage baut am Router selbst, die übrigen schauen auf die Links, die e
 1. Ergänze im ersten Beispiel eine dritte Seite für die Favoriten. Welche Dateien änderst oder ergänzt du?
 2. Schau dir im Beispiel mit den aktiven Links die Klassen und Attribute der Links in den Entwicklertools an, während du die Seite wechselst. Welcher Link trägt was?
 3. Ergänze im selben Beispiel einen Link auf `/favorites?sort=deposit`. Ist er aktiv, wenn die Favoriten offen sind?
-4. Ändere im Beispiel mit den benannten Routen den Pfad der Favoriten auf `/saved`. Was zeigt die Adresse, und musst du einen Link anpassen?
+4. Ändere im Beispiel mit den benannten Routen den Pfad der Favoriten auf `/saved`. Was zeigt die Adresse und musst du einen Link anpassen?
 
 :::solution[Antworten]
 1. Eine neue Datei `FavoritesView.vue`, in `router.js` den Import und die Route `{ path: '/favorites', component: FavoritesView }` und in `App.vue` einen dritten `RouterLink`. `main.js` bleibt, wie es ist.
@@ -129,7 +129,7 @@ Lege `src/router/index.js` an. Der Router verwendet `createWebHistory(import.met
 :::solution[Lösung]
 ::code{file="exercises/06-routing/router/solution/{lang}/src/router/index.js" lines="1-9"}
 
-Danach folgt `routes` mit zwei Einträgen, `{ path: '/', component: CatalogView }` und `{ path: '/association', component: AssociationView }`, und am Ende der Datei steht `export default router`. Den Import von `FavoritesView` brauchst du erst in der Vertiefung. `src/main.js` sieht danach aus wie in einem Projekt von create-vue.
+Danach folgt `routes` mit zwei Einträgen, `{ path: '/', component: CatalogView }` und `{ path: '/association', component: AssociationView }`. Am Ende der Datei steht `export default router`. Den Import von `FavoritesView` brauchst du erst in der Vertiefung. `src/main.js` sieht danach aus wie in einem Projekt von create-vue.
 
 ::code{file="exercises/06-routing/router/solution/{lang}/src/main.js"}
 :::
@@ -164,11 +164,11 @@ Der Router baut aus dem Namen dieselbe Adresse `/`, die vorher im Link stand. Ei
 | Fehler | Was hilft |
 |---|---|
 | Die Konsole meldet `injection "Symbol(router)" not found`. | In `main.js` fehlt `app.use(router)`. |
-| Eine Seite bleibt leer, und die Konsole meldet `No match found for location` mit dem Code `VUE_ROUTER_R0004`. | Für die Adresse gibt es keine Route. Den Pfad in der Liste prüfen, eine Route für alle unbekannten Adressen kommt in [Kapitel 6.5](../lazy-loading-and-404/). |
+| Eine Seite bleibt leer und die Konsole meldet `No match found for location` mit dem Code `VUE_ROUTER_R0004`. | Für die Adresse gibt es keine Route. Den Pfad in der Liste prüfen, eine Route für alle unbekannten Adressen kommt in [Kapitel 6.5](../lazy-loading-and-404/). |
 | Ein Link mit `<a href="/favorites">` lädt die ganze Seite neu. | `RouterLink` verwenden. Es fängt den Klick ab und wechselt die Seite ohne neues Laden. |
 | Nach dem Neuladen einer Seite meldet der Server 404. | Der Server muss für unbekannte Pfade `index.html` liefern, auf GitHub Pages hilft eine Kopie als `404.html`. |
 | Unter einer Adresse wie `/items/6` fehlen Styles und Script der App. | Der Basispfad ist relativ. Im History-Modus `base` absolut setzen. |
-| Ein KI-Assistent schreibt `new VueRouter({ mode: 'history' })` oder `<router-link tag="li">`. | Das ist Vue Router 3 für Vue 2. Seit Version 4 entsteht der Router mit `createRouter` und `history: createWebHistory()`, und das Attribut `tag` gibt es nicht mehr. |
+| Ein KI-Assistent schreibt `new VueRouter({ mode: 'history' })` oder `<router-link tag="li">`. | Das ist Vue Router 3 für Vue 2. Seit Version 4 entsteht der Router mit `createRouter` und `history: createWebHistory()`. Das Attribut `tag` gibt es nicht mehr. |
 
 ## Selbstcheck
 

@@ -13,11 +13,11 @@ const TEXT = {
       desc:
         'Vier Karten in einer Reihe, das Ref favorites, der berechnete Wert favoriteCount, die Render-Funktion von AppHeader und die ' +
         'Seite mit dem Text 3 Favoriten. ' +
-        'Pfeile über der Reihe zeigen, wer wen liest. Die Render-Funktion liest favoriteCount, favoriteCount liest favorites, und Vue ' +
+        'Pfeile über der Reihe zeigen, wer wen liest. Die Render-Funktion liest favoriteCount, favoriteCount liest favorites und Vue ' +
         'merkt sich jede dieser Abhängigkeiten. ' +
-        'Pfeile unter der Reihe zeigen, was die Änderung favorites.value.push(3) auslöst. Vue markiert favoriteCount als veraltet, ' +
-        'lässt die Render-Funktion neu laufen, ' +
-        'und die Seite zeigt den neuen Wert.',
+        'Pfeile unter der Reihe zeigen, was die Änderung favorites.value.push(3) auslöst. Vue markiert favoriteCount als veraltet ' +
+        'und lässt die Render-Funktion neu laufen. ' +
+        'Danach zeigt die Seite den neuen Wert.',
       cards: [
         ['favorites', 'ref'],
         ['favoriteCount', 'computed'],
@@ -52,10 +52,10 @@ const TEXT = {
         'hier steht die Komponente im DOM. ' +
         'Bei jeder Änderung des Zustands folgen onBeforeUpdate und onUpdated, ein Pfeil führt von onUpdated zurück zu onBeforeUpdate. ' +
         'Wenn die Komponente verschwindet, folgen onBeforeUnmount und onUnmounted. ' +
-        'Rechts steht neben setup, dass dort der Zustand entsteht und es noch kein DOM gibt, neben onMounted, dass dort der Fokus, ' +
-        'das Messen von Grössen und Listener hingehören, ' +
-        'neben den beiden Hooks für Updates, dass sie bei jeder Änderung laufen, und neben onUnmounted, dass dort Listener und Timer ' +
-        'aufgeräumt werden.',
+        'Rechts steht neben setup, dass dort der Zustand entsteht und es noch kein DOM gibt. Neben onMounted steht, dass dort der ' +
+        'Fokus, das Messen von Grössen und Listener hingehören. ' +
+        'Neben den beiden Hooks für Updates steht, dass sie bei jeder Änderung laufen. Neben onUnmounted steht, dass dort Listener ' +
+        'und Timer aufgeräumt werden.',
       bands: ['Einhängen', 'Aktualisieren', 'Aushängen'],
       hooks: [['setup', 'onBeforeMount', 'onMounted'], ['onBeforeUpdate', 'onUpdated'], ['onBeforeUnmount', 'onUnmounted']],
       notes: {

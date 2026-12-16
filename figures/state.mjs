@@ -39,7 +39,7 @@ const TEXT = {
       title: 'Der Weg eines Aufrufs von fetch',
       desc:
         'Drei Bereiche von oben nach unten zeigen den Browser mit der Seite von localhost:5173, Vite auf Port 5173 ' +
-        'und die Kurs-API auf Port 3000. Im Browser ruft eine Komponente eine Action des Stores auf, und der Store schickt fetch ' +
+        'und die Kurs-API auf Port 3000. Im Browser ruft eine Komponente eine Action des Stores auf und der Store schickt fetch ' +
         'an /api/de/items. Der Proxy von Vite nimmt den Aufruf an und leitet alles unter /api an die Kurs-API weiter. ' +
         'Die API beantwortet GET /de/items mit dem Katalog und hält Rückgaben und Reservationsanfragen in storage/state.json fest. ' +
         'Die Antwort nimmt denselben Weg zurück. ' +

@@ -33,7 +33,7 @@ const TEXT = {
       desc:
         'Zwei Adressen in zwei Bändern, in ihre Teile zerlegt. Unter jedem Teil steht eine Klammer mit seinem Namen. ' +
         'Oben /items/6, davon ist /items/ der feste Teil der Route /items/:id und 6 der Parameter, den route.params.id als Text liefert. ' +
-        'Unten /?q=säge&category=Werkzeug&sort=deposit, davon ist / der Pfad, und die Query besteht aus q, category und sort, ' +
+        'Unten /?q=säge&category=Werkzeug&sort=deposit, davon ist / der Pfad. Die Query besteht aus q, category und sort, ' +
         'die route.query.q, route.query.category und route.query.sort liefern.',
       first: {
         label: 'Adresse mit Parameter',
@@ -59,8 +59,8 @@ const TEXT = {
         'mit FavoritesView, ' +
         '/association mit AssociationView, /login mit LoginView, die Catch-all-Route mit NotFoundView und /team mit TeamLayout. ' +
         'TeamLayout hat eine eigene RouterView mit den Kindrouten für die Ausleihen und die Rückgaben. ' +
-        'Die Karte von /team trägt den Hinweis «nur Team», die drei Karten des Teams sind gestrichelt, weil sie erst bei Bedarf laden, ' +
-        'und neben der Catch-all-Route steht, dass sie alle anderen Adressen fängt.',
+        'Die Karte von /team trägt den Hinweis «nur Team», die drei Karten des Teams sind gestrichelt, weil sie erst bei Bedarf laden. ' +
+        'Neben der Catch-all-Route steht, dass sie alle anderen Adressen fängt.',
       root: ['App', 'RouterView'],
       routes: [
         ['CatalogView', '/'],
@@ -84,7 +84,7 @@ const TEXT = {
         'Eine Folge von oben nach unten in zwei Bändern. Eine Navigation beginnt mit einem RouterLink oder router.push. ' +
         'Im Band der Guards laufen onBeforeRouteLeave in der Seite, die man verlässt, beforeEach für jede Navigation, ' +
         'beforeEnter nur beim Betreten einer Route, das Laden der Komponenten und beforeResolve. ' +
-        'Im zweiten Band ist die Navigation bestätigt, afterEach läuft, und das DOM zeigt die neue Seite. ' +
+        'Im zweiten Band ist die Navigation bestätigt, afterEach läuft und das DOM zeigt die neue Seite. ' +
         'Rechts führen Pfeile von einer Klammer um die Guards zu zwei Karten. Jeder Guard kann die Navigation mit false abbrechen ' +
         'oder mit einer Route auf eine neue Navigation umleiten.',
       start: ['Navigation beginnt', 'RouterLink, router.push'],

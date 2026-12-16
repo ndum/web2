@@ -37,10 +37,10 @@ Für Teil 7 brauchst du vor allem `provide` und `inject`, Composables und asynch
 Diese Aufgaben wiederholen Teil 6. Löse sie ohne Editor und ohne nachzuschauen, bevor du die Lösung aufklappst.
 
 ::::exercise[Begründen]
-Ein Mitglied öffnet `/favorites` direkt oder lädt die Seite neu, und die App läuft im History-Modus auf GitHub Pages. Ohne weitere Vorkehrung antwortet der Server mit 404. Begründe, warum das passiert und warum eine Kopie von `index.html` unter dem Namen `404.html` hilft.
+Ein Mitglied öffnet `/favorites` direkt oder lädt die Seite neu. Die App läuft im History-Modus auf GitHub Pages. Ohne weitere Vorkehrung antwortet der Server mit 404. Begründe, warum das passiert und warum eine Kopie von `index.html` unter dem Namen `404.html` hilft.
 
 :::solution[Lösung]
-Im History-Modus geht die ganze Adresse an den Server, und eine Datei `favorites` gibt es dort nicht. Erst wenn `index.html` ankommt, startet die App, und der Router zeigt die Seite zur Adresse. GitHub Pages kennt keine Rückfallregel, liefert für unbekannte Adressen aber `404.html` aus, wenn das Projekt eine hat. Ist diese Datei eine Kopie von `index.html`, startet auch dort die App, und der Router liest die Adresse wie sonst. Im Hash-Modus gäbe es das Problem nicht, denn der Teil hinter der Raute erreicht den Server nie.
+Im History-Modus geht die ganze Adresse an den Server. Eine Datei `favorites` gibt es dort nicht. Erst wenn `index.html` ankommt, startet die App. Dann zeigt der Router die Seite zur Adresse. GitHub Pages kennt keine Rückfallregel, liefert für unbekannte Adressen aber `404.html` aus, wenn das Projekt eine hat. Ist diese Datei eine Kopie von `index.html`, startet auch dort die App. Der Router liest die Adresse wie sonst. Im Hash-Modus gäbe es das Problem nicht, denn der Teil hinter der Raute erreicht den Server nie.
 :::
 ::::
 
@@ -70,7 +70,7 @@ function showNext() {
 ```
 
 :::solution[Lösung]
-`thing` sucht das Ding einmal, als die Komponente entsteht. Beim Wechsel von `/items/1` zu `/items/2` behält der Router die Komponente und gibt ihr nur eine neue Prop, und die Kopie bleibt stehen. Ein Ziel mit `path` übergeht `params`, und Vue Router meldet in der Konsole, dass die Parameter ignoriert werden. Darum landet `push` auf `/items`, wofür es keine Route gibt.
+`thing` sucht das Ding einmal, als die Komponente entsteht. Beim Wechsel von `/items/1` zu `/items/2` behält der Router die Komponente und gibt ihr nur eine neue Prop. Die Kopie bleibt stehen. Ein Ziel mit `path` übergeht `params` und Vue Router meldet in der Konsole, dass die Parameter ignoriert werden. Darum landet `push` auf `/items`, wofür es keine Route gibt.
 
 ```js
 const thing = computed(() => things.find((entry) => entry.id === props.id))
@@ -88,12 +88,12 @@ Dazu kommt der Import von `computed` aus `vue`. Das Template kann `thing.name` w
 Die Fallbeispiel-App hält Suchtext, Kategorie und Sortierung seit Teil 6 in der Query und nicht mehr im Speicher des Browsers. Die Nummer eines Dings steht dagegen als Parameter im Pfad. Begründe beide Entscheidungen.
 
 :::solution[Lösung]
-Was in der Adresse steht, reist mit einem Link mit, übersteht ein Neuladen, und der Zurück-Knopf stellt frühere Stände wieder her. Genau das wollte Martina Hostettler mit dem Link auf alle Sägen im Werkzeug. Der Speicher des Browsers hält dagegen nur einen Stand pro Browser und lässt sich nicht verschicken. Die Query passt zu Werten, die eine Seite verändern, ohne eine andere Seite zu sein. Die Nummer eines Dings bestimmt dagegen, welche Seite überhaupt erscheint, darum gehört sie als Parameter in den Pfad, `/items/6`, und die Route verlangt sie.
+Was in der Adresse steht, reist mit einem Link mit und übersteht ein Neuladen. Der Zurück-Knopf stellt frühere Stände wieder her. Genau das wollte Martina Hostettler mit dem Link auf alle Sägen im Werkzeug. Der Speicher des Browsers hält dagegen nur einen Stand pro Browser und lässt sich nicht verschicken. Die Query passt zu Werten, die eine Seite verändern, ohne eine andere Seite zu sein. Die Nummer eines Dings bestimmt dagegen, welche Seite überhaupt erscheint, darum gehört sie als Parameter in den Pfad, `/items/6`. Die Route verlangt sie.
 :::
 ::::
 
 ::::exercise[Fehler finden]
-Unter `/team` erscheinen nur die Überschrift und die Navigation des Bereichs, die Liste der Ausleihen fehlt. Ein Klick auf «Rückgaben» lässt auch Überschrift und Navigation verschwinden, und die Konsole meldet `No match found for location`. Finde die zwei Fehler.
+Unter `/team` erscheinen nur die Überschrift und die Navigation des Bereichs, die Liste der Ausleihen fehlt. Ein Klick auf «Rückgaben» lässt auch Überschrift und Navigation verschwinden und die Konsole meldet `No match found for location`. Finde die zwei Fehler.
 
 ```js
 const routes = [
@@ -126,7 +126,7 @@ import { RouterLink } from 'vue-router'
 ```
 
 :::solution[Lösung]
-Im Layout fehlt `<RouterView />` unter der Navigation. Die Kindroute passt zwar, aber ihre Komponente hat keinen Platz, an dem sie erscheinen kann. Der Kindpfad `/returns` beginnt mit einem Schrägstrich und gilt darum ab der Wurzel. Die Rückgaben liegen unter `/returns`, und für `/team/returns` gibt es keine Route. Richtig ist `{ path: 'returns', component: TeamReturnsView }`, und das Layout importiert `RouterView` neben `RouterLink`.
+Im Layout fehlt `<RouterView />` unter der Navigation. Die Kindroute passt zwar, aber ihre Komponente hat keinen Platz, an dem sie erscheinen kann. Der Kindpfad `/returns` beginnt mit einem Schrägstrich und gilt darum ab der Wurzel. Die Rückgaben liegen unter `/returns` und für `/team/returns` gibt es keine Route. Richtig ist `{ path: 'returns', component: TeamReturnsView }` und das Layout importiert `RouterView` neben `RouterLink`.
 :::
 ::::
 
@@ -160,12 +160,12 @@ router.beforeEach((to) => {
 
 1. Niemand ist angemeldet, die App zeigt `/`. Der Code ruft `router.push('/team')` auf.
 2. `member.value` ist `{ number: 'M-117', team: true }`, die App zeigt `/`. Der Code ruft `router.push('/login')` auf.
-3. Die App zeigt `/login?redirect=/team`. Jetzt meldet sich M-117 an, `member.value` wird `{ number: 'M-117', team: true }`, und der Code ruft `router.push({ name: 'login', query: { redirect: '/favorites' } })` auf.
+3. Die App zeigt `/login?redirect=/team`. Jetzt meldet sich M-117 an, `member.value` wird `{ number: 'M-117', team: true }` und der Code ruft `router.push({ name: 'login', query: { redirect: '/favorites' } })` auf.
 
 :::solution[Lösung]
 1. Auf `/login?redirect=/team`. `beforeEach` gibt eine Route zurück und leitet um, `beforeEnter` der Anmeldung gibt `true` zurück.
-2. Auf `/team`. `beforeEnter` der Anmeldung leitet ein Mitglied mit Konto des Teams weiter, und `beforeEach` lässt die Navigation danach durch.
-3. Auf `/login?redirect=/favorites`. Die Route bleibt dieselbe, nur die Query ändert sich, und dann läuft `beforeEnter` nicht.
+2. Auf `/team`. `beforeEnter` der Anmeldung leitet ein Mitglied mit Konto des Teams weiter und `beforeEach` lässt die Navigation danach durch.
+3. Auf `/login?redirect=/favorites`. Die Route bleibt dieselbe, nur die Query ändert sich. Dann läuft `beforeEnter` nicht.
 :::
 ::::
 
@@ -184,7 +184,7 @@ Die Anmeldung der Fallbeispiel-App prüft das Ziel aus der Query mit der Funktio
 /
 ```
 
-Nur die ersten beiden Werte sind Pfade der App, auch mit einer Query. `//example.org/login` beginnt zwar mit einem Schrägstrich, ist aber eine Adresse ohne Protokoll auf einem anderen Host. Eine Adresse mit `https:` beginnt nicht mit `/`. Zwei Werte mit demselben Schlüssel kommen als Array an, und ein fehlender Wert ist `undefined`, beides ist kein Text.
+Nur die ersten beiden Werte sind Pfade der App, auch mit einer Query. `//example.org/login` beginnt zwar mit einem Schrägstrich, ist aber eine Adresse ohne Protokoll auf einem anderen Host. Eine Adresse mit `https:` beginnt nicht mit `/`. Zwei Werte mit demselben Schlüssel kommen als Array an und ein fehlender Wert ist `undefined`, beides ist kein Text.
 :::
 ::::
 
@@ -205,7 +205,7 @@ const routes = [
   { path: '/:pathMatch(.*)*', name: 'not-found', component: NotFoundView },
 ```
 
-`(\\d+)` lässt den Parameter nur auf Ziffern passen, die doppelten Backslashes braucht der String von JavaScript. `(.*)` passt auf jeden Text, und das Sternchen danach macht den Parameter wiederholbar, sodass auch mehrere Abschnitte passen. Wo die Route in der Liste steht, spielt keine Rolle.
+`(\\d+)` lässt den Parameter nur auf Ziffern passen, die doppelten Backslashes braucht der String von JavaScript. `(.*)` passt auf jeden Text. Das Sternchen danach macht den Parameter wiederholbar, sodass auch mehrere Abschnitte passen. Wo die Route in der Liste steht, spielt keine Rolle.
 :::
 ::::
 
@@ -233,7 +233,7 @@ const router = createRouter({
 
 ## Die App nach Teil 6
 
-Was die Aufträge von Martina Hostettler in diesem Teil ergeben haben, steht im Kursrepo im Ordner `case/06-routing/de`. Vue Router zeigt die Seiten für Katalog, Dinge, Favoriten und Verein, und Suche, Kategorie und Sortierung stehen in der Adresse. Das Team an der Theke meldet sich mit der Mitgliedernummer an und erfasst Rückgaben in seinem eigenen Bereich, der erst bei Bedarf lädt. Unbekannte Adressen bekommen eine eigene Seite, und nach jedem Wechsel stimmen Titel und Fokus. Die Tests im Ordner `tests` prüfen die Wünsche aus diesem Teil.
+Was die Aufträge von Martina Hostettler in diesem Teil ergeben haben, steht im Kursrepo im Ordner `case/06-routing/de`. Vue Router zeigt die Seiten für Katalog, Dinge, Favoriten und Verein. Suche, Kategorie und Sortierung stehen in der Adresse. Das Team an der Theke meldet sich mit der Mitgliedernummer an und erfasst Rückgaben in seinem eigenen Bereich, der erst bei Bedarf lädt. Unbekannte Adressen bekommen eine eigene Seite und nach jedem Wechsel stimmen Titel und Fokus. Die Tests im Ordner `tests` prüfen die Wünsche aus diesem Teil.
 
 ```bash
 npm install

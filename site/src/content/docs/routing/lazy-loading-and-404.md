@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::assignment
-Der Freiwillige hat beim ersten Laden zwei Punkte gefunden. Beim Testen mit der Tastatur fällt ihm ein dritter auf. Der Titel des Tabs ist auf jeder Seite gleich, und nach einem Klick auf einen Link bleibt der Fokus im Kopf stehen, sodass ein Screenreader den Wechsel der Seite nicht ansagt. Martina Hostettler macht aus den drei Punkten einen Auftrag.
+Der Freiwillige hat beim ersten Laden zwei Punkte gefunden. Beim Testen mit der Tastatur fällt ihm ein dritter auf. Der Titel des Tabs ist auf jeder Seite gleich. Nach einem Klick auf einen Link bleibt der Fokus im Kopf stehen, sodass ein Screenreader den Wechsel der Seite nicht ansagt. Martina Hostettler macht aus den drei Punkten einen Auftrag.
 
 > Als Mitglied möchte ich bei einer falschen Adresse einen Hinweis und einen Weg zurück finden, damit ich nicht vor einer leeren Seite stehe.
 
@@ -14,7 +14,7 @@ Die Akzeptanzkriterien lauten:
 
 1. Eine Adresse ohne Seite zeigt «Seite nicht gefunden» mit einem Link zum Katalog.
 2. Der Code für den Bereich des Teams lädt erst, wenn jemand den Bereich öffnet.
-3. Nach jedem Wechsel der Seite stimmt der Titel des Tabs, und der Fokus steht auf der Überschrift der neuen Seite.
+3. Nach jedem Wechsel der Seite stimmt der Titel des Tabs. Der Fokus steht dann auf der Überschrift der neuen Seite.
 :::
 
 :::goals
@@ -29,11 +29,11 @@ Nach diesem Kapitel kannst du
 
 ## Eine Seite für unbekannte Adressen
 
-Passt keine Route auf eine Adresse, zeigt `RouterView` nichts, und Vue Router meldet in der Konsole `No match found for location` mit dem Code `VUE_ROUTER_R0004`. Solche Adressen fängt eine Route, deren Parameter einen [eigenen regulären Ausdruck](https://router.vuejs.org/guide/essentials/dynamic-matching.html#catch-all-404-not-found-route) hat. Üblich ist der Pfad `/:pathMatch(.*)*`.
+Passt keine Route auf eine Adresse, zeigt `RouterView` nichts und Vue Router meldet in der Konsole `No match found for location` mit dem Code `VUE_ROUTER_R0004`. Solche Adressen fängt eine Route, deren Parameter einen [eigenen regulären Ausdruck](https://router.vuejs.org/guide/essentials/dynamic-matching.html#catch-all-404-not-found-route) hat. Üblich ist der Pfad `/:pathMatch(.*)*`.
 
 ::playground{dir="examples/06-routing/not-found"}
 
-`(.*)` passt auf jeden Text, auch über mehrere Abschnitte der Adresse. Das Sternchen danach macht den Parameter optional und wiederholbar, und `route.params.pathMatch` enthält die Abschnitte als Array, für `/vereinsabend/2026` also `["vereinsabend", "2026"]`. Die Route darf irgendwo in der Liste stehen, denn die [Reihenfolge der Routen spielt keine Rolle](https://router.vuejs.org/guide/essentials/route-matching-syntax.html).
+`(.*)` passt auf jeden Text, auch über mehrere Abschnitte der Adresse. Das Sternchen danach macht den Parameter optional und wiederholbar. `route.params.pathMatch` enthält die Abschnitte als Array, für `/vereinsabend/2026` also `["vereinsabend", "2026"]`. Die Route darf irgendwo in der Liste stehen, denn die [Reihenfolge der Routen spielt keine Rolle](https://router.vuejs.org/guide/essentials/route-matching-syntax.html).
 
 Derselbe Mechanismus schränkt einen Parameter ein. `/items/:id(\\d+)` passt nur auf Ziffern, `/items/abc` landet auf der Seite für unbekannte Adressen. Die doppelten Backslashes braucht es, weil der Pfad in einem String von JavaScript steht. Eine Nummer, zu der es kein Ding gibt, erkennt dagegen erst die Seite selbst, denn die Liste der Dinge kennt der Router nicht.
 
@@ -70,11 +70,11 @@ Im Beispiel beginnt die Seite eines Dings oben, auch wenn du weit unten in der L
 
 ## Titel und Fokus nach der Navigation
 
-`router.afterEach` läuft nach jeder Navigation und kann sie nicht mehr aufhalten. Damit setzt die App den Titel des Tabs aus einem Feld `title` in `meta`. Das dritte Argument `failure` meldet eine Navigation, die abgebrochen wurde oder zur aktuellen Seite führte, und dann ändert die App nichts.
+`router.afterEach` läuft nach jeder Navigation und kann sie nicht mehr aufhalten. Damit setzt die App den Titel des Tabs aus einem Feld `title` in `meta`. Das dritte Argument `failure` meldet eine Navigation, die abgebrochen wurde oder zur aktuellen Seite führte. In diesem Fall ändert die App nichts.
 
 ::playground{dir="examples/06-routing/title-and-focus"}
 
-Bei einer SPA lädt der Browser keine neue Seite, und ein Screenreader bemerkt den Wechsel nicht von selbst. In einer [Nutzerstudie von Gatsby](https://v2.gatsbyjs.com/blog/2019-07-11-user-testing-accessible-client-routing) mit Menschen mit Behinderungen schnitt der Fokus auf der Überschrift der neuen Seite am besten ab. Die Überschrift bekommt dafür `tabindex="-1"`, damit sie den Fokus annehmen kann, ohne in der Reihenfolge der Tabulatortaste zu erscheinen. Gesetzt wird der Fokus nach `await nextTick()`, denn `afterEach` läuft, bevor Vue die neue Seite rendert. Beim ersten Laden steht `from` auf `START_LOCATION`, dann bleibt der Fokus, wo der Browser ihn hat.
+Bei einer SPA lädt der Browser keine neue Seite. Ein Screenreader bemerkt den Wechsel nicht von selbst. In einer [Nutzerstudie von Gatsby](https://v2.gatsbyjs.com/blog/2019-07-11-user-testing-accessible-client-routing) mit Menschen mit Behinderungen schnitt der Fokus auf der Überschrift der neuen Seite am besten ab. Die Überschrift bekommt dafür `tabindex="-1"`, damit sie den Fokus annehmen kann, ohne in der Reihenfolge der Tabulatortaste zu erscheinen. Gesetzt wird der Fokus nach `await nextTick()`, denn `afterEach` läuft, bevor Vue die neue Seite rendert. Beim ersten Laden steht `from` auf `START_LOCATION`, dann bleibt der Fokus, wo der Browser ihn hat.
 
 Die Fallbeispiel-App fragt vorher, ob die neue Seite den Fokus schon selbst in `main` gesetzt hat. Der Katalog tut das mit seinem Suchfeld aus [Kapitel 5.3](../../reactivity/lifecycle/) und behält es. Die Seite eines Dings setzt ihren Titel selbst, denn den Namen des Dings kennt erst sie. [Kapitel 8.5](../../architecture/accessibility/) kommt auf weitere Techniken zurück, etwa den Link zum Überspringen der Navigation und den Fokus auf der Karte nach dem Zurück-Knopf.
 
@@ -82,16 +82,16 @@ Die Fallbeispiel-App fragt vorher, ob die neue Seite den Fokus schon selbst in `
 
 Jede Frage entfernt aus einem Beispiel etwas, das dieses Kapitel eingeführt hat, von der Route für unbekannte Adressen bis zu `nextTick`. Überleg dir zuerst, was ohne dieses Stück geschieht.
 
-1. Nimm im ersten Beispiel die Route für unbekannte Adressen weg und klick auf «Ein alter Link». Was meldet die Konsole, und was zeigt die Seite?
+1. Nimm im ersten Beispiel die Route für unbekannte Adressen weg und klick auf «Ein alter Link». Was meldet die Konsole und was zeigt die Seite?
 2. Ändere im selben Beispiel den Link auf `/vereinsabend`. Was enthält `pathMatch` jetzt?
 3. Scroll im Beispiel mit der langen Liste nach unten und öffne ein Ding. Nimm danach `scrollBehavior` weg und wiederhole es. Wo beginnt die Seite des Dings?
 4. Nimm im Beispiel zu Titel und Fokus die Zeile mit `await nextTick()` weg. Wo steht der Fokus nach einem Wechsel der Seite?
 
 :::solution[Antworten]
-1. Die Konsole meldet `No match found for location` mit dem Code `VUE_ROUTER_R0004`, und unter der Adresse bleibt die Seite leer, denn keine Route passt.
+1. Die Konsole meldet `No match found for location` mit dem Code `VUE_ROUTER_R0004`. Unter der Adresse bleibt die Seite leer, denn keine Route passt.
 2. Das Array `["vereinsabend"]` mit einem einzigen Abschnitt.
-3. Mit `scrollBehavior` beginnt sie oben. Ohne bleibt die Scrollposition der Liste, und die Seite beginnt weiter unten, weil der Browser beim Wechsel nicht neu lädt.
-4. Auf keinem Element der Seite, `document.activeElement` ist danach `body`. Ohne `nextTick` findet der Code noch die Überschrift der alten Seite, und die verschwindet gleich darauf mitsamt dem Fokus. Der Titel stimmt trotzdem, denn er braucht das DOM nicht.
+3. Mit `scrollBehavior` beginnt sie oben. Ohne bleibt die Scrollposition der Liste. Die Seite beginnt dann weiter unten, weil der Browser beim Wechsel nicht neu lädt.
+4. Auf keinem Element der Seite, `document.activeElement` ist danach `body`. Ohne `nextTick` findet der Code noch die Überschrift der alten Seite. Diese verschwindet gleich darauf mitsamt dem Fokus. Der Titel stimmt trotzdem, denn er braucht das DOM nicht.
 :::
 
 ## Aufgaben
@@ -138,11 +138,11 @@ Setz nach jeder Navigation den Titel des Tabs auf den Titel aus `meta` mit dem Z
 | Fehler | Was hilft |
 |---|---|
 | Eine Route lädt ihre Komponente mit `defineAsyncComponent`. | In eine Route gehört eine einfache Funktion mit `import()`, keine asynchrone Komponente. |
-| Der Fokus landet nach einem Wechsel nirgends. | Die Überschrift braucht `tabindex="-1"`, und der Fokus wartet mit `nextTick` auf die neue Seite. |
+| Der Fokus landet nach einem Wechsel nirgends. | Die Überschrift braucht `tabindex="-1"` und der Fokus wartet mit `nextTick` auf die neue Seite. |
 | Nach dem Zurück-Knopf steht die Liste oben statt an der alten Stelle. | `scrollBehavior` gibt `savedPosition` zurück, wenn es sie gibt. |
 | Die Seite eines Dings beginnt weit unten, an der Stelle, an der die Liste stand. | `scrollBehavior` gibt für neue Seiten `{ top: 0 }` zurück. |
 | Trotz `() => import(...)` entsteht beim Build keine eigene Datei für den Bereich des Teams. | Ein `import` derselben Komponente am Anfang der Datei holt sie ins erste Paket. Diesen Import entfernen. |
-| Ein KI-Assistent schreibt für unbekannte Adressen `path: '*'` aus Vue Router 3, und Vue Router meldet `Catch all routes ("*") must now be defined using a param with a custom regexp.` | Seit Vue Router 4 heisst die Route für alle unbekannten Adressen `/:pathMatch(.*)*`. |
+| Ein KI-Assistent schreibt für unbekannte Adressen `path: '*'` aus Vue Router 3. Vue Router meldet `Catch all routes ("*") must now be defined using a param with a custom regexp.` | Seit Vue Router 4 heisst die Route für alle unbekannten Adressen `/:pathMatch(.*)*`. |
 
 ## Selbstcheck
 
@@ -156,10 +156,10 @@ Setz nach jeder Navigation den Titel des Tabs auf den Titel aus `meta` mit dem Z
 1. Das Array `["vereinsabend", "2026"]`, ein Eintrag für jeden Abschnitt der Adresse.
 2. Vite legt die Komponente in eine eigene Datei, die der Browser erst beim ersten Besuch der Route lädt.
 3. Nur bei Zurück und Vorwärts im Browser.
-4. Beim ersten Laden beginnt der Browser oben auf der neuen Seite, wie bei jeder Website. Bei einem Wechsel in der SPA lädt keine Seite neu, und ohne Fokus bemerkt ein Screenreader den Wechsel nicht.
+4. Beim ersten Laden beginnt der Browser oben auf der neuen Seite, wie bei jeder Website. Bei einem Wechsel in der SPA lädt keine Seite neu und ohne Fokus bemerkt ein Screenreader den Wechsel nicht.
 :::
 ::::
 
 :::assignment
-Die Daten der App leben noch im Browser. Eine Rückgabe an der Theke sieht nur, wer im selben Browser arbeitet, und nur bis zum Neuladen, darum holt Teil 7 die Daten vom Server des Vereins. Vorher prüfst du mit dem [Kompetenzraster](../competences/), ob du für Teil 7 bereit bist.
+Die Daten der App leben noch im Browser. Eine Rückgabe an der Theke sieht nur, wer im selben Browser arbeitet. Nach dem Neuladen ist sie auch dort weg, darum holt Teil 7 die Daten vom Server des Vereins. Vorher prüfst du mit dem [Kompetenzraster](../competences/), ob du für Teil 7 bereit bist.
 :::

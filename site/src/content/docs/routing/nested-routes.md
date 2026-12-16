@@ -13,7 +13,7 @@ Das Team an der Theke braucht einen eigenen Bereich in der App.
 Die Akzeptanzkriterien lauten:
 
 1. Unter `/team` stehen die Dinge, die ausgeliehen sind, die nächste Rückgabe zuerst.
-2. Unter `/team/returns` erfasst das Team eine Rückgabe, und der Katalog zeigt das Ding danach als verfügbar.
+2. Unter `/team/returns` erfasst das Team eine Rückgabe. Der Katalog zeigt das Ding danach als verfügbar.
 3. Beide Seiten teilen eine Überschrift und eine Navigation, die zeigt, wo man ist.
 :::
 
@@ -29,7 +29,7 @@ Nach diesem Kapitel kannst du
 
 ## Kindrouten
 
-Eine Route kann Kindrouten haben. Sie stehen in `children`, und ihre Pfade hängen am Pfad der Elternroute, `returns` unter `/team` ergibt `/team/returns`. Die Komponente der Elternroute erscheint in der `RouterView` von `App`. Die Komponente der Kindroute erscheint in einer zweiten `RouterView` in der Elternkomponente.
+Eine Route kann Kindrouten haben. Sie stehen in `children` und ihre Pfade hängen am Pfad der Elternroute, `returns` unter `/team` ergibt `/team/returns`. Die Komponente der Elternroute erscheint in der `RouterView` von `App`. Die Komponente der Kindroute erscheint in einer zweiten `RouterView` in der Elternkomponente.
 
 ::playground{dir="examples/06-routing/nested-routes"}
 
@@ -37,11 +37,11 @@ Die Kindroute mit dem leeren Pfad `''` gehört zur Adresse `/team` selbst und is
 
 ## Layouts
 
-Die Elternkomponente eines Bereichs ist sein Layout. `TeamLayout` hat die Überschrift und die Navigation, die alle Seiten des Teams teilen, und eine `RouterView` für die Seite, die gerade offen ist. Wechselt jemand von den Ausleihen zu den Rückgaben, bleibt das Layout stehen, und nur der Inhalt darin wechselt.
+Die Elternkomponente eines Bereichs ist sein Layout. `TeamLayout` hat die Überschrift und die Navigation, die alle Seiten des Teams teilen. Dazu kommt eine `RouterView` für die Seite, die gerade offen ist. Wechselt jemand von den Ausleihen zu den Rückgaben, bleibt das Layout stehen und nur der Inhalt darin wechselt.
 
-![Die Routen der Fallbeispiel-App. Ein Baum mit App und ihrer RouterView oben. Darunter hängen die Routen / mit CatalogView, /items/\:id mit ItemView, /favorites mit FavoritesView, /association mit AssociationView, /login mit LoginView, die Catch-all-Route mit NotFoundView und /team mit TeamLayout. TeamLayout hat eine eigene RouterView mit den Kindrouten für die Ausleihen und die Rückgaben. Die Karte von /team trägt den Hinweis «nur Team», die drei Karten des Teams sind gestrichelt, weil sie erst bei Bedarf laden, und neben der Catch-all-Route steht, dass sie alle anderen Adressen fängt.](../../../assets/figures/de/p6c3-route-tree.svg)
+![Die Routen der Fallbeispiel-App. Ein Baum mit App und ihrer RouterView oben. Darunter hängen die Routen / mit CatalogView, /items/\:id mit ItemView, /favorites mit FavoritesView, /association mit AssociationView, /login mit LoginView, die Catch-all-Route mit NotFoundView und /team mit TeamLayout. TeamLayout hat eine eigene RouterView mit den Kindrouten für die Ausleihen und die Rückgaben. Die Karte von /team trägt den Hinweis «nur Team», die drei Karten des Teams sind gestrichelt, weil sie erst bei Bedarf laden. Neben der Catch-all-Route steht, dass sie alle anderen Adressen fängt.](../../../assets/figures/de/p6c3-route-tree.svg)
 
-Die Abbildung zeigt alle Routen der Fallbeispiel-App nach diesem Teil. Die gestrichelten Karten laden erst bei Bedarf, und für den Bereich des Teams braucht es eine Anmeldung. Beides kommt in den nächsten zwei Kapiteln.
+Die Abbildung zeigt alle Routen der Fallbeispiel-App nach diesem Teil. Die gestrichelten Karten laden erst bei Bedarf und für den Bereich des Teams braucht es eine Anmeldung. Beides kommt in den nächsten zwei Kapiteln.
 
 ## Aktive und genau aktive Links
 
@@ -65,25 +65,25 @@ Im Katalog bleibt die Spalte leer, denn seine Route hat nichts für sie. Benannt
 
 ## Daten für die Seiten des Routers
 
-Bis Teil 5 gab `App` den Seiten ihre Daten als Props. Jetzt rendert `RouterView` die Seiten, und `App` reicht ihnen keine Props mehr weiter. In der Fallbeispiel-App stellt `App` darum den Katalog, die Favoriten und das angemeldete Mitglied mit `provide` bereit, wie das Mitglied in [Kapitel 4.5](../../components/provide-and-inject/).
+Bis Teil 5 gab `App` den Seiten ihre Daten als Props. Jetzt rendert `RouterView` die Seiten und `App` reicht ihnen keine Props mehr weiter. In der Fallbeispiel-App stellt `App` darum den Katalog, die Favoriten und das angemeldete Mitglied mit `provide` bereit, wie das Mitglied in [Kapitel 4.5](../../components/provide-and-inject/).
 
 ::code{file="case/06-routing/{lang}/src/App.vue" lines="34-43"}
 
-Jede Seite holt sich mit `inject`, was sie braucht. Die Seite für Rückgaben liest etwa mit `const { items, markReturned } = inject(catalogKey)` den Katalog und die Funktion, mit der sie ein Ding als verfügbar markiert. Weil `App` die Liste mit `readonly` herausgibt, ändert keine Seite den Katalog an `markReturned` vorbei. Bis Teil 7 gilt eine Rückgabe nur im eigenen Browser, dann geht sie an den Server des Vereins, und Pinia hält den gemeinsamen Zustand.
+Jede Seite holt sich mit `inject`, was sie braucht. Die Seite für Rückgaben liest etwa mit `const { items, markReturned } = inject(catalogKey)` den Katalog und die Funktion, mit der sie ein Ding als verfügbar markiert. Weil `App` die Liste mit `readonly` herausgibt, ändert keine Seite den Katalog an `markReturned` vorbei. Bis Teil 7 gilt eine Rückgabe nur im eigenen Browser. Dann geht sie an den Server des Vereins, den gemeinsamen Zustand hält Pinia.
 
 ## Im Code
 
 Drei Fragen spielen mit dem Beispiel der Kindrouten, die vierte mit den benannten Views. Achte jeweils darauf, welche `RouterView` was zeigt.
 
-1. Öffne im Beispiel mit den Kindrouten die Rückgaben. Welche Links sind fett, welche unterstrichen, und warum?
+1. Öffne im Beispiel mit den Kindrouten die Rückgaben. Welche Links sind fett, welche unterstrichen und warum?
 2. Nimm `RouterView` aus `TeamLayout`. Was zeigt `/team` jetzt?
-3. Schreib den Pfad der Rückgaben als `/returns` und pass den Link im Layout an. Unter welcher Adresse erscheinen die Rückgaben, und erscheint das Layout noch?
+3. Schreib den Pfad der Rückgaben als `/returns` und pass den Link im Layout an. Unter welcher Adresse erscheinen die Rückgaben und erscheint das Layout noch?
 4. Öffne im Beispiel mit den benannten Views abwechselnd den Katalog und das Team. Was geschieht mit der Spalte?
 
 :::solution[Antworten]
-1. Fett ist «Team» im Kopf, denn die Rückgaben liegen unter `/team`, und der Kopf gestaltet `router-link-active`. Unterstrichen ist nur «Rückgaben», der genau aktive Link. «Ausleihen» trägt zwar auch `router-link-active`, das Layout gestaltet aber nur `router-link-exact-active`.
+1. Fett ist «Team» im Kopf, denn die Rückgaben liegen unter `/team` und der Kopf gestaltet `router-link-active`. Unterstrichen ist nur «Rückgaben», der genau aktive Link. «Ausleihen» trägt zwar auch `router-link-active`, das Layout gestaltet aber nur `router-link-exact-active`.
 2. Nur die Überschrift und die Navigation des Bereichs, die Liste der Ausleihen fehlt. Die Kindroute passt weiterhin, aber ihre Komponente hat keinen Platz mehr.
-3. Unter `/returns`, und das Layout erscheint weiterhin darüber, denn die Route bleibt ein Kind von `/team`. Die Adresse `/team/returns` findet dagegen keine Route mehr, und die Konsole meldet `No match found for location`.
+3. Unter `/returns`. Das Layout erscheint weiterhin darüber, denn die Route bleibt ein Kind von `/team`. Die Adresse `/team/returns` findet dagegen keine Route mehr und die Konsole meldet `No match found for location`.
 4. Beim Team erscheinen die Hinweise in der Spalte, beim Katalog verschwinden sie wieder, denn nur die Route `/team` hat eine Komponente für `aside`.
 :::
 
@@ -122,7 +122,7 @@ Neben allen Seiten des Teams soll `TeamHints` in einer eigenen Spalte stehen, im
 :::solution[Lösung]
 ::code{file="exercises/06-routing/nested-routes/solution/{lang}/src/App.vue" lines="13-19"}
 
-In der Route ersetzt `components: { default: TeamLayout, aside: TeamHints }` die einzelne Komponente. Die Kindrouten erben die Spalte, weil sie zur Elternroute gehört. Die Route des Katalogs hat keine Komponente für `aside`, und die benannte `RouterView` bleibt dort leer.
+In der Route ersetzt `components: { default: TeamLayout, aside: TeamHints }` die einzelne Komponente. Die Kindrouten erben die Spalte, weil sie zur Elternroute gehört. Die Route des Katalogs hat keine Komponente für `aside` und die benannte `RouterView` bleibt dort leer.
 :::
 ::::
 
@@ -147,11 +147,11 @@ In der Route ersetzt `components: { default: TeamLayout, aside: TeamHints }` die
 :::solution[Antworten]
 1. In der `RouterView` der Elternkomponente, also im Layout des Bereichs.
 2. Sie zeigt die Startseite des Bereichs unter der Adresse der Elternroute selbst.
-3. Aktiv ist ein Link auch, wenn die aktuelle Route unter seiner liegt. Genau aktiv ist nur der Link zur aktuellen Seite, und nur er bekommt `aria-current="page"`.
-4. `App` stellt Katalog, Favoriten und Mitglied mit `provide` bereit, und jede Seite holt sie sich mit `inject`.
+3. Aktiv ist ein Link auch, wenn die aktuelle Route unter seiner liegt. Genau aktiv ist nur der Link zur aktuellen Seite und nur er bekommt `aria-current="page"`.
+4. `App` stellt Katalog, Favoriten und Mitglied mit `provide` bereit und jede Seite holt sie sich mit `inject`.
 :::
 ::::
 
 :::assignment
-Martina Hostettler meldet zwei Probleme. Den neuen Bereich kann jedes Mitglied öffnen, und ein Mitglied hat ein halb ausgefülltes Formular verloren, weil es auf einen Link geklickt hat.
+Martina Hostettler meldet zwei Probleme. Den neuen Bereich kann jedes Mitglied öffnen. Ein Mitglied hat ein halb ausgefülltes Formular verloren, weil es auf einen Link geklickt hat.
 :::

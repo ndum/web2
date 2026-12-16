@@ -1,6 +1,6 @@
 ---
 title: Persistenz
-description: localStorage und sessionStorage, Werte als JSON, Favoriten in mehreren Tabs mit dem Event storage, ein Entwurf pro Tab, was nie in den Speicher des Browsers gehört, und die Anmeldung, die eine Sitzung lang hält.
+description: localStorage und sessionStorage, Werte als JSON, Favoriten in mehreren Tabs mit dem Event storage, ein Entwurf pro Tab, was nie in den Speicher des Browsers gehört, sowie die Anmeldung, die eine Sitzung lang hält.
 sidebar:
   order: 4
 ---
@@ -46,7 +46,7 @@ Beide speichern nur Text, darum gehen Listen und Objekte mit `JSON.stringify` hi
 
 ## Favoriten im localStorage
 
-Ein Setup Store liest beim Anlegen, was im Speicher steht, und schreibt jede Änderung zurück. Weil ein Eintrag beschädigt sein oder von einer anderen Version der App stammen kann, prüft er, ob eine Liste herauskommt.
+Ein Setup Store liest beim Anlegen, was im Speicher steht. Jede Änderung schreibt er zurück. Weil ein Eintrag beschädigt sein oder von einer anderen Version der App stammen kann, prüft er, ob eine Liste herauskommt.
 
 ::playground{dir="examples/07-state/local-storage"}
 
@@ -56,7 +56,7 @@ Die Fallbeispiel-App verwendet im Store das Composable `useLocalStorage` aus [Ka
 
 ## Mehrere Tabs
 
-Ändert ein Tab einen Eintrag im `localStorage`, löst der Browser in den anderen Tabs derselben Origin das Event `storage` aus. Der Tab, der die Änderung macht, [bekommt es nicht](https://developer.mozilla.org/en-US/docs/Web/API/Window/storage_event). Das Event nennt den Schlüssel und den neuen Wert, und der Store liest ihn neu.
+Ändert ein Tab einen Eintrag im `localStorage`, löst der Browser in den anderen Tabs derselben Origin das Event `storage` aus. Der Tab, der die Änderung macht, [bekommt es nicht](https://developer.mozilla.org/en-US/docs/Web/API/Window/storage_event). Das Event nennt den Schlüssel und den neuen Wert. Der Store liest ihn neu.
 
 ::playground{dir="examples/07-state/storage-event"}
 
@@ -66,15 +66,15 @@ Das Composable `useLocalStorage` der Fallbeispiel-App hört ebenfalls auf `stora
 
 ## Ein Entwurf pro Tab
 
-Ein angefangenes Formular gehört in den `sessionStorage`. Es übersteht das Neuladen, bleibt aber im Tab, in dem jemand es angefangen hat, und verschwindet, wenn der Tab schliesst.
+Ein angefangenes Formular gehört in den `sessionStorage`. Es übersteht das Neuladen, bleibt aber im Tab, in dem jemand es angefangen hat. Wenn der Tab schliesst, verschwindet es.
 
 ::playground{dir="examples/07-state/session-draft"}
 
-Ein leeres Formular löscht den Entwurf, und nach dem Senden ist das Formular leer. In der Fallbeispiel-App ersetzt der Entwurf die Rückfrage beim Verlassen aus [Kapitel 6.4](../../routing/navigation-guards/), denn wer die Seite verlässt, findet die Eingaben bei der Rückkehr wieder.
+Ein leeres Formular löscht den Entwurf und nach dem Senden ist das Formular leer. In der Fallbeispiel-App ersetzt der Entwurf die Rückfrage beim Verlassen aus [Kapitel 6.4](../../routing/navigation-guards/), denn wer die Seite verlässt, findet die Eingaben bei der Rückkehr wieder.
 
 ## Nichts Geheimes im Speicher
 
-Was im Speicher des Browsers steht, kann jedes Skript der Seite lesen. Das [HTML5 Security Cheat Sheet von OWASP](https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html) warnt, dass ein Angreifer über eine einzige XSS-Lücke alle Daten dieser Speicher auslesen kann, und rät, keine sensiblen Daten darin abzulegen. Passwörter, API-Schlüssel und Session-IDs gehören darum nie hinein, auch nicht in den `sessionStorage`.
+Was im Speicher des Browsers steht, kann jedes Skript der Seite lesen. Das [HTML5 Security Cheat Sheet von OWASP](https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html) warnt, dass ein Angreifer über eine einzige XSS-Lücke alle Daten dieser Speicher auslesen kann. Es rät, keine sensiblen Daten darin abzulegen. Passwörter, API-Schlüssel und Session-IDs gehören darum nie hinein, auch nicht in den `sessionStorage`.
 
 Die Kurs-API hält die Anmeldung deshalb in einem Cookie mit `HttpOnly`. JavaScript kann ein solches Cookie [nicht lesen](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie), `fetch` schickt es aber mit. Ohne Ablaufdatum ist es ein Session-Cookie, das endet, wenn der Browser schliesst. Viele Browser stellen Tabs beim nächsten Start wieder her und Session-Cookies mit ihnen. Eine echte Anmeldung läuft darum zusätzlich auf dem Server nach einigen Stunden ab, die Kurs-API verzichtet darauf.
 
@@ -102,10 +102,10 @@ Für diese Fragen brauchst du neben dem Playground die Entwicklertools und einen
 4. Schreib im ersten Beispiel in den Entwicklertools unter «Application» den Wert `{` in den Eintrag `lorraine-commons-favorites` und starte die Vorschau neu. Was zeigt die Seite?
 
 :::solution[Antworten]
-1. Beide Favoriten bleiben markiert, und die Zahl steht auf 2. Der Store liest beim Anlegen den `localStorage`, in den der Watcher jede Änderung geschrieben hat.
+1. Beide Favoriten bleiben markiert und die Zahl steht auf 2. Der Store liest beim Anlegen den `localStorage`, in den der Watcher jede Änderung geschrieben hat.
 2. Das zweite Beispiel zeigt den neuen Favoriten sofort, denn es hört auf das Event `storage`. Das erste bleibt beim alten Stand, bis seine Vorschau neu startet.
 3. Nach dem Neustart steht die Notiz wieder im Formular, denn der `sessionStorage` übersteht das Neuladen. Im neuen Tab ist das Formular leer, der Entwurf gehört zum ersten Tab.
-4. `Favoriten: 0` und kein markierter Knopf. `JSON.parse` scheitert an `{`, und `read` nimmt dann die leere Liste.
+4. `Favoriten: 0` und kein markierter Knopf. `JSON.parse` scheitert an `{` und `read` nimmt dann die leere Liste.
 :::
 
 ## Aufgaben
@@ -123,12 +123,12 @@ Der Store `favorites` vergisst die Favoriten beim Neuladen. Lies sie beim Anlege
 :::solution[Lösung]
 ::code{file="exercises/07-state/persistence/solution/{lang}/src/stores/favorites.js" lines="4-21"}
 
-`JSON.parse(null)` ergibt `null`, und `Array.isArray` lässt dann wie bei einem beschädigten Eintrag die leere Liste gelten. `deep: true` braucht es, falls jemand die Liste mit `push` ändert.
+`JSON.parse(null)` ergibt `null` und `Array.isArray` lässt dann wie bei einem beschädigten Eintrag die leere Liste gelten. `deep: true` braucht es, falls jemand die Liste mit `push` ändert.
 :::
 ::::
 
 ::::exercise[Vertiefung]
-Ein zweiter Tab ändert die Favoriten, und der erste merkt es nicht. Lass den Store auf das Event `storage` hören und die Favoriten neu lesen, wenn sich sein Schlüssel ändert.
+Ein zweiter Tab ändert die Favoriten und der erste merkt es nicht. Lass den Store auf das Event `storage` hören und die Favoriten neu lesen, wenn sich sein Schlüssel ändert.
 
 :::solution[Lösung]
 ::code{file="exercises/07-state/persistence/solution/{lang}/src/stores/favorites.js" lines="23-26"}
@@ -138,7 +138,7 @@ Ein Store lebt, solange die App läuft, darum muss er den Listener nicht wieder 
 ::::
 
 ::::exercise[Knobelei]
-Die Seite eines Dings hält einen Entwurf des Formulars im `sessionStorage` unter `lorraine-commons-draft-` und der Nummer des Dings. Nach dem Neuladen steht er wieder im Formular, und nach dem Senden ist er weg.
+Die Seite eines Dings hält einen Entwurf des Formulars im `sessionStorage` unter `lorraine-commons-draft-` und der Nummer des Dings. Nach dem Neuladen steht er wieder im Formular und nach dem Senden ist er weg.
 
 :::solution[Lösung]
 ::code{file="exercises/07-state/persistence/solution/{lang}/src/views/ItemView.vue" lines="12-37"}
@@ -161,18 +161,18 @@ Der Router behält die Seite, wenn nur die Nummer wechselt, wie in [Kapitel 6.2]
 
 ::::selfcheck
 1. Worin unterscheiden sich `localStorage` und `sessionStorage`?
-2. Wann löst der Browser das Event `storage` aus, und wann nicht?
+2. Wann löst der Browser das Event `storage` aus und wann nicht?
 3. Warum gehört eine Session-ID nicht in den Speicher des Browsers?
 4. Warum wartet der Guard nach dem Neuladen auf die Kurs-API?
 
 :::solution[Antworten]
-1. `localStorage` teilen alle Tabs einer Origin, und er übersteht das Schliessen des Browsers. `sessionStorage` gehört zu einem Tab und endet mit ihm.
+1. `localStorage` teilen alle Tabs einer Origin und er übersteht das Schliessen des Browsers. `sessionStorage` gehört zu einem Tab und endet mit ihm.
 2. In den anderen Tabs derselben Origin, wenn ein Tab einen Eintrag ändert. Der Tab, der schreibt, bekommt es nicht.
-3. Jedes Skript der Seite kann den Speicher lesen, und eine einzige XSS-Lücke reicht, um sie zu stehlen. Ein Cookie mit `HttpOnly` bleibt für Skripte unsichtbar.
-4. Nach dem Neuladen ist der Store leer, und erst die Antwort auf `GET /session` sagt, wer angemeldet ist. Ohne Warten käme ein angemeldetes Teammitglied auf die Anmeldung.
+3. Jedes Skript der Seite kann den Speicher lesen und eine einzige XSS-Lücke reicht, um sie zu stehlen. Ein Cookie mit `HttpOnly` bleibt für Skripte unsichtbar.
+4. Nach dem Neuladen ist der Store leer und erst die Antwort auf `GET /session` sagt, wer angemeldet ist. Ohne Warten käme ein angemeldetes Teammitglied auf die Anmeldung.
 :::
 ::::
 
 :::assignment
-Martina Hostettler will die App im Verein zeigen, sobald sie öffentlich läuft, und dorthin führt der freiwillige Teil 8. Mit Teil 7 ist der Stoff der Prüfung komplett, und mit dem [Kompetenzraster](../competences/) prüfst du, wo du stehst. Wer wissen will, wie Bibliotheken Daten vom Server zwischenspeichern, liest den [Exkurs zu Server-State-Bibliotheken](../server-state/).
+Martina Hostettler will die App im Verein zeigen, sobald sie öffentlich läuft. Dorthin führt der freiwillige Teil 8. Mit Teil 7 ist der Stoff der Prüfung komplett und mit dem [Kompetenzraster](../competences/) prüfst du, wo du stehst. Wer wissen will, wie Bibliotheken Daten vom Server zwischenspeichern, liest den [Exkurs zu Server-State-Bibliotheken](../server-state/).
 :::

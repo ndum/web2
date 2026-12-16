@@ -15,7 +15,7 @@ Mit diesem Raster schätzt du ein, ob du für Teil 6 bereit bist. Lies jede Zeil
 | Fehler durch kopierte Werte finden | Finde den Fehler in `const total = props.items.length` und behebe ihn. | [Reaktivität im Detail](../in-detail/#kopierte-werte) |
 | ein reaktives Objekt zurücksetzen, ohne die Verbindung zu verlieren | Setze ein Objekt aus `reactive` mit drei Feldern in einer Zeile zurück. | [Reaktivität im Detail](../in-detail/#ersetzte-objekte) |
 | `toRef` und `toRefs` einsetzen | Zerlege ein reaktives Objekt so, dass die Variablen ihm weiter folgen. | [Reaktivität im Detail](../in-detail/#einzelne-felder-mit-toref-und-torefs) |
-| `shallowRef` und `triggerRef` einsetzen | Erkläre, warum `push` auf ein Array in einem `shallowRef` die Seite nicht ändert, und nenne zwei Abhilfen. | [Reaktivität im Detail](../in-detail/#grosse-daten-mit-shallowref) |
+| `shallowRef` und `triggerRef` einsetzen | Erkläre, warum `push` auf ein Array in einem `shallowRef` die Seite nicht ändert. Nenne zwei Abhilfen. | [Reaktivität im Detail](../in-detail/#grosse-daten-mit-shallowref) |
 | mit `nextTick` auf das DOM warten | Erkläre, warum ein Element direkt nach einer Änderung noch den alten Text zeigt. | [Reaktivität im Detail](../in-detail/#warten-auf-das-dom-mit-nexttick) |
 | Nebeneffekte mit `watch` umsetzen | Speichere die gewählte Kategorie bei jeder Änderung im Speicher des Browsers. | [Watcher](../watchers/#nebeneffekte) |
 | Quellen und Optionen von `watch` wählen | Beobachte ein einzelnes Feld eines reaktiven Objekts und lass den Watcher gleich beim Start laufen. | [Watcher](../watchers/#quellen) |
@@ -29,7 +29,7 @@ Mit diesem Raster schätzt du ein, ob du für Teil 6 bereit bist. Lies jede Zeil
 | die Regeln für Composables anwenden | Erkläre, warum `useSearch` ein Objekt mit Refs zurückgibt und kein `reactive`. | [Composables](../composables/#regeln-für-composables) |
 | Argumente mit `toValue` annehmen | Lass ein Composable einen Suchtext als Ref, als Funktion oder als Text annehmen. | [Composables](../composables/#flexible-argumente-mit-tovalue) |
 
-Für Teil 6 brauchst du vor allem Komponenten mit Props und Events, dazu `watch` und die Hooks des Lebenszyklus. Der Router zeigt die Seiten der App als Komponenten an, und die Seiten reagieren auf Teile der Adresse.
+Für Teil 6 brauchst du vor allem Komponenten mit Props und Events, dazu `watch` und die Hooks des Lebenszyklus. Der Router zeigt die Seiten der App als Komponenten an und die Seiten reagieren auf Teile der Adresse.
 
 ## Repetitionsaufgaben
 
@@ -64,7 +64,7 @@ Vor dem ersten Strich steht nichts, danach zweimal «Camping». Beim Destrukturi
 ::::
 
 ::::exercise[Fehler finden]
-Die Komponente zeigt, wie viele Dinge zur Suche passen. Lädt die Elternkomponente weitere Dinge nach, bleibt die Zahl hinter «von» stehen. Nach «Zurücksetzen» bleibt der Suchtext im Feld, und die Zahl der Treffer folgt dem Tippen nicht mehr. Finde die zwei Fehler und korrigiere sie.
+Die Komponente zeigt, wie viele Dinge zur Suche passen. Lädt die Elternkomponente weitere Dinge nach, bleibt die Zahl hinter «von» stehen. Nach «Zurücksetzen» bleibt der Suchtext im Feld und die Zahl der Treffer folgt dem Tippen nicht mehr. Finde die zwei Fehler und korrigiere sie.
 
 ```vue
 <script setup>
@@ -89,7 +89,7 @@ function reset() {
 ```
 
 :::solution[Lösung]
-`total` kopiert die Länge einmal beim Erstellen der Komponente und folgt der Prop danach nicht mehr. `reset` ersetzt das reaktive Objekt, dessen Felder das Template und `hits` gelesen haben, und eine neue Zuweisung an die Variable bemerkt Vue nicht. Mit einem berechneten Wert für `total` und einem Objekt, das bleibt, folgen Zahl, Feld und Treffer wieder.
+`total` kopiert die Länge einmal beim Erstellen der Komponente und folgt der Prop danach nicht mehr. `reset` ersetzt das reaktive Objekt, dessen Felder das Template und `hits` gelesen haben. Eine neue Zuweisung an die Variable bemerkt Vue nicht. Mit einem berechneten Wert für `total` und einem Objekt, das bleibt, folgen Zahl, Feld und Treffer wieder.
 
 ```js
 const filter = reactive({ query: '' })
@@ -103,7 +103,7 @@ function reset() {
 ::::
 
 ::::exercise[Vorhersagen]
-Was erscheint in der Konsole, und in welcher Reihenfolge?
+Was erscheint in der Konsole und in welcher Reihenfolge?
 
 ```js
 import { nextTick, ref, watch, watchEffect } from 'vue'
@@ -131,7 +131,7 @@ effect schere Garten
 effect schere Werkzeug
 ```
 
-`watchEffect` läuft sofort, liest aber nur `query`, weil die Bedingung nicht erfüllt ist. Die neue Kategorie «Garten» lässt ihn darum aus, und `watch` beobachtet ohnehin nur `query`. Mit «schere» melden sich beide, und ab diesem Durchlauf liest der Effekt auch `category`, darum meldet er sich bei «Werkzeug» erneut.
+`watchEffect` läuft sofort, liest aber nur `query`, weil die Bedingung nicht erfüllt ist. Die neue Kategorie «Garten» lässt ihn darum aus und `watch` beobachtet ohnehin nur `query`. Mit «schere» melden sich beide. Ab diesem Durchlauf liest der Effekt auch `category`, darum meldet er sich bei «Werkzeug» erneut.
 :::
 ::::
 
@@ -157,7 +157,7 @@ watch(query, (text) => {
   onWatcherCleanup(() => clearTimeout(timer))
 ```
 
-Vue ruft diese Funktion auf, bevor der Watcher für den nächsten Buchstaben läuft, und bricht so den Timer des vorherigen Buchstabens ab. Ohne die Zeile läuft jeder Timer ab, und `settledQuery` springt durch alle Zwischenstände.
+Bevor der Watcher für den nächsten Buchstaben läuft, ruft Vue diese Funktion auf und bricht so den Timer des vorherigen Buchstabens ab. Ohne die Zeile läuft jeder Timer ab und `settledQuery` springt durch alle Zwischenstände.
 :::
 ::::
 
@@ -165,7 +165,7 @@ Vue ruft diese Funktion auf, bevor der Watcher für den nächsten Buchstaben lä
 Die Liste der Fallbeispiel-App filtert nach `settledQuery`, das ein Watcher 300 Millisekunden nach dem letzten Tastendruck setzt. Sonst rät das Kapitel «Watcher», einen Wert, der aus anderen Werten entsteht, mit `computed` zu berechnen. Begründe die Ausnahme.
 
 :::solution[Lösung]
-Ein berechneter Wert hängt nur von reaktiven Werten ab und rechnet sofort neu, wenn sich einer davon ändert. Warten kann er nicht. `settledQuery` hängt aber auch von der Zeit ab, denn es soll sich erst ändern, wenn eine Weile nichts mehr getippt wurde. Einen Timer starten und beim nächsten Tastendruck abbrechen ist ein Nebeneffekt, und dafür gibt es Watcher mit `onWatcherCleanup`. Was danach aus `settledQuery` entsteht, etwa die Zahl der Treffer, bleibt ein berechneter Wert.
+Ein berechneter Wert hängt nur von reaktiven Werten ab und rechnet sofort neu, wenn sich einer davon ändert. Warten kann er nicht. `settledQuery` hängt aber auch von der Zeit ab, denn es soll sich erst ändern, wenn eine Weile nichts mehr getippt wurde. Einen Timer starten und beim nächsten Tastendruck abbrechen ist ein Nebeneffekt. Dafür gibt es Watcher mit `onWatcherCleanup`. Was danach aus `settledQuery` entsteht, etwa die Zahl der Treffer, bleibt ein berechneter Wert.
 :::
 ::::
 
@@ -230,7 +230,7 @@ Die Funktion `read` prüft einen gespeicherten Eintrag wie das Composable `useLo
 {"id":6}
 ```
 
-Ohne Eintrag gilt der Anfangswert. `"zelt"` in Anführungszeichen ist gültiges JSON für einen Text. Ohne Anführungszeichen scheitert `JSON.parse`, und `catch` gibt den Anfangswert zurück. Aus `123` wird eine Zahl, deren Typ nicht zum leeren Text passt. Die letzte Zeile zeigt die Grenze der Prüfung mit `typeof`, denn ein Objekt hat wie ein Array den Typ `object`.
+Ohne Eintrag gilt der Anfangswert. `"zelt"` in Anführungszeichen ist gültiges JSON für einen Text. Ohne Anführungszeichen scheitert `JSON.parse` und `catch` gibt den Anfangswert zurück. Aus `123` wird eine Zahl, deren Typ nicht zum leeren Text passt. Die letzte Zeile zeigt die Grenze der Prüfung mit `typeof`, denn ein Objekt hat wie ein Array den Typ `object`.
 :::
 ::::
 
@@ -256,7 +256,7 @@ function onToggle(id) {
 ```
 
 :::solution[Lösung]
-`onToggle` ruft `useFavorites` bei jedem Klick neu auf. Jeder Aufruf legt ein eigenes Ref an, und `toggle` ändert nur das Ref dieses neuen Aufrufs. Dessen Watcher schreibt in den Speicher, darum stimmt nach dem Neuladen alles, aber `count` und `isFavorite` gehören zum ersten Aufruf und ändern sich nicht. Der Watcher aus dem Klick gehört ausserdem zu keiner Komponente und läuft weiter. Ein Composable wird deshalb einmal synchron in `<script setup>` aufgerufen.
+`onToggle` ruft `useFavorites` bei jedem Klick neu auf. Jeder Aufruf legt ein eigenes Ref an und `toggle` ändert nur das Ref dieses neuen Aufrufs. Dessen Watcher schreibt in den Speicher, darum stimmt nach dem Neuladen alles, aber `count` und `isFavorite` gehören zum ersten Aufruf und ändern sich nicht. Der Watcher aus dem Klick gehört ausserdem zu keiner Komponente und läuft weiter. Ein Composable wird deshalb einmal synchron in `<script setup>` aufgerufen.
 
 ```js
 const { count, isFavorite, toggle } = useFavorites()
@@ -268,7 +268,7 @@ Der Knopf ruft danach direkt `toggle(6)` auf.
 
 ## Die App nach Teil 5
 
-Was die Aufträge von Martina Hostettler in diesem Teil ergeben haben, steht im Kursrepo im Ordner `case/05-reactivity/de`. Die App merkt sich Suchtext, Kategorie und Favoriten mit den Composables in `src/composables`, und die Liste folgt dem Suchfeld nach einer kurzen Pause. Im Katalog steht der Fokus gleich im Suchfeld. Der Dialog schliesst mit Escape und führt den Fokus hinein und wieder hinaus. Den Listener für die Adresse meldet `App` jetzt in `onMounted` an und in `onUnmounted` wieder ab. Die Tests im Ordner `tests` prüfen die Wünsche aus diesem Teil.
+Was die Aufträge von Martina Hostettler in diesem Teil ergeben haben, steht im Kursrepo im Ordner `case/05-reactivity/de`. Die App merkt sich Suchtext, Kategorie und Favoriten mit den Composables in `src/composables`. Die Liste folgt dem Suchfeld nach einer kurzen Pause. Im Katalog steht der Fokus gleich im Suchfeld. Der Dialog schliesst mit Escape und führt den Fokus hinein und wieder hinaus. Den Listener für die Adresse meldet `App` jetzt in `onMounted` an und in `onUnmounted` wieder ab. Die Tests im Ordner `tests` prüfen die Wünsche aus diesem Teil.
 
 ```bash
 npm install

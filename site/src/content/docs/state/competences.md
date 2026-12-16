@@ -15,7 +15,7 @@ Mit diesem Raster schätzt du ein, ob du für die Prüfung und das Projekt berei
 | geteilten Zustand in ein Modul legen | Gib eine Liste aus einem Modul so heraus, dass andere Dateien sie nur lesen können. | [Zustand am richtigen Ort](../where-state-belongs/#ein-modul-für-geteilten-zustand) |
 | begründen, wann eine App keinen Store braucht | Erkläre, warum ein offener Dialog keinen Store braucht. | [Zustand am richtigen Ort](../where-state-belongs/#ohne-store-auskommen) |
 | einen Setup Store mit Pinia schreiben | Schreib einen Store für die Favoriten mit State, Getter und Action. | [Pinia](../pinia/#setup-stores) |
-| einen Store zerlegen, ohne die Verbindung zu verlieren | Erkläre, warum `const { count } = store` stehen bleibt, und behebe es. | [Pinia](../pinia/#stores-zerlegen-mit-storetorefs) |
+| einen Store zerlegen, ohne die Verbindung zu verlieren | Erkläre, warum `const { count } = store` stehen bleibt. Behebe es. | [Pinia](../pinia/#stores-zerlegen-mit-storetorefs) |
 | einen Store in einem Guard verwenden | Lass einen Guard die Anmeldung aus dem Store prüfen. | [Pinia](../pinia/#ein-store-im-navigation-guard) |
 | Stores testen | Teste einen Store mit einem frischen Pinia für jeden Test. | [Pinia](../pinia/#stores-testen) |
 | Daten in einer Action laden und jeden Zustand zeigen | Lade den Katalog in einer Action und zeig Laden, Fehler und Liste. | [Daten von einer API](../data-from-an-api/#laden-in-einer-action) |
@@ -40,11 +40,11 @@ Die Fallbeispiel-App hält den Suchtext, die Sortierung, den Zustand des Dialogs
 :::solution[Lösung]
 | Zustand | Ort | Grund |
 |---|---|---|
-| Suchtext und Sortierung | die Query der Adresse | Ein Link soll sie weitergeben, und ein Neuladen soll sie behalten. |
+| Suchtext und Sortierung | die Query der Adresse | Ein Link soll sie weitergeben und ein Neuladen soll sie behalten. |
 | ob der Dialog offen ist | ein `ref` im Dialog | Nur diese Komponente braucht den Wert. |
-| Favoriten | ein Store, zusätzlich im `localStorage` | Kopf, Katalog und Favoritenseite brauchen sie, und sie sollen ein Neuladen und andere Tabs überstehen. |
+| Favoriten | ein Store, zusätzlich im `localStorage` | Kopf, Katalog und Favoritenseite brauchen sie. Sie sollen ein Neuladen und andere Tabs überstehen. |
 | angemeldetes Mitglied | ein Store | Kopf, Guard und Formular brauchen es, ob die Anmeldung gilt, entscheidet aber der Server mit seinem Cookie. |
-| eigene Anfragen | der Server, im Browser eine Kopie im Store | Das Team muss sie sehen, und Kopf, Seite eines Dings und Übersicht zeigen sie. |
+| eigene Anfragen | der Server, im Browser eine Kopie im Store | Das Team muss sie sehen. Kopf, Seite eines Dings und Übersicht zeigen sie. |
 | Katalog | der Server, im Browser eine Kopie im Store | Rückgaben an der Theke ändern ihn für alle. |
 | Entwurf einer Anfrage | das Formular, zusätzlich im `sessionStorage` | Nur das Formular braucht ihn, er soll aber das Neuladen in seinem Tab überstehen. |
 
@@ -110,12 +110,12 @@ beforeEach(() => {
 })
 ```
 
-In der ersten Erwartung steht `favorites.count`, in der zweiten `false`. `setActivePinia(createPinia())` legt vor jedem Test ein frisches Pinia an, und `useFavoritesStore()` liefert danach einen leeren Store. Ohne diese Zeile gäbe es kein aktives Pinia, und der Aufruf des Stores würde mit einem Fehler abbrechen. Ein Pinia für alle Tests würde den State von einem Test in den nächsten tragen.
+In der ersten Erwartung steht `favorites.count`, in der zweiten `false`. `setActivePinia(createPinia())` legt vor jedem Test ein frisches Pinia an und `useFavoritesStore()` liefert danach einen leeren Store. Ohne diese Zeile gäbe es kein aktives Pinia und der Aufruf des Stores würde mit einem Fehler abbrechen. Ein Pinia für alle Tests würde den State von einem Test in den nächsten tragen.
 :::
 ::::
 
 ::::exercise[Vorhersagen]
-Das Programm baut drei Antworten von Hand, wie sie die Kurs-API schicken könnte, und bricht danach einen Aufruf von `fetch` ab. Was gibt es aus?
+Das Programm baut drei Antworten von Hand, wie sie die Kurs-API schicken könnte. Danach bricht es einen Aufruf von `fetch` ab. Was gibt es aus?
 
 ::code{file="examples/07-state/review/{lang}/answers.mjs" run="false"}
 
@@ -127,12 +127,12 @@ Das Programm baut drei Antworten von Hand, wie sie die Kurs-API schicken könnte
 AbortError
 ```
 
-`fetch` erfüllt sein Promise bei jeder Antwort des Servers, auch bei 401 und 503. Ob es geklappt hat, sagt erst `response.ok`, das nur für einen Status von 200 bis 299 `true` ist. Abgelehnt wird nur ohne Antwort, und ein abgebrochener Aufruf lehnt mit einem Fehler namens `AbortError` ab, noch bevor eine Anfrage hinausgeht.
+`fetch` erfüllt sein Promise bei jeder Antwort des Servers, auch bei 401 und 503. Ob es geklappt hat, sagt erst `response.ok`, das nur für einen Status von 200 bis 299 `true` ist. Abgelehnt wird nur ohne Antwort und ein abgebrochener Aufruf lehnt mit einem Fehler namens `AbortError` ab, noch bevor eine Anfrage hinausgeht.
 :::
 ::::
 
 ::::exercise[Fehler finden]
-Jede Reservationsanfrage scheitert, trotzdem meldet die Seite Erfolg, und in «Meine Anfragen» erscheint ein Eintrag ohne Nummer und ohne Tage. Finde die zwei Fehler in der Action `send`.
+Jede Reservationsanfrage scheitert, trotzdem meldet die Seite Erfolg und in «Meine Anfragen» erscheint ein Eintrag ohne Nummer und ohne Tage. Finde die zwei Fehler in der Action `send`.
 
 ```js
 async function send(request) {
@@ -147,7 +147,7 @@ async function send(request) {
 ```
 
 :::solution[Lösung]
-Der Header `Content-Type: application/json` fehlt. Ohne ihn schickt der Browser den Text als `text/plain`, und die Kurs-API antwortet mit 415 und der Meldung, dass sie nur JSON annimmt. Ausserdem prüft `send` den Status nicht und legt die Fehlermeldung als Anfrage in die Liste.
+Der Header `Content-Type: application/json` fehlt. Ohne ihn schickt der Browser den Text als `text/plain` und die Kurs-API antwortet mit 415 und der Meldung, dass sie nur JSON annimmt. Ausserdem prüft `send` den Status nicht und legt die Fehlermeldung als Anfrage in die Liste.
 
 ```js
 async function send(request) {
@@ -169,7 +169,7 @@ async function send(request) {
 Die Projekte von Teil 7 sprechen die Kurs-API über den Proxy von Vite unter `/api/de` an und nicht direkt unter `http://localhost:3000/de`. Begründe diese Entscheidung.
 
 :::solution[Lösung]
-Für den Browser gehen alle Aufrufe an die Origin der App, erst Vite leitet sie an Port 3000 weiter. Darum braucht es kein CORS, und der Browser schickt vor einem `POST` mit JSON keine Vorabfrage mit `OPTIONS`. Das Cookie der Anmeldung geht ohne `credentials: 'include'` mit, und der Server muss die Origin nicht erlauben. Im Code steht nur die Adresse `/api/de`, die `VITE_API_URL` für eine andere Umgebung ersetzen kann.
+Für den Browser gehen alle Aufrufe an die Origin der App, erst Vite leitet sie an Port 3000 weiter. Darum braucht es kein CORS und der Browser schickt vor einem `POST` mit JSON keine Vorabfrage mit `OPTIONS`. Das Cookie der Anmeldung geht ohne `credentials: 'include'` mit und der Server muss die Origin nicht erlauben. Im Code steht nur die Adresse `/api/de`, die `VITE_API_URL` für eine andere Umgebung ersetzen kann.
 :::
 ::::
 
@@ -213,13 +213,13 @@ router.beforeEach(async (to) => {
 ```
 
 :::solution[Lösung]
-Im Store steht `'/session'`, im Guard `await auth.restore()`. Nach dem Neuladen ist der Store leer, das Session-Cookie aber noch da, und `GET /session` fragt die Kurs-API, wer angemeldet ist. Ohne `await` prüft der Guard `isTeam`, bevor die Antwort da ist, und schickt das Teammitglied auf die Anmeldung. `??=` sorgt dafür, dass App und Guard dasselbe Promise bekommen und die App nur einmal fragt.
+Im Store steht `'/session'`, im Guard `await auth.restore()`. Nach dem Neuladen ist der Store leer, das Session-Cookie aber noch da. `GET /session` fragt die Kurs-API, wer angemeldet ist. Ohne `await` prüft der Guard `isTeam`, bevor die Antwort da ist. Dann schickt er das Teammitglied auf die Anmeldung. `??=` sorgt dafür, dass App und Guard dasselbe Promise bekommen und die App nur einmal fragt.
 :::
 ::::
 
 ## Die App nach Teil 7
 
-Was die Aufträge von Martina Hostettler in diesem Teil ergeben haben, steht im Kursrepo im Ordner `case/07-state/de`. Pinia hält Katalog, Anmeldung, Favoriten und Anfragen in Stores, und die Daten kommen von der Kurs-API. Mitglieder melden sich bei der API an, bleiben eine Sitzung lang angemeldet und sehen ihre Anfragen im Kopf und auf der Seite «Meine Anfragen». Das Team erfasst Rückgaben bei der API, die Favoriten sind in allen Tabs dieselben, und eine angefangene Anfrage bleibt in ihrem Tab erhalten. Die Tests im Ordner `tests` prüfen die Wünsche aus diesem Teil.
+Was die Aufträge von Martina Hostettler in diesem Teil ergeben haben, steht im Kursrepo im Ordner `case/07-state/de`. Pinia hält Katalog, Anmeldung, Favoriten und Anfragen in Stores. Die Daten kommen von der Kurs-API. Mitglieder melden sich bei der API an, bleiben eine Sitzung lang angemeldet und sehen ihre Anfragen im Kopf und auf der Seite «Meine Anfragen». Das Team erfasst Rückgaben bei der API, die Favoriten sind in allen Tabs dieselben und eine angefangene Anfrage bleibt in ihrem Tab erhalten. Die Tests im Ordner `tests` prüfen die Wünsche aus diesem Teil.
 
 ```bash
 npm install
