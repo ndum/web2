@@ -76,7 +76,7 @@ Im Beispiel beginnt die Seite eines Dings oben, auch wenn du weit unten in der L
 
 Bei einer SPA lädt der Browser keine neue Seite, und ein Screenreader bemerkt den Wechsel nicht von selbst. In einer [Nutzerstudie von Gatsby](https://v2.gatsbyjs.com/blog/2019-07-11-user-testing-accessible-client-routing) mit Menschen mit Behinderungen schnitt der Fokus auf der Überschrift der neuen Seite am besten ab. Die Überschrift bekommt dafür `tabindex="-1"`, damit sie den Fokus annehmen kann, ohne in der Reihenfolge der Tabulatortaste zu erscheinen. Gesetzt wird der Fokus nach `await nextTick()`, denn `afterEach` läuft, bevor Vue die neue Seite rendert. Beim ersten Laden steht `from` auf `START_LOCATION`, dann bleibt der Fokus, wo der Browser ihn hat.
 
-Die Fallbeispiel-App fragt vorher, ob die neue Seite den Fokus schon selbst in `main` gesetzt hat. Der Katalog tut das mit seinem Suchfeld aus Kapitel 5.3 und behält es. Die Seite eines Dings setzt ihren Titel selbst, denn den Namen des Dings kennt erst sie. Kapitel 8.5 kommt auf weitere Techniken zurück, etwa den Link zum Überspringen der Navigation und den Fokus auf der Karte nach dem Zurück-Knopf.
+Die Fallbeispiel-App fragt vorher, ob die neue Seite den Fokus schon selbst in `main` gesetzt hat. Der Katalog tut das mit seinem Suchfeld aus [Kapitel 5.3](../../reactivity/lifecycle/) und behält es. Die Seite eines Dings setzt ihren Titel selbst, denn den Namen des Dings kennt erst sie. [Kapitel 8.5](../../architecture/accessibility/) kommt auf weitere Techniken zurück, etwa den Link zum Überspringen der Navigation und den Fokus auf der Karte nach dem Zurück-Knopf.
 
 ## Im Code
 

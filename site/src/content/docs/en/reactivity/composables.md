@@ -106,7 +106,7 @@ At this level, a plain `JSON.parse(stored)` stands where the solution calls `par
 ::::
 
 ::::exercise[Going further]
-If you solved the exercises of chapter 5.2, `lorraine-commons-search` still holds plain text, and `JSON.parse` fails on it. Extend `useLocalStorage` so that a broken entry and a value whose type differs from the initial value count as a missing entry. Then create `src/composables/useFavorites.js`. `useFavorites()` stores the ids of the favorites with `useLocalStorage` under the key `lorraine-commons-favorites` and returns `favorites`, `isFavorite`, `toggle` and `count`. `App` uses it in place of its own code for the favorites.
+If you solved the exercises of [chapter 5.2](../watchers/), `lorraine-commons-search` still holds plain text, and `JSON.parse` fails on it. Extend `useLocalStorage` so that a broken entry and a value whose type differs from the initial value count as a missing entry. Then create `src/composables/useFavorites.js`. `useFavorites()` stores the ids of the favorites with `useLocalStorage` under the key `lorraine-commons-favorites` and returns `favorites`, `isFavorite`, `toggle` and `count`. `App` uses it in place of its own code for the favorites.
 
 :::solution[Solution]
 ::code{file="exercises/05-reactivity/composables/solution/{lang}/src/composables/useLocalStorage.js" lines="11-19"}

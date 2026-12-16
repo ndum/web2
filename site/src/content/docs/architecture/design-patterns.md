@@ -33,7 +33,7 @@ Ein Entwurfsmuster beschreibt eine bewährte Lösung für ein Problem, das beim 
 
 ## Der Beobachter in der Reaktivität
 
-Beim Muster Beobachter erfahren alle abhängigen Objekte automatisch, dass sich ein Objekt geändert hat. Die Reaktivität von Vue arbeitet nach diesem Muster. Vue merkt sich, [welche Effekte einen reaktiven Wert lesen](https://vuejs.org/guide/extras/reactivity-in-depth.html), und führt sie nach einer Änderung erneut aus. Jede Komponente zeichnet Vue in einem solchen Effekt, und ein `watch` ist ein Beobachter, den du selbst schreibst. Der Exkurs 1.5 hat ein kleines System dieser Art mit einem Proxy gebaut.
+Beim Muster Beobachter erfahren alle abhängigen Objekte automatisch, dass sich ein Objekt geändert hat. Die Reaktivität von Vue arbeitet nach diesem Muster. Vue merkt sich, [welche Effekte einen reaktiven Wert lesen](https://vuejs.org/guide/extras/reactivity-in-depth.html), und führt sie nach einer Änderung erneut aus. Jede Komponente zeichnet Vue in einem solchen Effekt, und ein `watch` ist ein Beobachter, den du selbst schreibst. Der [Exkurs 1.5](../../javascript/proxies/) hat ein kleines System dieser Art mit einem Proxy gebaut.
 
 ## Darstellung und Container
 
@@ -61,7 +61,7 @@ Der Schlüssel ist ein `Symbol`, das andere Dateien importieren. Ein Symbol kann
 
 ## Ein Adapter für die API
 
-Ein Adapter übersetzt eine Schnittstelle in die, die ein anderer Teil des Codes erwartet. Die Stores erwarten Funktionen wie `loadItems()`, die mit `ok`, `status` und `data` antworten. Für die Kurs-API übersetzt `createHttpApi` dafür Adressen, Methoden, Statuscodes und JSON, wie Kapitel 8.1 gezeigt hat. Dieselben Antworten gibt `createMemoryApi` aus dem Speicher des Browsers, ohne Server. Welche der beiden die App bekommt, entscheidet `createApi`, und kein Store merkt den Unterschied. Die Demo für die Mitgliederversammlung in Kapitel 8.6 läuft darum mit derselben App und `createMemoryApi`.
+Ein Adapter übersetzt eine Schnittstelle in die, die ein anderer Teil des Codes erwartet. Die Stores erwarten Funktionen wie `loadItems()`, die mit `ok`, `status` und `data` antworten. Für die Kurs-API übersetzt `createHttpApi` dafür Adressen, Methoden, Statuscodes und JSON, wie [Kapitel 8.1](../structure-and-layers/) gezeigt hat. Dieselben Antworten gibt `createMemoryApi` aus dem Speicher des Browsers, ohne Server. Welche der beiden die App bekommt, entscheidet `createApi`, und kein Store merkt den Unterschied. Die Demo für die Mitgliederversammlung in [Kapitel 8.6](../build-and-deployment/) läuft darum mit derselben App und `createMemoryApi`.
 
 ## Der Store als Fassade
 

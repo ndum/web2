@@ -29,7 +29,7 @@ Nach diesem Kapitel kannst du
 
 ## Code prüfen, den du nicht geschrieben hast
 
-Kapitel 0.1 hat festgehalten, dass Assistenten bei Vue Muster vorschlagen können, die der Kurs nicht verwendet oder die veraltet sind. Was du committest, verantwortest du, egal wer es geschrieben hat. Lies vorgeschlagenen Code darum wie in einem Review, Zeile für Zeile, und such für jedes Muster, das dir fremd ist, die Stelle in der Dokumentation. Im Projekt erklärst du im Screencast Eigenheiten deines Codes, auch solche, die ein Werkzeug vorgeschlagen hat.
+[Kapitel 0.1](../../start/overview/) hat festgehalten, dass Assistenten bei Vue Muster vorschlagen können, die der Kurs nicht verwendet oder die veraltet sind. Was du committest, verantwortest du, egal wer es geschrieben hat. Lies vorgeschlagenen Code darum wie in einem Review, Zeile für Zeile, und such für jedes Muster, das dir fremd ist, die Stelle in der Dokumentation. Im Projekt erklärst du im Screencast Eigenheiten deines Codes, auch solche, die ein Werkzeug vorgeschlagen hat.
 
 ## Muster aus Vue 2
 
@@ -55,11 +55,11 @@ Code in `<script setup>` läuft wie der Inhalt von `setup()`, und dort gibt es [
 
 ## Vuex und Vue CLI
 
-Für geteilten Zustand empfiehlt die Vue-Dokumentation Pinia, Vuex ist im Wartungsmodus. Ein Vorschlag mit `new Vuex.Store`, `commit` und `mapState` gehört darum in einen Store mit `defineStore`, wie in Kapitel 7.2. Ebenso ist [Vue CLI](https://cli.vuejs.org/) im Wartungsmodus, ein neues Projekt entsteht mit create-vue und Vite. Anleitungen mit `vue create` oder `npm run serve` stammen aus dieser Zeit.
+Für geteilten Zustand empfiehlt die Vue-Dokumentation Pinia, Vuex ist im Wartungsmodus. Ein Vorschlag mit `new Vuex.Store`, `commit` und `mapState` gehört darum in einen Store mit `defineStore`, wie in [Kapitel 7.2](../../state/pinia/). Ebenso ist [Vue CLI](https://cli.vuejs.org/) im Wartungsmodus, ein neues Projekt entsteht mit create-vue und Vite. Anleitungen mit `vue create` oder `npm run serve` stammen aus dieser Zeit.
 
 ## Verlorene Reaktivität
 
-Wer ein reaktives Objekt oder einen Store direkt zerlegt, bekommt Kopien der Werte. Die Seite zeigt dann den Stand vom Zerlegen und folgt keiner Änderung mehr, wie Kapitel 5.1 und 7.2 gezeigt haben.
+Wer ein reaktives Objekt oder einen Store direkt zerlegt, bekommt Kopien der Werte. Die Seite zeigt dann den Stand vom Zerlegen und folgt keiner Änderung mehr, wie [Kapitel 5.1](../../reactivity/in-detail/) und [7.2](../../state/pinia/) gezeigt haben.
 
 ::playground{dir="examples/08-architecture/lost-reactivity"}
 
@@ -67,7 +67,7 @@ Wer ein reaktives Objekt oder einen Store direkt zerlegt, bekommt Kopien der Wer
 
 ## Geänderte Props
 
-Daten fliessen in Vue nur von der Elternkomponente zum Kind, wie Kapitel 4.2 gezeigt hat. Weist ein Kind einer Prop einen neuen Wert zu, warnt Vue in der Konsole, und die Zuweisung wirkt nicht. Ändert es dagegen ein Array oder Objekt aus einer Prop, etwa mit `splice`, warnt Vue nicht, und die Änderung trifft die Daten der Elternkomponente.
+Daten fliessen in Vue nur von der Elternkomponente zum Kind, wie [Kapitel 4.2](../../components/props/) gezeigt hat. Weist ein Kind einer Prop einen neuen Wert zu, warnt Vue in der Konsole, und die Zuweisung wirkt nicht. Ändert es dagegen ein Array oder Objekt aus einer Prop, etwa mit `splice`, warnt Vue nicht, und die Änderung trifft die Daten der Elternkomponente.
 
 ::playground{dir="examples/08-architecture/mutated-prop"}
 
@@ -95,7 +95,7 @@ Diese Fragen helfen bei jedem vorgeschlagenen Stück Vue-Code.
 
 ## Tests und Linter als Sicherheitsnetz
 
-Tests prüfen, was der Code tun soll, und Kapitel 8.4 zeigt, wie du prüfst, ob sie einen Fehler auch bemerken. Ein Linter findet manche Fehler schon beim Tippen. create-vue richtet mit der Option «Linter» ESLint mit [eslint-plugin-vue](https://eslint.vuejs.org/rules/) ein, wie Kapitel 3.2 gezeigt hat. Seine Regeln für Vue 3 melden unter anderem geänderte Props mit `vue/no-mutating-props`, fehlende Schlüssel mit `vue/require-v-for-key`, `v-if` neben `v-for` mit `vue/no-use-v-if-with-v-for` und Muster aus Vue 2 mit Regeln wie `vue/no-deprecated-filter`. Verlorene Reaktivität erkennt er nur mit Regeln, die nicht in den Vorgaben stehen, und ob eine Liste richtig sortiert, weiss nur ein Test.
+Tests prüfen, was der Code tun soll, und [Kapitel 8.4](../testing/) zeigt, wie du prüfst, ob sie einen Fehler auch bemerken. Ein Linter findet manche Fehler schon beim Tippen. create-vue richtet mit der Option «Linter» ESLint mit [eslint-plugin-vue](https://eslint.vuejs.org/rules/) ein, wie [Kapitel 3.2](../../vue/first-project/) gezeigt hat. Seine Regeln für Vue 3 melden unter anderem geänderte Props mit `vue/no-mutating-props`, fehlende Schlüssel mit `vue/require-v-for-key`, `v-if` neben `v-for` mit `vue/no-use-v-if-with-v-for` und Muster aus Vue 2 mit Regeln wie `vue/no-deprecated-filter`. Verlorene Reaktivität erkennt er nur mit Regeln, die nicht in den Vorgaben stehen, und ob eine Liste richtig sortiert, weiss nur ein Test.
 
 ## Dem Assistenten Kontext geben
 

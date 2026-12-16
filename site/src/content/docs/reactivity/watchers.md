@@ -45,7 +45,7 @@ localStorage.getItem('lorraine-commons-search') // 'zelt'
 localStorage.getItem('lorraine-commons-sort') // null
 ```
 
-Der `localStorage` speichert nur Texte, eine Zahl kommt als Text zurück. Er gehört zur Origin der Seite, also zur Kombination aus Protokoll, Host und Port, und bleibt erhalten, wenn der Browser schliesst. Alle Projekte, die auf `localhost:5173` laufen, teilen sich darum dieselben Einträge. In den DevTools des Browsers findest du sie bei «Application», auf Deutsch «Anwendung», unter «Local Storage». Ein Watcher auf den Suchtext schreibt jede Änderung hinein, und beim Start liest die App den Eintrag mit `getItem` zurück. Kapitel 7.4 kommt auf den Speicher zurück und zeigt, was nicht hineingehört.
+Der `localStorage` speichert nur Texte, eine Zahl kommt als Text zurück. Er gehört zur Origin der Seite, also zur Kombination aus Protokoll, Host und Port, und bleibt erhalten, wenn der Browser schliesst. Alle Projekte, die auf `localhost:5173` laufen, teilen sich darum dieselben Einträge. In den DevTools des Browsers findest du sie bei «Application», auf Deutsch «Anwendung», unter «Local Storage». Ein Watcher auf den Suchtext schreibt jede Änderung hinein, und beim Start liest die App den Eintrag mit `getItem` zurück. [Kapitel 7.4](../../state/persistence/) kommt auf den Speicher zurück und zeigt, was nicht hineingehört.
 
 ## Quellen
 

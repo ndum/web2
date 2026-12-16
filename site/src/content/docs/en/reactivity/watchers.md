@@ -45,7 +45,7 @@ localStorage.getItem('lorraine-commons-search') // 'tent'
 localStorage.getItem('lorraine-commons-sort') // null
 ```
 
-Only strings go into `localStorage`, so a number comes back as a string. The storage belongs to the origin of the page, meaning the combination of protocol, host and port, and it outlives closing the browser. Every project you run on `localhost:5173` therefore sees the same entries. In the browser's DevTools you'll find them under "Application" and "Local Storage". A watcher on the search text writes each change there, and on start the app reads the entry back with `getItem`. Chapter 7.4 returns to the storage and shows what must never go into it.
+Only strings go into `localStorage`, so a number comes back as a string. The storage belongs to the origin of the page, meaning the combination of protocol, host and port, and it outlives closing the browser. Every project you run on `localhost:5173` therefore sees the same entries. In the browser's DevTools you'll find them under "Application" and "Local Storage". A watcher on the search text writes each change there, and on start the app reads the entry back with `getItem`. [Chapter 7.4](../../state/persistence/) returns to the storage and shows what must never go into it.
 
 ## Sources
 

@@ -23,7 +23,7 @@ After this chapter you can
 
 In the browser, data from the server is only ever a copy. [TanStack Query](https://tanstack.com/query/latest/docs/framework/vue/overview) describes such server state through four properties. It lives somewhere the app doesn't own, the app can only reach it asynchronously, others can change it without the app knowing, and the app's copy can fall out of date.
 
-A store like the one from chapter 7.3 leaves all of this to you. It loads, tracks the status and loads again after a change, without knowing whether another page is fetching the same data at the same moment. Libraries for server state take this work over and keep the answers in a cache.
+A store like the one from [chapter 7.3](../data-from-an-api/) leaves all of this to you. It loads, tracks the status and loads again after a change, without knowing whether another page is fetching the same data at the same moment. Libraries for server state take this work over and keep the answers in a cache.
 
 ## Setting up Pinia Colada
 

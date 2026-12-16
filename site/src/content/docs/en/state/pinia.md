@@ -52,7 +52,7 @@ Every component that calls `useFavoritesStore()` receives the same store. A setu
 
 ## Taking stores apart with storeToRefs
 
-A store is a reactive object, so destructuring it directly yields copies of its values, just as with `reactive` in chapter 5.1. `storeToRefs` turns the state and the getters into refs that stay connected to the store.
+A store is a reactive object, so destructuring it directly yields copies of its values, just as with `reactive` in [chapter 5.1](../../reactivity/in-detail/). `storeToRefs` turns the state and the getters into refs that stay connected to the store.
 
 ::playground{dir="examples/07-state/store-to-refs"}
 
@@ -72,7 +72,7 @@ A guard runs outside of any component, so it calls the store [inside its functio
 
 ::playground{dir="examples/07-state/store-in-guard"}
 
-A member without a team account lands on the login page, as in chapter 6.4, only now the information comes from the store.
+A member without a team account lands on the login page, as in [chapter 6.4](../../routing/navigation-guards/), only now the information comes from the store.
 
 ## Stores in the developer tools
 

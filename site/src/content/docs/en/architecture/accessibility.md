@@ -33,7 +33,7 @@ The [Web Content Accessibility Guidelines 2.2](https://www.w3.org/TR/WCAG22/), W
 
 Both of these rules address public authorities, so neither binds the app of an association like Lorraine Commons. The running case app still follows WCAG 2.2 at level AA, because members with screen readers use it. Content that meets WCAG 2.2 [also meets WCAG 2.1](https://www.w3.org/TR/WCAG22/), the version eCH-0059 recommends.
 
-An SPA needs extra care, because when no new page loads, a screen reader doesn't notice that the view changed, as chapter 2.1 showed.
+An SPA needs extra care, because when no new page loads, a screen reader doesn't notice that the view changed, as [chapter 2.1](../../spa/web-pages-and-web-apps/) showed.
 
 ## Semantic HTML first
 
@@ -41,7 +41,7 @@ You can reach and press a `button` with the keyboard, and a screen reader announ
 
 ::code{file="case/08-architecture/{lang}/src/components/PageLayout.vue" lines="1-17"}
 
-The link does nothing but move the focus. The demo runs in hash mode, which chapter 8.6 explains. There the router reads everything after `#` as a path, so an ordinary link to `#main` would start a navigation and leave the focus where it was. `@click.prevent` therefore stops that navigation, and `skipToContent` moves the focus to `main` itself. `tabindex="-1"` lets `main` take the focus even though it isn't a control.
+The link does nothing but move the focus. The demo runs in hash mode, which [chapter 8.6](../build-and-deployment/) explains. There the router reads everything after `#` as a path, so an ordinary link to `#main` would start a navigation and leave the focus where it was. `@click.prevent` therefore stops that navigation, and `skipToContent` moves the focus to `main` itself. `tabindex="-1"` lets `main` take the focus even though it isn't a control.
 
 ## Names for buttons and links
 
@@ -57,7 +57,7 @@ WCAG 2.1.1 requires that everything works with the keyboard. The focus moves in 
 
 ## The focus after a change
 
-Since chapter 6.5, the running case app has moved the focus to the heading of the new page after each navigation. When someone used the back button to return from a thing to the catalog, the router restored the old scroll position, but the focus used to land in the search field far up the page. Now the catalog puts the focus on the card of that thing, and the page doesn't jump.
+Since [chapter 6.5](../../routing/lazy-loading-and-404/), the running case app has moved the focus to the heading of the new page after each navigation. When someone used the back button to return from a thing to the catalog, the router restored the old scroll position, but the focus used to land in the search field far up the page. Now the catalog puts the focus on the card of that thing, and the page doesn't jump.
 
 ::code{file="case/08-architecture/{lang}/src/features/catalog/CatalogView.vue" lines="68-76"}
 

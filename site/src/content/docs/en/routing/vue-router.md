@@ -79,11 +79,11 @@ Vue Router has [three kinds of history](https://router.vuejs.org/guide/essential
 
 In history mode, an address that someone opens directly or reloads goes to the server. The server has no file called `favorites` and, left alone, answers with 404. It needs a fallback rule that delivers `index.html` for every unknown address. The app then starts, and the router shows the page that belongs to the address. The Vite development server does this on its own, because its [`appType` option](https://vite.dev/config/shared-options.html#apptype) is set to `spa`.
 
-GitHub Pages has no such rule. For a page that doesn't exist, though, it serves the project's `404.html` if there is one ([GitHub Docs](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-custom-404-page-for-your-github-pages-site)). A copy of `index.html` under that name starts the app there as well. Chapter 8.6 shows how the build and the deployment take care of it.
+GitHub Pages has no such rule. For a page that doesn't exist, though, it serves the project's `404.html` if there is one ([GitHub Docs](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-custom-404-page-for-your-github-pages-site)). A copy of `index.html` under that name starts the app there as well. [Chapter 8.6](../../architecture/build-and-deployment/) shows how the build and the deployment take care of it.
 
 `createWebHistory(import.meta.env.BASE_URL)` takes its base path from Vite's `base` setting. The base path names the folder on the server where the app lives. An app at the root of a domain has the base path `/`. A project site on GitHub Pages sits in a subfolder named after the repo instead, at an address like `https://name.github.io/lorraine-commons/`, and needs [the base path `/lorraine-commons/`](https://vite.dev/guide/static-deploy.html#github-pages).
 
-The relative path `./` from part 2 stops working in history mode. At `/items/6`, the browser would look for the files of the app below `/items/`. From this part on, the running case app builds with the absolute path `/`, and chapter 8.6 sets the path for a subfolder when the app is published.
+The relative path `./` from part 2 stops working in history mode. At `/items/6`, the browser would look for the files of the app below `/items/`. From this part on, the running case app builds with the absolute path `/`, and [chapter 8.6](../../architecture/build-and-deployment/) sets the path for a subfolder when the app is published.
 
 :::deepdive[File-based routing]
 Since version 5, Vue Router can generate the routes from the files in a folder. The `VueRouter` plugin from `vue-router/vite` goes into `vite.config.js` ahead of `vue()`, the pages live in `src/pages`, and the generated routes come from `vue-router/auto-routes`.
@@ -164,7 +164,7 @@ From the name, the router builds the same address `/` that the link held before,
 | Mistake | What helps |
 |---|---|
 | The console reports `injection "Symbol(router)" not found`. | `main.js` lacks `app.use(router)`. |
-| A page stays empty, and the console reports `No match found for location` with the code `VUE_ROUTER_R0004`. | No route matches the address. Check the path in the list, and expect a route for all unknown addresses in chapter 6.5. |
+| A page stays empty, and the console reports `No match found for location` with the code `VUE_ROUTER_R0004`. | No route matches the address. Check the path in the list, and expect a route for all unknown addresses in [chapter 6.5](../lazy-loading-and-404/). |
 | A link written as `<a href="/favorites">` reloads the whole page. | Use `RouterLink`, which catches the click and changes the page without a reload. |
 | After a reload, the server answers with 404. | The server has to deliver `index.html` for unknown paths. On GitHub Pages, a copy named `404.html` does the job. |
 | At an address like `/items/6`, the styles and the script of the app are missing. | The base path is relative. In history mode, set `base` to an absolute path. |

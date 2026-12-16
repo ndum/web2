@@ -42,7 +42,7 @@ A store lives in the memory of the page and starts out empty after a reload. For
 
 Both hold nothing but text, so lists and objects go in through `JSON.stringify` and come back out through `JSON.parse`.
 
-Chapter 5.2 kept the search text in `localStorage`, and chapter 5.4 built the composable `useLocalStorage` for it. Since part 6, the filter lives in the address, and the browser's storage keeps the favorites.
+[Chapter 5.2](../../reactivity/watchers/) kept the search text in `localStorage`, and [chapter 5.4](../../reactivity/composables/) built the composable `useLocalStorage` for it. Since part 6, the filter lives in the address, and the browser's storage keeps the favorites.
 
 ## Favorites in localStorage
 
@@ -50,7 +50,7 @@ When it's created, a setup store reads what the storage holds and writes every c
 
 ::playground{dir="examples/07-state/local-storage"}
 
-In the running case app, the store relies on the composable `useLocalStorage` from chapter 5.4, which in this part also follows changes made in other tabs. A setup store [can use almost any composable](https://pinia.vuejs.org/cookbook/composables.html).
+In the running case app, the store relies on the composable `useLocalStorage` from [chapter 5.4](../../reactivity/composables/), which in this part also follows changes made in other tabs. A setup store [can use almost any composable](https://pinia.vuejs.org/cookbook/composables.html).
 
 ::code{file="case/07-state/{lang}/src/stores/favorites.js"}
 
@@ -70,7 +70,7 @@ A form someone has started belongs in `sessionStorage`. The draft survives a rel
 
 ::playground{dir="examples/07-state/session-draft"}
 
-Emptying the form deletes the draft, and so does sending it. In the running case app, the draft takes over from the question on leaving that chapter 6.4 introduced, since anyone who leaves the page now finds the input again on their return.
+Emptying the form deletes the draft, and so does sending it. In the running case app, the draft takes over from the question on leaving that [chapter 6.4](../../routing/navigation-guards/) introduced, since anyone who leaves the page now finds the input again on their return.
 
 ## Nothing secret in storage
 
@@ -143,7 +143,7 @@ A thing's page keeps a draft of its form in `sessionStorage`, under `lorraine-co
 :::solution[Solution]
 ::code{file="exercises/07-state/persistence/solution/{lang}/src/views/ItemView.vue" lines="12-37"}
 
-When only the number changes, the router keeps the page, as in chapter 6.2. The watcher on `key` then picks up the draft of the new thing.
+When only the number changes, the router keeps the page, as in [chapter 6.2](../../routing/params-and-query/). The watcher on `key` then picks up the draft of the new thing.
 :::
 ::::
 

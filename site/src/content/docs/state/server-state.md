@@ -23,7 +23,7 @@ Nach diesem Kapitel kannst du
 
 Die Daten vom Server sind im Browser nur eine Kopie. [TanStack Query](https://tanstack.com/query/latest/docs/framework/vue/overview) beschreibt solchen Server State mit vier Eigenschaften. Er liegt an einem Ort, den die App nicht besitzt, die App erreicht ihn nur über asynchrone Zugriffe, andere können ihn ohne ihr Wissen ändern, und ihre Kopie kann veralten.
 
-Mit einem Store wie in Kapitel 7.3 kümmerst du dich um all das selbst. Er lädt, merkt sich den Status, lädt nach einer Änderung neu und weiss nicht, ob eine andere Seite dieselben Daten gerade auch lädt. Bibliotheken für Server State übernehmen diese Arbeit und halten die Antworten in einem Cache.
+Mit einem Store wie in [Kapitel 7.3](../data-from-an-api/) kümmerst du dich um all das selbst. Er lädt, merkt sich den Status, lädt nach einer Änderung neu und weiss nicht, ob eine andere Seite dieselben Daten gerade auch lädt. Bibliotheken für Server State übernehmen diese Arbeit und halten die Antworten in einem Cache.
 
 ## Pinia Colada einrichten
 

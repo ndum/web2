@@ -63,7 +63,7 @@ Daten vom Server lädt eine Action des Stores. Neben den Daten hält der Store d
 | leer | `status` ist `ready`, die Liste ist leer | einen Satz wie «Noch keine Anfragen.», damit niemand eine leere Fläche für einen Fehler hält |
 | Daten | `status` ist `ready` | die Liste |
 
-`fetch` lehnt nur ab, wenn gar keine Antwort kommt. Einen Status wie 503 prüft die Action selbst mit `response.ok`, wie in Kapitel 1.4.
+`fetch` lehnt nur ab, wenn gar keine Antwort kommt. Einen Status wie 503 prüft die Action selbst mit `response.ok`, wie in [Kapitel 1.4](../../javascript/async/).
 
 ::playground{dir="examples/07-state/load-in-action"}
 
@@ -83,19 +83,19 @@ Die Kurs-API simuliert die Anmeldung mit der Mitgliedernummer, ein Passwort kenn
 
 ::code{file="case/07-state/{lang}/src/stores/auth.js" lines="21-28"}
 
-Den Bereich des Teams schützt jetzt auch der Server. Eine Rückgabe ohne Konto des Teams lehnt die API mit 403 ab, egal was der Guard im Browser zeigt. Kapitel 7.4 erklärt, warum das Cookie für die Anmeldung besser passt als der Speicher des Browsers.
+Den Bereich des Teams schützt jetzt auch der Server. Eine Rückgabe ohne Konto des Teams lehnt die API mit 403 ab, egal was der Guard im Browser zeigt. [Kapitel 7.4](../persistence/) erklärt, warum das Cookie für die Anmeldung besser passt als der Speicher des Browsers.
 
 ## Den vorherigen Aufruf abbrechen
 
-Kapitel 5.2 hat veraltete Antworten mit einer Aufräumfunktion übergangen. Mit einem `AbortController` aus Kapitel 1.4 bricht dieselbe Aufräumfunktion den alten Aufruf ab, statt seine Antwort nur zu übergehen.
+[Kapitel 5.2](../../reactivity/watchers/) hat veraltete Antworten mit einer Aufräumfunktion übergangen. Mit einem `AbortController` aus [Kapitel 1.4](../../javascript/async/) bricht dieselbe Aufräumfunktion den alten Aufruf ab, statt seine Antwort nur zu übergehen.
 
 ::playground{dir="examples/07-state/abort-previous"}
 
-Klickst du schnell mehrmals auf «Nächstes Ding», meldet die Konsole die abgebrochenen Aufrufe, und nur die letzte Antwort erscheint. Ein abgebrochener Aufruf von `fetch` lehnt mit einem `AbortError` ab, und die Seite übergeht ihn. Wie in Kapitel 1.4 bricht `AbortSignal.timeout` einen Aufruf ab, der zu lange dauert.
+Klickst du schnell mehrmals auf «Nächstes Ding», meldet die Konsole die abgebrochenen Aufrufe, und nur die letzte Antwort erscheint. Ein abgebrochener Aufruf von `fetch` lehnt mit einem `AbortError` ab, und die Seite übergeht ihn. Wie in [Kapitel 1.4](../../javascript/async/) bricht `AbortSignal.timeout` einen Aufruf ab, der zu lange dauert.
 
 ## Die Adresse der API und CORS
 
-Die Projekte dieses Teils lesen die Adresse der API aus `VITE_API_URL` und nehmen sonst `/api/de`. Der Proxy von Vite aus Kapitel 6.2 leitet alles unter `/api` an die Kurs-API weiter. Für den Browser liegen App und API damit auf derselben Origin.
+Die Projekte dieses Teils lesen die Adresse der API aus `VITE_API_URL` und nehmen sonst `/api/de`. Der Proxy von Vite aus [Kapitel 6.2](../../routing/params-and-query/) leitet alles unter `/api` an die Kurs-API weiter. Für den Browser liegen App und API damit auf derselben Origin.
 
 ::code{file="exercises/07-state/api/solution/{lang}/.env.example"}
 

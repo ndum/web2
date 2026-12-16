@@ -33,7 +33,7 @@ Die [Web Content Accessibility Guidelines 2.2](https://www.w3.org/TR/WCAG22/), k
 
 Beide Vorgaben richten sich an Behörden. Für die App eines Vereins wie Lorraine Commons ist keine von ihnen verbindlich. Die Fallbeispiel-App folgt trotzdem den WCAG 2.2 auf Stufe AA, denn Mitglieder mit einem Screenreader nutzen sie. Wer die WCAG 2.2 erfüllt, [erfüllt auch die WCAG 2.1](https://www.w3.org/TR/WCAG22/), die eCH-0059 empfiehlt.
 
-Eine SPA braucht dabei besondere Sorgfalt, denn ohne neue Seite merkt ein Screenreader nichts von einem Wechsel, wie Kapitel 2.1 gezeigt hat.
+Eine SPA braucht dabei besondere Sorgfalt, denn ohne neue Seite merkt ein Screenreader nichts von einem Wechsel, wie [Kapitel 2.1](../../spa/web-pages-and-web-apps/) gezeigt hat.
 
 ## Semantisches HTML zuerst
 
@@ -41,7 +41,7 @@ Ein `button` lässt sich mit der Tastatur erreichen und auslösen, ein Screenrea
 
 ::code{file="case/08-architecture/{lang}/src/components/PageLayout.vue" lines="1-17"}
 
-Der Link verschiebt nur den Fokus. Die Demo läuft im Hash-Modus, den Kapitel 8.6 erklärt. Dort liest der Router alles nach `#` als Pfad, und ein gewöhnlicher Link auf `#main` würde eine Navigation auslösen, statt den Fokus zu verschieben. Darum verhindert `@click.prevent` die Navigation, und `skipToContent` setzt den Fokus selbst auf `main`. Mit `tabindex="-1"` kann `main` den Fokus nehmen, obwohl es kein Bedienelement ist.
+Der Link verschiebt nur den Fokus. Die Demo läuft im Hash-Modus, den [Kapitel 8.6](../build-and-deployment/) erklärt. Dort liest der Router alles nach `#` als Pfad, und ein gewöhnlicher Link auf `#main` würde eine Navigation auslösen, statt den Fokus zu verschieben. Darum verhindert `@click.prevent` die Navigation, und `skipToContent` setzt den Fokus selbst auf `main`. Mit `tabindex="-1"` kann `main` den Fokus nehmen, obwohl es kein Bedienelement ist.
 
 ## Namen für Knöpfe und Links
 
@@ -57,7 +57,7 @@ Alles muss sich nach WCAG 2.1.1 mit der Tastatur bedienen lassen. Der Fokus wand
 
 ## Der Fokus nach einer Änderung
 
-Nach einer Navigation setzt die Fallbeispiel-App seit Kapitel 6.5 den Fokus auf die Überschrift der neuen Seite. Kommt jemand mit dem Zurück-Knopf vom Ding auf den Katalog, stellt der Router die alte Position wieder her, und der Fokus landete bisher im Suchfeld weit oben. Jetzt setzt der Katalog den Fokus auf die Karte des Dings, ohne dass die Seite springt.
+Nach einer Navigation setzt die Fallbeispiel-App seit [Kapitel 6.5](../../routing/lazy-loading-and-404/) den Fokus auf die Überschrift der neuen Seite. Kommt jemand mit dem Zurück-Knopf vom Ding auf den Katalog, stellt der Router die alte Position wieder her, und der Fokus landete bisher im Suchfeld weit oben. Jetzt setzt der Katalog den Fokus auf die Karte des Dings, ohne dass die Seite springt.
 
 ::code{file="case/08-architecture/{lang}/src/features/catalog/CatalogView.vue" lines="68-76"}
 

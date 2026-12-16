@@ -57,7 +57,7 @@ A component test checks the [public interface](https://vuejs.org/guide/scaling-u
 
 ## Testing a store and replacing fetch
 
-A store needs a fresh Pinia for every test, as in chapter 7.2. The test uses `vi.stubGlobal` to swap `fetch` for a function from `vi.fn` that returns a prepared answer and records every call. With it, the test checks the address, the method, the headers and the body without any server running.
+A store needs a fresh Pinia for every test, as in [chapter 7.2](../../state/pinia/). The test uses `vi.stubGlobal` to swap `fetch` for a function from `vi.fn` that returns a prepared answer and records every call. With it, the test checks the address, the method, the headers and the body without any server running.
 
 ::code{file="exercises/08-architecture/testing/solution/{lang}/tests/level-3.test.js" lines="1-27"}
 
@@ -65,7 +65,7 @@ After each test, `vi.unstubAllGlobals` brings back the real `fetch`. Otherwise t
 
 ## Testing composables
 
-A composable that only uses `ref`, `computed` and `watch` can be called straight from a test, which then checks the refs it returns, like the tests for chapter 5.4. Lifecycle hooks such as `onMounted` and `inject` only work while Vue sets up a component, though. A composable that uses them needs a [host component](https://vuejs.org/guide/scaling-up/testing.html#testing-composables) in a test, and the running case app has a small helper for this, modeled on the one in the Vue documentation.
+A composable that only uses `ref`, `computed` and `watch` can be called straight from a test, which then checks the refs it returns, like the tests for [chapter 5.4](../../reactivity/composables/). Lifecycle hooks such as `onMounted` and `inject` only work while Vue sets up a component, though. A composable that uses them needs a [host component](https://vuejs.org/guide/scaling-up/testing.html#testing-composables) in a test, and the running case app has a small helper for this, modeled on the one in the Vue documentation.
 
 ::code{file="case/08-architecture/{lang}/tests/with-setup.js"}
 

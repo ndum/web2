@@ -37,7 +37,7 @@ Ein Feature ist eine Funktion, die auch Mitglieder als Teil der App erkennen, et
 
 ![Ordner nach Art und nach Feature. Zwei Ordnerbäume nebeneinander. Links ist die App nach Art der Dateien geordnet, in views, components, stores und composables, und die vier markierten Dateien der Anfragen liegen in vier verschiedenen Ordnern. Rechts hat jedes Feature einen Ordner unter features, catalog und reservations mit ihren Seiten, Komponenten, Stores und Routen. Die Dateien der Anfragen liegen dort beisammen im Ordner reservations. Gemeinsame Bausteine stehen in components, die Schicht für die API in api.](../../../assets/figures/de/p8c1-folders.svg)
 
-Beide Ordnungen sind verbreitet, und für eine App mit wenigen Seiten reichen Ordner nach Art. Ordner nach Feature lohnen sich, sobald mehrere Leute an verschiedenen Funktionen arbeiten oder eine Funktion viele Dateien hat. Der Wechsel ist ein Entscheid, wie ihn Kapitel 8.3 festhält.
+Beide Ordnungen sind verbreitet, und für eine App mit wenigen Seiten reichen Ordner nach Art. Ordner nach Feature lohnen sich, sobald mehrere Leute an verschiedenen Funktionen arbeiten oder eine Funktion viele Dateien hat. Der Wechsel ist ein Entscheid, wie ihn [Kapitel 8.3](../architecture-decisions/) festhält.
 
 ## Schichten
 

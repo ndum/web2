@@ -52,7 +52,7 @@ Jede Komponente, die `useFavoritesStore()` aufruft, bekommt denselben Store. Ein
 
 ## Stores zerlegen mit storeToRefs
 
-Ein Store ist ein reaktives Objekt. Zerlegt man ihn direkt, bekommt man Kopien der Werte, wie bei `reactive` in Kapitel 5.1. `storeToRefs` macht aus State und Getters Refs, die mit dem Store verbunden bleiben.
+Ein Store ist ein reaktives Objekt. Zerlegt man ihn direkt, bekommt man Kopien der Werte, wie bei `reactive` in [Kapitel 5.1](../../reactivity/in-detail/). `storeToRefs` macht aus State und Getters Refs, die mit dem Store verbunden bleiben.
 
 ::playground{dir="examples/07-state/store-to-refs"}
 
@@ -72,7 +72,7 @@ Ein Guard läuft ausserhalb von Komponenten und ruft den Store darum [in seiner 
 
 ::playground{dir="examples/07-state/store-in-guard"}
 
-Ein Mitglied ohne Konto des Teams landet wie in Kapitel 6.4 auf der Anmeldung, die Information kommt jetzt aus dem Store.
+Ein Mitglied ohne Konto des Teams landet wie in [Kapitel 6.4](../../routing/navigation-guards/) auf der Anmeldung, die Information kommt jetzt aus dem Store.
 
 ## Stores in den Entwicklertools
 

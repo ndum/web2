@@ -63,7 +63,7 @@ An action of the store loads the data from the server. Besides the data, the sto
 | empty | `status` is `ready`, and the list is empty | a sentence like "No requests yet.", so nobody mistakes an empty area for an error |
 | data | `status` is `ready` | the list |
 
-`fetch` only rejects when no answer arrives at all. A status like 503 is something the action has to check itself with `response.ok`, as in chapter 1.4.
+`fetch` only rejects when no answer arrives at all. A status like 503 is something the action has to check itself with `response.ok`, as in [chapter 1.4](../../javascript/async/).
 
 ::playground{dir="examples/07-state/load-in-action"}
 
@@ -83,19 +83,19 @@ The course API simulates the login with the member number and knows no passwords
 
 ::code{file="case/07-state/{lang}/src/stores/auth.js" lines="21-28"}
 
-The server now protects the team area as well. It refuses a return from anyone without a team account with 403, whatever the guard in the browser shows. Chapter 7.4 explains why a cookie suits the login better than the browser's storage.
+The server now protects the team area as well. It refuses a return from anyone without a team account with 403, whatever the guard in the browser shows. [Chapter 7.4](../persistence/) explains why a cookie suits the login better than the browser's storage.
 
 ## Aborting the previous call
 
-In chapter 5.2, a cleanup function made the watcher ignore outdated answers. With an `AbortController` from chapter 1.4, the same cleanup function cancels the old call altogether.
+In [chapter 5.2](../../reactivity/watchers/), a cleanup function made the watcher ignore outdated answers. With an `AbortController` from [chapter 1.4](../../javascript/async/), the same cleanup function cancels the old call altogether.
 
 ::playground{dir="examples/07-state/abort-previous"}
 
-Click "Next thing" several times in quick succession, and the console reports the canceled calls, while only the last answer appears. A canceled fetch call rejects with an `AbortError`, which the page ignores. As in chapter 1.4, `AbortSignal.timeout` cancels a call that takes too long.
+Click "Next thing" several times in quick succession, and the console reports the canceled calls, while only the last answer appears. A canceled fetch call rejects with an `AbortError`, which the page ignores. As in [chapter 1.4](../../javascript/async/), `AbortSignal.timeout` cancels a call that takes too long.
 
 ## The address of the API and CORS
 
-The projects of this part read the address of the API from `VITE_API_URL` and fall back to `/api/en`. The Vite proxy from chapter 6.2 forwards everything below `/api` to the course API, so for the browser, the app and the API share one origin.
+The projects of this part read the address of the API from `VITE_API_URL` and fall back to `/api/en`. The Vite proxy from [chapter 6.2](../../routing/params-and-query/) forwards everything below `/api` to the course API, so for the browser, the app and the API share one origin.
 
 ::code{file="exercises/07-state/api/solution/{lang}/.env.example"}
 

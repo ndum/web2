@@ -89,8 +89,8 @@ The decisions of the running case app are in the folder `case/08-architecture/en
 
 1. Read ADR 3. Which sentence of the context would you miss most if it were gone?
 2. Compare ADR 2 and ADR 5. What does ADR 2 still say, and why does it stay in the repository?
-3. The login kept in an `HttpOnly` cookie from chapter 7.4 has no ADR yet. Write its context in two sentences.
-4. Which of these decisions deserve an ADR? The color of the header, Pinia for state, sorting by name as the default, the router's hash mode for the demo that chapter 8.6 builds.
+3. The login kept in an `HttpOnly` cookie from [chapter 7.4](../../state/persistence/) has no ADR yet. Write its context in two sentences.
+4. Which of these decisions deserve an ADR? The color of the header, Pinia for state, sorting by name as the default, the router's hash mode for the demo that [chapter 8.6](../build-and-deployment/) builds.
 
 :::solution[Answers]
 1. Most likely the last sentence. It says that a module with `ref` would have been enough, but that it doesn't show its changes in the developer tools and is harder to set up in tests. Without it, nobody would know that a simpler option existed or why the team passed on it.

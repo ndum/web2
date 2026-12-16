@@ -76,7 +76,7 @@ In the example, a thing's page starts at the top, even if you clicked far down i
 
 In an SPA, the browser never loads a new page, so a screen reader doesn't notice a change on its own. In a [user study by Gatsby](https://v2.gatsbyjs.com/blog/2019-07-11-user-testing-accessible-client-routing) with people with disabilities, moving the focus to the heading of the new page worked best. The heading gets `tabindex="-1"` for that, which lets it take the focus without becoming a stop for the Tab key. `afterEach` runs before Vue renders the new page, so the focus is set after `await nextTick()`. On the first load, `from` is `START_LOCATION`, and the focus stays wherever the browser put it.
 
-Before moving the focus, the running case app checks whether the new page has already placed it somewhere in `main`. The catalog does so with its search field from chapter 5.3 and keeps it there. A thing's page sets its own title, because only that page knows the thing's name. Chapter 8.5 returns to further techniques, such as a link that skips the navigation and the focus on the card after the back button.
+Before moving the focus, the running case app checks whether the new page has already placed it somewhere in `main`. The catalog does so with its search field from [chapter 5.3](../../reactivity/lifecycle/) and keeps it there. A thing's page sets its own title, because only that page knows the thing's name. [Chapter 8.5](../../architecture/accessibility/) returns to further techniques, such as a link that skips the navigation and the focus on the card after the back button.
 
 ## In code
 

@@ -42,7 +42,7 @@ Ein Store lebt im Speicher der Seite und ist nach dem Neuladen leer. Für Werte,
 
 Beide speichern nur Text, darum gehen Listen und Objekte mit `JSON.stringify` hinein und mit `JSON.parse` wieder heraus.
 
-Kapitel 5.2 hat den Suchtext im `localStorage` gespeichert und Kapitel 5.4 dafür das Composable `useLocalStorage` gebaut. Seit Teil 6 steht der Filter in der Adresse, im Speicher des Browsers bleiben die Favoriten.
+[Kapitel 5.2](../../reactivity/watchers/) hat den Suchtext im `localStorage` gespeichert und [Kapitel 5.4](../../reactivity/composables/) dafür das Composable `useLocalStorage` gebaut. Seit Teil 6 steht der Filter in der Adresse, im Speicher des Browsers bleiben die Favoriten.
 
 ## Favoriten im localStorage
 
@@ -50,7 +50,7 @@ Ein Setup Store liest beim Anlegen, was im Speicher steht, und schreibt jede Än
 
 ::playground{dir="examples/07-state/local-storage"}
 
-Die Fallbeispiel-App verwendet im Store das Composable `useLocalStorage` aus Kapitel 5.4. In diesem Teil folgt es auch Änderungen aus anderen Tabs. Ein Setup Store [kann fast jedes Composable nutzen](https://pinia.vuejs.org/cookbook/composables.html).
+Die Fallbeispiel-App verwendet im Store das Composable `useLocalStorage` aus [Kapitel 5.4](../../reactivity/composables/). In diesem Teil folgt es auch Änderungen aus anderen Tabs. Ein Setup Store [kann fast jedes Composable nutzen](https://pinia.vuejs.org/cookbook/composables.html).
 
 ::code{file="case/07-state/{lang}/src/stores/favorites.js"}
 
@@ -70,7 +70,7 @@ Ein angefangenes Formular gehört in den `sessionStorage`. Es übersteht das Neu
 
 ::playground{dir="examples/07-state/session-draft"}
 
-Ein leeres Formular löscht den Entwurf, und nach dem Senden ist das Formular leer. In der Fallbeispiel-App ersetzt der Entwurf die Rückfrage beim Verlassen aus Kapitel 6.4, denn wer die Seite verlässt, findet die Eingaben bei der Rückkehr wieder.
+Ein leeres Formular löscht den Entwurf, und nach dem Senden ist das Formular leer. In der Fallbeispiel-App ersetzt der Entwurf die Rückfrage beim Verlassen aus [Kapitel 6.4](../../routing/navigation-guards/), denn wer die Seite verlässt, findet die Eingaben bei der Rückkehr wieder.
 
 ## Nichts Geheimes im Speicher
 
@@ -143,7 +143,7 @@ Die Seite eines Dings hält einen Entwurf des Formulars im `sessionStorage` unte
 :::solution[Lösung]
 ::code{file="exercises/07-state/persistence/solution/{lang}/src/views/ItemView.vue" lines="12-37"}
 
-Der Router behält die Seite, wenn nur die Nummer wechselt, wie in Kapitel 6.2. Der Watcher auf `key` holt dann den Entwurf des neuen Dings.
+Der Router behält die Seite, wenn nur die Nummer wechselt, wie in [Kapitel 6.2](../../routing/params-and-query/). Der Watcher auf `key` holt dann den Entwurf des neuen Dings.
 :::
 ::::
 

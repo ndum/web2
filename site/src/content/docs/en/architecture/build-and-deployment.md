@@ -29,11 +29,11 @@ After this chapter you can
 
 ## The build
 
-`npm run build` turns the sources into the folder `dist`, which holds `index.html` and the files in `assets` whose names carry a hash, as in chapter 2.3. In the running case app, the team area ends up in separate files that only load when someone opens it. `npm run preview` serves the build locally. That command is [meant for checking only](https://vite.dev/guide/static-deploy.html) and isn't a production server. In production, a host for static sites serves `dist`.
+`npm run build` turns the sources into the folder `dist`, which holds `index.html` and the files in `assets` whose names carry a hash, as in [chapter 2.3](../../spa/tools/). In the running case app, the team area ends up in separate files that only load when someone opens it. `npm run preview` serves the build locally. That command is [meant for checking only](https://vite.dev/guide/static-deploy.html) and isn't a production server. In production, a host for static sites serves `dist`.
 
 ## The base path
 
-A project page on GitHub Pages lives at `https://name.github.io/repo/`, which is a subfolder. Without a base path, the browser looks for the app's files at the root of the domain, below `/assets/`, where they don't exist. So you set the option [`base`](https://vite.dev/guide/static-deploy.html#github-pages) in `vite.config.js` to `/repo/`, and the router picks up the path from `import.meta.env.BASE_URL`, as chapter 6.1 showed. You can also pass the path at build time with `vite build --base /repo/` instead of setting it in `vite.config.js`.
+A project page on GitHub Pages lives at `https://name.github.io/repo/`, which is a subfolder. Without a base path, the browser looks for the app's files at the root of the domain, below `/assets/`, where they don't exist. So you set the option [`base`](https://vite.dev/guide/static-deploy.html#github-pages) in `vite.config.js` to `/repo/`, and the router picks up the path from `import.meta.env.BASE_URL`, as [chapter 6.1](../../routing/vue-router/) showed. You can also pass the path at build time with `vite build --base /repo/` instead of setting it in `vite.config.js`.
 
 ## A fallback page for GitHub Pages
 
@@ -55,13 +55,13 @@ The demo of the running case app runs in the mode `demo`, and the file for that 
 
 ::code{file="case/08-architecture/{lang}/.env.demo"}
 
-`VITE_API=memory` gives the stores the stand-in for the API from chapter 8.2, which keeps the catalog, the login and the reservation requests in the browser's memory. `VITE_HISTORY=hash` makes the router keep the path after the `#`.
+`VITE_API=memory` gives the stores the stand-in for the API from [chapter 8.2](../design-patterns/), which keeps the catalog, the login and the reservation requests in the browser's memory. `VITE_HISTORY=hash` makes the router keep the path after the `#`.
 
 ::code{file="case/08-architecture/{lang}/src/router/index.js" lines="13-18"}
 
 The demo needs hash mode because of where it lives. It sits in a folder of the course site, and a site on GitHub Pages has only one `404.html`, which belongs to the course in this case. The browser never sends the part after `#` to the server, so the server only ever sees requests for the demo's folder. Every address of the demo therefore also works on a reload.
 
-Whatever the mode, the demo shares its origin with the course site, and with it the browser's storage. Favorites from the examples in chapter 7.4 show up in the demo too. The same goes for all project pages of one GitHub Pages account, because they all live at `name.github.io`. Keys in `localStorage` need names that belong to the app.
+Whatever the mode, the demo shares its origin with the course site, and with it the browser's storage. Favorites from the examples in [chapter 7.4](../../state/persistence/) show up in the demo too. The same goes for all project pages of one GitHub Pages account, because they all live at `name.github.io`. Keys in `localStorage` need names that belong to the app.
 
 Another kind of stand-in intercepts requests on their way to the network instead of inside the code. [Mock Service Worker](https://mswjs.io/) installs a service worker for this, and the app keeps calling `fetch` as usual. The running case app has no need for it, since its stores already get the API through an adapter.
 

@@ -61,7 +61,7 @@ Everything after the question mark is the query. It suits values that change a p
 
 The search field binds a computed value with `get` and `set`. `get` reads the text from the address, and `set` writes each change back with `router.replace`. `replace` overwrites the current history entry. With `push`, every keystroke would add an entry, and the back button would walk back letter by letter. A value of `undefined` removes the key from the address entirely.
 
-In the running case app, the search text, the category and the sort order move into the query. The search field updates the address only after the 300-millisecond pause from chapter 5.2, while category and sort order go there at once. The browser's storage from part 5 is no longer needed for the search text and the category. A reload keeps the address, the back button restores it, and a link passes it on.
+In the running case app, the search text, the category and the sort order move into the query. The search field updates the address only after the 300-millisecond pause from [chapter 5.2](../../reactivity/watchers/), while category and sort order go there at once. The browser's storage from part 5 is no longer needed for the search text and the category. A reload keeps the address, the back button restores it, and a link passes it on.
 
 ## Navigating in code
 

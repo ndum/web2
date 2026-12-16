@@ -65,7 +65,7 @@ In the catalog, the column stays empty, because its route has nothing to put the
 
 ## Data for routed pages
 
-Up to part 5, `App` passed its data to the pages as props. Now `RouterView` renders the pages, and `App` has no props to pass. In the running case app, `App` instead provides the catalog, the favorites and the signed-in member with `provide`, the way chapter 4.5 handled the member.
+Up to part 5, `App` passed its data to the pages as props. Now `RouterView` renders the pages, and `App` has no props to pass. In the running case app, `App` instead provides the catalog, the favorites and the signed-in member with `provide`, the way [chapter 4.5](../../components/provide-and-inject/) handled the member.
 
 ::code{file="case/06-routing/{lang}/src/App.vue" lines="34-43"}
 

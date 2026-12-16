@@ -31,7 +31,7 @@ Nach diesem Kapitel kannst du
 
 Zustand sind die Daten, die sich ändern, während jemand mit der App arbeitet, und die auf der Seite erscheinen. Die Fallbeispiel-App hat davon schon einiges. Das Suchfeld hält seinen Text, der Dialog weiss, ob er offen ist, `App` hält Katalog, Favoriten und Mitglied, und Suche, Kategorie und Sortierung stehen seit Teil 6 in der Adresse. Die Orte unterscheiden sich darin, wer den Zustand braucht und wie lange er leben soll.
 
-Für Zustand, den viele Teile der App brauchen, gibt es Stores. Ein Store ist ein Objekt ausserhalb der Komponenten, das Zustand hält und eigene Funktionen zum Ändern mitbringt. Diese Funktionen heissen Actions, und eine Action darf auch Daten vom Server holen. Kapitel 7.2 baut Stores mit der Bibliothek Pinia.
+Für Zustand, den viele Teile der App brauchen, gibt es Stores. Ein Store ist ein Objekt ausserhalb der Komponenten, das Zustand hält und eigene Funktionen zum Ändern mitbringt. Diese Funktionen heissen Actions, und eine Action darf auch Daten vom Server holen. [Kapitel 7.2](../pinia/) baut Stores mit der Bibliothek Pinia.
 
 | Art | Beispiel in der Fallbeispiel-App | Ort |
 |---|---|---|
@@ -51,7 +51,7 @@ Brauchen zwei Geschwister denselben Zustand, gehört er in ihre gemeinsame Elter
 
 ::playground{dir="examples/07-state/lift-state-up"}
 
-In tiefen Bäumen [wird das mühsam](https://vuejs.org/guide/scaling-up/state-management.html), weil die Props durch Komponenten wandern, die sie selbst nicht brauchen. Das nennt man Prop Drilling. Für einen Teilbaum helfen `provide` und `inject` aus Kapitel 4.5, und so hält es die Fallbeispiel-App seit Teil 6.
+In tiefen Bäumen [wird das mühsam](https://vuejs.org/guide/scaling-up/state-management.html), weil die Props durch Komponenten wandern, die sie selbst nicht brauchen. Das nennt man Prop Drilling. Für einen Teilbaum helfen `provide` und `inject` aus [Kapitel 4.5](../../components/provide-and-inject/), und so hält es die Fallbeispiel-App seit Teil 6.
 
 ## Ein Modul für geteilten Zustand
 
@@ -67,7 +67,7 @@ Ein Store lohnt sich, wenn viele Komponenten an verschiedenen Stellen denselben 
 
 Für die Fallbeispiel-App ergibt das diese Zuordnung.
 
-1. Die Favoriten brauchen Kopf, Katalog und die Seite der Favoriten. Sie kommen in einen Store und bleiben im Speicher des Browsers, wie Kapitel 7.4 zeigt.
+1. Die Favoriten brauchen Kopf, Katalog und die Seite der Favoriten. Sie kommen in einen Store und bleiben im Speicher des Browsers, wie [Kapitel 7.4](../persistence/) zeigt.
 2. Das angemeldete Mitglied brauchen Kopf, Guard und Formular. Es kommt in einen Store. Ob die Anmeldung gilt, entscheidet aber der Server.
 3. Suche, Kategorie und Sortierung bleiben in der Adresse.
 4. Die Anfragen liegen auf dem Server des Vereins. Ein Store hält die eigenen Anfragen als Kopie für den Kopf, die Seite eines Dings und die Übersicht.
@@ -85,7 +85,7 @@ Die ersten drei Fragen verschieben Zustand an einen anderen Ort und zeigen, was 
 1. Der Kopf bleibt bei `Favoriten: 0`, während die Knöpfe in der Liste markiert erscheinen. Die Liste ändert nur ihre eigene Kopie, von der die Elternkomponente nichts weiss.
 2. Vue warnt zweimal, `Set operation on key "0" failed: target is readonly.` und dasselbe für `length`. Die Liste bleibt leer, und der Kopf zeigt weiter 0.
 3. Jetzt klappt das Schreiben ohne Warnung. Der Kopf zeigt eine Anfrage, und «Meine Anfragen» zeigt einen Eintrag ohne Namen mit dem Knopf «Zurückziehen». Jede Komponente kann die Liste so an `add` vorbei ändern, auch mit unvollständigen Einträgen.
-4. Erster Tag, letzter Tag und Notiz braucht nur das Formular, sie bleiben lokal in der Komponente. Soll ein Entwurf das Neuladen überstehen, reicht das nicht mehr, dann kommt er zusätzlich in den Speicher des Browsers, wie Kapitel 7.4 zeigt.
+4. Erster Tag, letzter Tag und Notiz braucht nur das Formular, sie bleiben lokal in der Komponente. Soll ein Entwurf das Neuladen überstehen, reicht das nicht mehr, dann kommt er zusätzlich in den Speicher des Browsers, wie [Kapitel 7.4](../persistence/) zeigt.
 :::
 
 ## Aufgaben

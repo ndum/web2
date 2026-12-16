@@ -33,7 +33,7 @@ A design pattern describes a proven solution to a problem that comes up again an
 
 ## The observer in reactivity
 
-In the observer pattern, every dependent object learns automatically when the object it depends on changes. Vue's reactivity works this way. Vue remembers [which effects read a reactive value](https://vuejs.org/guide/extras/reactivity-in-depth.html) and runs them again after the value changes. Rendering a component happens inside such an effect, and a `watch` is an observer you write yourself. Deep dive 1.5 built a small system of this kind with a proxy.
+In the observer pattern, every dependent object learns automatically when the object it depends on changes. Vue's reactivity works this way. Vue remembers [which effects read a reactive value](https://vuejs.org/guide/extras/reactivity-in-depth.html) and runs them again after the value changes. Rendering a component happens inside such an effect, and a `watch` is an observer you write yourself. [Deep dive 1.5](../../javascript/proxies/) built a small system of this kind with a proxy.
 
 ## Presentational and container components
 
@@ -61,7 +61,7 @@ The key is a `Symbol` that other files import. A symbol can't collide with any o
 
 ## An adapter for the API
 
-An adapter translates one interface into the one that another part of the code expects. The stores expect functions like `loadItems()` that answer with `ok`, `status` and `data`. For the course API, `createHttpApi` turns addresses, methods, status codes and JSON into exactly that, as chapter 8.1 showed. `createMemoryApi` gives the same answers from the browser's memory and needs no server. Which of the two the app gets is decided in `createApi`, and no store can tell the difference. The demo for the general meeting in chapter 8.6 therefore runs the very same app on `createMemoryApi`.
+An adapter translates one interface into the one that another part of the code expects. The stores expect functions like `loadItems()` that answer with `ok`, `status` and `data`. For the course API, `createHttpApi` turns addresses, methods, status codes and JSON into exactly that, as [chapter 8.1](../structure-and-layers/) showed. `createMemoryApi` gives the same answers from the browser's memory and needs no server. Which of the two the app gets is decided in `createApi`, and no store can tell the difference. The demo for the general meeting in [chapter 8.6](../build-and-deployment/) therefore runs the very same app on `createMemoryApi`.
 
 ## The store as a facade
 

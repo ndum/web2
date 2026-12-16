@@ -29,7 +29,7 @@ After this chapter you can
 
 ## Reviewing code you didn't write
 
-Chapter 0.1 pointed out that assistants may suggest Vue patterns that the course doesn't use or that are outdated. Whatever you commit is your responsibility, no matter who wrote it. Read suggested code the way you would in a code review, line by line, and look up every pattern you don't recognize in the documentation. In your project's screencast, you explain particular features of your code, including the ones a tool suggested.
+[Chapter 0.1](../../start/overview/) pointed out that assistants may suggest Vue patterns that the course doesn't use or that are outdated. Whatever you commit is your responsibility, no matter who wrote it. Read suggested code the way you would in a code review, line by line, and look up every pattern you don't recognize in the documentation. In your project's screencast, you explain particular features of your code, including the ones a tool suggested.
 
 ## Vue 2 patterns
 
@@ -55,11 +55,11 @@ Code in `<script setup>` runs like the body of `setup()`, and [`this` doesn't ex
 
 ## Vuex and Vue CLI
 
-For shared state, the Vue documentation recommends Pinia, and Vuex is in maintenance mode. A suggestion built on `new Vuex.Store`, `commit` and `mapState` belongs in a store made with `defineStore`, as in chapter 7.2. [Vue CLI](https://cli.vuejs.org/) is in maintenance mode too, and new projects start with create-vue and Vite. Instructions that use `vue create` or `npm run serve` date from that earlier period.
+For shared state, the Vue documentation recommends Pinia, and Vuex is in maintenance mode. A suggestion built on `new Vuex.Store`, `commit` and `mapState` belongs in a store made with `defineStore`, as in [chapter 7.2](../../state/pinia/). [Vue CLI](https://cli.vuejs.org/) is in maintenance mode too, and new projects start with create-vue and Vite. Instructions that use `vue create` or `npm run serve` date from that earlier period.
 
 ## Lost reactivity
 
-Destructuring a reactive object or a store directly gives you copies of its values. The page then shows the state from the moment of destructuring and follows no later change, as chapters 5.1 and 7.2 showed.
+Destructuring a reactive object or a store directly gives you copies of its values. The page then shows the state from the moment of destructuring and follows no later change, as [chapters 5.1](../../reactivity/in-detail/) and [7.2](../../state/pinia/) showed.
 
 ::playground{dir="examples/08-architecture/lost-reactivity"}
 
@@ -67,7 +67,7 @@ Destructuring a reactive object or a store directly gives you copies of its valu
 
 ## Changed props
 
-In Vue, data flow only from the parent to the child, as chapter 4.2 showed. If a child assigns a new value to a prop, Vue prints a warning in the console and ignores the assignment. If the child changes an array or object that came in as a prop, for example with `splice`, Vue stays silent, and the change hits the parent's data.
+In Vue, data flow only from the parent to the child, as [chapter 4.2](../../components/props/) showed. If a child assigns a new value to a prop, Vue prints a warning in the console and ignores the assignment. If the child changes an array or object that came in as a prop, for example with `splice`, Vue stays silent, and the change hits the parent's data.
 
 ::playground{dir="examples/08-architecture/mutated-prop"}
 
@@ -95,7 +95,7 @@ These questions help with any piece of suggested Vue code.
 
 ## Tests and a linter as a safety net
 
-Tests check what the code is supposed to do, and chapter 8.4 shows how to make sure they notice a mistake. A linter catches some mistakes as you type. When you choose the option "Linter", create-vue sets up ESLint with [eslint-plugin-vue](https://eslint.vuejs.org/rules/), as chapter 3.2 showed. Among other things, its rules for Vue 3 report changed props with `vue/no-mutating-props`, missing keys with `vue/require-v-for-key`, `v-if` next to `v-for` with `vue/no-use-v-if-with-v-for` and Vue 2 patterns with rules such as `vue/no-deprecated-filter`. Lost reactivity only shows up with rules outside the presets, and whether a list sorts correctly is something only a test can tell.
+Tests check what the code is supposed to do, and [chapter 8.4](../testing/) shows how to make sure they notice a mistake. A linter catches some mistakes as you type. When you choose the option "Linter", create-vue sets up ESLint with [eslint-plugin-vue](https://eslint.vuejs.org/rules/), as [chapter 3.2](../../vue/first-project/) showed. Among other things, its rules for Vue 3 report changed props with `vue/no-mutating-props`, missing keys with `vue/require-v-for-key`, `v-if` next to `v-for` with `vue/no-use-v-if-with-v-for` and Vue 2 patterns with rules such as `vue/no-deprecated-filter`. Lost reactivity only shows up with rules outside the presets, and whether a list sorts correctly is something only a test can tell.
 
 ## Giving the assistant context
 

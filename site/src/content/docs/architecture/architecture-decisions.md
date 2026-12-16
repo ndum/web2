@@ -89,8 +89,8 @@ Die Entscheide der Fallbeispiel-App liegen im Kursrepo im Ordner `case/08-archit
 
 1. Lies ADR 3. Welcher Satz im Kontext würde dir am meisten fehlen, wenn er nicht dastünde?
 2. Vergleiche ADR 2 und ADR 5. Was steht noch in ADR 2, und warum bleibt es im Repository?
-3. Der Entscheid aus Kapitel 7.4, die Anmeldung in einem Cookie mit `HttpOnly` zu halten, hat noch kein ADR. Schreib seinen Kontext in zwei Sätzen.
-4. Welche dieser Entscheide verdienen ein ADR? Die Farbe der Kopfzeile, Pinia für den Zustand, die Sortierung nach Namen als Vorgabe, der Hash-Modus des Routers für die Demo, die Kapitel 8.6 baut.
+3. Der Entscheid aus [Kapitel 7.4](../../state/persistence/), die Anmeldung in einem Cookie mit `HttpOnly` zu halten, hat noch kein ADR. Schreib seinen Kontext in zwei Sätzen.
+4. Welche dieser Entscheide verdienen ein ADR? Die Farbe der Kopfzeile, Pinia für den Zustand, die Sortierung nach Namen als Vorgabe, der Hash-Modus des Routers für die Demo, die [Kapitel 8.6](../build-and-deployment/) baut.
 
 :::solution[Antworten]
 1. Am meisten fehlen würde wohl der letzte Satz. Er sagt, dass ein Modul mit `ref` gereicht hätte, seine Änderungen aber nicht in den Entwicklertools zeigt und sich in Tests schwerer vorbereiten lässt. Ohne ihn wüsste niemand, dass es eine einfachere Lösung gab und warum das Team sie nicht gewählt hat.

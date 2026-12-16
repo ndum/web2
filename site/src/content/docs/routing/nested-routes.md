@@ -65,7 +65,7 @@ Im Katalog bleibt die Spalte leer, denn seine Route hat nichts für sie. Benannt
 
 ## Daten für die Seiten des Routers
 
-Bis Teil 5 gab `App` den Seiten ihre Daten als Props. Jetzt rendert `RouterView` die Seiten, und `App` reicht ihnen keine Props mehr weiter. In der Fallbeispiel-App stellt `App` darum den Katalog, die Favoriten und das angemeldete Mitglied mit `provide` bereit, wie das Mitglied in Kapitel 4.5.
+Bis Teil 5 gab `App` den Seiten ihre Daten als Props. Jetzt rendert `RouterView` die Seiten, und `App` reicht ihnen keine Props mehr weiter. In der Fallbeispiel-App stellt `App` darum den Katalog, die Favoriten und das angemeldete Mitglied mit `provide` bereit, wie das Mitglied in [Kapitel 4.5](../../components/provide-and-inject/).
 
 ::code{file="case/06-routing/{lang}/src/App.vue" lines="34-43"}
 

@@ -106,7 +106,7 @@ Für den Einstieg steht an der Stelle von `parse(stored, initialValue)` einfach 
 ::::
 
 ::::exercise[Vertiefung]
-Hast du die Aufgaben von Kapitel 5.2 gelöst, steht unter `lorraine-commons-search` noch ein reiner Text, an dem `JSON.parse` scheitert. Ergänze `useLocalStorage` so, dass ein beschädigter Eintrag und ein Wert von einem anderen Typ als der Anfangswert wie ein fehlender Eintrag zählen. Lege danach `src/composables/useFavorites.js` an. `useFavorites()` speichert die ids der Favoriten mit `useLocalStorage` unter dem Schlüssel `lorraine-commons-favorites` und gibt `favorites`, `isFavorite`, `toggle` und `count` zurück. `App` verwendet es statt des eigenen Codes für die Favoriten.
+Hast du die Aufgaben von [Kapitel 5.2](../watchers/) gelöst, steht unter `lorraine-commons-search` noch ein reiner Text, an dem `JSON.parse` scheitert. Ergänze `useLocalStorage` so, dass ein beschädigter Eintrag und ein Wert von einem anderen Typ als der Anfangswert wie ein fehlender Eintrag zählen. Lege danach `src/composables/useFavorites.js` an. `useFavorites()` speichert die ids der Favoriten mit `useLocalStorage` unter dem Schlüssel `lorraine-commons-favorites` und gibt `favorites`, `isFavorite`, `toggle` und `count` zurück. `App` verwendet es statt des eigenen Codes für die Favoriten.
 
 :::solution[Lösung]
 ::code{file="exercises/05-reactivity/composables/solution/{lang}/src/composables/useLocalStorage.js" lines="11-19"}

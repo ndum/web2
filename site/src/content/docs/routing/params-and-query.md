@@ -61,7 +61,7 @@ Was nach dem Fragezeichen steht, ist die Query. Sie passt zu Werten, die eine Se
 
 Das Suchfeld bindet einen berechneten Wert mit `get` und `set`. `get` liest den Text aus der Adresse, `set` schreibt jede Änderung mit `router.replace` zurück. `replace` ersetzt den aktuellen Eintrag der History. Mit `push` würde jeder Tastendruck einen neuen Eintrag anlegen, und der Zurück-Knopf ginge Buchstabe für Buchstabe zurück. Ein Wert `undefined` nimmt den Schlüssel ganz aus der Adresse.
 
-In der Fallbeispiel-App wandern Suchtext, Kategorie und Sortierung in die Query. Das Suchfeld schreibt erst nach der Pause von 300 Millisekunden aus Kapitel 5.2 in die Adresse, Kategorie und Sortierung sofort. Suchtext und Kategorie brauchen den Speicher des Browsers aus Teil 5 nicht mehr. Ein Neuladen behält die Adresse, der Zurück-Knopf stellt sie wieder her, und ein Link gibt sie weiter.
+In der Fallbeispiel-App wandern Suchtext, Kategorie und Sortierung in die Query. Das Suchfeld schreibt erst nach der Pause von 300 Millisekunden aus [Kapitel 5.2](../../reactivity/watchers/) in die Adresse, Kategorie und Sortierung sofort. Suchtext und Kategorie brauchen den Speicher des Browsers aus Teil 5 nicht mehr. Ein Neuladen behält die Adresse, der Zurück-Knopf stellt sie wieder her, und ein Link gibt sie weiter.
 
 ## Navigieren im Code
 

@@ -29,11 +29,11 @@ Nach diesem Kapitel kannst du
 
 ## Der Build
 
-`npm run build` macht aus den Quellen den Ordner `dist` mit `index.html` und den Dateien in `assets`, deren Namen einen Hash tragen, wie in Kapitel 2.3. In der Fallbeispiel-App liegt der Bereich des Teams in eigenen Dateien, die erst laden, wenn jemand ihn öffnet. `npm run preview` zeigt den Build lokal. Der Befehl ist [nur zum Prüfen gedacht](https://vite.dev/guide/static-deploy.html) und kein Server für den Betrieb. Ausgeliefert wird `dist` von einem Host für statische Seiten.
+`npm run build` macht aus den Quellen den Ordner `dist` mit `index.html` und den Dateien in `assets`, deren Namen einen Hash tragen, wie in [Kapitel 2.3](../../spa/tools/). In der Fallbeispiel-App liegt der Bereich des Teams in eigenen Dateien, die erst laden, wenn jemand ihn öffnet. `npm run preview` zeigt den Build lokal. Der Befehl ist [nur zum Prüfen gedacht](https://vite.dev/guide/static-deploy.html) und kein Server für den Betrieb. Ausgeliefert wird `dist` von einem Host für statische Seiten.
 
 ## Der Basispfad
 
-Eine Projektseite auf GitHub Pages liegt unter `https://name.github.io/repo/`, also in einem Unterordner. Ohne Basispfad sucht der Browser die Dateien der App ab der Wurzel der Domain, unter `/assets/`, wo es sie nicht gibt. Darum setzt du in `vite.config.js` die Option [`base`](https://vite.dev/guide/static-deploy.html#github-pages) auf `/repo/`, und der Router übernimmt den Pfad aus `import.meta.env.BASE_URL`, wie Kapitel 6.1 gezeigt hat. Statt in `vite.config.js` lässt sich der Pfad auch beim Bauen mit `vite build --base /repo/` angeben.
+Eine Projektseite auf GitHub Pages liegt unter `https://name.github.io/repo/`, also in einem Unterordner. Ohne Basispfad sucht der Browser die Dateien der App ab der Wurzel der Domain, unter `/assets/`, wo es sie nicht gibt. Darum setzt du in `vite.config.js` die Option [`base`](https://vite.dev/guide/static-deploy.html#github-pages) auf `/repo/`, und der Router übernimmt den Pfad aus `import.meta.env.BASE_URL`, wie [Kapitel 6.1](../../routing/vue-router/) gezeigt hat. Statt in `vite.config.js` lässt sich der Pfad auch beim Bauen mit `vite build --base /repo/` angeben.
 
 ## Eine Rückfallseite für GitHub Pages
 
@@ -55,13 +55,13 @@ Die Demo der Fallbeispiel-App läuft im Modus `demo`. Seine Datei stellt zwei Va
 
 ::code{file="case/08-architecture/{lang}/.env.demo"}
 
-`VITE_API=memory` gibt den Stores die Attrappe der API aus Kapitel 8.2, die Katalog, Anmeldung und Reservationsanfragen im Speicher des Browsers hält. `VITE_HISTORY=hash` lässt den Router den Pfad hinter `#` führen.
+`VITE_API=memory` gibt den Stores die Attrappe der API aus [Kapitel 8.2](../design-patterns/), die Katalog, Anmeldung und Reservationsanfragen im Speicher des Browsers hält. `VITE_HISTORY=hash` lässt den Router den Pfad hinter `#` führen.
 
 ::code{file="case/08-architecture/{lang}/src/router/index.js" lines="13-18"}
 
 Den Hash-Modus braucht die Demo wegen ihres Orts. Sie liegt in einem Ordner der Kursseite, und eine Site auf GitHub Pages hat nur eine `404.html`, die hier dem Kurs gehört. Den Teil nach `#` schickt der Browser nie an den Server, er fragt nur nach dem Ordner der Demo. So funktioniert jede Adresse der Demo auch beim Neuladen.
 
-Unabhängig vom Modus teilt sich die Demo die Origin mit der Kursseite und damit den Speicher des Browsers. Favoriten aus den Beispielen von Kapitel 7.4 erscheinen darum auch in der Demo. Dasselbe gilt für alle Projektseiten eines Kontos auf GitHub Pages, denn sie liegen unter derselben Adresse `name.github.io`. Schlüssel im `localStorage` brauchen deshalb einen Namen, der zur App gehört.
+Unabhängig vom Modus teilt sich die Demo die Origin mit der Kursseite und damit den Speicher des Browsers. Favoriten aus den Beispielen von [Kapitel 7.4](../../state/persistence/) erscheinen darum auch in der Demo. Dasselbe gilt für alle Projektseiten eines Kontos auf GitHub Pages, denn sie liegen unter derselben Adresse `name.github.io`. Schlüssel im `localStorage` brauchen deshalb einen Namen, der zur App gehört.
 
 Eine andere Art von Attrappe fängt Anfragen an den Server im Netz ab statt im Code. [Mock Service Worker](https://mswjs.io/) installiert dafür einen Service Worker, und die App ruft weiter `fetch` auf. Die Fallbeispiel-App braucht das nicht, weil ihre Stores die API schon über einen Adapter bekommen.
 

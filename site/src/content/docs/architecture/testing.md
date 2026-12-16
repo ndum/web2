@@ -57,7 +57,7 @@ Ein Komponententest prüft die [öffentliche Schnittstelle](https://vuejs.org/gu
 
 ## Einen Store testen und fetch ersetzen
 
-Ein Store braucht für jeden Test ein frisches Pinia, wie in Kapitel 7.2. `fetch` ersetzt der Test mit `vi.stubGlobal` durch eine Funktion von `vi.fn`, die eine vorbereitete Antwort liefert und jeden Aufruf notiert. So prüft er Adresse, Methode, Kopfzeilen und Inhalt, ohne dass ein Server läuft.
+Ein Store braucht für jeden Test ein frisches Pinia, wie in [Kapitel 7.2](../../state/pinia/). `fetch` ersetzt der Test mit `vi.stubGlobal` durch eine Funktion von `vi.fn`, die eine vorbereitete Antwort liefert und jeden Aufruf notiert. So prüft er Adresse, Methode, Kopfzeilen und Inhalt, ohne dass ein Server läuft.
 
 ::code{file="exercises/08-architecture/testing/solution/{lang}/tests/level-3.test.js" lines="1-27"}
 
@@ -65,7 +65,7 @@ Ein Store braucht für jeden Test ein frisches Pinia, wie in Kapitel 7.2. `fetch
 
 ## Composables testen
 
-Ein Composable, das nur `ref`, `computed` und `watch` verwendet, ruft ein Test direkt auf und prüft die zurückgegebenen Refs, wie die Tests zu Kapitel 5.4. Hooks des Lebenszyklus wie `onMounted` und `inject` funktionieren dagegen nur, während Vue eine Komponente aufbaut. Ein Composable, das sie verwendet, braucht im Test eine Komponente als [Wirt](https://vuejs.org/guide/scaling-up/testing.html#testing-composables). Die Fallbeispiel-App hat dafür eine kleine Hilfsfunktion nach dem Vorbild der Vue-Dokumentation.
+Ein Composable, das nur `ref`, `computed` und `watch` verwendet, ruft ein Test direkt auf und prüft die zurückgegebenen Refs, wie die Tests zu [Kapitel 5.4](../../reactivity/composables/). Hooks des Lebenszyklus wie `onMounted` und `inject` funktionieren dagegen nur, während Vue eine Komponente aufbaut. Ein Composable, das sie verwendet, braucht im Test eine Komponente als [Wirt](https://vuejs.org/guide/scaling-up/testing.html#testing-composables). Die Fallbeispiel-App hat dafür eine kleine Hilfsfunktion nach dem Vorbild der Vue-Dokumentation.
 
 ::code{file="case/08-architecture/{lang}/tests/with-setup.js"}
 

@@ -31,7 +31,7 @@ After this chapter you can
 
 State is any data that changes while someone works with the app and that shows up on the page. The running case app already has a fair amount of it. The search field holds its text, the dialog knows whether it's open, `App` holds the catalog, the favorites and the member, and since part 6 the address carries the search, the category and the sort order. These places differ in who needs the state and how long it should last.
 
-State that many parts of the app need goes into a store. A store is an object outside the components that holds state and comes with its own functions for changing it. These functions are called actions, and an action may also fetch data from the server. Chapter 7.2 builds stores with the Pinia library.
+State that many parts of the app need goes into a store. A store is an object outside the components that holds state and comes with its own functions for changing it. These functions are called actions, and an action may also fetch data from the server. [Chapter 7.2](../pinia/) builds stores with the Pinia library.
 
 | Kind | Example in the running case app | Place |
 |---|---|---|
@@ -51,7 +51,7 @@ When two siblings need the same state, it belongs in their common parent. The pa
 
 ::playground{dir="examples/07-state/lift-state-up"}
 
-In deep trees this [gets tedious](https://vuejs.org/guide/scaling-up/state-management.html), because the props pass through components that have no use for them. This is called prop drilling. Within a subtree, `provide` and `inject` from chapter 4.5 help, and the running case app has worked that way since part 6.
+In deep trees this [gets tedious](https://vuejs.org/guide/scaling-up/state-management.html), because the props pass through components that have no use for them. This is called prop drilling. Within a subtree, `provide` and `inject` from [chapter 4.5](../../components/provide-and-inject/) help, and the running case app has worked that way since part 6.
 
 ## A module for shared state
 
@@ -67,7 +67,7 @@ A store pays off when many components in different places read and change the sa
 
 For the running case app, this leads to the following plan.
 
-1. The header, the catalog and the favorites page need the favorites. They go into a store and are also kept in the browser's storage, as chapter 7.4 shows.
+1. The header, the catalog and the favorites page need the favorites. They go into a store and are also kept in the browser's storage, as [chapter 7.4](../persistence/) shows.
 2. The header, the guard and the form need the signed-in member. It goes into a store, while the server decides whether the login is valid.
 3. The search, the category and the sort order stay in the address.
 4. The requests live on the association's server. A store keeps a copy of the member's requests for the header, a thing's page and the overview.
@@ -85,7 +85,7 @@ The first three questions move state to a different place and show what breaks a
 1. The header stays at `Favorites: 0`, while the buttons in the list appear marked. The list changes only its own copy, and the parent knows nothing about it.
 2. Vue warns twice, with `Set operation on key "0" failed: target is readonly.` and the same message for `length`. The list stays empty, and the header still shows 0.
 3. The write now goes through without a warning. The header shows one request, and "My requests" lists an entry without a name, together with the button "Withdraw". Any component can now change the list without going through `add`, incomplete entries included.
-4. Only the form needs the first day, the last day and the note, so they stay local in the component. For a draft that should survive a reload, that's no longer enough, and it goes into the browser's storage as well, as chapter 7.4 shows.
+4. Only the form needs the first day, the last day and the note, so they stay local in the component. For a draft that should survive a reload, that's no longer enough, and it goes into the browser's storage as well, as [chapter 7.4](../persistence/) shows.
 :::
 
 ## Exercises

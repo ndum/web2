@@ -37,7 +37,7 @@ A feature is a function that members would also recognize as part of the app, su
 
 ![Folders by kind and by feature. Two folder trees side by side. On the left the app is sorted by the kind of file, in views, components, stores and composables, and the four marked files of the requests sit in four different folders. On the right every feature has a folder below features, catalog and reservations with their pages, components, stores and routes. The files of the requests sit together there in the folder reservations. Shared building blocks live in components, the layer for the API in api.](../../../../assets/figures/en/p8c1-folders.svg)
 
-Both layouts are common, and folders by kind are enough for an app with a handful of pages. Folders by feature pay off once several people work on different functions or a single function grows to many files. Moving from one layout to the other is the kind of decision you learn to record in chapter 8.3.
+Both layouts are common, and folders by kind are enough for an app with a handful of pages. Folders by feature pay off once several people work on different functions or a single function grows to many files. Moving from one layout to the other is the kind of decision you learn to record in [chapter 8.3](../architecture-decisions/).
 
 ## Layers
 
