@@ -188,7 +188,7 @@ describe('course API', () => {
   it('lets only the team record a return, in both languages', async () => {
     const member = await call('/de/items/2/return', { method: 'POST', cookie: await signIn('M-204') })
     assert.equal(member.status, 403)
-    assert.equal((await member.json()).error, 'Das darf nur das Team am Tresen.')
+    assert.equal((await member.json()).error, 'Das darf nur das Team an der Theke.')
     const team = await signIn('M-117')
     const returned = await call('/de/items/2/return', { method: 'POST', cookie: team })
     assert.equal((await returned.json()).availableFrom, null)

@@ -18,7 +18,7 @@ describe('Vertiefung, die Rückgaben als zweite Kindroute', () => {
   it('zeigt unter /team/returns die Rückgaben im Layout', async () => {
     const wrapper = await visit('/team/returns')
     expect(router.resolve('/team/returns').matched).toHaveLength(2)
-    expect(wrapper.find('h1').text()).toBe('Team am Tresen')
+    expect(wrapper.find('h1').text()).toBe('Team an der Theke')
     expect(wrapper.find('h2').text()).toBe('Rückgaben')
   })
 

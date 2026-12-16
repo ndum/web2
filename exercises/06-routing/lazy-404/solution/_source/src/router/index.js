@@ -21,7 +21,7 @@ const router = createRouter({
       name: 'team',
       // The code of the team area loads only when someone opens it
       component: () => import('@/views/TeamView.vue'),
-      meta: { title: '[%Team am Tresen|Team at the counter%]' },
+      meta: { title: '[%Team an der Theke|Team at the counter%]' },
     },
     // Every path that no other route matches, also over several segments
     { path: '/:pathMatch(.*)*', name: 'not-found', component: NotFoundView, meta: { title: '[%Seite nicht gefunden|Page not found%]' } },

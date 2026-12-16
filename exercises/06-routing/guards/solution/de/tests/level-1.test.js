@@ -36,7 +36,7 @@ describe('Einstieg, ein Guard für den Bereich des Teams', () => {
   it('lässt das Team hinein', async () => {
     signIn('M-117')
     const wrapper = await visit('/team')
-    expect(wrapper.find('h1').text()).toBe('Team am Tresen')
+    expect(wrapper.find('h1').text()).toBe('Team an der Theke')
   })
 
   it('prüft das Feld in meta statt des Namens der Route', async () => {

@@ -33,7 +33,7 @@ describe('[%Knobelei, Titel und Fokus nach der Navigation|Challenge, title and f
     const wrapper = await visit('/', { attachTo: document.body })
     await wrapper.find('nav a[href="/team"]').trigger('click')
     // The team area loads on demand, the navigation ends a little later
-    await vi.waitFor(() => expect(document.title).toBe('[%Team am Tresen|Team at the counter%] · Lorraine Commons'))
+    await vi.waitFor(() => expect(document.title).toBe('[%Team an der Theke|Team at the counter%] · Lorraine Commons'))
     await vi.waitFor(() => expect(document.activeElement).toBe(wrapper.find('h1').element))
   })
 

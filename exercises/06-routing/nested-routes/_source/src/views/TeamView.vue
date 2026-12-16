@@ -9,7 +9,7 @@ const loans = items
 </script>
 
 <template>
-  <h1>[%Team am Tresen|Team at the counter%]</h1>
+  <h1>[%Team an der Theke|Team at the counter%]</h1>
   <h2>[%Ausleihen|Loans%]</h2>
   <ul class="loans">
     <li v-for="item in loans" :key="item.id">{{ item.name }}, [%zurück ab|back from%] {{ formatDate(item.availableFrom) }}</li>

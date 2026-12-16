@@ -17,7 +17,7 @@ async function visit(path, options = {}) {
 describe('[%Einstieg, das Layout des Teams|Getting started, the layout of the team%]', () => {
   it('[%zeigt unter /team die Überschrift und die Ausleihen|shows the heading and the loans at /team%]', async () => {
     const wrapper = await visit('/team')
-    expect(wrapper.find('h1').text()).toBe('[%Team am Tresen|Team at the counter%]')
+    expect(wrapper.find('h1').text()).toBe('[%Team an der Theke|Team at the counter%]')
     expect(wrapper.findAll('.loans li')).toHaveLength(11)
     expect(wrapper.find('.loans li').text()).toBe('[%Festbankgarnitur, zurück ab 3.11.2026|Beer bench set, back from 11/3/2026%]')
   })

@@ -28,7 +28,7 @@ const router = createRouter({
       // The code of the team area loads only when someone opens it
       component: () => import('@/views/team/TeamLayout.vue'),
       // The children get the meta fields of the parent as well
-      meta: { requiresTeam: true, title: '[%Team am Tresen|Team at the counter%]' },
+      meta: { requiresTeam: true, title: '[%Team an der Theke|Team at the counter%]' },
       children: [
         { path: '', name: 'team-loans', component: () => import('@/views/team/TeamLoansView.vue') },
         { path: 'returns', name: 'team-returns', component: () => import('@/views/team/TeamReturnsView.vue') },

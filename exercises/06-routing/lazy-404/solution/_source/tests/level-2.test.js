@@ -23,6 +23,6 @@ describe('[%Vertiefung, der Bereich des Teams lädt bei Bedarf|Going further, th
   })
 
   it('[%zeigt den Bereich trotzdem|still shows the area%]', async () => {
-    expect((await visit('/team')).find('h1').text()).toBe('[%Team am Tresen|Team at the counter%]')
+    expect((await visit('/team')).find('h1').text()).toBe('[%Team an der Theke|Team at the counter%]')
   })
 })

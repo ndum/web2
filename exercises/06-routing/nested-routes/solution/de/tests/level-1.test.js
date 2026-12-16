@@ -17,7 +17,7 @@ async function visit(path, options = {}) {
 describe('Einstieg, das Layout des Teams', () => {
   it('zeigt unter /team die Überschrift und die Ausleihen', async () => {
     const wrapper = await visit('/team')
-    expect(wrapper.find('h1').text()).toBe('Team am Tresen')
+    expect(wrapper.find('h1').text()).toBe('Team an der Theke')
     expect(wrapper.findAll('.loans li')).toHaveLength(11)
     expect(wrapper.find('.loans li').text()).toBe('Festbankgarnitur, zurück ab 3.11.2026')
   })

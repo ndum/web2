@@ -15,7 +15,7 @@ const router = createRouter({
       component: ItemView,
       props: (route) => ({ id: Number(route.params.id) }),
     },
-    { path: '/team', name: 'team', component: TeamView, meta: { title: 'Team am Tresen' } },
+    { path: '/team', name: 'team', component: TeamView, meta: { title: 'Team an der Theke' } },
   ],
 })
 

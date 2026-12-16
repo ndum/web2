@@ -11,7 +11,7 @@ export const messages = {
     unknownMember: 'Diese Mitgliedernummer kennen wir nicht.',
     unknownReservation: 'Diese Anfrage gibt es nicht.',
     notSignedIn: 'Melde dich zuerst an.',
-    teamOnly: 'Das darf nur das Team am Tresen.',
+    teamOnly: 'Das darf nur das Team an der Theke.',
     jsonOnly: 'Die Kurs-API nimmt nur JSON an.',
     invalidJson: 'Der Inhalt ist kein gültiges JSON.',
     invalidRequest: 'Die Anfrage enthält Fehler.',

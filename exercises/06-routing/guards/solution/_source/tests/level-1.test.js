@@ -36,7 +36,7 @@ describe('[%Einstieg, ein Guard für den Bereich des Teams|Getting started, a gu
   it('[%lässt das Team hinein|lets the team in%]', async () => {
     signIn('M-117')
     const wrapper = await visit('/team')
-    expect(wrapper.find('h1').text()).toBe('[%Team am Tresen|Team at the counter%]')
+    expect(wrapper.find('h1').text()).toBe('[%Team an der Theke|Team at the counter%]')
   })
 
   it('[%prüft das Feld in meta statt des Namens der Route|checks the field in meta instead of the name of the route%]', async () => {

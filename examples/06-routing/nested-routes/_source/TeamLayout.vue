@@ -3,7 +3,7 @@ import { RouterLink, RouterView } from 'vue-router'
 </script>
 
 <template>
-  <h1>[%Team am Tresen|Team at the counter%]</h1>
+  <h1>[%Team an der Theke|Team at the counter%]</h1>
   <nav>
     <RouterLink to="/team">[%Ausleihen|Loans%]</RouterLink>
     <RouterLink to="/team/returns">[%Rückgaben|Returns%]</RouterLink>

@@ -33,7 +33,7 @@ describe('Knobelei, Titel und Fokus nach der Navigation', () => {
     const wrapper = await visit('/', { attachTo: document.body })
     await wrapper.find('nav a[href="/team"]').trigger('click')
     // The team area loads on demand, the navigation ends a little later
-    await vi.waitFor(() => expect(document.title).toBe('Team am Tresen · Lorraine Commons'))
+    await vi.waitFor(() => expect(document.title).toBe('Team an der Theke · Lorraine Commons'))
     await vi.waitFor(() => expect(document.activeElement).toBe(wrapper.find('h1').element))
   })
 

@@ -23,6 +23,6 @@ describe('Vertiefung, der Bereich des Teams lädt bei Bedarf', () => {
   })
 
   it('zeigt den Bereich trotzdem', async () => {
-    expect((await visit('/team')).find('h1').text()).toBe('Team am Tresen')
+    expect((await visit('/team')).find('h1').text()).toBe('Team an der Theke')
   })
 })
