@@ -13,7 +13,7 @@ Als Erstes zieht der Katalog in die neue App um.
 Die Akzeptanzkriterien lauten:
 
 1. Der Katalog zeigt jedes Ding mit Name und Kategorie.
-2. Verfügbare Dinge sind mit «Verfügbar» markiert, ausgeliehene mit dem Datum, ab dem sie wieder da sind, und sie sehen anders aus.
+2. Verfügbare Dinge sind mit «Verfügbar» markiert, ausgeliehene mit dem Datum, ab dem sie wieder da sind. Ausgeliehene Dinge sehen anders aus als verfügbare.
 3. Ein Klick auf den Namen zeigt das Pfand des Dings.
 :::
 
@@ -33,15 +33,15 @@ Das Template einer Komponente ist HTML mit einigen Zusätzen. Der einfachste ist
 
 ::playground{dir="examples/03-vue/interpolation"}
 
-Zwischen den Klammern steht ein JavaScript-Ausdruck, also etwas, das einen Wert ergibt. Aufrufe wie `toUpperCase()`, Rechnungen und der Operator `? :` sind erlaubt, Anweisungen wie `if`, Schleifen oder `const` nicht. Für Längeres gibt es Funktionen im Script und die berechneten Werte aus dem nächsten Kapitel.
+Zwischen den Klammern steht ein JavaScript-Ausdruck, also etwas, das einen Wert ergibt. Aufrufe wie `toUpperCase()`, Rechnungen und der Operator `? :` sind erlaubt, Anweisungen wie `if`, Schleifen oder `const` nicht. Für Längeres gibt es Funktionen im Script und die berechneten Werte aus dem [nächsten Kapitel](../reactive-state/).
 
-Der letzte Absatz zeigt die Tags von `note` als Zeichen. Vue setzt Interpolation immer als Text ein und erledigt damit das, wofür du in Teil 2 `escapeHtml` gebraucht hast. Attribute, die mit `v-` beginnen, heissen Direktiven. Sie sagen Vue, was es mit einem Element tun soll. Die Direktive `v-html` setzt HTML ein, ohne es zu prüfen, und öffnet damit die Tür für Cross-Site Scripting aus Teil 2. Sie gehört nur zu Inhalten, die du selbst geschrieben hast, nie zu Daten von Mitgliedern oder aus einer API.
+Der letzte Absatz zeigt die Tags von `note` als Zeichen. Vue setzt Interpolation immer als Text ein und erledigt damit das, wofür du in Teil 2 `escapeHtml` gebraucht hast. Attribute, die mit `v-` beginnen, heissen Direktiven. Sie sagen Vue, was es mit einem Element tun soll. Die Direktive `v-html` setzt HTML ein, ohne es zu prüfen. Damit öffnet sie die Tür für Cross-Site Scripting aus Teil 2. Sie gehört nur zu Inhalten, die du selbst geschrieben hast, nie zu Daten von Mitgliedern oder aus einer API.
 
 ## Attribute binden
 
 Interpolation funktioniert nur im Text, nicht in Attributen. Ein Attribut bindest du mit der Direktive `v-bind` an einen Ausdruck, meist in der Kurzform mit einem Doppelpunkt. `:href="'#/items/' + item.id"` setzt das Attribut `href` auf das Ergebnis des Ausdrucks.
 
-![Die Teile einer Direktive. Die Direktive v-on\:click.prevent="reserve" in Teile zerlegt. v-on ist der Name der Direktive, click das Argument, prevent ein Modifikator und reserve der Wert, ein JavaScript-Ausdruck. Darunter die Kurzformen, @click.prevent="reserve" ist gleich v-on\:click.prevent="reserve", und \:href="link" ist gleich v-bind\:href="link".](../../../assets/figures/de/p3c3-directive.svg)
+![Die Teile einer Direktive. Die Direktive v-on\:click.prevent="reserve" in Teile zerlegt. v-on ist der Name der Direktive, click das Argument, prevent ein Modifikator und reserve der Wert, ein JavaScript-Ausdruck. Darunter die Kurzformen, @click.prevent="reserve" ist gleich v-on\:click.prevent="reserve" und \:href="link" ist gleich v-bind\:href="link".](../../../assets/figures/de/p3c3-directive.svg)
 
 Bei Attributen wie `disabled`, die nur an oder aus sind, entfernt Vue das Attribut, wenn der Ausdruck `false` ergibt. `:disabled="item.availableFrom !== null"` sperrt den Knopf also nur bei ausgeliehenen Dingen.
 
@@ -49,7 +49,7 @@ Bei Attributen wie `disabled`, die nur an oder aus sind, entfernt Vue das Attrib
 
 ## Klassen und Stile
 
-Für Klassen hat `:class` eine eigene Schreibweise. Du übergibst ein Objekt, dessen Schlüssel Klassen sind, und Vue setzt jede Klasse, deren Wert wahr ist. `:class="{ 'on-loan': drill.availableFrom !== null }"` setzt die Klasse `on-loan` nur bei ausgeliehenen Dingen. Ein gewöhnliches Attribut `class` daneben bleibt erhalten, Vue fügt beides zusammen. Statt eines Objekts geht auch ein Array wie `:class="['card', size]"`.
+Für Klassen hat `:class` eine eigene Schreibweise. Du übergibst ein Objekt, dessen Schlüssel Klassen sind. Vue setzt jede Klasse, deren Wert wahr ist. `:class="{ 'on-loan': drill.availableFrom !== null }"` setzt die Klasse `on-loan` nur bei ausgeliehenen Dingen. Ein gewöhnliches Attribut `class` daneben bleibt erhalten, Vue fügt beides zusammen. Statt eines Objekts geht auch ein Array wie `:class="['card', size]"`.
 
 `:style` nimmt ein Objekt mit CSS-Eigenschaften in camelCase, etwa `{ borderWidth: '3px' }`. Klassen sind meist die bessere Wahl, weil das Aussehen dann im CSS bleibt und sich an einer Stelle ändern lässt.
 
@@ -69,17 +69,17 @@ Für Klassen hat `:class` eine eigene Schreibweise. Du übergibst ein Objekt, de
 
 Das Attribut `:key` sagt Vue, welches Element zu welchem Eintrag gehört. Ändert sich die Liste, etwa durch einen Filter oder eine neue Sortierung, verschiebt Vue die vorhandenen Elemente anhand des Schlüssels, statt sie der Reihe nach neu zu befüllen. Ohne Schlüssel kann ein Eingabefeld oder ein offenes Detail beim falschen Ding landen. Der Schlüssel muss eindeutig und beständig sein. Die id eines Dings eignet sich, die Position `index` nicht, denn sie ändert sich beim Filtern und beim Entfernen eines Eintrags. Die letzte Frage im Abschnitt «Im Code» zeigt, was dann passiert.
 
-Setze `v-if` und `v-for` nie an dasselbe Element. Vue wertet `v-if` zuerst aus, und die Variable der Schleife gibt es dann noch nicht. Für eine gefilterte Liste gibt es berechnete Werte aus dem nächsten Kapitel, oder du setzt `v-for` an ein umschliessendes `<template>`.
+Setze `v-if` und `v-for` nie an dasselbe Element. Vue wertet `v-if` zuerst aus und die Variable der Schleife gibt es dann noch nicht. Für eine gefilterte Liste gibt es berechnete Werte aus dem [nächsten Kapitel](../reactive-state/), oder du setzt `v-for` an ein umschliessendes `<template>`.
 
 ## Events
 
 `v-on` reagiert auf Events, meist in der Kurzform mit `@`. `@click="reserve"` ruft bei einem Klick die Funktion `reserve` auf. Steht ein Ausdruck da, führt Vue ihn aus, etwa `@click="count = 0"` oder `@click="toggle(item.id)"`. Das Event selbst steht dabei unter `$event` bereit.
 
-Die Beispiele brauchen einen Wert, der sich ändern kann. Dafür gibt es `ref`, einen reaktiven Behälter für einen Wert, dem das Template folgt. Im Script liest und schreibst du ihn über `.value`, im Template ohne. Das nächste Kapitel erklärt, was dahintersteckt.
+Die Beispiele brauchen einen Wert, der sich ändern kann. Dafür gibt es `ref`, einen reaktiven Behälter für einen Wert, dem das Template folgt. Im Script liest und schreibst du ihn über `.value`, im Template ohne. Das [nächste Kapitel](../reactive-state/) erklärt, was dahintersteckt.
 
 ::playground{dir="examples/03-vue/events"}
 
-Modifikatoren hängen mit einem Punkt an der Direktive und erledigen häufige Aufgaben. `.prevent` ruft `preventDefault()` auf, der Link führt dann nirgends hin. `.stop` hält das Event auf, bevor es zu umgebenden Elementen gelangt, und `.once` reagiert nur auf das erste Event. Bei Tasten wählen Modifikatoren wie `.enter` oder `.esc` die Taste aus, `@keyup.enter` reagiert also nur auf die Eingabetaste.
+Modifikatoren hängen mit einem Punkt an der Direktive und erledigen häufige Aufgaben. `.prevent` ruft `preventDefault()` auf, der Link führt dann nirgends hin. `.stop` hält das Event auf, bevor es zu umgebenden Elementen gelangt. `.once` reagiert nur auf das erste Event. Bei Tasten wählen Modifikatoren wie `.enter` oder `.esc` die Taste aus, `@keyup.enter` reagiert also nur auf die Eingabetaste.
 
 ## Im Code
 
@@ -88,14 +88,14 @@ Die ersten drei Fragen gehören zum Beispiel zur Liste im Abschnitt «Listen». 
 ::playground{dir="examples/03-vue/list-keys"}
 
 1. Was zeigt die Liste, wenn du beim Raclette-Ofen `availableFrom` auf `'2026-11-20'` setzt?
-2. Setz an das Element `li` zusätzlich `v-if="item.availableFrom === null"`. Was meldet der Playground, und warum?
+2. Setz an das Element `li` zusätzlich `v-if="item.availableFrom === null"`. Was meldet der Playground und warum?
 3. Löse das Problem aus Frage 2 mit einem `<template v-for="(item, index) in items" :key="item.id">` um das Element `li`, das nur noch `v-if` trägt.
-4. Tipp im Beispiel mit den Notizen beim Zelt «Heringe fehlen» ein und klick auf «Erstes Ding entfernen». Wo steht die Notiz danach? Ändere dann `:key="item.id"` in `:key="index"` und wiederhole es. Wo steht die Notiz jetzt, und warum?
+4. Tipp im Beispiel mit den Notizen beim Zelt «Heringe fehlen» ein und klick auf «Erstes Ding entfernen». Wo steht die Notiz danach? Ändere dann `:key="item.id"` in `:key="index"` und wiederhole es. Wo steht die Notiz jetzt und warum?
 
 :::solution[Antworten]
 1. Der Raclette-Ofen bekommt die Klasse `on-loan` und erscheint wie das Zelt und die Festbankgarnitur in Rot. Nummer, Name und Kategorie bleiben gleich, denn die Liste zeigt das Datum nicht an.
-2. Vue warnt, `item` sei beim Rendern nicht definiert, und bricht danach mit `Cannot read properties of undefined (reading 'availableFrom')` ab. Vue wertet `v-if` vor `v-for` aus, und die Variable der Schleife gibt es in diesem Moment noch nicht.
-3. Das `<template>` übernimmt `v-for` und `:key`, das `li` darin trägt nur `v-if`. Jetzt läuft die Schleife zuerst, und die Liste zeigt nur die beiden Dinge, die da sind, als «1. Bohrmaschine» und «3. Raclette-Ofen», denn `index` zählt weiter alle Dinge. Das Element `<template>` selbst erscheint nicht in der Seite.
+2. Vue warnt, `item` sei beim Rendern nicht definiert. Danach bricht es mit `Cannot read properties of undefined (reading 'availableFrom')` ab. Vue wertet `v-if` vor `v-for` aus und die Variable der Schleife gibt es in diesem Moment noch nicht.
+3. Das `<template>` übernimmt `v-for` und `:key`, das `li` darin trägt nur `v-if`. Jetzt läuft die Schleife zuerst und die Liste zeigt nur die beiden Dinge, die da sind, als «1. Bohrmaschine» und «3. Raclette-Ofen», denn `index` zählt weiter alle Dinge. Das Element `<template>` selbst erscheint nicht in der Seite.
 4. Mit `:key="item.id"` bleibt die Notiz beim Zelt, denn Vue entfernt nur den Eintrag der Bohrmaschine. Mit `:key="index"` steht «Heringe fehlen» danach beim Raclette-Ofen. Vue ordnet die Elemente dann nach ihrer Position zu, das zweite Element behält sein Feld mit der Notiz und zeigt jetzt den Raclette-Ofen.
 :::
 
@@ -135,12 +135,12 @@ Damit `formatDate` im Template bereitsteht, importierst du es im Script. Alles, 
 ::::
 
 ::::exercise[Knobelei]
-Mach aus dem Namen einen Knopf `button` mit der Klasse `name`. Ein Klick darauf zeigt in einem Element mit der Klasse `details` das Pfand, etwa «Pfand CHF 80.00», ein zweiter Klick versteckt es wieder. Es ist immer höchstens ein Ding offen. Die Details stehen mit `v-show` in jedem Eintrag, und `aria-expanded` am Knopf sagt Screenreadern, ob sie offen sind. Den Zustand hält `const openId = ref(null)`, das Pfand formatiert `formatDeposit`.
+Mach aus dem Namen einen Knopf `button` mit der Klasse `name`. Ein Klick darauf zeigt in einem Element mit der Klasse `details` das Pfand, etwa «Pfand CHF 80.00», ein zweiter Klick versteckt es wieder. Es ist immer höchstens ein Ding offen. Die Details stehen mit `v-show` in jedem Eintrag. Das Attribut `aria-expanded` am Knopf sagt Screenreadern, ob sie offen sind. Den Zustand hält `const openId = ref(null)`, das Pfand formatiert `formatDeposit`.
 
 :::solution[Lösung]
 ::code{file="exercises/03-vue/template-syntax/solution/{lang}/src/App.vue"}
 
-`openId` merkt sich die id des offenen Dings. Weil es nur einen solchen Wert gibt, kann immer nur ein Ding offen sein. `toggle` schliesst die Details, wenn jemand ein zweites Mal auf denselben Namen klickt. `:aria-expanded` bekommt `true` oder `false`, und Vue schreibt den Wert als Text in das Attribut. Ein Knopf statt eines gewöhnlichen Texts lässt sich auch mit der Tastatur erreichen und auslösen.
+`openId` merkt sich die id des offenen Dings. Weil es nur einen solchen Wert gibt, kann immer nur ein Ding offen sein. `toggle` schliesst die Details, wenn jemand ein zweites Mal auf denselben Namen klickt. `:aria-expanded` bekommt `true` oder `false`. Vue schreibt den Wert als Text in das Attribut. Ein Knopf statt eines gewöhnlichen Texts lässt sich auch mit der Tastatur erreichen und auslösen.
 :::
 ::::
 
@@ -149,7 +149,7 @@ Mach aus dem Namen einen Knopf `button` mit der Klasse `name`. Ein Klick darauf 
 | Fehler | Was hilft |
 |---|---|
 | `href="{{ link }}"` führt auf eine Adresse mit geschweiften Klammern. | In Attributen gibt es keine Interpolation. `:href="link"` schreiben. |
-| `disabled="false"` sperrt den Knopf trotzdem. | Ohne Doppelpunkt ist der Wert ein Text, und das Attribut ist gesetzt. `:disabled="false"` schreiben. |
+| `disabled="false"` sperrt den Knopf trotzdem. | Ohne Doppelpunkt ist der Wert ein Text und das Attribut ist gesetzt. `:disabled="false"` schreiben. |
 | Vue meldet `v-else/v-else-if has no adjacent v-if or v-else-if.` | `v-else` muss direkt auf das Element mit `v-if` folgen, ohne ein anderes Element dazwischen. |
 | Nach dem Filtern stehen Eingaben oder offene Details beim falschen Ding. | Als `key` eine beständige id verwenden, nicht die Position. |
 | `v-if` und `v-for` am selben Element, die Variable der Schleife fehlt. | `v-for` an ein umschliessendes `<template>` setzen oder die Liste vorher filtern. |
@@ -161,16 +161,16 @@ Mach aus dem Namen einen Knopf `button` mit der Klasse `name`. Ein Klick darauf 
 1. Worin unterscheidet sich `{{ note }}` von `v-html="note"`?
 2. Was passiert bei `disabled="false"` und was bei `:disabled="false"`?
 3. Wann wählst du `v-show` statt `v-if`?
-4. Warum braucht `v-for` einen `key`, und welcher Wert eignet sich dafür?
+4. Warum braucht `v-for` einen `key` und welcher Wert eignet sich dafür?
 
 :::solution[Antworten]
 1. Interpolation setzt den Wert als Text ein, Tags erscheinen als Zeichen. `v-html` setzt ihn als HTML ein, ohne ihn zu prüfen.
-2. Ohne Doppelpunkt ist `"false"` ein Text, das Attribut ist gesetzt und der Knopf gesperrt. Mit Doppelpunkt ergibt der Ausdruck `false`, und Vue entfernt das Attribut.
+2. Ohne Doppelpunkt ist `"false"` ein Text, das Attribut ist gesetzt und der Knopf gesperrt. Mit Doppelpunkt ergibt der Ausdruck `false` und Vue entfernt das Attribut.
 3. Wenn ein Teil oft auf- und zugeht. `v-show` versteckt das Element nur, `v-if` entfernt es und baut es wieder auf.
 4. Damit Vue beim Ändern der Liste die Elemente den richtigen Einträgen zuordnet. Geeignet ist ein eindeutiger, beständiger Wert wie die id.
 :::
 ::::
 
 :::assignment
-An der Theke schauen die ersten Freiwilligen in den Katalog, und mit 60 Dingen wird die Liste lang. Martina Hostettler fragt, ob man darin suchen und nach Kategorie filtern kann und ob die Theke sieht, wie viele Dinge gerade da sind.
+An der Theke schauen die ersten Freiwilligen in den Katalog. Mit 60 Dingen wird die Liste lang. Martina Hostettler fragt, ob man darin suchen und nach Kategorie filtern kann und ob die Theke sieht, wie viele Dinge gerade da sind.
 :::

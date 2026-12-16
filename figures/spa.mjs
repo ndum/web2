@@ -32,7 +32,7 @@ const TEXT = {
       desc:
         'Vier Karten bilden einen Kreislauf. Der Zustand ist ein Objekt mit status, items und route. ' +
         'Die Funktion render liest den Zustand und schreibt daraus die Seite. Auf der Seite lösen Klicks, Eingaben und hashchange Events aus. ' +
-        'Die Handler der Events ändern den Zustand, und der Kreislauf beginnt von vorn. Die Handler ändern die Seite nie direkt.',
+        'Die Handler der Events ändern den Zustand und der Kreislauf beginnt von vorn. Die Handler ändern die Seite nie direkt.',
       state: ['Zustand', '{ status, items, route }'],
       render: ['render()', 'baut HTML aus dem Zustand'],
       page: ['Seite', 'das DOM im Browser'],

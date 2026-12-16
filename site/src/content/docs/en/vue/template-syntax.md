@@ -33,7 +33,7 @@ The template of a component is HTML with a few additions. The simplest one is in
 
 ::playground{dir="examples/03-vue/interpolation"}
 
-Between the braces goes a JavaScript expression, anything that produces a value. Method calls such as `toUpperCase()`, arithmetic and the operator `? :` are allowed, while statements such as `if`, loops or `const` are not. Anything longer belongs in a function in the script or in one of the computed values from the next chapter.
+Between the braces goes a JavaScript expression, anything that produces a value. Method calls such as `toUpperCase()`, arithmetic and the operator `? :` are allowed, while statements such as `if`, loops or `const` are not. Anything longer belongs in a function in the script or in one of the computed values from the [next chapter](../reactive-state/).
 
 The last paragraph shows the tags of `note` as characters. Vue always inserts interpolation as text and so does what you needed `escapeHtml` for in part 2. Attributes that start with `v-` are called directives, and they tell Vue what to do with an element. The directive `v-html` inserts HTML without checking it, which opens the door to the cross-site scripting of part 2. Use it only for content you wrote yourself, never for data from members or from an API.
 
@@ -69,13 +69,13 @@ For classes, `:class` has a notation of its own. You pass an object whose keys a
 
 The attribute `:key` tells Vue which element belongs to which entry. When the list changes, through a filter or a new sort order for example, Vue moves the existing elements by their key instead of refilling them in order. Without a key, an input field or open details can end up next to the wrong thing. The key must be unique and stable. The id of a thing works, but the position `index` doesn't, because it changes when you filter the list or remove an entry. The last question in the section "In code" shows what happens then.
 
-Never put `v-if` and `v-for` on the same element. Vue evaluates `v-if` first, and at that point the loop variable doesn't exist yet. A filtered list is a job for the computed values of the next chapter, or you put `v-for` on a surrounding `<template>`.
+Never put `v-if` and `v-for` on the same element. Vue evaluates `v-if` first, and at that point the loop variable doesn't exist yet. A filtered list is a job for the computed values of the [next chapter](../reactive-state/), or you put `v-for` on a surrounding `<template>`.
 
 ## Events
 
 `v-on` reacts to events, usually in its short form with `@`. `@click="reserve"` calls the function `reserve` on a click. If there is an expression instead, Vue runs it, for example `@click="count = 0"` or `@click="toggle(item.id)"`. The event itself is available as `$event`.
 
-The examples need a value that can change, and `ref` provides one. It is a reactive container for a value that the template follows. In the script you read and write the value through `.value`, and in the template you leave `.value` out. The next chapter explains what's behind this.
+The examples need a value that can change, and `ref` provides one. It is a reactive container for a value that the template follows. In the script you read and write the value through `.value`, and in the template you leave `.value` out. The [next chapter](../reactive-state/) explains what's behind this.
 
 ::playground{dir="examples/03-vue/events"}
 

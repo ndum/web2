@@ -82,7 +82,7 @@ const TEXT = {
       desc:
         'Die Direktive v-on:click.prevent="reserve" in Teile zerlegt. v-on ist der Name der Direktive, click das Argument, ' +
         'prevent ein Modifikator und reserve der Wert, ein JavaScript-Ausdruck. ' +
-        'Darunter die Kurzformen, @click.prevent="reserve" ist gleich v-on:click.prevent="reserve", ' +
+        'Darunter die Kurzformen, @click.prevent="reserve" ist gleich v-on:click.prevent="reserve" ' +
         'und :href="link" ist gleich v-bind:href="link".',
       parts: ['Name', 'Argument', 'Modifikator', 'Wert, ein JavaScript-Ausdruck'],
       short: 'Kurzformen',

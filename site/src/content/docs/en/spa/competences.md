@@ -173,7 +173,7 @@ Here is one possible answer.
 
 ## The app after part 2
 
-The result of Martina Hostettler's assignments in this part is in the folder `case/02-spa/en` of the course repo. The app shows the catalog with a search and a page for every thing, built with Vite and without a framework. The tests in the folder `tests` check the wishes from the chapters "An SPA by hand" and "Tools".
+The result of Martina Hostettler's assignments in this part is in the folder `case/02-spa/en` of the course repo. The app shows the catalog with a search and a page for every thing, built with Vite and without a framework. The tests in the folder `tests` check the wishes from the chapters ["An SPA by hand"](../spa-by-hand/) and ["Tools"](../tools/).
 
 ```bash
 npm install

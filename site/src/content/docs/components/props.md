@@ -26,12 +26,12 @@ Nach diesem Kapitel kannst du
 - erklären, warum Daten nur von der Eltern- zur Kindkomponente fliessen,
 - entscheiden, ob eine Komponente einzelne Werte oder ein ganzes Objekt bekommt.
 
-Du brauchst dafür die Template-Syntax aus Teil 3 und das Kapitel «Oberfläche zerlegen», in dem die Komponente `ItemCard` entstanden ist.
+Du brauchst dafür die Template-Syntax aus Teil 3 und das [Kapitel «Oberfläche zerlegen»](../breaking-down/), in dem die Komponente `ItemCard` entstanden ist.
 :::
 
 ## Eine Karte für alle Dinge
 
-Die Karte eines Dings wiederholt sich für jedes Ding und ist darum der nächste Kandidat für eine Komponente. Im Beispiel ist sie schon in die Komponente `ItemCard` ausgelagert, und der Katalog bindet sie dreimal ein. Überleg dir, warum die Vorschau dreimal dasselbe zeigt, bevor du das Beispiel im Playground öffnest.
+Die Karte eines Dings wiederholt sich für jedes Ding und ist darum der nächste Kandidat für eine Komponente. Im Beispiel ist sie schon in die Komponente `ItemCard` ausgelagert und der Katalog bindet sie dreimal ein. Überleg dir, warum die Vorschau dreimal dasselbe zeigt, bevor du das Beispiel im Playground öffnest.
 
 ::playground{dir="examples/04-components/props-start"}
 
@@ -39,7 +39,7 @@ Alle drei Karten zeigen die Bohrmaschine, weil `ItemCard` Namen und Kategorie fe
 
 ## Props deklarieren
 
-Eine Komponente mit Props funktioniert wie eine Funktion mit Parametern. Die Funktion legt fest, welche Werte sie erwartet, und wer sie aufruft, setzt die Werte ein. Bei `ItemCard` sind das der Name und die Kategorie. Die Elternkomponente, hier `App.vue`, besitzt die Daten und gibt sie beim Einbinden mit.
+Eine Komponente mit Props funktioniert wie eine Funktion mit Parametern. Die Funktion legt fest, welche Werte sie erwartet. Wer sie aufruft, setzt die Werte ein. Bei `ItemCard` sind das der Name und die Kategorie. Die Elternkomponente, hier `App.vue`, besitzt die Daten und gibt sie beim Einbinden mit.
 
 ![Props fliessen von der Eltern- zur Kindkomponente. Oben steht die Komponente App, der die Daten gehören. Drei Pfeile führen nach unten zu drei Karten der Komponente ItemCard. An jedem Pfeil stehen die Props, die App übergibt, zum Beispiel name gleich Bohrmaschine und category gleich Werkzeug. Jede Karte zeigt nur, was sie bekommen hat. Ein Pfeil zurück nach oben fehlt, die Daten fliessen nur von oben nach unten.](../../../assets/figures/de/p4c2-props-flow.svg)
 
@@ -47,13 +47,13 @@ In `<script setup>` deklarierst du Props mit `defineProps`. Du übergibst ein Ob
 
 ::code{file="examples/04-components/props-card/{lang}/ItemCard.vue" lines="1-6"}
 
-`type: String` legt fest, dass die Prop Text erwartet, und `required: true` macht sie zur Pflicht. Im Template verwendest du Props wie Variablen, `{{ name }}` zeigt den Namen. `defineProps` musst du nicht importieren. Es ist ein Makro, das der Vue-Compiler beim Übersetzen der Komponente auflöst, darum funktioniert es nur in `<script setup>`.
+`type: String` legt fest, dass die Prop Text erwartet. `required: true` macht sie zur Pflicht. Im Template verwendest du Props wie Variablen, `{{ name }}` zeigt den Namen. `defineProps` musst du nicht importieren. Es ist ein Makro, das der Vue-Compiler beim Übersetzen der Komponente auflöst, darum funktioniert es nur in `<script setup>`.
 
 Die Elternkomponente übergibt die Werte als Attribute, wie bei einem HTML-Element.
 
 ::playground{dir="examples/04-components/props-card"}
 
-Jede Karte bekommt jetzt ihre eigenen Werte, und dieselbe Komponente zeigt drei verschiedene Dinge.
+Jede Karte bekommt jetzt ihre eigenen Werte. Dieselbe Komponente zeigt drei verschiedene Dinge.
 
 ## Text und Ausdrücke übergeben
 
@@ -61,7 +61,7 @@ Für das zweite Akzeptanzkriterium braucht die Karte eine dritte Prop, die sagt,
 
 ::code{file="examples/04-components/props-available/{lang}/ItemCard.vue" lines="1-16"}
 
-Ein Attribut ohne Doppelpunkt übergibt immer Text, und daraus entsteht der häufigste Fehler mit Props. `available="false"` übergibt den Text «false», und ein Text, der nicht leer ist, gilt in JavaScript als wahr. Erst mit dem Doppelpunkt wertet Vue den Inhalt als JavaScript-Ausdruck aus, `:available="false"` übergibt den Wahrheitswert `false`. Dasselbe gilt für Zahlen, Arrays, Objekte und Variablen. Der Doppelpunkt ist die Kurzform von `v-bind`, die du aus Teil 3 kennst.
+Ein Attribut ohne Doppelpunkt übergibt immer Text und daraus entsteht der häufigste Fehler mit Props. `available="false"` übergibt den Text «false». Ein Text, der nicht leer ist, gilt in JavaScript als wahr. Erst mit dem Doppelpunkt wertet Vue den Inhalt als JavaScript-Ausdruck aus, `:available="false"` übergibt den Wahrheitswert `false`. Dasselbe gilt für Zahlen, Arrays, Objekte und Variablen. Der Doppelpunkt ist die Kurzform von `v-bind`, die du aus Teil 3 kennst.
 
 ::code{file="examples/04-components/props-available/{lang}/App.vue" lines="7-11"}
 
@@ -73,7 +73,7 @@ Ein Attribut ohne Doppelpunkt übergibt immer Text, und daraus entsteht der häu
 | `:name="item.name"` | der Wert von `item.name` |
 | `available` ohne Wert | `true`, das gilt nur für Props vom Typ `Boolean` |
 
-Im Script heissen Props in camelCase, etwa `availableFrom` für das Datum, ab dem ein Ding wieder da ist. Im Template darfst du dieselbe Prop auch in kebab-case schreiben, klein und mit Bindestrichen, also `available-from`, so wie die Attribute von HTML geschrieben sind. Vue setzt beide Schreibweisen gleich, und [im Template ist kebab-case üblich](https://vuejs.org/guide/components/props.html#prop-name-casing). Bei Events im nächsten Kapitel gilt dieselbe Regel.
+Im Script heissen Props in camelCase, etwa `availableFrom` für das Datum, ab dem ein Ding wieder da ist. Im Template darfst du dieselbe Prop auch in kebab-case schreiben, klein und mit Bindestrichen, also `available-from`, so wie die Attribute von HTML geschrieben sind. Vue setzt beide Schreibweisen gleich und [im Template ist kebab-case üblich](https://vuejs.org/guide/components/props.html#prop-name-casing). Bei Events im [nächsten Kapitel](../events-and-v-model/) gilt dieselbe Regel.
 
 ## Pflicht und Standardwert
 
@@ -107,11 +107,11 @@ function reserve() {
 
 Während der Entwicklung blockiert Vue diese Zuweisung und warnt in der Konsole, dass die Prop schreibgeschützt ist. Im Build fehlt die Sperre, die Regel gilt trotzdem, weil sonst niemand mehr nachvollziehen kann, woher ein Wert kommt. Könnte jede Karte die Daten des Katalogs ändern, müsste man bei jedem falschen Wert alle Karten durchsuchen. So gibt es für jeden Wert genau eine Komponente, die ihn besitzt und ändert.
 
-Braucht die Karte einen Wert, den sie selbst verändert, etwa die gewünschte Anzahl Tage, legt sie dafür einen eigenen Zustand mit `ref` an. Muss sie der Elternkomponente etwas mitteilen, etwa dass jemand auf «Reservieren» geklickt hat, löst sie ein Event aus. Das ist das Thema des nächsten Kapitels.
+Braucht die Karte einen Wert, den sie selbst verändert, etwa die gewünschte Anzahl Tage, legt sie dafür einen eigenen Zustand mit `ref` an. Muss sie der Elternkomponente etwas mitteilen, etwa dass jemand auf «Reservieren» geklickt hat, löst sie ein Event aus. Das ist das Thema des [nächsten Kapitels](../events-and-v-model/).
 
 ## Einzelne Werte oder ein ganzes Objekt
 
-Im Katalog stehen die Dinge in einem Array, und mit `v-for` entsteht für jedes Ding eine Karte. Statt Name, Kategorie und Verfügbarkeit einzeln zu übergeben, kannst du auch das ganze Objekt als eine Prop weitergeben.
+Im Katalog stehen die Dinge in einem Array. Mit `v-for` entsteht für jedes Ding eine Karte. Statt Name, Kategorie und Verfügbarkeit einzeln zu übergeben, kannst du auch das ganze Objekt als eine Prop weitergeben.
 
 ::playground{dir="examples/04-components/props-item"}
 
@@ -136,9 +136,9 @@ Mit dem Beispiel zur Verfügbarkeit sagst du voraus, was in der Karte ankommt, w
 ::playground{dir="examples/04-components/props-available"}
 
 1. Was zeigt die dritte Karte, wenn du `:available="true"` ganz weglässt? Was zeigt die zweite, wenn du dort den Doppelpunkt entfernst?
-2. Schreib bei der zweiten Karte `available=""` statt `:available="false"`. Was zeigt sie jetzt, und erscheint eine Warnung?
-3. Entferne bei einer Karte die Kategorie. Welche Warnung erscheint in der Konsole des Playgrounds, und was zeigt die Karte?
-4. Ändere den Standardwert von `available` auf `false`. Welche Karten ändern sich, und warum genau diese?
+2. Schreib bei der zweiten Karte `available=""` statt `:available="false"`. Was zeigt sie jetzt und erscheint eine Warnung?
+3. Entferne bei einer Karte die Kategorie. Welche Warnung erscheint in der Konsole des Playgrounds und was zeigt die Karte?
+4. Ändere den Standardwert von `available` auf `false`. Welche Karten ändern sich und warum genau diese?
 
 :::solution[Antworten]
 1. Die dritte Karte zeigt weiter «Verfügbar», denn ohne Angabe gilt der Standardwert `true`. Die zweite zeigt ohne Doppelpunkt ebenfalls «Verfügbar», weil der Text «false» als wahr gilt. Vue warnt dabei, dass `available` einen Wahrheitswert erwartet und einen Text bekommen hat.
@@ -162,7 +162,7 @@ Mit `npm run dev` siehst du den Katalog im Browser. Die Tests im Ordner `tests` 
 Für jedes Ding verlangt Lorraine Commons ein Pfand. Gib `ItemCard` eine Pflicht-Prop `deposit` vom Typ `Number` und zeig das Pfand unter der Kategorie an, zum Beispiel «Pfand CHF 20.00». Mit `toFixed(2)` bekommt eine Zahl zwei Stellen nach dem Punkt. Ergänze in `App.vue` die Übergabe. Die Tests in `level-1.test.js` prüfen beides.
 
 :::solution[Lösung]
-In `ItemCard.vue` kommt die Prop dazu, und das Template zeigt sie unter der Kategorie an.
+In `ItemCard.vue` kommt die Prop dazu und das Template zeigt sie unter der Kategorie an.
 
 ```js
 defineProps({
@@ -176,12 +176,12 @@ defineProps({
 <p>Pfand CHF {{ deposit.toFixed(2) }}</p>
 ```
 
-In `App.vue` braucht die Übergabe einen Doppelpunkt, `:deposit="item.deposit"`. Ohne ihn kommt der Text «item.deposit» an, Vue warnt vor dem falschen Typ, und der erste Test schlägt fehl.
+In `App.vue` braucht die Übergabe einen Doppelpunkt, `:deposit="item.deposit"`. Ohne ihn kommt der Text «item.deposit» an, Vue warnt vor dem falschen Typ und der erste Test schlägt fehl.
 :::
 ::::
 
 ::::exercise[Vertiefung]
-Ein Ding, das gerade ausgeliehen ist, hat im Datensatz ein Datum in `availableFrom`, sonst steht dort `null`. Gib der Karte eine Prop `availableFrom` vom Typ `String` mit dem Standardwert `null`. Die Karte zeigt «Verfügbar», solange kein Datum da ist, und sonst zum Beispiel «Wieder verfügbar ab 12.11.2026». Berechne diesen Text mit `computed` aus Teil 3. Damit du die Prop im Script lesen kannst, schreibst du `const props = defineProps(...)`. Das Datum formatierst du mit `new Date(props.availableFrom).toLocaleDateString('de-CH', { timeZone: 'UTC' })`.
+Ein Ding, das gerade ausgeliehen ist, hat im Datensatz ein Datum in `availableFrom`, sonst steht dort `null`. Gib der Karte eine Prop `availableFrom` vom Typ `String` mit dem Standardwert `null`. Solange kein Datum da ist, zeigt die Karte «Verfügbar», sonst zum Beispiel «Wieder verfügbar ab 12.11.2026». Berechne diesen Text mit `computed` aus Teil 3. Damit du die Prop im Script lesen kannst, schreibst du `const props = defineProps(...)`. Das Datum formatierst du mit `new Date(props.availableFrom).toLocaleDateString('de-CH', { timeZone: 'UTC' })`.
 
 :::solution[Lösung]
 ::code{file="exercises/04-components/props/solution/{lang}/src/components/ItemCard.vue" lines="1-17"}
@@ -206,26 +206,26 @@ Lege eine neue Komponente `ItemList.vue` an. Sie bekommt das Array der Dinge als
 
 | Fehler | Was hilft |
 |---|---|
-| Die Kindkomponente ändert eine Prop, etwa mit `props.available = false`. | Den Wert in der Elternkomponente ändern und ihr mit einem Event Bescheid geben (nächstes Kapitel). |
+| Die Kindkomponente ändert eine Prop, etwa mit `props.available = false`. | Den Wert in der Elternkomponente ändern und ihr mit einem Event Bescheid geben ([nächstes Kapitel](../events-and-v-model/)). |
 | `deposit="20"` ohne Doppelpunkt, die Prop bekommt den Text «20». | Bei allem, was kein fester Text ist, den Doppelpunkt setzen. Die Warnung zum Typ in der Konsole zeigt den Fehler. |
 | Die Kindkomponente ändert Felder eines Objekts, das sie als Prop bekommen hat. | Felder nie in der Kindkomponente ändern. Die Elternkomponente informieren oder mit einer Kopie arbeiten. |
 | Unsicherheit, ob `available-from` im Template und `availableFrom` im Script dieselbe Prop sind. | Vue setzt beide Schreibweisen gleich. Im Script camelCase, im Template ist beides erlaubt. |
 | Ein KI-Assistent schreibt `props: { ... }` und `this.name` in `<script setup>`. | Das ist die Options API. In `<script setup>` gibt es kein `this`, Props kommen aus `defineProps`. |
 | Ein KI-Assistent importiert `defineProps` aus `vue`. | Den Import weglassen. `defineProps` ist ein Makro des Compilers, der beim Import warnt. |
-| Ein KI-Assistent schlägt den Modifikator `.sync` vor. | `.sync` stammt aus Vue 2. In Vue 3 übernimmt `v-model` auf Komponenten diese Aufgabe, auch das kommt im nächsten Kapitel. |
+| Ein KI-Assistent schlägt den Modifikator `.sync` vor. | `.sync` stammt aus Vue 2. In Vue 3 übernimmt `v-model` auf Komponenten diese Aufgabe, auch das kommt im [nächsten Kapitel](../events-and-v-model/). |
 
 ## Selbstcheck
 
 ::::selfcheck
 1. Was ist der Unterschied zwischen `available="false"` und `:available="false"`?
-2. Eine Pflicht-Prop fehlt beim Einbinden. Was passiert während der Entwicklung, und was im fertigen Build?
+2. Eine Pflicht-Prop fehlt beim Einbinden. Was passiert während der Entwicklung und was im fertigen Build?
 3. Warum muss der Standardwert einer Prop vom Typ `Array` eine Funktion sein?
-4. Eine Karte bekommt ein Objekt `item` und setzt `item.available = false`. Wer sieht diese Änderung, und warum warnt Vue nicht?
+4. Eine Karte bekommt ein Objekt `item` und setzt `item.available = false`. Wer sieht diese Änderung und warum warnt Vue nicht?
 
 :::solution[Antworten]
-1. Ohne Doppelpunkt kommt der Text «false» an, und der gilt in JavaScript als wahr. Mit Doppelpunkt wertet Vue den Ausdruck aus und übergibt den Wahrheitswert `false`.
+1. Ohne Doppelpunkt kommt der Text «false» an und der gilt in JavaScript als wahr. Mit Doppelpunkt wertet Vue den Ausdruck aus und übergibt den Wahrheitswert `false`.
 2. Während der Entwicklung rendert Vue die Komponente und warnt in der Konsole. Im fertigen Build prüft Vue die Props nicht mehr, an der Stelle der fehlenden Prop bleibt die Karte einfach leer.
-3. Sonst teilen sich alle Instanzen der Komponente dasselbe Array, und eine Änderung an einer Stelle wäre überall zu sehen.
+3. Sonst teilen sich alle Instanzen der Komponente dasselbe Array. Eine Änderung an einer Stelle wäre dann überall zu sehen.
 4. Alle Komponenten, die dasselbe Objekt verwenden, also `App.vue` und jede andere Stelle, die dieses Ding zeigt. Vue schützt während der Entwicklung nur die Prop selbst vor einer neuen Zuweisung, nie die Felder des Objekts dahinter.
 :::
 ::::

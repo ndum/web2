@@ -1,6 +1,6 @@
 ---
 title: Eine SPA von Hand
-description: Eine SPA ohne Framework bauen, mit einem Zustand, einer Render-Funktion, Events und einem Router auf dem Hash, und sehen, wo die Handarbeit an Grenzen stösst.
+description: Eine SPA ohne Framework mit einem Zustand, einer Render-Funktion, Events und einem Router auf dem Hash bauen und sehen, wo die Handarbeit an Grenzen stösst.
 sidebar:
   order: 2
 ---
@@ -13,7 +13,7 @@ Martina Hostettler möchte verstehen, wie eine SPA funktioniert, bevor die Freiw
 Die Akzeptanzkriterien lauten:
 
 1. Der Katalog zeigt alle Dinge mit Name, Kategorie und Verfügbarkeit.
-2. Ein Klick auf ein Ding öffnet seine Seite mit dem Pfand und dem Datum, ab dem es wieder da ist. Die Adresse ändert sich, und ein Link auf diese Adresse öffnet direkt diese Seite.
+2. Ein Klick auf ein Ding öffnet seine Seite mit dem Pfand und dem Datum, ab dem es wieder da ist. Die Adresse ändert sich und ein Link auf diese Adresse öffnet direkt diese Seite.
 3. Der Knopf «Zurück» des Browsers führt zurück zum Katalog.
 4. Während des Ladens und bei einem Fehler des Servers erscheint eine verständliche Meldung.
 :::
@@ -36,29 +36,29 @@ Alles, was die Seite zeigt, steht in einem Objekt, dem Zustand. Eine Funktion `r
 
 ::code{file="examples/02-spa/spa-by-hand/{lang}/state.html"}
 
-Der Klick auf den Knopf ändert nur `state.reservations`, danach zeichnet `render` die Seite neu. Den Listener hängt der Code an den Container `#app` und nicht an den Knopf. `render` ersetzt den Knopf bei jedem Zeichnen durch einen neuen, und ein Listener am alten Knopf wäre damit verloren. Ein Klick steigt im DOM bis zum Container hoch, und dort sagt das Attribut `data-action`, was zu tun ist. Dieses Muster heisst Event-Delegation, die Einheit [J8 DOM und Events](../../js/dom-and-events/) zeigt es genauer.
+Der Klick auf den Knopf ändert nur `state.reservations`, danach zeichnet `render` die Seite neu. Den Listener hängt der Code an den Container `#app` und nicht an den Knopf. `render` ersetzt den Knopf bei jedem Zeichnen durch einen neuen. Ein Listener am alten Knopf wäre damit verloren. Ein Klick steigt im DOM bis zum Container hoch und dort sagt das Attribut `data-action`, was zu tun ist. Dieses Muster heisst Event-Delegation, die Einheit [J8 DOM und Events](../../js/dom-and-events/) zeigt es genauer.
 
-![Der Kreislauf einer SPA ohne Framework. Vier Karten bilden einen Kreislauf. Der Zustand ist ein Objekt mit status, items und route. Die Funktion render liest den Zustand und schreibt daraus die Seite. Auf der Seite lösen Klicks, Eingaben und hashchange Events aus. Die Handler der Events ändern den Zustand, und der Kreislauf beginnt von vorn. Die Handler ändern die Seite nie direkt.](../../../assets/figures/de/p2c2-render-loop.svg)
+![Der Kreislauf einer SPA ohne Framework. Vier Karten bilden einen Kreislauf. Der Zustand ist ein Objekt mit status, items und route. Die Funktion render liest den Zustand und schreibt daraus die Seite. Auf der Seite lösen Klicks, Eingaben und hashchange Events aus. Die Handler der Events ändern den Zustand und der Kreislauf beginnt von vorn. Die Handler ändern die Seite nie direkt.](../../../assets/figures/de/p2c2-render-loop.svg)
 
 Was die Seite zeigt, hängt nur vom Zustand ab. Willst du wissen, warum etwas auf der Seite steht, schaust du deshalb in den Zustand und musst nicht nachverfolgen, welcher Handler wann welches Element geändert hat.
 
 ## Die Render-Funktion
 
-Die Render-Funktion baut HTML als Text mit Template Literals und setzt ihn mit `innerHTML` ein. Für eine Liste wandelt `map` jedes Ding in einen Eintrag um, und `join('')` fügt die Einträge zusammen.
+Die Render-Funktion baut HTML als Text mit Template Literals und setzt ihn mit `innerHTML` ein. Für eine Liste wandelt `map` jedes Ding in einen Eintrag um und `join('')` fügt die Einträge zusammen.
 
 ::code{file="examples/02-spa/spa-by-hand/{lang}/render.html"}
 
-Das dritte Ding hat einen Namen, der wie HTML aussieht. `innerHTML` würde daraus ein Bild machen, das nicht lädt, und den Code im Attribut `onerror` ausführen. Kommt ein solcher Name in böser Absicht in die Daten, läuft der eingeschleuste Code im Browser aller Mitglieder, die den Katalog öffnen. Diesen Angriff nennt man Cross-Site Scripting, kurz XSS.
+Das dritte Ding hat einen Namen, der wie HTML aussieht. `innerHTML` würde daraus ein Bild machen, das nicht lädt. Dadurch würde der Code im Attribut `onerror` laufen. Kommt ein solcher Name in böser Absicht in die Daten, läuft der eingeschleuste Code im Browser aller Mitglieder, die den Katalog öffnen. Diesen Angriff nennt man Cross-Site Scripting, kurz XSS.
 
-Darum geht jeder Text, der aus Daten stammt, durch `escapeHtml`. Die Funktion ersetzt die Zeichen, die in HTML eine Bedeutung haben, durch Entitäten, die der Browser nur als Zeichen anzeigt. So wird `<` zu `&lt;`, `>` zu `&gt;`, `"` zu `&quot;` und `&` zu `&amp;`. Das `&` ersetzt sie zuerst, sonst würde sie das eben eingesetzte `&lt;` in `&amp;lt;` verwandeln. Die Ausgabe zeigt, dass kein Bild entstanden ist, denn aus `<img` wurde `&lt;img`, und der Browser zeigt die spitze Klammer als Zeichen an, statt ein Element zu beginnen. Feste Texte wie «Verfügbar» schreibt der Code selbst, sie brauchen das nicht.
+Darum geht jeder Text, der aus Daten stammt, durch `escapeHtml`. Die Funktion ersetzt die Zeichen, die in HTML eine Bedeutung haben, durch Entitäten, die der Browser nur als Zeichen anzeigt. So wird `<` zu `&lt;`, `>` zu `&gt;`, `"` zu `&quot;` und `&` zu `&amp;`. Das `&` ersetzt sie zuerst, sonst würde sie das eben eingesetzte `&lt;` in `&amp;lt;` verwandeln. Die Ausgabe zeigt, dass kein Bild entstanden ist, denn aus `<img` wurde `&lt;img` und der Browser zeigt die spitze Klammer als Zeichen an, statt ein Element zu beginnen. Feste Texte wie «Verfügbar» schreibt der Code selbst, sie brauchen das nicht.
 
 ## Ein Router mit dem Hash
 
-Eine SPA zeigt verschiedene Ansichten unter verschiedenen Adressen, und der Router ordnet jeder Adresse ihre Ansicht zu. Am einfachsten geht das mit dem Hash, dem Teil der Adresse nach dem Zeichen `#`. Ein Router, der mit dem Hash arbeitet, läuft im Hash-Modus. Ändert sich nur der Hash, lädt der Browser keine neue Seite. Er trägt die neue Adresse in den Verlauf ein und löst das Event `hashchange` aus.
+Eine SPA zeigt verschiedene Ansichten unter verschiedenen Adressen. Der Router ordnet jeder Adresse ihre Ansicht zu. Am einfachsten geht das mit dem Hash, dem Teil der Adresse nach dem Zeichen `#`. Ein Router, der mit dem Hash arbeitet, läuft im Hash-Modus. Ändert sich nur der Hash, lädt der Browser keine neue Seite. Er trägt die neue Adresse in den Verlauf ein und löst das Event `hashchange` aus.
 
 ::code{file="examples/02-spa/spa-by-hand/{lang}/router.html"}
 
-Die Funktion `parseRoute` übersetzt den Hash in eine Route, ein Objekt mit einem Namen und, wenn nötig, der Nummer des Dings. So muss `render` keine Adressen zerlegen und wählt die Ansicht nur nach `route.name`. Der reguläre Ausdruck erkennt Adressen wie `#/items/6` und liefert die Nummer als Text. Sie geht durch `Number`, weil die ids im Katalog Zahlen sind und `===` die Zahl 6 und den Text «6» für verschieden hält. Die Links sind gewöhnliche Links auf einen Hash, `<a href="#/items/6">`, deshalb funktioniert der Knopf «Zurück» ohne eigenen Code. Ein Klick ändert die Adresse, und `hashchange` ruft `render` auf.
+Die Funktion `parseRoute` übersetzt den Hash in eine Route, ein Objekt mit einem Namen und, wenn nötig, der Nummer des Dings. So muss `render` keine Adressen zerlegen und wählt die Ansicht nur nach `route.name`. Der reguläre Ausdruck erkennt Adressen wie `#/items/6` und liefert die Nummer als Text. Sie geht durch `Number`, weil die ids im Katalog Zahlen sind und `===` die Zahl 6 und den Text «6» für verschieden hält. Die Links sind gewöhnliche Links auf einen Hash, `<a href="#/items/6">`, deshalb funktioniert der Knopf «Zurück» ohne eigenen Code. Ein Klick ändert die Adresse und `hashchange` ruft `render` auf.
 
 Den Hash schickt der Browser nie an den Server. Für den Server gibt es nur eine Seite, egal welches Ding gerade angezeigt wird. Darum funktioniert ein Link wie `http://localhost:3000/#/items/6` auch als erste Adresse, die jemand öffnet. Schönere Adressen ohne `#` sind mit der History API möglich, die Teil 6 mit Vue Router verwendet.
 
@@ -72,7 +72,7 @@ Der Zustand hält neben den Dingen auch `status` und `error` aus dem Kapitel [As
 
 ## Die SPA im Browser
 
-Die SPA besteht aus ES-Modulen, und der Browser lädt Module nur über HTTP. Darum liefert der kleine Server aus Teil 1 jetzt auch die Dateien der App aus. Unter `http://localhost:3000/` kommt die Seite aus dem Ordner `app`, unter `/items` wie bisher der Katalog. Seite und Daten kommen damit von derselben Origin, denn Protokoll, Host und Port stimmen überein. Das erspart die Hürden mit CORS, die Teil 7 erklärt.
+Die SPA besteht aus ES-Modulen. Der Browser lädt Module nur über HTTP. Darum liefert der kleine Server aus Teil 1 jetzt auch die Dateien der App aus. Unter `http://localhost:3000/` kommt die Seite aus dem Ordner `app`, unter `/items` wie bisher der Katalog. Seite und Daten kommen damit von derselben Origin, denn Protokoll, Host und Port stimmen überein. Das erspart die Hürden mit CORS, die Teil 7 erklärt.
 
 ```bash
 npm run server
@@ -108,9 +108,9 @@ Lies das Beispiel zum Router noch einmal und sag voraus, was die Seite bei den A
 
 :::solution[Antworten]
 1. Bei `'#/items/99'` meldet die Ausgabe `item Dieses Ding gibt es nicht.`, denn die Adresse passt zum regulären Ausdruck, aber kein Ding hat die Nummer 99. Bei `'#/items/beamer'` steht `notFound Diese Seite gibt es nicht.` da, weil der Ausdruck nach `#/items/` nur Ziffern annimmt.
-2. `parseRoute` bekommt vor dem letzten `return` die Zeile `if (hash === '#/about') return { name: 'about' }`, und `render` einen Zweig `else if (route.name === 'about')`, der Überschrift und Text setzt. Den Link hängst du im Katalog an die Liste an, etwa mit `+ ' <a href="#/about">Über den Verein</a>'`.
-3. Dann ist `route.id` der Text `'6'`, und `entry.id === route.id` ist für kein Ding wahr, weil `===` auch den Typ vergleicht. Nach dem Klick erscheint darum `item Dieses Ding gibt es nicht.`
-4. Zuerst `catalog Bohrmaschine` und danach `item Bohrmaschine`. Jeder Klick ändert den Hash, `hashchange` ruft `render` auf, und `render` gibt den Namen der Route und den Text des ersten Elements der Ansicht aus.
+2. `parseRoute` bekommt vor dem letzten `return` die Zeile `if (hash === '#/about') return { name: 'about' }`. `render` bekommt einen Zweig `else if (route.name === 'about')`, der Überschrift und Text setzt. Den Link hängst du im Katalog an die Liste an, etwa mit `+ ' <a href="#/about">Über den Verein</a>'`.
+3. Dann ist `route.id` der Text `'6'`. Für kein Ding ist `entry.id === route.id` wahr, weil `===` auch den Typ vergleicht. Nach dem Klick erscheint darum `item Dieses Ding gibt es nicht.`
+4. Zuerst `catalog Bohrmaschine` und danach `item Bohrmaschine`. Jeder Klick ändert den Hash, `hashchange` ruft `render` auf und `render` gibt den Namen der Route und den Text des ersten Elements der Ansicht aus.
 :::
 
 ## Aufgaben
@@ -135,7 +135,7 @@ Schreib in `app/render.js` die Funktion `renderList(items)`. Sie liefert eine Li
 ::::
 
 ::::exercise[Vertiefung]
-Schreib in `app/router.js` die Funktion `parseRoute(hash)`. Sie liefert `{ name: 'catalog' }` für eine leere Adresse und für `#/`, `{ name: 'item', id: 6 }` für `#/items/6` und `{ name: 'notFound' }` für alles andere. Schreib danach `renderDetail(item)` für die Seite eines Dings mit Name als Überschrift, Kategorie, Pfand, Verfügbarkeit oder dem Datum, ab dem es wieder da ist, und einem Link zurück zum Katalog.
+Schreib in `app/router.js` die Funktion `parseRoute(hash)`. Sie liefert `{ name: 'catalog' }` für eine leere Adresse und für `#/`, `{ name: 'item', id: 6 }` für `#/items/6` und `{ name: 'notFound' }` für alles andere. Schreib danach `renderDetail(item)` für die Seite eines Dings. Sie zeigt den Namen als Überschrift, die Kategorie, das Pfand, die Verfügbarkeit oder das Datum, ab dem es wieder da ist. Dazu kommt ein Link zurück zum Katalog.
 
 :::solution[Lösung]
 ::code{file="exercises/02-spa/spa-by-hand/solution/{lang}/app/router.js"}
@@ -152,7 +152,7 @@ Ergänze über dem Katalog ein Suchfeld mit der id `search`. Beim Tippen zeigt d
 :::solution[Lösung]
 ::code{file="exercises/02-spa/spa-by-hand/solution/{lang}/app/app.js" lines="10-40"}
 
-Beim Tippen zeichnet die App nur die Liste neu. Für den Katalog setzt `render` das Suchfeld und einen leeren Container `#results` in die Seite, und der Listener für `input` ruft danach nur `renderResults` auf, das allein den Container füllt. Das Suchfeld bleibt so dasselbe Element und behält Fokus und Text. Der Suchtext steht trotzdem im Zustand, damit er nach einem Besuch auf der Seite eines Dings wieder im Feld steht. Welche Teile neu entstehen dürfen, entscheidet ab Teil 3 Vue für dich.
+Beim Tippen zeichnet die App nur die Liste neu. Für den Katalog setzt `render` das Suchfeld und einen leeren Container `#results` in die Seite. Der Listener für `input` ruft danach nur `renderResults` auf, das allein den Container füllt. Das Suchfeld bleibt so dasselbe Element und behält Fokus und Text. Der Suchtext steht trotzdem im Zustand, damit er nach einem Besuch auf der Seite eines Dings wieder im Feld steht. Welche Teile neu entstehen dürfen, entscheidet ab Teil 3 Vue für dich.
 :::
 ::::
 
@@ -160,8 +160,8 @@ Beim Tippen zeichnet die App nur die Liste neu. Für den Katalog setzt `render` 
 
 | Fehler | Was hilft |
 |---|---|
-| Ein Listener hängt an einem Knopf, den `render` später ersetzt, und reagiert nicht mehr. | Den Listener an einen Container hängen, den `render` nicht ersetzt, und mit Event-Delegation arbeiten. |
-| Ein Handler ändert die Seite direkt, und beim nächsten `render` ist die Änderung weg. | Im Handler nur den Zustand ändern und danach `render` aufrufen. |
+| Ein Listener hängt an einem Knopf, den `render` später ersetzt. Danach reagiert der Listener nicht mehr. | Mit Event-Delegation arbeiten und den Listener an einen Container hängen, den `render` nicht ersetzt. |
+| Ein Handler ändert die Seite direkt und beim nächsten `render` ist die Änderung weg. | Im Handler nur den Zustand ändern und danach `render` aufrufen. |
 | Text aus Daten landet ohne `escapeHtml` in `innerHTML`. | Jeden Text aus Daten durch `escapeHtml` schicken, auch in Attributen. |
 | `route.id === item.id` ist nie wahr, weil die Nummer aus der Adresse ein Text ist. | Die Nummer mit `Number(...)` umwandeln. |
 | Ein Link ohne `#` lädt die ganze Seite neu. | Für Ansichten der SPA Links auf einen Hash schreiben, `href="#/items/6"`. |
@@ -171,15 +171,15 @@ Beim Tippen zeichnet die App nur die Liste neu. Für den Katalog setzt `render` 
 ## Selbstcheck
 
 ::::selfcheck
-1. Was macht ein Event-Handler in einer SPA nach dem Muster dieses Kapitels, und was nicht?
+1. Was macht ein Event-Handler in einer SPA nach dem Muster dieses Kapitels und was nicht?
 2. Warum hängt der Listener für die Knöpfe am Container und nicht an den Knöpfen?
-3. Was passiert beim Klick auf `<a href="#/items/6">`, und warum lädt der Browser keine neue Seite?
-4. Warum verliert das Suchfeld im Beispiel den Fokus, und was hilft?
+3. Was passiert beim Klick auf `<a href="#/items/6">` und warum lädt der Browser keine neue Seite?
+4. Warum verliert das Suchfeld im Beispiel den Fokus und was hilft?
 
 :::solution[Antworten]
 1. Er ändert den Zustand und ruft `render` auf. Die Seite ändert er nicht direkt.
-2. `render` ersetzt die Knöpfe bei jedem Zeichnen. Ein Listener an einem alten Knopf würde an einem Element hängen, das nicht mehr auf der Seite ist. Der Container bleibt, und der Klick steigt zu ihm hoch.
-3. Der Hash der Adresse ändert sich, der Browser trägt die Adresse in den Verlauf ein und löst `hashchange` aus. Eine Änderung nur am Hash lädt keine neue Seite, und den Hash schickt der Browser nicht an den Server.
+2. `render` ersetzt die Knöpfe bei jedem Zeichnen. Ein Listener an einem alten Knopf würde an einem Element hängen, das nicht mehr auf der Seite ist. Der Container bleibt und der Klick steigt zu ihm hoch.
+3. Der Hash der Adresse ändert sich, der Browser trägt die Adresse in den Verlauf ein und löst `hashchange` aus. Eine Änderung nur am Hash lädt keine neue Seite. Den Hash schickt der Browser nicht an den Server.
 4. `render` ersetzt das ganze HTML, also auch das Suchfeld. Das neue Feld hat den Fokus nicht. Hilfe bringt, nur die Liste neu zu zeichnen und das Feld stehen zu lassen.
 :::
 ::::

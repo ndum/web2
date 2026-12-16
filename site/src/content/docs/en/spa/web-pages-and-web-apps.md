@@ -75,7 +75,7 @@ Lorraine Commons has both kinds of content. The catalog with its search, filters
 
 ## In code
 
-What a browser shows without JavaScript is whatever HTML the server sends. This is the page `index.html` of the SPA you will build in the next chapter.
+What a browser shows without JavaScript is whatever HTML the server sends. This is the page `index.html` of the SPA you will build in the [next chapter](../spa-by-hand/).
 
 ::code{file="exercises/02-spa/spa-by-hand/{lang}/app/index.html"}
 
@@ -131,9 +131,9 @@ In part 6, Vue Router takes care of the addresses and, with its option `scrollBe
 
 | Mistake | What helps |
 |---|---|
-| An SPA is assumed to be faster than any website. | After the first load it is, on the first load usually not. Measure both, for example in the network panel from the chapter "Tools". |
+| An SPA is assumed to be faster than any website. | After the first load it is, on the first load usually not. Measure both, for example in the network panel from the [chapter "Tools"](../tools/). |
 | People claim that search engines see an SPA just like an ordinary page. | Google runs JavaScript, but later, and many other search engines and the link previews in chats don't run it at all. For content that has to be found, choose SSR or static pages. |
-| An SPA seems impossible without a framework. | The next chapter builds one by hand. A framework makes the work easier, but you can build an SPA without one. |
+| An SPA seems impossible without a framework. | The [next chapter](../spa-by-hand/) builds one by hand. A framework makes the work easier, but you can build an SPA without one. |
 | SSR is taken to mean that no JavaScript runs in the browser anymore. | With SSR the first page arrives finished from the server, and then JavaScript takes over as in an SPA. |
 | People say an SPA needs no server. | The files of the SPA live on a server, and the data come from an API, even if no server generates pages. |
 | An AI assistant suggests an SPA framework for every website. | First find out whether people mostly read the content or work with it. |

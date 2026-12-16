@@ -1,6 +1,6 @@
 ---
 title: Frameworks im Vergleich
-description: Vue, React und Angular nach fünf Kriterien verglichen, Zahlen aus Umfragen mit ihren Grenzen, Konzepte, die sich übertragen lassen, und die freie Wahl im Projekt.
+description: Vue, React und Angular nach fünf Kriterien verglichen, Zahlen aus Umfragen mit ihren Grenzen, übertragbare Konzepte und die freie Wahl im Projekt.
 sidebar:
   order: 1
 ---
@@ -28,9 +28,9 @@ Nach diesem Kapitel kannst du
 
 ## Die Arbeit eines Frameworks
 
-In Teil 2 hast du gesehen, wo die SPA von Hand an Grenzen stösst. Ein Framework für Oberflächen übernimmt diese Arbeit. Du beschreibst, wie die Seite bei einem bestimmten Zustand aussieht, und das Framework ändert im DOM nur die Elemente, die davon betroffen sind. Das Suchfeld, in das jemand tippt, bleibt deshalb dasselbe Element und behält den Fokus. Text aus Daten setzt das Framework als Text ein, solange du nicht ausdrücklich HTML verlangst. Dazu kommen Komponenten, also Teile einer Oberfläche mit eigenem Aufbau und eigenem Verhalten, die du an mehreren Stellen einsetzen kannst.
+In Teil 2 hast du gesehen, wo die SPA von Hand an Grenzen stösst. Ein Framework für Oberflächen übernimmt diese Arbeit. Du beschreibst, wie die Seite bei einem bestimmten Zustand aussieht. Das Framework ändert im DOM nur die Elemente, die davon betroffen sind. Das Suchfeld, in das jemand tippt, bleibt deshalb dasselbe Element und behält den Fokus. Text aus Daten setzt das Framework als Text ein, solange du nicht ausdrücklich HTML verlangst. Dazu kommen Komponenten, also Teile einer Oberfläche mit eigenem Aufbau und eigenem Verhalten, die du an mehreren Stellen einsetzen kannst.
 
-Drei Frameworks sind besonders verbreitet. React stammt von Meta, damals noch Facebook, und ist seit 2013 öffentlich. Vue hat Evan You 2014 veröffentlicht. Es ist ein unabhängiges Projekt, das von Spenden und Sponsoren lebt. Angular kommt von Google und erschien 2016 als vollständige Neuentwicklung des älteren AngularJS. Alle drei sind Open Source und lassen sich für dieselben Aufgaben einsetzen. Sie unterscheiden sich darin, was sie mitbringen und wie viel sie dir vorschreiben.
+Drei Frameworks sind besonders verbreitet. React stammt von Meta, damals noch Facebook. Seit 2013 ist es öffentlich. Vue hat Evan You 2014 veröffentlicht. Es ist ein unabhängiges Projekt, das von Spenden und Sponsoren lebt. Angular kommt von Google und erschien 2016 als vollständige Neuentwicklung des älteren AngularJS. Alle drei sind Open Source und lassen sich für dieselben Aufgaben einsetzen. Sie unterscheiden sich darin, was sie mitbringen und wie viel sie dir vorschreiben.
 
 ## Fünf Kriterien
 
@@ -60,9 +60,9 @@ React selbst ist eine Bibliothek für Komponenten. Routing, Zustand, das Laden v
 
 ## Sichtbarkeit der Konzepte
 
-In Vue siehst du im Code, was reaktiv ist. Ein Wert, auf den die Seite reagieren soll, entsteht mit `ref`, ein abgeleiteter Wert mit `computed`. Vue merkt sich, welche Teile der Seite welche Werte lesen, und aktualisiert nur diese. Die Kapitel «Reaktiver Zustand» und Teil 5 zeigen das genauer.
+In Vue siehst du im Code, was reaktiv ist. Ein Wert, auf den die Seite reagieren soll, entsteht mit `ref`, ein abgeleiteter Wert mit `computed`. Vue merkt sich, welche Teile der Seite welche Werte lesen. Nur diese Teile aktualisiert es. Die [Kapitel «Reaktiver Zustand»](../reactive-state/) und Teil 5 zeigen das genauer.
 
-React führt bei einer Änderung die ganze Komponentenfunktion erneut aus und vergleicht das Ergebnis mit dem vorherigen. Damit dabei nicht zu viel gerechnet wird, gibt es Hilfen wie `useMemo` und seit 2025 den React Compiler, der solche Optimierungen automatisch einsetzt. Angular baut seit einigen Versionen auf Signals, die `ref` und `computed` in Vue ähneln, und neue Apps laufen seit Version 21 ohne die Bibliothek Zone.js, die früher Änderungen erkannte.
+React führt bei einer Änderung die ganze Komponentenfunktion erneut aus und vergleicht das Ergebnis mit dem vorherigen. Damit dabei nicht zu viel gerechnet wird, gibt es Hilfen wie `useMemo` und seit 2025 den React Compiler, der solche Optimierungen automatisch einsetzt. Angular baut seit einigen Versionen auf Signals, die `ref` und `computed` in Vue ähneln. Neue Apps laufen seit Version 21 ohne die Bibliothek Zone.js, die früher Änderungen erkannte.
 
 ## Verbreitung
 
@@ -74,7 +74,7 @@ Im [Developer Survey 2026 von Stack Overflow](https://survey.stackoverflow.co/20
 
 [State of JS 2025](https://2025.stateofjs.com/en-US/libraries/front-end-frameworks/) mit 13’002 Antworten fragt zusätzlich, ob jemand ein Framework wieder verwenden würde. Von denen, die ein Framework schon verwendet haben, würden 84 % Vue wieder verwenden, 72 % React und 48 % Angular. Bei npm, dem Verzeichnis der JavaScript-Pakete, wurde in der Woche ab dem 29. September 2026 das Paket `react` rund 224 Millionen Mal heruntergeladen, `vue` rund 20 Millionen und `@angular/core` rund 7 Millionen Mal.
 
-An Umfragen nehmen nur Menschen teil, die davon erfahren und Lust dazu haben, und jede Umfrage erreicht ein anderes Publikum. State of JS fragt, ob jemand ein Framework schon verwendet hat, Stack Overflow, womit jemand im letzten Jahr ausgiebig gearbeitet hat. Downloads zählen jede Installation, auch die automatischen auf Build-Servern und die als Abhängigkeit anderer Pakete. Für die Wahl zeigen die Zahlen darum nur eine grobe Richtung. In allen drei Quellen liegt React mit Abstand vorn, in den Umfragen liegen Vue und Angular ungefähr gleichauf, und wer Vue schon verwendet hat, würde es am ehesten wieder tun.
+An Umfragen nehmen nur Menschen teil, die davon erfahren und Lust dazu haben. Jede Umfrage erreicht ein anderes Publikum. State of JS fragt, ob jemand ein Framework schon verwendet hat, Stack Overflow, womit jemand im letzten Jahr ausgiebig gearbeitet hat. Downloads zählen jede Installation, auch die automatischen auf Build-Servern und die als Abhängigkeit anderer Pakete. Für die Wahl zeigen die Zahlen darum nur eine grobe Richtung. In allen drei Quellen liegt React mit Abstand vorn, in den Umfragen liegen Vue und Angular ungefähr gleichauf. Wer Vue schon verwendet hat, würde es am ehesten wieder tun.
 
 ## Übertragbarkeit
 
@@ -92,17 +92,17 @@ Wer ein Framework beherrscht, findet in den anderen dieselben Ideen unter andere
 | Inhalt einsetzen | Slots | `children` | `<ng-content>` |
 | Routing | Vue Router | React Router oder ein Framework | Angular Router |
 
-Die Konzepte nimmst du mit, Syntax und Eigenheiten lernst du neu. Ein Wechsel kostet vor allem den Code, der neu geschrieben werden muss, und die Erfahrung mit den Werkzeugen. Was eine Komponente leisten soll, wie Daten fliessen und wo der Zustand liegt, bleibt gleich.
+Die Konzepte nimmst du mit, Syntax und Eigenheiten lernst du neu. Ein Wechsel kostet vor allem die Erfahrung mit den Werkzeugen und den Code, der neu geschrieben werden muss. Was eine Komponente leisten soll, wie Daten fliessen und wo der Zustand liegt, bleibt gleich.
 
 ## Die Wahl für Lorraine Commons
 
-Der Kurs verwendet Vue, weil die Einarbeitung für Menschen mit HTML, CSS und JavaScript am kürzesten ist. Router, Zustand und Werkzeuge kommen vom selben Team, und was reaktiv ist, steht sichtbar im Code. So lernst du die Konzepte, ohne gleichzeitig JSX, TypeScript oder Dependency Injection lernen zu müssen. Dass React häufiger eingesetzt wird, gehört zur ehrlichen Antwort dazu.
+Der Kurs verwendet Vue, weil die Einarbeitung für Menschen mit HTML, CSS und JavaScript am kürzesten ist. Router, Zustand und Werkzeuge kommen vom selben Team. Was reaktiv ist, steht sichtbar im Code. So lernst du die Konzepte, ohne gleichzeitig JSX, TypeScript oder Dependency Injection lernen zu müssen. Dass React häufiger eingesetzt wird, gehört zur ehrlichen Antwort dazu.
 
 Im Projekt am Ende des Moduls wählst du das Framework selbst, solange daraus eine SPA mit Routing im Browser entsteht. Zwei Wahlthemen zeigen später dieselbe App in React und in Angular.
 
 ## Im Code
 
-Derselbe Zähler für Favoriten in den drei Frameworks zeigt, wie nah sich die Konzepte sind. Ein Klick auf «Favorit» erhöht die Zahl, und darunter steht «1 Favorit» oder zum Beispiel «2 Favoriten».
+Derselbe Zähler für Favoriten in den drei Frameworks zeigt, wie nah sich die Konzepte sind. Ein Klick auf «Favorit» erhöht die Zahl und darunter steht «1 Favorit» oder zum Beispiel «2 Favoriten».
 
 :::tabs[Ein Zähler in drei Frameworks]
 ::tab{label="Vue"}
@@ -158,13 +158,13 @@ export class FavoriteCounter {
 
 :::
 
-1. Wo steht in jeder Variante der Zustand, und wie ändert ihn der Klick?
-2. Wo steht der abgeleitete Text, und wann wird er neu berechnet?
+1. Wo steht in jeder Variante der Zustand und wie ändert ihn der Klick?
+2. Wo steht der abgeleitete Text und wann wird er neu berechnet?
 3. Wie schreibt jede Variante, dass sie auf den Klick reagiert?
-4. Welche Variante liest du mit HTML, CSS und JavaScript am schnellsten, und warum?
+4. Welche Variante liest du mit HTML, CSS und JavaScript am schnellsten und warum?
 
 :::solution[Antworten]
-1. In Vue in `ref(0)`, der Klick zählt mit `count++` hoch, und im Template packt Vue das Ref selbst aus. In React liefert `useState(0)` den Wert und die Funktion `setCount`, die einen neuen Wert setzt. In Angular hält `signal(0)` den Wert, und `count.set(...)` setzt einen neuen.
+1. In Vue in `ref(0)`, der Klick zählt mit `count++` hoch und im Template packt Vue das Ref selbst aus. In React liefert `useState(0)` den Wert und die Funktion `setCount`, die einen neuen Wert setzt. In Angular hält `signal(0)` den Wert, `count.set(...)` setzt einen neuen.
 2. In Vue und Angular in `computed`, das nur neu rechnet, wenn sich `count` ändert. In React ist `label` eine gewöhnliche Konstante, die bei jedem Aufruf der Funktion neu entsteht, denn React ruft die ganze Funktion bei jeder Änderung wieder auf.
 3. Vue schreibt `@click`, React `onClick` mit einer Funktion und Angular `(click)`. Gemeint ist überall dasselbe Event `click` des Knopfs.
 4. Meist Vue, weil das Template gewöhnliches HTML mit wenigen Zusätzen ist und das Script gewöhnliches JavaScript. Bei React stecken die Tags als JSX im JavaScript, bei Angular kommen TypeScript, eine Klasse und ein Decorator dazu.
@@ -176,7 +176,7 @@ export class FavoriteCounter {
 Eine Freiwillige kennt React, ein anderer Angular. Nenne das Gegenstück in Vue zu `useState`, `@for`, `input()`, `children` und `signal` und zu einer Funktion, die eine Elternkomponente ihrer Kindkomponente als Prop übergibt.
 
 :::solution[Lösung]
-`useState` und `signal` entsprechen `ref`, `@for` entspricht `v-for`, und `input()` entspricht einer Prop mit `defineProps`. `children` entspricht einem Slot. Eine Funktion als Prop übernimmt in React die Rolle, die in Vue ein Event mit `defineEmits` spielt. Die Kindkomponente meldet etwas, und die Elternkomponente entscheidet, was passiert.
+`useState` und `signal` entsprechen `ref`, `@for` entspricht `v-for` und `input()` entspricht einer Prop mit `defineProps`. `children` entspricht einem Slot. Eine Funktion als Prop übernimmt in React die Rolle, die in Vue ein Event mit `defineEmits` spielt. Die Kindkomponente meldet etwas. Die Elternkomponente entscheidet, was passiert.
 :::
 ::::
 
@@ -186,7 +186,7 @@ Schreib die Antwort an den Vorstand von Lorraine Commons, sechs bis zehn Sätze.
 :::solution[Lösung]
 Zum Beispiel diese Antwort.
 
-> Wir haben Vue, React und Angular nach Einarbeitung, Umfang, Verbreitung und Übertragbarkeit verglichen. Vue lässt sich mit Kenntnissen in HTML, CSS und JavaScript am schnellsten lernen, und Router, Zustand und Werkzeuge stammen vom selben Team. React ist am weitesten verbreitet, im Developer Survey 2026 von Stack Overflow arbeiteten 41,5 % damit, mit Vue 17,2 %. Für Router und Zustand braucht React aber zusätzliche Projekte. Angular bringt alles mit, setzt jedoch TypeScript und mehr Vorwissen voraus. In State of JS 2025 würden 84 % derer, die Vue schon verwendet haben, es wieder verwenden. Wir empfehlen Vue, weil neue Freiwillige schnell einsteigen können. Würde der Verein später wechseln, müsste er den Code neu schreiben, die Aufteilung in Komponenten, die Daten und die Abläufe blieben aber gleich.
+> Wir haben Vue, React und Angular nach Einarbeitung, Umfang, Verbreitung und Übertragbarkeit verglichen. Vue lässt sich mit Kenntnissen in HTML, CSS und JavaScript am schnellsten lernen. Router, Zustand und Werkzeuge stammen vom selben Team. React ist am weitesten verbreitet, im Developer Survey 2026 von Stack Overflow arbeiteten 41,5 % damit, mit Vue 17,2 %. Für Router und Zustand braucht React aber zusätzliche Projekte. Angular bringt alles mit, setzt jedoch TypeScript und mehr Vorwissen voraus. In State of JS 2025 würden 84 % derer, die Vue schon verwendet haben, es wieder verwenden. Wir empfehlen Vue, weil neue Freiwillige schnell einsteigen können. Würde der Verein später wechseln, müsste er den Code neu schreiben, die Aufteilung in Komponenten, die Daten und die Abläufe blieben aber gleich.
 
 Die Antwort nennt für jede Zahl Quelle und Jahr, verschweigt die Stärke von React nicht und beantwortet die Frage nach einem Wechsel.
 :::
@@ -196,7 +196,7 @@ Die Antwort nennt für jede Zahl Quelle und Jahr, verschweigt die Stärke von Re
 In State of JS 2025 haben 52 % Vue schon verwendet, im Developer Survey 2026 von Stack Overflow sind es 17,2 %. Erkläre den Unterschied mit mindestens zwei Gründen und leite daraus eine Regel für den Umgang mit solchen Zahlen ab.
 
 :::solution[Lösung]
-Die Umfragen erreichen ein anderes Publikum. An State of JS nehmen vor allem Menschen teil, die sich für JavaScript interessieren und oft mehrere Frameworks ausprobieren. Stack Overflow erreicht Entwicklerinnen und Entwickler aller Richtungen, auch solche, die gar keine Oberflächen bauen. Ausserdem fragen die beiden etwas anderes. State of JS will wissen, ob jemand ein Framework schon verwendet hat, Stack Overflow, womit jemand im letzten Jahr ausgiebig gearbeitet hat. Daraus folgt eine Regel. Zahlen aus verschiedenen Umfragen vergleicht man nicht direkt, sondern nur innerhalb derselben Umfrage, und man nennt immer, wer gefragt wurde und was.
+Die Umfragen erreichen ein anderes Publikum. An State of JS nehmen vor allem Menschen teil, die sich für JavaScript interessieren und oft mehrere Frameworks ausprobieren. Stack Overflow erreicht Entwicklerinnen und Entwickler aller Richtungen, auch solche, die gar keine Oberflächen bauen. Ausserdem fragen die beiden etwas anderes. State of JS will wissen, ob jemand ein Framework schon verwendet hat, Stack Overflow, womit jemand im letzten Jahr ausgiebig gearbeitet hat. Daraus folgt eine Regel. Zahlen aus verschiedenen Umfragen vergleicht man nicht direkt, sondern nur innerhalb derselben Umfrage. Dabei nennt man immer, wer gefragt wurde und was.
 :::
 ::::
 
@@ -209,7 +209,7 @@ Die Umfragen erreichen ein anderes Publikum. An State of JS nehmen vor allem Men
 | Ein Framework gilt als das beste. | Kriterien an der Aufgabe und am Team ausrichten, nicht an einer Rangliste. |
 | Es heisst, mit Vue lerne man nichts für React oder Angular. | Komponenten, Props, Events, Zustand und Routing gibt es überall, nur die Namen ändern sich. |
 | Ein KI-Assistent liefert Beispiele für Vue 2, etwa mit `new Vue()`, `Vue.component()` oder Filtern wie `{{ deposit \| chf }}`. | Auf Vue 3 mit `<script setup>` bestehen. Vue 2 wird seit Ende 2023 nicht mehr gepflegt. |
-| Ein KI-Assistent nennt Zahlen zur Verbreitung. | Die Zahlen in der Quelle nachprüfen. Ohne Websuche kennt ein Assistent nur den Stand seiner Trainingsdaten, und auch mit Websuche gibt er Zahlen nicht immer richtig wieder. |
+| Ein KI-Assistent nennt Zahlen zur Verbreitung. | Die Zahlen in der Quelle nachprüfen. Ohne Websuche kennt ein Assistent nur den Stand seiner Trainingsdaten. Auch mit Websuche gibt er Zahlen nicht immer richtig wieder. |
 
 ## Selbstcheck
 
@@ -228,5 +228,5 @@ Die Umfragen erreichen ein anderes Publikum. An State of JS nehmen vor allem Men
 ::::
 
 :::assignment
-Der Vorstand folgt der Empfehlung, und Martina Hostettler antwortet mit einem Satz. «Dann fangt an, und zwar so, dass sich auch der nächste Freiwillige zurechtfindet.»
+Der Vorstand folgt der Empfehlung. Martina Hostettler antwortet mit einem Satz. «Dann fangt so an, dass sich auch der nächste Freiwillige zurechtfindet.»
 :::

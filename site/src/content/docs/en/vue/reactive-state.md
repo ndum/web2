@@ -58,7 +58,7 @@ Many values can be calculated from others, such as the number of things that are
 
 ::playground{dir="examples/03-vue/computed-search"}
 
-The search field is bound to the ref `query` with `v-model`, which keeps field and ref in step in both directions, and the chapter on forms shows how it works. When someone types into the search field, `query` changes, so Vue recalculates `visibleItems` and renders the list again. `availableCount` depends only on `items` and stays as it is.
+The search field is bound to the ref `query` with `v-model`, which keeps field and ref in step in both directions, and the [chapter on forms](../forms/) shows how it works. When someone types into the search field, `query` changes, so Vue recalculates `visibleItems` and renders the list again. `availableCount` depends only on `items` and stays as it is.
 
 ![Dependencies of the computed values in the catalog. On the left are the data items and the refs query and onlyAvailable. The computed value visibleItems reads all three, availableCount reads only items. The template shows the list from visibleItems and the number from availableCount. When query changes, Vue recalculates only visibleItems and renders the list again.](../../../../assets/figures/en/p3c4-computed.svg)
 
@@ -88,7 +88,7 @@ With the search example you predict when Vue recalculates a computed value and w
 
 ## Exercises
 
-In the exercises you make the catalog from the last chapter searchable, in the project `exercises/03-vue/reactive-state/en` of the course repo. Copy the folder, install the packages and run the tests.
+In the exercises you make the catalog from the [last chapter](../template-syntax/) searchable, in the project `exercises/03-vue/reactive-state/en` of the course repo. Copy the folder, install the packages and run the tests.
 
 ```bash
 npm install

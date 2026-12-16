@@ -60,7 +60,7 @@ React itself is a library for components, and routing, state, data loading and t
 
 ## Visibility of the concepts
 
-In Vue the code shows what is reactive. A value the page should react to is created with `ref`, a derived value with `computed`. Vue keeps track of which parts of the page read which values and updates only those parts. The chapter "Reactive state" and part 5 look at this more closely.
+In Vue the code shows what is reactive. A value the page should react to is created with `ref`, a derived value with `computed`. Vue keeps track of which parts of the page read which values and updates only those parts. The [chapter "Reactive state"](../reactive-state/) and part 5 look at this more closely.
 
 When something changes, React runs the whole component function again and compares the result with the previous one. To keep this from doing too much work, there are helpers such as `useMemo` and, since 2025, the React Compiler, which applies such optimizations automatically. For several versions now, Angular has built on signals, which resemble `ref` and `computed` in Vue, and since version 21 new apps run without the library Zone.js, which used to detect changes.
 

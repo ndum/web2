@@ -30,7 +30,7 @@ Für Teil 5 brauchst du vor allem `ref`, `computed`, Props und Events, denn dort
 Diese Aufgaben wiederholen Teil 4. Löse sie ohne Editor und ohne nachzuschauen, bevor du die Lösung aufklappst.
 
 ::::exercise[Fehler finden]
-Ein Klick auf «Reservieren» soll `App` melden, welches Ding reserviert wird, und der Knopf soll danach gesperrt sein. Stattdessen passiert nichts. Finde die beiden Fehler.
+Ein Klick auf «Reservieren» soll `App` melden, welches Ding reserviert wird. Danach soll der Knopf gesperrt sein. Stattdessen passiert nichts. Finde die beiden Fehler.
 
 ```vue
 <script setup>
@@ -53,8 +53,8 @@ function reserve() {
 ```
 
 :::solution[Lösung]
-1. `props.available = false` ändert eine Prop. Props sind schreibgeschützt, Vue blockiert die Zuweisung während der Entwicklung mit einer Warnung, und der Knopf bleibt frei. Ob ein Ding verfügbar ist, gehört der Elternkomponente, die es nach dem Event ändert.
-2. In `<script setup>` gibt es kein `this`, der Aufruf scheitert mit einem `TypeError`, und kein Event erreicht `App`. Das Event kommt aus der Funktion, die `defineEmits` liefert.
+1. `props.available = false` ändert eine Prop. Props sind schreibgeschützt, Vue blockiert die Zuweisung während der Entwicklung mit einer Warnung. Der Knopf bleibt frei. Ob ein Ding verfügbar ist, gehört der Elternkomponente, die es nach dem Event ändert.
+2. In `<script setup>` gibt es kein `this`, der Aufruf scheitert mit einem `TypeError`. Kein Event erreicht `App`. Das Event kommt aus der Funktion, die `defineEmits` liefert.
 
 ```vue
 <script setup>
@@ -69,12 +69,12 @@ const emit = defineEmits(['reserve'])
 </script>
 ```
 
-Im Template ruft der Knopf dann `emit('reserve', id)` auf, und `App` setzt die Verfügbarkeit des Dings.
+Im Template ruft der Knopf dann `emit('reserve', id)` auf und `App` setzt die Verfügbarkeit des Dings.
 :::
 ::::
 
 ::::exercise[Fehler finden]
-Die Karte erwartet die Prop `id` als Zahl und `available` als Wahrheitswert. Der Beamer soll als ausgeliehen erscheinen, doch die Karte zeigt «Verfügbar», und die Konsole meldet zwei Warnungen. Finde die beiden Fehler.
+Die Karte erwartet die Prop `id` als Zahl und `available` als Wahrheitswert. Der Beamer soll als ausgeliehen erscheinen, doch die Karte zeigt «Verfügbar». Die Konsole meldet zwei Warnungen. Finde die beiden Fehler.
 
 ```vue
 <template>
@@ -83,7 +83,7 @@ Die Karte erwartet die Prop `id` als Zahl und `available` als Wahrheitswert. Der
 ```
 
 :::solution[Lösung]
-Bei `id` und `available` fehlt der Doppelpunkt. Ohne ihn übergibt Vue Text, also «6» und «false», und ein Text, der nicht leer ist, gilt als wahr. Vue warnt bei beiden Props vor dem falschen Typ.
+Bei `id` und `available` fehlt der Doppelpunkt. Ohne ihn übergibt Vue Text, also «6» und «false». Ein Text, der nicht leer ist, gilt als wahr. Vue warnt bei beiden Props vor dem falschen Typ.
 
 ```vue
 <template>
@@ -123,7 +123,7 @@ const query = ref('zelt')
 ```
 
 :::solution[Lösung]
-Beide zeigen «säge». Die beiden `SearchBar` lesen und ändern dasselbe Ref `query` von `App`. Tippt jemand ins erste Feld, meldet es den Text mit `update:modelValue`, `App` ändert das Ref, und Vue gibt den neuen Wert über die Prop `modelValue` an beide Felder und an den Absatz.
+Beide zeigen «säge». Die beiden `SearchBar` lesen und ändern dasselbe Ref `query` von `App`. Tippt jemand ins erste Feld, meldet es den Text mit `update:modelValue`, `App` ändert das Ref, danach gibt Vue den neuen Wert über die Prop `modelValue` an beide Felder und an den Absatz.
 :::
 ::::
 
@@ -164,7 +164,7 @@ Die erste Box zeigt «Öffnungszeiten» und darunter «Kein Inhalt.». Der Inhal
 ::::
 
 ::::exercise[Ergänzen]
-`App` besitzt die Favoriten als Array von ids. Ergänze `toggleFavorite`, sodass ein Klick ein Ding zu den Favoriten nimmt oder es wieder entfernt, und ergänze die Prop `favorite`, mit der die Karte erfährt, ob sie ein Favorit ist.
+`App` besitzt die Favoriten als Array von ids. Ergänze `toggleFavorite`, sodass ein Klick ein Ding zu den Favoriten nimmt oder es wieder entfernt. Ergänze auch die Prop `favorite`, mit der die Karte erfährt, ob sie ein Favorit ist.
 
 ```vue
 <script setup>
@@ -202,7 +202,7 @@ function toggleFavorite(id) {
 }
 ```
 
-Die Prop lautet `:favorite="favorites.includes(item.id)"`. `toggleFavorite` ersetzt das Array durch ein neues, mit oder ohne die id. Die Karte meldet nur den Klick und ändert ihre Prop nie selbst, `App` als Besitzerin ändert das Array, und Vue aktualisiert danach die Karten.
+Die Prop lautet `:favorite="favorites.includes(item.id)"`. `toggleFavorite` ersetzt das Array durch ein neues, mit oder ohne die id. Die Karte meldet nur den Klick und ändert ihre Prop nie selbst. `App` als Besitzerin ändert das Array, danach aktualisiert Vue die Karten.
 :::
 ::::
 
@@ -234,7 +234,7 @@ provide(memberKey, readonly(member))
 const member = inject(memberKey, null)
 ```
 
-Ein `Symbol` ist eindeutig, darum kann kein anderes `provide` den Schlüssel aus Versehen verwenden. `readonly` lässt Änderungen nur in `App` zu, und das zweite Argument von `inject` ist der Standardwert, falls keine Komponente darüber das Mitglied bereitstellt.
+Ein `Symbol` ist eindeutig, darum kann kein anderes `provide` den Schlüssel aus Versehen verwenden. `readonly` lässt Änderungen nur in `App` zu. Das zweite Argument von `inject` ist der Standardwert, falls keine Komponente darüber das Mitglied bereitstellt.
 :::
 ::::
 
@@ -253,18 +253,18 @@ Zum Beispiel so.
 ::::
 
 ::::exercise[Begründen]
-Ein Freiwilliger schlägt vor, das angemeldete Mitglied wie die Dinge mit Props an das Formular zu geben. Begründe, warum `provide` und `inject` hier besser passen, und nenne einen Fall, in dem eine Prop deutlicher ist.
+Ein Freiwilliger schlägt vor, das angemeldete Mitglied wie die Dinge mit Props an das Formular zu geben. Begründe, warum `provide` und `inject` hier besser passen. Nenne auch einen Fall, in dem eine Prop deutlicher ist.
 
 :::solution[Lösung]
 Zum Beispiel so.
 
-> Das Formular liegt unter `ItemView`, und mit Props müsste `ItemView` das Mitglied entgegennehmen und weiterreichen, obwohl sie es selbst nicht braucht. Mit `provide` kennen nur `App` und die Komponenten, die das Mitglied wirklich lesen, den Schlüssel, und mit `readonly` bleibt jede Änderung bei `App`. Braucht dagegen nur ein Kind einen Wert, etwa die Karte den Namen eines Dings aus der Liste, ist eine Prop deutlicher, weil man im Template sieht, woher der Wert kommt.
+> Das Formular liegt unter `ItemView`. Mit Props müsste `ItemView` das Mitglied entgegennehmen und weiterreichen, obwohl sie es selbst nicht braucht. Mit `provide` kennen nur `App` und die Komponenten, die das Mitglied wirklich lesen, den Schlüssel. Mit `readonly` bleibt jede Änderung bei `App`. Braucht dagegen nur ein Kind einen Wert, etwa die Karte den Namen eines Dings aus der Liste, ist eine Prop deutlicher, weil man im Template sieht, woher der Wert kommt.
 :::
 ::::
 
 ## Die App nach Teil 4
 
-Was die Aufträge von Martina Hostettler in diesem Teil ergeben haben, steht im Kursrepo im Ordner `case/04-components/de`. Die App aus Teil 3 ist in Komponenten zerlegt, die Seiten liegen in `src/views` und die Bausteine in `src/components`. Die Karten haben Knöpfe zum Reservieren und für Favoriten, ein Dialog fragt vor dem Erfassen einer Anfrage nach, und das Testmitglied steht im Kopf und im Formular. Die Tests im Ordner `tests` prüfen die Wünsche aus diesem Teil.
+Was die Aufträge von Martina Hostettler in diesem Teil ergeben haben, steht im Kursrepo im Ordner `case/04-components/de`. Die App aus Teil 3 ist in Komponenten zerlegt, die Seiten liegen in `src/views` und die Bausteine in `src/components`. Die Karten haben Knöpfe zum Reservieren und für Favoriten, ein Dialog fragt vor dem Erfassen einer Anfrage nach und das Testmitglied steht im Kopf und im Formular. Die Tests im Ordner `tests` prüfen die Wünsche aus diesem Teil.
 
 ```bash
 npm install

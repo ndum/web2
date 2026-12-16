@@ -88,7 +88,7 @@ const TEXT = {
       desc:
         'Links reicht App das Mitglied als Prop an ItemView weiter und ItemView an ReservationForm, ' +
         'obwohl ItemView es selbst nicht braucht. ' +
-        'Rechts stellt App das Mitglied mit provide bereit, und ReservationForm holt es mit inject, ohne dass ItemView davon weiss.',
+        'Rechts stellt App das Mitglied mit provide bereit und ReservationForm holt es mit inject, ohne dass ItemView davon weiss.',
       drilling: 'Props durchreichen',
       injecting: 'provide und inject',
       notNeeded: 'braucht member nicht',

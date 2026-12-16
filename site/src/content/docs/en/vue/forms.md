@@ -30,7 +30,7 @@ After this chapter you can
 
 ## v-model
 
-In the last chapter, `v-model` connected the search field to a ref. On a text field it is shorthand for two bindings you already know, so these two lines do the same thing.
+In the [last chapter](../reactive-state/), `v-model` connected the search field to a ref. On a text field it is shorthand for two bindings you already know, so these two lines do the same thing.
 
 ```vue
 <input :value="query" @input="query = $event.target.value">

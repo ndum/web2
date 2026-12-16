@@ -30,11 +30,11 @@ After this chapter you can
 
 ## Setting up Vite
 
-Vite is a tool for web projects. During development it serves the app, and for publishing it bundles the app into a few files. You create a new project with `npm create vite@latest` and pick the template for plain JavaScript without a framework. You can also move the SPA from the last chapter by hand, which is how the exercise project came about.
+Vite is a tool for web projects. During development it serves the app, and for publishing it bundles the app into a few files. You create a new project with `npm create vite@latest` and pick the template for plain JavaScript without a framework. You can also move the SPA from the [last chapter](../spa-by-hand/) by hand, which is how the exercise project came about.
 
 ::code{file="exercises/02-spa/vite/{lang}/index.html"}
 
-The page `index.html` now sits in the root folder of the project, and Vite uses it as the entry point. It loads `/src/main.js` as a module, and that module imports the CSS too. The code of the app is the same as in the last chapter and has only moved into the folder `src`. The scripts for Vite are in `package.json`.
+The page `index.html` now sits in the root folder of the project, and Vite uses it as the entry point. It loads `/src/main.js` as a module, and that module imports the CSS too. The code of the app is the same as in the [last chapter](../spa-by-hand/) and has only moved into the folder `src`. The scripts for Vite are in `package.json`.
 
 ::code{file="exercises/02-spa/vite/{lang}/package.json"}
 
@@ -48,7 +48,7 @@ Vite notices as soon as you save a file. For CSS it swaps only the rules, and th
 
 ## The proxy
 
-The app requests the catalog at `/items`, but now Vite answers at that address, not the small server on port 3000. Vite can pass such requests on as a proxy. A proxy accepts a request, sends it to another server and returns that server's response. In `vite.config.js`, the rule `proxy: { '/items': 'http://localhost:3000' }` under `server` sets this up. This proxy has nothing in common with the JavaScript object `Proxy` from the deep dive in part 1 except the name.
+The app requests the catalog at `/items`, but now Vite answers at that address, not the small server on port 3000. Vite can pass such requests on as a proxy. A proxy accepts a request, sends it to another server and returns that server's response. In `vite.config.js`, the rule `proxy: { '/items': 'http://localhost:3000' }` under `server` sets this up. This proxy has nothing in common with the JavaScript object `Proxy` from the [deep dive in part 1](../../javascript/proxies/) except the name.
 
 To the browser, the app and the catalog now come from the same origin, and the app doesn't need to know about the forwarding. `npm run preview` uses the same rules unless it gets rules of its own. The proxy runs only during development and in the preview. Once the app is published, the catalog needs an address that is reachable from anywhere, and in part 7 the app connects to the course API, which has an address of its own.
 
@@ -76,7 +76,7 @@ npm run build
 npm run preview
 ```
 
-Afterwards `dist` holds `index.html` and, in the folder `assets`, one file for the JavaScript and one for the CSS. Their names contain a short checksum of the content, a hash such as `B5G1k6eY` in `index-B5G1k6eY.js`. Apart from the name, it has nothing to do with the hash of an address from the last chapter. When the content changes, the checksum and with it the file name change. Browsers may therefore cache these files for a long time and still load the new version right after a change, because `index.html` then points to a new name.
+Afterwards `dist` holds `index.html` and, in the folder `assets`, one file for the JavaScript and one for the CSS. Their names contain a short checksum of the content, a hash such as `B5G1k6eY` in `index-B5G1k6eY.js`. Apart from the name, it has nothing to do with the hash of an address from the [last chapter](../spa-by-hand/). When the content changes, the checksum and with it the file name change. Browsers may therefore cache these files for a long time and still load the new version right after a change, because `index.html` then points to a new name.
 
 `npm run preview` serves `dist` at `http://localhost:4173/`, so you can check the build before you publish it. This server isn't meant for production. What you publish is the folder `dist`, as part 8 shows.
 
@@ -100,7 +100,7 @@ Three settings of the panel help when you check the app.
 
 ## Exercises
 
-In the exercises you move the SPA from the last chapter to Vite in the project `exercises/02-spa/vite/en` of the course repo. Copy the folder, install the packages and run the tests.
+In the exercises you move the SPA from the [last chapter](../spa-by-hand/) to Vite in the project `exercises/02-spa/vite/en` of the course repo. Copy the folder, install the packages and run the tests.
 
 ```bash
 npm install

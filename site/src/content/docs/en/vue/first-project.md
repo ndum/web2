@@ -27,7 +27,7 @@ After this chapter you can
 - explain how `createApp` and `mount` bring the app onto the page,
 - use the Vue DevTools and the linter.
 
-You need Node and npm from the chapter "Setup" and Vite from the chapter "Tools".
+You need Node and npm from the [chapter "Setup"](../../start/setup/) and Vite from the [chapter "Tools"](../../spa/tools/).
 :::
 
 ## A project with create-vue
@@ -86,7 +86,7 @@ A component in Vue is usually a single file component, or SFC. A file ending in 
 
 ::playground{dir="examples/03-vue/first-component"}
 
-The block `<script setup>` runs once, when Vue creates the component. The template can use everything declared at the top level of this block, constants, functions and imports. `{{ association }}` inserts the value of the constant as text, and the next chapter covers this syntax in more detail. The block `<style scoped>` applies to this component only.
+The block `<script setup>` runs once, when Vue creates the component. The template can use everything declared at the top level of this block, constants, functions and imports. `{{ association }}` inserts the value of the constant as text, and the [next chapter](../template-syntax/) covers this syntax in more detail. The block `<style scoped>` applies to this component only.
 
 A browser can't do anything with a `.vue` file, so Vite translates it into a JavaScript module with the Vue plugin. The template becomes a render function that creates the elements of the page, and the style becomes ordinary CSS.
 
@@ -126,7 +126,7 @@ src/components/ItemList.vue
   10:5  error  Elements in iteration expect to have 'v-bind:key' directives  vue/require-v-for-key
 ```
 
-The first message is about a variable that is never used. The second is about a list without a `key`, and the next chapter explains why Vue needs that key. In VS Code, the extension "ESLint" shows the same messages while you type, and "Vue (Official)" adds colors, completion and checks for `.vue` files. The exercise projects of the course do without the linter to keep the installation small. In a project of your own it is worth having.
+The first message is about a variable that is never used. The second is about a list without a `key`, and the [next chapter](../template-syntax/) explains why Vue needs that key. In VS Code, the extension "ESLint" shows the same messages while you type, and "Vue (Official)" adds colors, completion and checks for `.vue` files. The exercise projects of the course do without the linter to keep the installation small. In a project of your own it is worth having.
 
 ## In code
 
@@ -180,7 +180,7 @@ Create the component `src/components/OpeningHours.vue`. It shows the heading "Op
 ::::
 
 ::::exercise[Challenge]
-Add a `footer` to `App.vue` that names the Vue version and the mode in which Vite runs the app, such as "Built with Vue 3.5.47, mode development". The version comes from `import { version } from 'vue'`, and you know the mode from the chapter "Tools". What does the footer show after `npm run build` and `npm run preview`, and what in the tests?
+Add a `footer` to `App.vue` that names the Vue version and the mode in which Vite runs the app, such as "Built with Vue 3.5.47, mode development". The version comes from `import { version } from 'vue'`, and you know the mode from the [chapter "Tools"](../../spa/tools/). What does the footer show after `npm run build` and `npm run preview`, and what in the tests?
 
 :::solution[Solution]
 ::code{file="exercises/03-vue/first-project/solution/{lang}/src/App.vue"}

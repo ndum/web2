@@ -27,12 +27,12 @@ Nach diesem Kapitel kannst du
 - erklären, wie `createApp` und `mount` die App in die Seite bringen,
 - die Vue DevTools und den Linter einsetzen.
 
-Du brauchst dafür Node und npm aus dem Kapitel «Einrichten» und Vite aus dem Kapitel «Werkzeuge».
+Du brauchst dafür Node und npm aus dem [Kapitel «Einrichten»](../../start/setup/) und Vite aus dem [Kapitel «Werkzeuge»](../../spa/tools/).
 :::
 
 ## Ein Projekt mit create-vue
 
-create-vue ist das offizielle Werkzeug für neue Vue-Projekte. Es legt ein Projekt mit Vite an, wie du es aus Teil 2 kennst, und fragt dich vorher, was hineingehört. Du startest es im Ordner, in dem das Projekt entstehen soll.
+create-vue ist das offizielle Werkzeug für neue Vue-Projekte. Es legt ein Projekt mit Vite an, wie du es aus Teil 2 kennst. Vorher fragt es dich, was hineingehört. Du startest es im Ordner, in dem das Projekt entstehen soll.
 
 ```bash
 npm create vue@latest
@@ -41,7 +41,7 @@ npm create vue@latest
 Das Werkzeug stellt einige Fragen. Für den Kurs beantwortest du sie so, der Stand ist create-vue 3.20261210.1 vom 10.12.2026.
 
 1. Als Namen gibst du `lorraine-commons` ein.
-2. Bei «Use TypeScript?» wählst du No. Der Kurs verwendet JavaScript, und create-vue schlägt TypeScript als Standard vor.
+2. Bei «Use TypeScript?» wählst du No. Der Kurs verwendet JavaScript. Als Standard schlägt create-vue TypeScript vor.
 3. Bei den Funktionen wählst du nur «Linter». Router, Pinia und Vitest kommen in den Teilen 6 bis 8 dazu.
 4. Die experimentellen Funktionen lässt du leer.
 5. Bei der Frage, ob das Beispiel weggelassen werden soll, wählst du No, damit du es dir ansehen kannst.
@@ -86,9 +86,9 @@ Eine Komponente in Vue ist meist eine Single File Component, kurz SFC. Eine Date
 
 ::playground{dir="examples/03-vue/first-component"}
 
-Der Block `<script setup>` läuft einmal, wenn Vue die Komponente erzeugt. Alles, was darin auf oberster Ebene steht, Konstanten, Funktionen und Imports, kann das Template verwenden. `{{ association }}` setzt den Wert der Konstante als Text ein, das nächste Kapitel zeigt diese Schreibweise genauer. Der Block `<style scoped>` gilt nur für diese Komponente.
+Der Block `<script setup>` läuft einmal, wenn Vue die Komponente erzeugt. Alles, was darin auf oberster Ebene steht, Konstanten, Funktionen und Imports, kann das Template verwenden. `{{ association }}` setzt den Wert der Konstante als Text ein, das [nächste Kapitel](../template-syntax/) zeigt diese Schreibweise genauer. Der Block `<style scoped>` gilt nur für diese Komponente.
 
-Ein Browser kann mit einer Datei `.vue` nichts anfangen. Vite übersetzt sie mit dem Plugin für Vue in ein JavaScript-Modul. Aus dem Template wird dabei eine Render-Funktion, die die Elemente der Seite erzeugt, und aus dem Style gewöhnliches CSS.
+Ein Browser kann mit einer Datei `.vue` nichts anfangen. Vite übersetzt sie mit dem Plugin für Vue in ein JavaScript-Modul. Aus dem Style wird dabei gewöhnliches CSS und aus dem Template eine Render-Funktion, die die Elemente der Seite erzeugt.
 
 ![Der Weg einer Single File Component bis auf die Seite. Oben die Datei App.vue mit drei Blöcken nebeneinander, template für den Aufbau, script setup für Zustand und Logik und style scoped für das Aussehen. Darunter übersetzt Vite die Datei mit dem Plugin für Vue in ein JavaScript-Modul mit einer Render-Funktion und in CSS. main.js importiert das Modul, erzeugt mit createApp die App und hängt sie mit mount in das Element mit der id app in index.html ein.](../../../assets/figures/de/p3c2-sfc.svg)
 
@@ -102,7 +102,7 @@ Das Modul `src/main.js` verbindet die Komponente mit der Seite.
 
 ## Komponenten einbinden
 
-Eine Komponente kann andere Komponenten verwenden. Dafür importierst du die Datei im Script, und schon steht die Komponente im Template als eigenes Tag bereit. Im Beispiel bindet `App.vue` die Öffnungszeiten ein.
+Eine Komponente kann andere Komponenten verwenden. Dafür importierst du die Datei im Script und schon steht die Komponente im Template als eigenes Tag bereit. Im Beispiel bindet `App.vue` die Öffnungszeiten ein.
 
 ::playground{dir="examples/03-vue/scoped-style"}
 
@@ -112,13 +112,13 @@ In einem Projekt von create-vue liegen Komponenten im Ordner `src/components`. S
 
 ## Die Vue DevTools
 
-Solange `npm run dev` läuft, zeigt die Seite unten in der Mitte eine kleine Leiste mit zwei Knöpfen. Der Knopf mit dem Logo von Vue öffnet die DevTools direkt in der Seite. Unter «Components» siehst du den Baum der Komponenten, und rechts daneben den Zustand der gewählten Komponente. Werte lassen sich dort auch ändern, die Seite folgt sofort. Der Knopf mit dem Fadenkreuz schaltet den Inspektor ein. Fährst du dann über die Seite, zeigt er, zu welcher Komponente ein Element gehört, und ein Klick öffnet die Datei im Editor.
+Solange `npm run dev` läuft, zeigt die Seite unten in der Mitte eine kleine Leiste mit zwei Knöpfen. Der Knopf mit dem Logo von Vue öffnet die DevTools direkt in der Seite. Unter «Components» siehst du den Baum der Komponenten und rechts daneben den Zustand der gewählten Komponente. Werte lassen sich dort auch ändern, die Seite folgt sofort. Der Knopf mit dem Fadenkreuz schaltet den Inspektor ein. Fährst du dann über die Seite, zeigt er, zu welcher Komponente ein Element gehört. Ein Klick öffnet die Datei im Editor.
 
 Die DevTools stammen aus dem Plugin `vite-plugin-vue-devtools` und laufen nur während der Entwicklung, im Build fehlen sie. Für Chromium-Browser und Firefox gibt es zusätzlich die Erweiterung «Vue.js devtools», die in den Entwicklertools des Browsers einen eigenen Reiter für Vue einrichtet.
 
 ## Linting
 
-Ein Linter liest den Code, ohne ihn auszuführen, und meldet Fehler und verdächtige Stellen. Mit der Antwort «Linter» richtet create-vue zwei davon ein, das schnelle Oxlint und ESLint mit den Regeln für Vue. `npm run lint` startet beide nacheinander und lässt sie alles korrigieren, was sich automatisch korrigieren lässt. Was übrig bleibt, melden sie mit Datei, Zeile und Regel, etwa so.
+Ein Linter liest den Code und meldet Fehler und verdächtige Stellen, ohne ihn auszuführen. Mit der Antwort «Linter» richtet create-vue zwei davon ein, das schnelle Oxlint und ESLint mit den Regeln für Vue. `npm run lint` startet beide nacheinander und lässt sie alles korrigieren, was sich automatisch korrigieren lässt. Was übrig bleibt, melden sie mit Datei, Zeile und Regel, etwa so.
 
 ```text
 src/components/ItemList.vue
@@ -126,23 +126,23 @@ src/components/ItemList.vue
   10:5  error  Elements in iteration expect to have 'v-bind:key' directives  vue/require-v-for-key
 ```
 
-Die erste Meldung betrifft eine Variable, die nirgends verwendet wird. Die zweite gilt einer Liste ohne `key`, das nächste Kapitel erklärt, warum Vue diesen Schlüssel braucht. In VS Code zeigt die Erweiterung «ESLint» dieselben Meldungen schon beim Tippen, und «Vue (Official)» bringt Farben, Vervollständigung und Prüfungen für Dateien `.vue`. Die Übungsprojekte des Kurses verzichten auf den Linter, damit die Installation klein bleibt. In deinem eigenen Projekt lohnt er sich.
+Die erste Meldung betrifft eine Variable, die nirgends verwendet wird. Die zweite gilt einer Liste ohne `key`, das [nächste Kapitel](../template-syntax/) erklärt, warum Vue diesen Schlüssel braucht. In VS Code zeigt die Erweiterung «ESLint» dieselben Meldungen schon beim Tippen und «Vue (Official)» bringt Farben, Vervollständigung und Prüfungen für Dateien `.vue`. Die Übungsprojekte des Kurses verzichten auf den Linter, damit die Installation klein bleibt. In deinem eigenen Projekt lohnt er sich.
 
 ## Im Code
 
 Im Beispiel zu den Öffnungszeiten sagst du voraus, welche Überschrift welche Farbe bekommt, bevor du `scoped` und die Imports änderst. Die letzten beiden Fragen brauchen dein Projekt von create-vue.
 
 1. Welche Farbe hat die Überschrift «Katalog», wenn du in `OpeningHours.vue` das Wort `scoped` entfernst? Probiere es im Playground aus.
-2. Setz `scoped` wieder ein und ergänze in `App.vue` einen Block `<style>` mit `h2 { color: blue; }`. Welche Überschrift wird blau, und warum bleibt die andere rot?
+2. Setz `scoped` wieder ein und ergänze in `App.vue` einen Block `<style>` mit `h2 { color: blue; }`. Welche Überschrift wird blau und warum bleibt die andere rot?
 3. Ändere den Import in `App.vue` auf `import Hours from './OpeningHours.vue'`. Was musst du im Template anpassen?
-4. Öffne in deinem Projekt von create-vue die DevTools und klappe im Baum die Komponente `TheWelcome` auf. Wie viele Komponenten `WelcomeItem` stecken darin, und wo stehen sie in `TheWelcome.vue`?
-5. Ergänze in deinem Projekt in `src/components/HelloWorld.vue` im Script die Zeile `const unused = 1` und im Template die Liste `<ul><li v-for="n in 3">{{ n }}</li></ul>`. Starte `npm run lint`. Welche Meldungen erscheinen, und wie behebst du sie?
+4. Öffne in deinem Projekt von create-vue die DevTools und klappe im Baum die Komponente `TheWelcome` auf. Wie viele Komponenten `WelcomeItem` stecken darin und wo stehen sie in `TheWelcome.vue`?
+5. Ergänze in deinem Projekt in `src/components/HelloWorld.vue` im Script die Zeile `const unused = 1` und im Template die Liste `<ul><li v-for="n in 3">{{ n }}</li></ul>`. Starte `npm run lint`. Welche Meldungen erscheinen und wie behebst du sie?
 
 :::solution[Antworten]
 1. Rot wie die Überschrift der Öffnungszeiten. Ohne `scoped` gilt die Regel für `h2` in der ganzen App, auch für «Katalog» in `App.vue`.
 2. «Katalog» wird blau, denn die Regel in `App.vue` gilt ohne `scoped` für alle Überschriften `h2`. Die Überschrift der Öffnungszeiten bleibt rot, weil ihr Selektor mit dem Attribut `data-v-` genauer ist als `h2` allein und darum gewinnt.
 3. Im Template steht dann `<Hours />` statt `<OpeningHours />`. Der Name des Tags folgt dem Namen, unter dem du die Komponente importierst, sonst meldet Vue `Failed to resolve component: OpeningHours`.
-4. Mit der Version von create-vue, die der Kurs verwendet, stehen unter `TheWelcome` fünf `WelcomeItem`. In `TheWelcome.vue` folgen die Tags `<WelcomeItem>` im Template aufeinander, jedes mit eigenem Inhalt, und der Baum der DevTools zeigt sie in derselben Reihenfolge.
+4. Mit der Version von create-vue, die der Kurs verwendet, stehen unter `TheWelcome` fünf `WelcomeItem`. In `TheWelcome.vue` folgen die Tags `<WelcomeItem>` im Template aufeinander, jedes mit eigenem Inhalt. Der Baum der DevTools zeigt sie in derselben Reihenfolge.
 5. Es erscheinen die beiden Meldungen aus dem Abschnitt «Linting», `no-unused-vars` für die Variable und `vue/require-v-for-key` für die Liste, jede mit Datei und Zeile. Du löschst die Variable und gibst der Liste einen Schlüssel, etwa `:key="n"`. Danach meldet `npm run lint` nichts mehr.
 :::
 
@@ -175,12 +175,12 @@ Lege die Komponente `src/components/OpeningHours.vue` an. Sie zeigt die Übersch
 :::solution[Lösung]
 ::code{file="exercises/03-vue/first-project/solution/{lang}/src/components/OpeningHours.vue"}
 
-In `App.vue` kommt der Import `import OpeningHours from '@/components/OpeningHours.vue'` dazu, und im Template steht `<OpeningHours />`. Eine Komponente ohne Script braucht keinen Block `<script setup>`.
+In `App.vue` kommt der Import `import OpeningHours from '@/components/OpeningHours.vue'` dazu und im Template steht `<OpeningHours />`. Eine Komponente ohne Script braucht keinen Block `<script setup>`.
 :::
 ::::
 
 ::::exercise[Knobelei]
-Ergänze in `App.vue` eine Fusszeile `footer`, die die Version von Vue und den Modus nennt, in dem Vite die App ausführt, etwa «Gebaut mit Vue 3.5.47, Modus development». Die Version liefert `import { version } from 'vue'`, den Modus kennst du aus dem Kapitel «Werkzeuge». Was zeigt die Fusszeile nach `npm run build` und `npm run preview`, und was in den Tests?
+Ergänze in `App.vue` eine Fusszeile `footer`, die die Version von Vue und den Modus nennt, in dem Vite die App ausführt, etwa «Gebaut mit Vue 3.5.47, Modus development». Die Version liefert `import { version } from 'vue'`, den Modus kennst du aus dem [Kapitel «Werkzeuge»](../../spa/tools/). Was zeigt die Fusszeile nach `npm run build` und `npm run preview`? Und was zeigt sie in den Tests?
 
 :::solution[Lösung]
 ::code{file="exercises/03-vue/first-project/solution/{lang}/src/App.vue"}
@@ -198,21 +198,21 @@ Ergänze in `App.vue` eine Fusszeile `footer`, die die Version von Vue und den M
 | In der Konsole steht `Failed to resolve component: OpeningHours`. | Die Komponente im Script importieren und den Namen im Template genau gleich schreiben. |
 | VS Code färbt Dateien `.vue` falsch ein oder meldet seltsame Fehler. | Die Erweiterung «Vue (Official)» installieren und die ältere Erweiterung Vetur deaktivieren. |
 | Ein KI-Assistent schlägt `vue create` vor. | Das ist die Vue CLI, die nur noch gewartet wird. Neue Projekte entstehen mit `npm create vue@latest`. |
-| Ein KI-Assistent schreibt `new Vue({ el: '#app' })` oder verlangt ein einziges Wurzelelement im Template. | Beides stammt aus Vue 2. In Vue 3 startet `createApp(App).mount('#app')` die App, und ein Template darf mehrere Wurzeln haben. |
+| Ein KI-Assistent schreibt `new Vue({ el: '#app' })` oder verlangt ein einziges Wurzelelement im Template. | Beides stammt aus Vue 2. In Vue 3 startet `createApp(App).mount('#app')` die App. Ein Template darf mehrere Wurzeln haben. |
 
 ## Selbstcheck
 
 ::::selfcheck
-1. Wie beantwortest du die Fragen von create-vue für den Kurs, und warum?
+1. Wie beantwortest du die Fragen von create-vue für den Kurs und warum?
 2. Welche Aufgabe haben `index.html`, `src/main.js` und `src/App.vue`?
 3. Was bewirkt `scoped` im Block `<style>`?
-4. Wofür steht `@` in einem Import, und wo ist das festgelegt?
+4. Wofür steht `@` in einem Import und wo ist das festgelegt?
 
 :::solution[Antworten]
-1. TypeScript No, weil der Kurs JavaScript verwendet, bei den Funktionen nur «Linter», weil Router, Pinia und Vitest später kommen, und das Beispiel behalten, um es anzusehen.
+1. TypeScript No, weil der Kurs JavaScript verwendet. Bei den Funktionen nur «Linter», weil Router, Pinia und Vitest später kommen. Das Beispiel behältst du, um es anzusehen.
 2. `index.html` ist die einzige Seite und enthält das Element `#app`. `main.js` erzeugt die App mit `createApp` und hängt sie mit `mount` dort ein. `App.vue` ist die oberste Komponente.
 3. Die Regeln gelten nur für die Elemente dieser Komponente. Vue hängt dafür beim Übersetzen ein Attribut `data-v-` an die Elemente und an die Selektoren.
-4. Für den Ordner `src`. Festgelegt ist das in `vite.config.js` unter `resolve.alias`, und `jsconfig.json` sagt es dem Editor.
+4. Für den Ordner `src`. Festgelegt ist das in `vite.config.js` unter `resolve.alias`. Dem Editor sagt es `jsconfig.json`.
 :::
 ::::
 

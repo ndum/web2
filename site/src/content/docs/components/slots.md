@@ -47,17 +47,17 @@ Ein Seitenrahmen braucht mehrere Stellen, den Kopf, den Inhalt und den Fuss. Daf
 
 ## Ein Dialog mit Slots
 
-Der Dialog für die Anfrage ist ein allgemeiner Baustein, darum heisst er `BaseDialog`. Er weiss nichts von Reservationen. Seine Slots nehmen den Titel, den Inhalt und die Knöpfe auf, und ohne Knöpfe zeigt er einen Knopf zum Schliessen, der das Event `close` auslöst.
+Der Dialog für die Anfrage ist ein allgemeiner Baustein, darum heisst er `BaseDialog`. Er weiss nichts von Reservationen. Seine Slots nehmen den Titel, den Inhalt und die Knöpfe auf. Ohne Knöpfe zeigt er einen Knopf zum Schliessen, der das Event `close` auslöst.
 
 ::playground{dir="examples/04-components/dialog"}
 
-Damit ein Screenreader den Dialog erkennt, trägt er `role="dialog"` und `aria-modal="true"`. `aria-labelledby` verweist auf die id des Titels, und ein Screenreader liest ihn vor, sobald der Fokus im Dialog steht. Die id stammt von `useId()`, einer Funktion von Vue 3.5, die in jeder Komponente eine eindeutige id liefert. Zwei Dialoge kommen sich so nicht in die Quere.
+Damit ein Screenreader den Dialog erkennt, trägt er `role="dialog"` und `aria-modal="true"`. `aria-labelledby` verweist auf die id des Titels und ein Screenreader liest ihn vor, sobald der Fokus im Dialog steht. Die id stammt von `useId()`, einer Funktion von Vue 3.5, die in jeder Komponente eine eindeutige id liefert. Zwei Dialoge kommen sich so nicht in die Quere.
 
-Ganz zugänglich ist der Dialog damit noch nicht. Der Fokus springt beim Öffnen nicht hinein, und die Taste Escape schliesst ihn nicht. Dafür braucht es Zugriff auf Elemente des DOM, den Teil 5 mit Template-Refs zeigt. Das HTML-Element `<dialog>` mit seiner Methode `showModal()` erledigt beides von selbst und ist eine Alternative, die ebenfalls ein Template-Ref braucht.
+Ganz zugänglich ist der Dialog damit noch nicht. Der Fokus springt beim Öffnen nicht hinein und die Taste Escape schliesst ihn nicht. Dafür braucht es Zugriff auf Elemente des DOM, den Teil 5 mit Template-Refs zeigt. Das HTML-Element `<dialog>` mit seiner Methode `showModal()` erledigt beides von selbst und ist eine Alternative, die ebenfalls ein Template-Ref braucht.
 
 ## Scoped Slots
 
-Manchmal kennt die Komponente die Daten, aber die Elternkomponente soll entscheiden, wie sie aussehen. `ItemList` kennt die Dinge und baut die Liste. Im Katalog soll die Liste Karten zeigen, in einer kurzen Übersicht nur die Namen. Dafür gibt die Komponente dem Slot Daten mit, `<slot name="item" :item="item">`. Diese Daten stehen im Inhalt bereit, den die Elternkomponente für den Slot schreibt. Sie nimmt sie dort mit `<template #item="{ item }">` entgegen, und `item` gilt nur innerhalb dieses `<template>`.
+Manchmal kennt die Komponente die Daten, aber die Elternkomponente soll entscheiden, wie sie aussehen. `ItemList` kennt die Dinge und baut die Liste. Im Katalog soll die Liste Karten zeigen, in einer kurzen Übersicht nur die Namen. Dafür gibt die Komponente dem Slot Daten mit, `<slot name="item" :item="item">`. Diese Daten stehen im Inhalt bereit, den die Elternkomponente für den Slot schreibt. Sie nimmt sie dort mit `<template #item="{ item }">` entgegen und `item` gilt nur innerhalb dieses `<template>`.
 
 ::playground{dir="examples/04-components/scoped-slot"}
 
@@ -70,13 +70,13 @@ Mit dem Beispiel zum Dialog sagst du voraus, welcher Inhalt in welchem Slot land
 1. Was zeigt der Dialog, wenn `App` das `<template #actions>` weglässt? Und was, wenn auch `#title` fehlt?
 2. Öffne den Dialog und untersuche ihn mit den Entwicklertools des Browsers. Auf welches Element verweist `aria-labelledby`?
 3. Setz in `App` zwei `BaseDialog` nebeneinander. Haben ihre Titel dieselbe id?
-4. Verschiebe den Absatz mit der Bohrmaschine in ein `<template #default>`. Ändert sich etwas, und warum?
+4. Verschiebe den Absatz mit der Bohrmaschine in ein `<template #default>`. Ändert sich etwas und warum?
 
 :::solution[Antworten]
 1. Ohne `#actions` zeigt der Dialog den Ersatzinhalt, den Knopf «Schliessen», der das Event `close` auslöst und den Dialog schliesst. Fehlt auch `#title`, steht «Hinweis» als Titel da.
 2. Auf die Überschrift `h2` des Dialogs. Ihre id stammt von `useId()` und sieht etwa so aus, `v-0`.
-3. Nein. `useId()` liefert in jeder Komponente eine andere id, etwa `v-0` und `v-1`, und jeder Dialog verweist auf seinen eigenen Titel.
-4. Nichts ändert sich. Inhalt ausserhalb eines benannten `<template>` landet ohnehin im Standard-Slot, und `#default` schreibt nur ausdrücklich hin, was Vue sonst von selbst tut.
+3. Nein. `useId()` liefert in jeder Komponente eine andere id, etwa `v-0` und `v-1`. Jeder Dialog verweist auf seinen eigenen Titel.
+4. Nichts ändert sich. Inhalt ausserhalb eines benannten `<template>` landet ohnehin im Standard-Slot. `#default` schreibt nur ausdrücklich hin, was Vue sonst von selbst tut.
 :::
 
 ## Aufgaben
@@ -155,7 +155,7 @@ Lege `src/components/ItemList.vue` an. Sie bekommt die Prop `items` und zeigt f�
 | Vue meldet `v-slot can only be used on components or <template> tags.` | `#header` an ein `<template>` oder direkt an die Komponente setzen, nicht an ein `div`. |
 | Inhalt für einen benannten Slot erscheint im Standard-Slot. | Den Inhalt in ein `<template #name>` setzen. |
 | Ein Dialog ohne `role` und Beschriftung, ein Screenreader erkennt ihn nicht. | `role="dialog"`, `aria-modal="true"` und `aria-labelledby` setzen. |
-| Jeder Dialog verwendet die feste id `dialog-title`, und zwei Dialoge haben dieselbe. | Die id mit `useId()` erzeugen. |
+| Jeder Dialog verwendet die feste id `dialog-title`. Zwei Dialoge haben dann dieselbe. | Die id mit `useId()` erzeugen. |
 | Ein KI-Assistent schreibt `slot="header"` an ein Element. | Diese Schreibweise stammt aus Vue 2, in Vue 3 landet der Inhalt im Standard-Slot. `<template #header>` verwenden. |
 
 ## Selbstcheck

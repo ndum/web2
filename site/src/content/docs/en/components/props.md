@@ -26,7 +26,7 @@ After this chapter you can
 - explain why data flow only from the parent to the child component,
 - decide whether a component gets single values or a whole object.
 
-You need the template syntax from part 3 and the chapter on breaking down an interface, where the component `ItemCard` came about.
+You need the template syntax from part 3 and the [chapter on breaking down an interface](../breaking-down/), where the component `ItemCard` came about.
 :::
 
 ## One card for every thing
@@ -71,7 +71,7 @@ An attribute without a colon always passes text, which causes the most common mi
 | `:name="item.name"` | the value of `item.name` |
 | `available` without a value | `true`, for props of type `Boolean` only |
 
-In the script, props have names in camelCase, such as `availableFrom` for the date from which a thing is back. In the template you may also write the same prop in kebab-case, lowercase with hyphens, as `available-from`, the way HTML attributes are written. Vue treats both spellings as the same prop, and [kebab-case is the convention in templates](https://vuejs.org/guide/components/props.html#prop-name-casing). The same rule applies to the events of the next chapter.
+In the script, props have names in camelCase, such as `availableFrom` for the date from which a thing is back. In the template you may also write the same prop in kebab-case, lowercase with hyphens, as `available-from`, the way HTML attributes are written. Vue treats both spellings as the same prop, and [kebab-case is the convention in templates](https://vuejs.org/guide/components/props.html#prop-name-casing). The same rule applies to the events of the [next chapter](../events-and-v-model/).
 
 ## Required props and defaults
 
@@ -105,7 +105,7 @@ function reserve() {
 
 During development Vue blocks this assignment and warns in the console that the prop is readonly. The production build drops this lock, but the rule still holds, because otherwise nobody could tell where a value came from. If every card could change the catalog's data, you would have to search all the cards for every wrong value. With the rule, every value has exactly one component that owns it and changes it.
 
-If the card needs a value of its own that it changes, such as the number of days someone wants to borrow a thing, it keeps that value in its own state with `ref`. If it has to tell the parent something, such as that someone clicked "Reserve", it emits an event, which is the subject of the next chapter.
+If the card needs a value of its own that it changes, such as the number of days someone wants to borrow a thing, it keeps that value in its own state with `ref`. If it has to tell the parent something, such as that someone clicked "Reserve", it emits an event, which is the subject of the [next chapter](../events-and-v-model/).
 
 ## Single values or a whole object
 
@@ -204,13 +204,13 @@ Create a new component `ItemList.vue`. It receives the array of things as the re
 
 | Mistake | What helps |
 |---|---|
-| The child changes a prop, for example with `props.available = false`. | Change the value in the parent, and let the child tell the parent with an event (next chapter). |
+| The child changes a prop, for example with `props.available = false`. | Change the value in the parent, and let the child tell the parent with an event ([next chapter](../events-and-v-model/)). |
 | `deposit="20"` lacks the colon, so the prop receives the text "20". | Use the colon for everything that isn't fixed text. The type warning in the console points to the mistake. |
 | The child changes fields of an object it received as a prop. | Never change those fields in the child. Tell the parent, or work with a copy. |
 | You aren't sure whether `available-from` in the template and `availableFrom` in the script are the same prop. | They are, because Vue treats both spellings as the same. Use camelCase in scripts, while templates accept both. |
 | An AI assistant writes `props: { ... }` and `this.name` inside `<script setup>`. | That is the Options API. `<script setup>` has no `this`, and props come from `defineProps`. |
 | An AI assistant imports `defineProps` from `vue`. | Drop the import. `defineProps` is a compiler macro, and the compiler warns about the import. |
-| An AI assistant suggests the modifier `.sync`. | `.sync` comes from Vue 2. In Vue 3, `v-model` on components does this job, as the next chapter shows. |
+| An AI assistant suggests the modifier `.sync`. | `.sync` comes from Vue 2. In Vue 3, `v-model` on components does this job, as the [next chapter](../events-and-v-model/) shows. |
 
 ## Self-check
 

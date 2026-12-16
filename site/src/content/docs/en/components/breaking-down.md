@@ -27,7 +27,7 @@ After this chapter you can
 - decide which component owns a piece of state,
 - extract parts that need no data into components of their own.
 
-You need single file components from the chapter "The first project".
+You need single file components from the [chapter "The first project"](../../vue/first-project/).
 :::
 
 ## The tree of components
@@ -38,7 +38,7 @@ A wireframe of the page makes this easier, whether it is a sketch on paper or a 
 
 ![The tree of components drawn from a wireframe. On the left a wireframe of the catalog page. The header is AppHeader, the search field SearchBar, the category select CategoryFilter, the list ItemList with an ItemCard for every item and the footer AppFooter. On the right the planned tree of the app. App contains AppHeader, CatalogView, ItemView and AppFooter. CatalogView contains SearchBar, CategoryFilter and ItemList with ItemCard, ItemView contains ReservationForm and BaseDialog, AppFooter contains OpeningHours. App owns catalog, favorites, search text and category, ReservationForm the request.](../../../../assets/figures/en/p4c1-component-tree.svg)
 
-The two pages of the app are `CatalogView` and `ItemView`. They put the building blocks below them together, and in part 6 Vue Router takes over switching between them. The tree already shows `BaseDialog`, a building block that only arrives in the chapter on slots. That chapter also builds `PageLayout`, a frame around all pages that the tree leaves out.
+The two pages of the app are `CatalogView` and `ItemView`. They put the building blocks below them together, and in part 6 Vue Router takes over switching between them. The tree already shows `BaseDialog`, a building block that only arrives in the [chapter on slots](../slots/). That chapter also builds `PageLayout`, a frame around all pages that the tree leaves out.
 
 ## One task per component
 
@@ -65,7 +65,7 @@ Every piece of state belongs to exactly one component, which holds it, changes i
 3. The cards and the header need the favorites, so they belong to `App` again.
 4. Only `ReservationForm` needs the fields of the request, so they stay there.
 
-The chapter "Props" shows how data get from `App` to the cards, and the chapter "Events and v-model" shows how a card tells `App` that someone wants to reserve.
+The [chapter "Props"](../props/) shows how data get from `App` to the cards, and the [chapter "Events and v-model"](../events-and-v-model/) shows how a card tells `App` that someone wants to reserve.
 
 ## Extracting parts without data
 
@@ -120,17 +120,17 @@ Move the catalog with its heading, search field and list into the page `src/view
 
 ::code{file="exercises/04-components/breaking-down/solution/{lang}/src/App.vue"}
 
-In this project only `CatalogView` needs the search text and the data, so it owns both, and `App` no longer holds any state. The import of the data now starts with `../../`, because the file sits one level deeper. The association's app, however, has a page for every thing. The search text should survive a visit to such a page while `CatalogView` disappears, so in that app it lives in `App`. The next two chapters show how `App` hands it to `CatalogView`.
+In this project only `CatalogView` needs the search text and the data, so it owns both, and `App` no longer holds any state. The import of the data now starts with `../../`, because the file sits one level deeper. The association's app, however, has a page for every thing. The search text should survive a visit to such a page while `CatalogView` disappears, so in that app it lives in `App`. The next two chapters, ["Props"](../props/) and ["Events and v-model"](../events-and-v-model/), show how `App` hands it to `CatalogView`.
 :::
 ::::
 
 ::::exercise[Challenge]
 For the page of a thing, the volunteer plans the page `ItemView` with the form `ReservationForm` and the dialog `BaseDialog`, which shows a request once more before it is recorded. Draw the tree of the app with this page, from `App` down to the building blocks of the page. Then decide for four pieces of state which component owns them, and justify each decision with the rule from the section "Ownership of state".
 
-1. the catalog
-2. the favorites, which the cards in the catalog and the header show
-3. the fields of the request
-4. the request that waits for confirmation in the dialog after it was sent
+1. The catalog
+2. The favorites, which the cards in the catalog and the header show
+3. The fields of the request
+4. The request that waits for confirmation in the dialog after it was sent
 
 :::solution[Solution]
 ```text
@@ -147,7 +147,7 @@ App
 1. `App`, because `CatalogView` and `ItemView` need the catalog, and `App` is the lowest component above both.
 2. `App`, because the cards in `CatalogView` and the header show the favorites, and the lowest component above them is again `App`.
 3. `ReservationForm`, because only the form needs the fields.
-4. `ItemView`. The form creates the request and the dialog shows it, so the component above both needs it. `ReservationForm` reports the finished request with an event, as the chapter "Events and v-model" shows, and `ItemView` holds it until someone confirms or goes back. The running case app works the same way.
+4. `ItemView`. The form creates the request and the dialog shows it, so the component above both needs it. `ReservationForm` reports the finished request with an event, as the [chapter "Events and v-model"](../events-and-v-model/) shows, and `ItemView` holds it until someone confirms or goes back. The running case app works the same way.
 :::
 ::::
 
@@ -159,7 +159,7 @@ App
 | A component is called `Header` or `Card`. | Choose multi-word names, such as `AppHeader` and `ItemCard`. |
 | Two components hold the same state, such as the search text, and drift apart. | Give every piece of state to exactly one component and pass it on from there. |
 | The search text gets lost when someone opens a thing and comes back. | Put the state into a component that stays when the page changes. |
-| An extracted component imports the data itself, although `App` already loads them. | Pass data down from above, as the chapter "Props" shows. |
+| An extracted component imports the data itself, although `App` already loads them. | Pass data down from above, as the [chapter "Props"](../props/) shows. |
 | An AI assistant registers every component with `app.component` in `main.js`. | Import components where they are used. That keeps it visible where they come from, and the build leaves out whatever isn't used. |
 
 ## Self-check

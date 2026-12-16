@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 324" role="img" aria-labelledby="p4c5-provide-de-title p4c5-provide-de-desc">
 <title id="p4c5-provide-de-title">Props durchreichen oder provide und inject</title>
-<desc id="p4c5-provide-de-desc">Links reicht App das Mitglied als Prop an ItemView weiter und ItemView an ReservationForm, obwohl ItemView es selbst nicht braucht. Rechts stellt App das Mitglied mit provide bereit, und ReservationForm holt es mit inject, ohne dass ItemView davon weiss.</desc>
+<desc id="p4c5-provide-de-desc">Links reicht App das Mitglied als Prop an ItemView weiter und ItemView an ReservationForm, obwohl ItemView es selbst nicht braucht. Rechts stellt App das Mitglied mit provide bereit und ReservationForm holt es mit inject, ohne dass ItemView davon weiss.</desc>
 <defs><marker id="p4c5-provide-de-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p4c5-provide-de-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-accent" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p4c5-provide-de-head-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-violet" d="M 0 1 L 9 5 L 0 9 z"/></marker></defs>
 <rect class="d-ground" x="0" y="0" width="680" height="324" rx="14"/>
 <rect class="d-band d-band-1" x="16" y="16" width="316" height="292" rx="12"/>

@@ -42,7 +42,7 @@ Was gibt das Programm aus? Schreib die fünf Zeilen auf.
 "#/about" {"name":"notFound"}
 ```
 
-Der reguläre Ausdruck verlangt nach `#/items/` bis zum Ende nur Ziffern. Darum passt `#/items/06`, und `Number('06')` ergibt 6. Beim Schrägstrich am Ende scheitert das `$`, und `#/about` kennt der Router nicht.
+Der reguläre Ausdruck verlangt nach `#/items/` bis zum Ende nur Ziffern. Darum passt `#/items/06` und `Number('06')` ergibt 6. Beim Schrägstrich am Ende scheitert das `$`. Die Adresse `#/about` kennt der Router nicht.
 :::
 ::::
 
@@ -57,7 +57,7 @@ Was gibt das Programm aus? Und was zeigt der Browser, wenn die erste Ausgabe mit
 <li title="Pfand &quot;50&quot;">
 ```
 
-Im Absatz steht danach `<b>Zelt</b> & Heringe` als gewöhnlicher Text, und nichts ist fett. Der Browser zeigt jede Entität als ihr Zeichen an, statt daraus ein Element zu machen. In der zweiten Zeile schützt `&quot;` das Attribut, denn ein gewöhnliches `"` würde den Wert von `title` vorzeitig beenden.
+Im Absatz steht danach `<b>Zelt</b> & Heringe` als gewöhnlicher Text und nichts ist fett. Der Browser zeigt jede Entität als ihr Zeichen an, statt daraus ein Element zu machen. In der zweiten Zeile schützt `&quot;` das Attribut, denn ein gewöhnliches `"` würde den Wert von `title` vorzeitig beenden.
 :::
 ::::
 
@@ -119,7 +119,7 @@ state.items = await loadItems(process.env.CATALOG_URL ?? '/items')
 Finde die zwei Fehler.
 
 :::solution[Lösung]
-1. Im Browser gibt es kein `process`. Der Zugriff scheitert mit einem `ReferenceError`, und die App zeigt dessen Meldung. Vite stellt die Variablen unter `import.meta.env` bereit.
+1. Im Browser gibt es kein `process`. Der Zugriff scheitert mit einem `ReferenceError` und die App zeigt dessen Meldung. Vite stellt die Variablen unter `import.meta.env` bereit.
 2. Nur Variablen, deren Name mit `VITE_` beginnt, kommen im Code im Browser an. Die Variable heisst darum in `.env.local` und im Code `VITE_CATALOG_URL`.
 
 ```js
@@ -147,17 +147,17 @@ export default defineConfig(({ mode }) => ({
 :::solution[Lösung]
 ::code{file="exercises/02-spa/vite/solution/{lang}/vite.config.js"}
 
-`base` hängt vom Modus ab, und `production` gilt für den Build und für `npm run preview`. Die Regel unter `server.proxy` leitet `/items` an den kleinen Server weiter, so kommen App und Katalog für den Browser von derselben Origin.
+`base` hängt vom Modus ab und `production` gilt für den Build und für `npm run preview`. Die Regel unter `server.proxy` leitet `/items` an den kleinen Server weiter, so kommen App und Katalog für den Browser von derselben Origin.
 :::
 ::::
 
 ::::exercise[Begründen]
-Ein Freiwilliger schlägt vor, die SPA aus diesem Teil mit Adressen ohne `#` zu bauen, etwa `/items/6`, und die Dateien auf einen einfachen Webserver zu legen, der nur Dateien ausliefert. Begründe, warum die Adressen mit `#` dort funktionieren und was bei `/items/6` passieren würde.
+Ein Freiwilliger schlägt vor, die SPA aus diesem Teil mit Adressen ohne `#` wie `/items/6` zu bauen und die Dateien auf einen einfachen Webserver zu legen, der nur Dateien ausliefert. Begründe, warum die Adressen mit `#` dort funktionieren und was bei `/items/6` passieren würde.
 
 :::solution[Lösung]
 Zum Beispiel so.
 
-> Den Hash schickt der Browser nie an den Server. Bei einer Adresse wie `/#/items/6` fragt er nur nach der Seite `/`, der Server liefert `index.html` aus, und das JavaScript zeigt danach den Beamer. Bei `/items/6` fragt der Browser beim Öffnen oder Neuladen den Server nach `/items/6`. Diese Datei gibt es nicht, und ein Server, der nur Dateien ausliefert, antwortet mit dem Status 404. Adressen ohne `#` brauchen darum einen Server, der für jede Adresse der App `index.html` schickt.
+> Den Hash schickt der Browser nie an den Server. Bei einer Adresse wie `/#/items/6` fragt er nur nach der Seite `/`, der Server liefert `index.html` aus und das JavaScript zeigt danach den Beamer. Bei `/items/6` fragt der Browser beim Öffnen oder Neuladen den Server nach `/items/6`. Diese Datei gibt es nicht und ein Server, der nur Dateien ausliefert, antwortet mit dem Status 404. Adressen ohne `#` brauchen darum einen Server, der für jede Adresse der App `index.html` schickt.
 :::
 ::::
 
@@ -167,13 +167,13 @@ Der Quartierverein möchte seine Website mit Anlässen, Öffnungszeiten und Kont
 :::solution[Lösung]
 Zum Beispiel so.
 
-> Für eure Website passt eine statisch erzeugte Website besser als eine SPA. Wer sie besucht, liest vor allem und arbeitet nicht mit Daten wie im Katalog von Lorraine Commons. Fertige HTML-Seiten laden schneller und funktionieren ohne JavaScript, und Suchmaschinen finden die Anlässe zuverlässig.
+> Für eure Website passt eine statisch erzeugte Website besser als eine SPA. Wer sie besucht, liest vor allem und arbeitet nicht mit Daten wie im Katalog von Lorraine Commons. Fertige HTML-Seiten laden schneller und funktionieren ohne JavaScript, Suchmaschinen finden die Anlässe darin zuverlässig.
 :::
 ::::
 
 ## Die App nach Teil 2
 
-Was die Aufträge von Martina Hostettler in diesem Teil ergeben haben, steht im Kursrepo im Ordner `case/02-spa/de`. Die App zeigt den Katalog mit einer Suche und für jedes Ding eine eigene Seite, gebaut mit Vite und ohne Framework. Die Tests im Ordner `tests` prüfen die Wünsche aus den Kapiteln «Eine SPA von Hand» und «Werkzeuge».
+Was die Aufträge von Martina Hostettler in diesem Teil ergeben haben, steht im Kursrepo im Ordner `case/02-spa/de`. Die App zeigt den Katalog mit einer Suche und für jedes Ding eine eigene Seite, gebaut mit Vite und ohne Framework. Die Tests im Ordner `tests` prüfen die Wünsche aus den Kapiteln [«Eine SPA von Hand»](../spa-by-hand/) und [«Werkzeuge»](../tools/).
 
 ```bash
 npm install
