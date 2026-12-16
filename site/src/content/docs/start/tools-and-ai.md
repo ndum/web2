@@ -61,7 +61,7 @@ Im Kurs dient [GitHub Copilot](https://docs.github.com/en/copilot) als Beispiel.
 
 KI-Assistenten erklären Code und finden Fehler. Auf Wunsch schreiben sie ganze Lösungen. Das kann dir beim Lernen helfen, es kann dir das Lernen aber auch abnehmen. Löst eine KI die Aufgabe, hast du hinterher eine Lösung, verstehst sie aber nicht. Dieses Verständnis brauchst du in der Prüfung und im Screencast deines Projekts.
 
-Eine Studie mit knapp 1000 Schülerinnen und Schülern einer Mittelschule hat das gemessen ([Bastani et al., 2025](https://doi.org/10.1073/pnas.2422633122)). Eine Gruppe übte Mathematik mit einem gewöhnlichen Chat. Sie löste die Übungen besser als die Gruppe ohne KI, schnitt danach in der Prüfung ohne KI aber um 17 % schlechter ab. Die Forschenden erklären das damit, dass sie den Chat beim Üben als Krücke benutzte. Eine zweite Gruppe übte mit einem Assistenten, dessen Anweisungen das Lernen schützen sollten. Bei ihr blieb der Schaden in der Prüfung weitgehend aus.
+Eine Studie mit knapp 1000 Schülerinnen und Schülern einer Mittelschule hat das gemessen ([Bastani et al., 2025](https://doi.org/10.1073/pnas.2422633122)). Eine Gruppe übte Mathematik mit einem gewöhnlichen Chat. Sie löste die Übungen besser als die Gruppe ohne KI, schnitt danach in der Prüfung ohne KI aber um 17 % schlechter ab. Nach den Forschenden benutzte diese Gruppe den Chat beim Üben als Krücke. Eine zweite Gruppe übte mit einem Assistenten, dessen Anweisungen das Lernen schützen sollten. Bei ihr blieb der Schaden in der Prüfung weitgehend aus.
 
 Diese fünf Regeln helfen dir, mit einem Assistenten selbst zu lernen.
 
