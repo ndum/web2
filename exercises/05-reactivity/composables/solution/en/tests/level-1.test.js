@@ -46,14 +46,6 @@ describe('Getting started, useLocalStorage', () => {
     expect(useLocalStorage('test-list', []).value).toEqual([3, 5])
   })
 
-  it('takes the initial value for a damaged or foreign entry', async () => {
-    localStorage.setItem('test-list', '[3,')
-    localStorage.setItem('test-text', '123')
-    const useLocalStorage = await loadComposable()
-    expect(useLocalStorage('test-list', []).value).toEqual([])
-    expect(useLocalStorage('test-text', '').value).toBe('')
-  })
-
   it('remembers the search text in App', async () => {
     const first = mount(App)
     await first.find('#search').setValue('tent')

@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 
 import App from '../src/App.vue'
 
-const modules = import.meta.glob('../src/composables/useFavorites.js')
+const modules = import.meta.glob(['../src/composables/useFavorites.js', '../src/composables/useLocalStorage.js'])
 
 // The file does not exist before the exercise, so the test loads it only when it is there
 async function load(modules, path, name) {
@@ -16,12 +16,23 @@ async function load(modules, path, name) {
 }
 
 const loadComposable = () => load(modules, '../src/composables/useFavorites.js', 'useFavorites')
+const loadStorage = () => load(modules, '../src/composables/useLocalStorage.js', 'useLocalStorage')
 
 beforeEach(() => {
   localStorage.clear()
 })
 
-describe('Vertiefung, useFavorites', () => {
+describe('Vertiefung, beschädigte Einträge und useFavorites', () => {
+  it('nimmt bei einem kaputten oder fremden Eintrag den Anfangswert', async () => {
+    localStorage.setItem('test-list', '[3,')
+    localStorage.setItem('test-text', '123')
+    localStorage.setItem('test-search', 'zelt')
+    const useLocalStorage = await loadStorage()
+    expect(useLocalStorage('test-list', []).value).toEqual([])
+    expect(useLocalStorage('test-text', '').value).toBe('')
+    expect(useLocalStorage('test-search', '').value).toBe('')
+  })
+
   it('schaltet einen Favoriten ein und aus', async () => {
     const useFavorites = await loadComposable()
     const { isFavorite, toggle, count } = useFavorites()
