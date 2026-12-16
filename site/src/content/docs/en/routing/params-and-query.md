@@ -160,5 +160,5 @@ Add a `<select id="sort">` with "Name" for the value `''` and "Deposit" for the 
 ::::
 
 :::assignment
-In the next chapter, the team at the counter gets an area of its own with several pages under a shared address, built from nested routes.
+In the [next chapter](../nested-routes/), the team at the counter gets an area of its own with several pages under a shared address, built from nested routes.
 :::

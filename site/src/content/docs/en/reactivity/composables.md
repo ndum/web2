@@ -37,7 +37,7 @@ A plain function like `formatDate` from part 3 takes values and returns a value.
 
 `localStorage` only holds strings. `JSON.stringify` turns any value into a string and `JSON.parse` turns it back, which lets lists like the favorites fit in as well. With `deep: true`, the watcher also notices changes inside the value, such as a `push` onto a list.
 
-The search text from the chapter on watchers was stored without JSON under `lorraine-commons-search`, and the composable reads that same key. If the entry holds "tent", `JSON.parse` throws, because a bare word isn't valid JSON. If it holds "123", `JSON.parse` returns the number 123, and the search breaks later on `trim`, which exists only for strings. For both reasons, `read` treats a broken entry, and a value whose type doesn't match the initial value, as if the entry were missing.
+The search text from the [chapter on watchers](../watchers/) was stored without JSON under `lorraine-commons-search`, and the composable reads that same key. If the entry holds "tent", `JSON.parse` throws, because a bare word isn't valid JSON. If it holds "123", `JSON.parse` returns the number 123, and the search breaks later on `trim`, which exists only for strings. For both reasons, `read` treats a broken entry, and a value whose type doesn't match the initial value, as if the entry were missing.
 
 ## Rules for composables
 
@@ -64,7 +64,7 @@ The component only sees `isFavorite`, `toggle` and `count`. Where the favorites 
 
 ::playground{dir="examples/05-reactivity/use-search"}
 
-The example passes the list as a plain array and the search text as a ref. A function such as `() => props.query` would pass a prop without losing the connection. Passing `props.query` itself would hand over nothing but the text of that moment, the same problem as in the first chapter.
+The example passes the list as a plain array and the search text as a ref. A function such as `() => props.query` would pass a prop without losing the connection. Passing `props.query` itself would hand over nothing but the text of that moment, the same problem as in the [first chapter](../in-detail/).
 
 ## The VueUse library
 

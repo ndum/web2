@@ -37,7 +37,7 @@ Eine gewöhnliche Funktion wie `formatDate` aus Teil 3 nimmt Werte und gibt eine
 
 `localStorage` kennt nur Texte. `JSON.stringify` macht aus jedem Wert einen Text, `JSON.parse` holt ihn zurück, so passen auch Listen wie die Favoriten hinein. `deep: true` lässt den Watcher auch auf Änderungen im Innern reagieren, etwa auf `push` in einer Liste.
 
-Im Kapitel «Watcher» hat die App den Suchtext ohne JSON unter `lorraine-commons-search` gespeichert. Das Composable liest denselben Schlüssel. Steht dort «zelt», scheitert `JSON.parse`, denn das ist kein gültiges JSON. Steht dort «123», macht `JSON.parse` daraus die Zahl 123. Die Suche scheitert dann später an `trim`, das es nur für Texte gibt. Darum behandelt `read` einen beschädigten Eintrag und einen Wert, dessen Typ nicht zum Anfangswert passt, wie einen fehlenden Eintrag.
+Im [Kapitel «Watcher»](../watchers/) hat die App den Suchtext ohne JSON unter `lorraine-commons-search` gespeichert. Das Composable liest denselben Schlüssel. Steht dort «zelt», scheitert `JSON.parse`, denn das ist kein gültiges JSON. Steht dort «123», macht `JSON.parse` daraus die Zahl 123. Die Suche scheitert dann später an `trim`, das es nur für Texte gibt. Darum behandelt `read` einen beschädigten Eintrag und einen Wert, dessen Typ nicht zum Anfangswert passt, wie einen fehlenden Eintrag.
 
 ## Regeln für Composables
 
@@ -64,7 +64,7 @@ Die Komponente sieht nur `isFavorite`, `toggle` und `count`. Wo die Favoriten li
 
 ::playground{dir="examples/05-reactivity/use-search"}
 
-Das Beispiel übergibt die Liste als gewöhnliches Array und den Suchtext als Ref. Mit einer Funktion wie `() => props.query` liesse sich auch eine Prop übergeben, ohne dass die Verbindung verloren geht. Würde die Komponente `props.query` direkt übergeben, käme wie im ersten Kapitel nur der Text dieses Moments an.
+Das Beispiel übergibt die Liste als gewöhnliches Array und den Suchtext als Ref. Mit einer Funktion wie `() => props.query` liesse sich auch eine Prop übergeben, ohne dass die Verbindung verloren geht. Würde die Komponente `props.query` direkt übergeben, käme wie im [ersten Kapitel](../in-detail/) nur der Text dieses Moments an.
 
 ## Die Bibliothek VueUse
 

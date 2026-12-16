@@ -41,7 +41,7 @@ The parent component of an area is its layout. `TeamLayout` holds the heading an
 
 ![The routes of the running case app. A tree with App and its RouterView at the top. Below it hang the routes / with CatalogView, /items/\:id with ItemView, /favorites with FavoritesView, /association with AssociationView, /login with LoginView, the catch-all route with NotFoundView and /team with TeamLayout. TeamLayout has a RouterView of its own with the child routes for loans and returns. The card of /team carries the tag "team only", the three cards of the team are dashed because they load on demand, and next to the catch-all route it says that it catches every other address.](../../../../assets/figures/en/p6c3-route-tree.svg)
 
-The figure shows every route of the running case app after this part. The dashed cards load only when needed, and the team area requires a login. The next two chapters cover both.
+The figure shows every route of the running case app after this part. The dashed cards load only when needed, and the team area requires a login. [Chapters 6.4](../navigation-guards/) and [6.5](../lazy-loading-and-404/) cover both.
 
 ## Active and exactly active links
 

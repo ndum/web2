@@ -162,7 +162,7 @@ Bevor der Watcher für den nächsten Buchstaben läuft, ruft Vue diese Funktion 
 ::::
 
 ::::exercise[Begründen]
-Die Liste der Fallbeispiel-App filtert nach `settledQuery`, das ein Watcher 300 Millisekunden nach dem letzten Tastendruck setzt. Sonst rät das Kapitel «Watcher», einen Wert, der aus anderen Werten entsteht, mit `computed` zu berechnen. Begründe die Ausnahme.
+Die Liste der Fallbeispiel-App filtert nach `settledQuery`, das ein Watcher 300 Millisekunden nach dem letzten Tastendruck setzt. Sonst rät das [Kapitel «Watcher»](../watchers/), einen Wert, der aus anderen Werten entsteht, mit `computed` zu berechnen. Begründe die Ausnahme.
 
 :::solution[Lösung]
 Ein berechneter Wert hängt nur von reaktiven Werten ab und rechnet sofort neu, wenn sich einer davon ändert. Warten kann er nicht. `settledQuery` hängt aber auch von der Zeit ab, denn es soll sich erst ändern, wenn eine Weile nichts mehr getippt wurde. Einen Timer starten und beim nächsten Tastendruck abbrechen ist ein Nebeneffekt. Dafür gibt es Watcher mit `onWatcherCleanup`. Was danach aus `settledQuery` entsteht, etwa die Zahl der Treffer, bleibt ein berechneter Wert.

@@ -34,7 +34,7 @@ In Teil 3 hast du gesehen, dass Vue eine Komponente neu rendert, sobald sich ein
 
 Das Lesen und Schreiben bemerkt Vue über Proxys. Ein Proxy ist ein Objekt von JavaScript, das sich um ein anderes Objekt legt und jeden Zugriff auf dessen Felder abfängt. `reactive` gibt einen solchen Proxy zurück und ein Ref fängt das Lesen und Schreiben von `.value` ab. Wie das im Kleinen funktioniert, zeigt der Exkurs [Proxy und Getter](../../javascript/proxies/) aus Teil 1.
 
-In einer Komponente gibt es mehrere Effekte. Die Render-Funktion, die der Compiler aus dem Template erzeugt, ist einer. Jeder berechnete Wert ist ein weiterer und die Watcher aus dem nächsten Kapitel gehören auch dazu.
+In einer Komponente gibt es mehrere Effekte. Die Render-Funktion, die der Compiler aus dem Template erzeugt, ist einer. Jeder berechnete Wert ist ein weiterer und die Watcher aus dem [nächsten Kapitel](../watchers/) gehören auch dazu.
 
 ![Abhängigkeiten verfolgen, Effekte auslösen. Vier Karten in einer Reihe, das Ref favorites, der berechnete Wert favoriteCount, die Render-Funktion von AppHeader und die Seite mit dem Text 3 Favoriten. Pfeile über der Reihe zeigen, wer wen liest. Die Render-Funktion liest favoriteCount, favoriteCount liest favorites und Vue merkt sich jede dieser Abhängigkeiten. Pfeile unter der Reihe zeigen, was die Änderung favorites.value.push(3) auslöst. Vue markiert favoriteCount als veraltet und lässt die Render-Funktion neu laufen. Danach zeigt die Seite den neuen Wert.](../../../assets/figures/de/p5c1-dependencies.svg)
 
@@ -127,7 +127,7 @@ Jede Frage ändert eines der Beispiele oben. Überleg dir vor dem Ausprobieren, 
 2. Sie zeigt 4. Die Render-Funktion ruft die Funktion bei jedem Durchlauf auf und liest dabei `state.favorites.length` selbst, also notiert Vue die Abhängigkeit.
 3. Sie zeigt `"säge"`. Das Ref aus `toRefs` liest das Feld des Objekts bei jedem Zugriff neu und kopiert nichts.
 4. Die Leiter erscheint sofort in der Liste. `ref` macht das Array tief reaktiv und `push` lässt die Render-Funktion laufen.
-5. «vor nextTick 0, nach nextTick 3». Vue sammelt die drei Änderungen und rendert einmal mit dem letzten Wert.
+5. Im Protokoll steht «vor nextTick 0, nach nextTick 3». Vue sammelt die drei Änderungen und rendert einmal mit dem letzten Wert.
 :::
 
 ## Aufgaben
@@ -204,5 +204,5 @@ Der Katalog ändert sich nur als Ganzes, wenn ein Ding zurückkommt. Lege `catal
 ::::
 
 :::assignment
-An der Theke wartet noch der Wunsch aus Teil 4, dass die App die letzte Suche nach dem Neuladen noch kennt. Dafür muss sie bei jeder Änderung in den Speicher des Browsers schreiben. Diese Arbeit übernimmt im nächsten Kapitel ein Watcher.
+An der Theke wartet noch der Wunsch aus Teil 4, dass die App die letzte Suche nach dem Neuladen noch kennt. Dafür muss sie bei jeder Änderung in den Speicher des Browsers schreiben. Diese Arbeit übernimmt im [nächsten Kapitel](../watchers/) ein Watcher.
 :::

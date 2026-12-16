@@ -29,7 +29,7 @@ Nach diesem Kapitel kannst du
 
 ## Pinia einrichten
 
-[Pinia](https://pinia.vuejs.org/) ist die Bibliothek für Stores, [die Vue empfiehlt](https://vuejs.org/guide/scaling-up/state-management.html#pinia). Das Kernteam von Vue pflegt sie und das ältere Vuex bekommt keine neuen Funktionen mehr. Gegenüber einem Modul wie im letzten Kapitel gibt Pinia jedem Store dieselbe Form mit einer id, State, Getters und Actions. Die Vue DevTools zeigen jeden Store und seine Änderungen. In Tests lässt sich jeder Store frisch anlegen.
+[Pinia](https://pinia.vuejs.org/) ist die Bibliothek für Stores, [die Vue empfiehlt](https://vuejs.org/guide/scaling-up/state-management.html#pinia). Das Kernteam von Vue pflegt sie und das ältere Vuex bekommt keine neuen Funktionen mehr. Gegenüber einem Modul wie im [letzten Kapitel](../where-state-belongs/) gibt Pinia jedem Store dieselbe Form mit einer id, State, Getters und Actions. Die Vue DevTools zeigen jeden Store und seine Änderungen. In Tests lässt sich jeder Store frisch anlegen.
 
 Ein Projekt von create-vue mit der Option Pinia hat schon alles, was es braucht. Pinia steht in den Abhängigkeiten, ein Beispielstore liegt in `src/stores` und `main.js` meldet Pinia vor dem Router an.
 

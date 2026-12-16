@@ -65,7 +65,7 @@ Eine Route kann einen Namen haben. Ein Link mit `:to="{ name: 'favorites' }"` su
 
 ::playground{dir="examples/06-routing/named-routes"}
 
-Im nächsten Kapitel tragen Routen Parameter wie die Nummer eines Dings. Dann übernimmt der Router mit Namen und Parametern auch das Zusammensetzen der Adresse. Kein Link enthält mehr einen zusammengeklebten Text wie `'/items/' + id`.
+Im [nächsten Kapitel](../params-and-query/) tragen Routen Parameter wie die Nummer eines Dings. Dann übernimmt der Router mit Namen und Parametern auch das Zusammensetzen der Adresse. Kein Link enthält mehr einen zusammengeklebten Text wie `'/items/' + id`.
 
 ## History und Hash
 
@@ -187,5 +187,5 @@ Der Router baut aus dem Namen dieselbe Adresse `/`, die vorher im Link stand. Ei
 ::::
 
 :::assignment
-Beim Ausprobieren der neuen Seiten fragt Martina Hostettler, ob sie einem Mitglied einen Link auf die Bohrmaschine oder auf alle Sägen im Werkzeug schicken kann. Dafür bekommt die Adresse im nächsten Kapitel Parameter und eine Query.
+Beim Ausprobieren der neuen Seiten fragt Martina Hostettler, ob sie einem Mitglied einen Link auf die Bohrmaschine oder auf alle Sägen im Werkzeug schicken kann. Dafür bekommt die Adresse im [nächsten Kapitel](../params-and-query/) Parameter und eine Query.
 :::

@@ -107,7 +107,7 @@ watch(
 
 ## Automatic dependencies with watchEffect
 
-`watchEffect` needs no source. Its function runs right away and then again whenever a value changes that it read during its last run. That makes it an effect, just like the render function of the last chapter.
+`watchEffect` needs no source. Its function runs right away and then again whenever a value changes that it read during its last run. That makes it an effect, just like the render function of the [last chapter](../in-detail/).
 
 ::playground{dir="examples/05-reactivity/watch-effect"}
 
@@ -133,7 +133,7 @@ Each question takes an option or a line away from one of the examples. Write dow
 :::solution[Answers]
 1. On start, nothing follows "Title of the tab". The first letter is what calls the function, and then the paragraph shows something like "t · Lorraine Commons".
 2. Vue warns with `Invalid watch source`, because `watch` receives the empty string of that moment. A new category is then reported only by the watcher with `deep`, while the first one stays silent.
-3. "t", "te", "ten" and "tent", one after the other, each 300 milliseconds after its letter. Without the cleanup every timer runs out, and the second line jumps through all the intermediate states.
+3. The second line shows "t", "te", "ten" and "tent", one after the other, each 300 milliseconds after its letter. Without the cleanup every timer runs out, and the second line jumps through all the intermediate states.
 4. While the search field is empty, the effect stays silent when the category changes, because it didn't read `category` during its last run. As soon as the search field holds something, it reads both values and reports every change of the category.
 :::
 
@@ -205,5 +205,5 @@ Every run of the watcher gets an `outdated` flag of its own. When someone picks 
 ::::
 
 :::assignment
-In the next chapter, the app puts the focus into the search field and closes its dialog with Escape, so the volunteers at the counter don't have to reach for the mouse.
+In the [next chapter](../lifecycle/), the app puts the focus into the search field and closes its dialog with Escape, so the volunteers at the counter don't have to reach for the mouse.
 :::

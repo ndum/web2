@@ -41,7 +41,7 @@ Die Elternkomponente eines Bereichs ist sein Layout. `TeamLayout` hat die Übers
 
 ![Die Routen der Fallbeispiel-App. Ein Baum mit App und ihrer RouterView oben. Darunter hängen die Routen / mit CatalogView, /items/\:id mit ItemView, /favorites mit FavoritesView, /association mit AssociationView, /login mit LoginView, die Catch-all-Route mit NotFoundView und /team mit TeamLayout. TeamLayout hat eine eigene RouterView mit den Kindrouten für die Ausleihen und die Rückgaben. Die Karte von /team trägt den Hinweis «nur Team», die drei Karten des Teams sind gestrichelt, weil sie erst bei Bedarf laden. Neben der Catch-all-Route steht, dass sie alle anderen Adressen fängt.](../../../assets/figures/de/p6c3-route-tree.svg)
 
-Die Abbildung zeigt alle Routen der Fallbeispiel-App nach diesem Teil. Die gestrichelten Karten laden erst bei Bedarf und für den Bereich des Teams braucht es eine Anmeldung. Beides kommt in den nächsten zwei Kapiteln.
+Die Abbildung zeigt alle Routen der Fallbeispiel-App nach diesem Teil. Die gestrichelten Karten laden erst bei Bedarf und für den Bereich des Teams braucht es eine Anmeldung. Beides kommt in [Kapitel 6.4](../navigation-guards/) und [6.5](../lazy-loading-and-404/).
 
 ## Aktive und genau aktive Links
 

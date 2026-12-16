@@ -34,7 +34,7 @@ Part 3 showed that Vue renders a component again as soon as a ref changes that i
 
 To notice reads and writes at all, Vue relies on proxies. A proxy is a JavaScript object that wraps another object and intercepts every access to its fields. `reactive` hands you such a proxy, and a ref intercepts reads and writes of its `.value`. The deep dive [Proxies and getters](../../javascript/proxies/) in part 1 builds a miniature version of the same idea.
 
-A single component contains several effects. The render function, which the compiler generates from the template, is one. Each computed value is another, and the watchers of the next chapter work the same way.
+A single component contains several effects. The render function, which the compiler generates from the template, is one. Each computed value is another, and the watchers of the [next chapter](../watchers/) work the same way.
 
 ![Tracking dependencies and triggering effects. Four cards in a row, the ref favorites, the computed value favoriteCount, the render function of AppHeader and the page with the text 3 favorites. Arrows above the row show who reads whom. The render function reads favoriteCount, favoriteCount reads favorites, and Vue remembers each of these dependencies. Arrows below the row show what the change favorites.value.push(3) triggers. Vue marks favoriteCount as stale, runs the render function again, and the page shows the new value.](../../../../assets/figures/en/p5c1-dependencies.svg)
 
@@ -127,7 +127,7 @@ Each question changes one of the examples above. Before you try it, work out whi
 2. It shows 4. The render function calls the function on every run and reads `state.favorites.length` itself, so Vue records the dependency.
 3. It shows `"saw"`. The ref from `toRefs` reads the field of the object anew on every access and copies nothing.
 4. The ladder shows up in the list right away. `ref` makes the array deeply reactive, and `push` runs the render function.
-5. "before nextTick 0, after nextTick 3". Vue collects the three changes and renders once with the last value.
+5. The log reads "before nextTick 0, after nextTick 3". Vue collects the three changes and renders once with the last value.
 :::
 
 ## Exercises
@@ -204,5 +204,5 @@ The catalog only ever changes as a whole, when a thing comes back. Put `catalog`
 ::::
 
 :::assignment
-The wish from part 4 is still waiting at the counter. After a reload, the app should still know the last search. For that it has to write to the browser's storage on every change, which is a job for a watcher in the next chapter.
+The wish from part 4 is still waiting at the counter. After a reload, the app should still know the last search. For that it has to write to the browser's storage on every change, which is a job for a watcher in the [next chapter](../watchers/).
 :::

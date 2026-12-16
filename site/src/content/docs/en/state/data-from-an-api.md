@@ -194,5 +194,5 @@ A cancellation is no error, so the action sets no status for it. Without a login
 ::::
 
 :::assignment
-After a reload, the login is gone from the store, favorites from a second tab are missing in the first one, and at the counter half-filled requests get lost as soon as someone switches to the catalog for a moment. The next chapter therefore decides what the app keeps where in the browser.
+After a reload, the login is gone from the store, favorites from a second tab are missing in the first one, and at the counter half-filled requests get lost as soon as someone switches to the catalog for a moment. The [next chapter](../persistence/) therefore decides what the app keeps where in the browser.
 :::

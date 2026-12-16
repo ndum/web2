@@ -154,5 +154,5 @@ The module keeps the writable `list` to itself and exports only the `readonly` v
 ::::
 
 :::assignment
-For the login and the requests, the volunteer wants more than a module. He'd like to see in the developer tools what changes when and to prepare the state easily in tests, so in the next chapter he turns to Pinia.
+For the login and the requests, the volunteer wants more than a module. He'd like to see in the developer tools what changes when and to prepare the state easily in tests, so in the [next chapter](../pinia/) he turns to Pinia.
 :::

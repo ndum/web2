@@ -163,5 +163,5 @@ Das Template-Ref `dialog` zeigt auf das Element mit `role="dialog"` und `querySe
 ::::
 
 :::assignment
-Vom Wunsch aus Teil 4 fehlen noch die Favoriten und die Kategorie nach dem Neuladen. Den Code aus dem Kapitel «Watcher» will der Freiwillige dafür nicht kopieren. So entstehen im nächsten Kapitel die ersten Composables.
+Vom Wunsch aus Teil 4 fehlen noch die Favoriten und die Kategorie nach dem Neuladen. Den Code aus dem [Kapitel «Watcher»](../watchers/) will der Freiwillige dafür nicht kopieren. So entstehen im [nächsten Kapitel](../composables/) die ersten Composables.
 :::

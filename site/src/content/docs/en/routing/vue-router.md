@@ -65,7 +65,7 @@ A route can carry a name. A link with `:to="{ name: 'favorites' }"` looks the ro
 
 ::playground{dir="examples/06-routing/named-routes"}
 
-In the next chapter, routes take params such as the number of a thing. With a name and the params, the router then assembles the address as well, and no link has to glue strings together like `'/items/' + id`.
+In the [next chapter](../params-and-query/), routes take params such as the number of a thing. With a name and the params, the router then assembles the address as well, and no link has to glue strings together like `'/items/' + id`.
 
 ## History and hash
 
@@ -187,5 +187,5 @@ From the name, the router builds the same address `/` that the link held before,
 ::::
 
 :::assignment
-While trying out the new pages, Martina Hostettler asks whether she can send a member a link to the drill or to all the saws among the tools. For that, the address gets params and a query in the next chapter.
+While trying out the new pages, Martina Hostettler asks whether she can send a member a link to the drill or to all the saws among the tools. For that, the address gets params and a query in the [next chapter](../params-and-query/).
 :::

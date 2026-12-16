@@ -160,5 +160,5 @@ Ergänze eine Auswahl `<select id="sort">` mit «Name» und dem Wert `''` und «
 ::::
 
 :::assignment
-Das Team an der Theke bekommt im nächsten Kapitel einen eigenen Bereich mit mehreren Seiten unter einer gemeinsamen Adresse, gebaut aus verschachtelten Routen.
+Das Team an der Theke bekommt im [nächsten Kapitel](../nested-routes/) einen eigenen Bereich mit mehreren Seiten unter einer gemeinsamen Adresse, gebaut aus verschachtelten Routen.
 :::

@@ -107,7 +107,7 @@ watch(
 
 ## Watcher ohne Quelle mit watchEffect
 
-`watchEffect` kommt ohne Quelle aus. Die Funktion läuft sofort und danach jedes Mal, wenn sich ein Wert ändert, den sie beim letzten Durchlauf gelesen hat. Sie ist damit ein Effekt wie die Render-Funktion aus dem letzten Kapitel.
+`watchEffect` kommt ohne Quelle aus. Die Funktion läuft sofort und danach jedes Mal, wenn sich ein Wert ändert, den sie beim letzten Durchlauf gelesen hat. Sie ist damit ein Effekt wie die Render-Funktion aus dem [letzten Kapitel](../in-detail/).
 
 ::playground{dir="examples/05-reactivity/watch-effect"}
 
@@ -205,5 +205,5 @@ Im Kasten «Jetzt da?» wählst du ein Ding und die App fragt mit `checkAvailabi
 ::::
 
 :::assignment
-Für die Freiwilligen an der Theke setzt die App im nächsten Kapitel den Fokus ins Suchfeld und schliesst ihren Dialog mit Escape, damit niemand zur Maus greifen muss.
+Für die Freiwilligen an der Theke setzt die App im [nächsten Kapitel](../lifecycle/) den Fokus ins Suchfeld und schliesst ihren Dialog mit Escape, damit niemand zur Maus greifen muss.
 :::

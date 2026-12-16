@@ -162,7 +162,7 @@ Vue calls this function before the watcher runs for the next letter, which cance
 ::::
 
 ::::exercise[Justify]
-The list of the running case filters by `settledQuery`, which a watcher sets 300 milliseconds after the last keystroke. Otherwise, the chapter on watchers advises computing a value that derives from other values with `computed`. Justify the exception.
+The list of the running case filters by `settledQuery`, which a watcher sets 300 milliseconds after the last keystroke. Otherwise, the [chapter on watchers](../watchers/) advises computing a value that derives from other values with `computed`. Justify the exception.
 
 :::solution[Solution]
 A computed value only depends on reactive values and recalculates as soon as one of them changes. It can't wait. `settledQuery` also depends on time, though, since it should only change once nobody has typed for a while. Starting a timer and canceling it on the next keystroke is a side effect, and that's what watchers with `onWatcherCleanup` are for. Whatever derives from `settledQuery` afterwards, such as the number of hits, stays a computed value.

@@ -163,5 +163,5 @@ The template ref `dialog` points to the element with `role="dialog"`, and `query
 ::::
 
 :::assignment
-Of the wish from part 4, the favorites and the category after a reload are still missing. The volunteer doesn't want to copy the code from the chapter on watchers for them, and so the next chapter builds the first composables.
+Of the wish from part 4, the favorites and the category after a reload are still missing. The volunteer doesn't want to copy the code from the [chapter on watchers](../watchers/) for them, and so the [next chapter](../composables/) builds the first composables.
 :::

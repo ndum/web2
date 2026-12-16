@@ -28,7 +28,7 @@ Use this grid to judge whether you're ready for the exam and the project. Go thr
 | ask about a login after a reload | Explain why the guard waits for the course API after a reload. | [Persistence](../persistence/#the-login-after-a-reload) |
 | load data with a server state library (deep dive) | Load the catalog with `useQuery` and explain what the key is for. | [Server state libraries](../server-state/#queries-with-usequery) |
 
-With part 7, the material of the [exam](../../exam/) is complete. Your project and the optional part 8 mostly build on components, the router, stores and data from an API. The last row belongs to the deep dive and is optional.
+With part 7, the material of the [exam](../../exam/) is complete. Your project and the optional part 8 mostly build on components, the router, stores and data from an API. The last row belongs to the [deep dive](../server-state/) and is optional.
 
 ## Review exercises
 

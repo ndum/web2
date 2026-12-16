@@ -29,7 +29,7 @@ After this chapter you can
 
 ## Setting up Pinia
 
-[Pinia](https://pinia.vuejs.org/) is the store library [that Vue recommends](https://vuejs.org/guide/scaling-up/state-management.html#pinia). The Vue core team maintains it, and the older Vuex no longer gets new features. Unlike a hand-made module from the last chapter, every Pinia store has the same shape, with an id, state, getters and actions. The Vue DevTools show each store along with its changes, and a test can create any store from scratch.
+[Pinia](https://pinia.vuejs.org/) is the store library [that Vue recommends](https://vuejs.org/guide/scaling-up/state-management.html#pinia). The Vue core team maintains it, and the older Vuex no longer gets new features. Unlike a hand-made module from the [last chapter](../where-state-belongs/), every Pinia store has the same shape, with an id, state, getters and actions. The Vue DevTools show each store along with its changes, and a test can create any store from scratch.
 
 A create-vue project generated with the Pinia option brings everything along. Pinia is listed among the dependencies, an example store sits in `src/stores`, and `main.js` installs Pinia ahead of the router.
 

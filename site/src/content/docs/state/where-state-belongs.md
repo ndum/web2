@@ -154,5 +154,5 @@ Das Modul behält das beschreibbare `list` für sich und exportiert nur die Ansi
 ::::
 
 :::assignment
-Für Anmeldung und Anfragen will der Freiwillige mehr als ein Modul. Er möchte den Zustand in Tests leicht vorbereiten und in den Entwicklertools sehen, was sich wann ändert. Darum nimmt er im nächsten Kapitel Pinia.
+Für Anmeldung und Anfragen will der Freiwillige mehr als ein Modul. Er möchte den Zustand in Tests leicht vorbereiten und in den Entwicklertools sehen, was sich wann ändert. Darum nimmt er im [nächsten Kapitel](../pinia/) Pinia.
 :::

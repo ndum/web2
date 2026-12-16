@@ -194,5 +194,5 @@ Ein Abbruch ist kein Fehler, darum setzt die Action dafür keinen Status. Ohne A
 ::::
 
 :::assignment
-Nach dem Neuladen ist die Anmeldung im Store weg, Favoriten aus einem zweiten Tab fehlen im ersten und an der Theke gehen halb ausgefüllte Anfragen verloren, sobald jemand kurz in den Katalog wechselt. Darum entscheidet das nächste Kapitel, was die App wo im Browser speichert.
+Nach dem Neuladen ist die Anmeldung im Store weg, Favoriten aus einem zweiten Tab fehlen im ersten und an der Theke gehen halb ausgefüllte Anfragen verloren, sobald jemand kurz in den Katalog wechselt. Darum entscheidet das [nächste Kapitel](../persistence/), was die App wo im Browser speichert.
 :::
