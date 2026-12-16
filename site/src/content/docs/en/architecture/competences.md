@@ -3,7 +3,7 @@ title: Competence grid for part 8
 description: What you can do after part 8, how to check it on your own, and the state of the app at the end of the part.
 sidebar:
   label: Competence grid
-  order: 8
+  order: 9
 ---
 
 Part 8 is optional. This grid helps you judge whether you can apply its chapters in your own project. Go through it row by row and solve each check without looking anything up. Afterwards, compare your answer with the section that the last column links to and with the exercises and solutions of that chapter. The review exercises below the grid come with their own solutions, which you can expand.
@@ -30,6 +30,10 @@ Part 8 is optional. This grid helps you judge whether you can apply its chapters
 | spot and translate Vue 2 patterns | Translate a filter and `this` in `<script setup>` into Vue 3. | [Reviewing AI-generated code](../reviewing-ai-code/#vue-2-patterns) |
 | fix lost reactivity and changed props | Find a directly destructured store and a changed prop in suggested code. | [Reviewing AI-generated code](../reviewing-ai-code/#lost-reactivity) |
 | check suggested code with a checklist | Check a piece of Vue code with the checklist and name the source of every finding. | [Reviewing AI-generated code](../reviewing-ai-code/#a-checklist) |
+| write an `AGENTS.md` for my project | Name four details that belong in the `AGENTS.md` of a Vue project. | [Building with AI agents](../building-with-agents/#an-agentsmd-for-your-project) |
+| give an agent the architecture and the patterns | Write the first request for a new project with the stack, the layers, the adapter and the tests, asking for a plan first. | [Building with AI agents](../building-with-agents/#setting-the-architecture) |
+| write a skill of my own and check third-party skills | Write the front matter of a skill `write-tests` and name what you read in a third-party skill before using it. | [Building with AI agents](../building-with-agents/#a-skill-of-your-own) |
+| keep every step of an agent in check with tests and the diff | List the six steps of the routine and say what you watch for in particular in the diff. | [Building with AI agents](../building-with-agents/#checking-every-step) |
 
 These skills help you give your project a clear structure, tests and accessibility. The [exam](../../exam/) doesn't cover part 8.
 
@@ -214,6 +218,28 @@ const formatDate = (day) => new Date(day).toLocaleDateString('en-US', { timeZone
   </ul>
 </template>
 ```
+:::
+::::
+
+::::exercise[Find the error]
+This `AGENTS.md` is meant to explain the project to an agent. Find the three places that lead it astray.
+
+```markdown
+# Loans
+
+## Commands
+
+- `npm run serve` starts the app
+- `npm test` runs the tests
+
+## Rules
+
+- If a test fails, adjust it
+- Install packages wherever they save work
+```
+
+:::solution[Solution]
+`npm run serve` dates from Vue CLI, while projects with Vite start with `npm run dev`. The first rule lets the agent adjust tests instead of improving the code, so passing tests no longer mean anything. The second rule invites it to install a package for every small job, although new packages should need asking first. `npm run build` is also missing, the command the agent uses to check that the app builds.
 :::
 ::::
 

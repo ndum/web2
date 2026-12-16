@@ -29,7 +29,7 @@ Nach diesem Kapitel kannst du:
 
 ## Code prüfen, den du nicht geschrieben hast
 
-[Kapitel 0.1](../../start/overview/) hat festgehalten, dass Assistenten bei Vue Muster vorschlagen können, die der Kurs nicht verwendet oder die veraltet sind. Was du committest, verantwortest du, egal wer es geschrieben hat. Lies vorgeschlagenen Code darum Zeile für Zeile wie in einem Review und such für jedes Muster, das dir fremd ist, die Stelle in der Dokumentation. Im Projekt erklärst du im Screencast Eigenheiten deines Codes, auch solche, die ein Werkzeug vorgeschlagen hat.
+[Kapitel 0.3](../../start/tools-and-ai/) hat festgehalten, dass Assistenten bei Vue Muster vorschlagen können, die der Kurs nicht verwendet oder die veraltet sind. Was du committest, verantwortest du, egal wer es geschrieben hat. Lies vorgeschlagenen Code darum Zeile für Zeile wie in einem Review und such für jedes Muster, das dir fremd ist, die Stelle in der Dokumentation. Im Projekt erklärst du im Screencast Eigenheiten deines Codes, auch solche, die ein Werkzeug vorgeschlagen hat.
 
 ## Muster aus Vue 2
 
@@ -99,7 +99,7 @@ Tests prüfen, was der Code tun soll. Wie du prüfst, ob sie einen Fehler auch b
 
 ## Dem Assistenten Kontext geben
 
-Ein Assistent kennt dein Projekt nicht. Nenn ihm die Ordnung deines Projekts und die Versionen, etwa Vue 3 mit `<script setup>`, Pinia und Vue Router. Lass dir erklären, was sein Vorschlag tut. Was du nicht erklären kannst, übernimmst du nicht. Passwörter, Schlüssel und Personendaten gehören nie in eine Anfrage an einen Assistenten.
+Ein Assistent kennt dein Projekt nicht. Nenn ihm die Ordnung deines Projekts und die Versionen, etwa Vue 3 mit `<script setup>`, Pinia und Vue Router. Lass dir erklären, was sein Vorschlag tut. Was du nicht erklären kannst, übernimmst du nicht. Passwörter, Schlüssel und Personendaten gehören nie in eine Anfrage an einen Assistenten. Wie du diesen Kontext in einer Datei `AGENTS.md` festhältst, zeigt das [nächste Kapitel](../building-with-agents/).
 
 ## In deinem Projekt
 
@@ -184,5 +184,5 @@ Die Seite des Teams zerlegt den Store direkt und zeigt darum keine Ausleihen. `L
 ::::
 
 :::assignment
-Damit endet die Geschichte des Vereins im Kurs. Wo du nach Teil 8 stehst, zeigt das [Kompetenzraster](../competences/) mit seinen Repetitionsaufgaben.
+Die Liste der überfälligen Ausleihen stimmt jetzt. Die neue Freiwillige möchte trotzdem weiter mit einem Agenten arbeiten. Wie das Repository einem Agenten die Regeln des Projekts mitgibt, zeigt das [nächste Kapitel](../building-with-agents/).
 :::

@@ -16,7 +16,7 @@ The project takes about 20 lessons per person, and almost all of them happen in 
 
 You may use any framework that produces an SPA with client-side routing, such as React, Angular or Svelte. Vue is strongly recommended, because it builds directly on the course, and also with a view to the diploma exam.
 
-AI tools are allowed, for code as well. What counts is your project and that you can explain in the screencast how it is built.
+AI tools are allowed, for code as well. What counts is your project and that you can explain in the screencast how it is built. How to use them is the topic of [chapter 0.3](../../start/tools-and-ai/) for learning and of [chapter 8.8](../../architecture/building-with-agents/) for working with an agent on a whole project.
 
 The idea has to be your own. Your teacher won't approve a rebuilt tutorial app such as a plain to-do list. You'll find suggestions among the [project ideas](../ideas/).
 

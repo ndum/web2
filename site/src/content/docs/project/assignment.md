@@ -16,7 +16,7 @@ Für das Projekt sind etwa 20 Lektionen pro Person vorgesehen und fast alle davo
 
 Du darfst jedes Framework verwenden, mit dem eine SPA mit clientseitigem Routing entsteht, etwa React, Angular oder Svelte. Dringend empfohlen ist Vue, weil du damit direkt auf dem Kurs aufbaust. Auch die Diplomprüfung spricht dafür.
 
-KI-Werkzeuge sind erlaubt, auch beim Programmieren. Was zählt, ist dein Projekt und dass du im Screencast erklären kannst, wie es gebaut ist.
+KI-Werkzeuge sind erlaubt, auch beim Programmieren. Was zählt, ist dein Projekt und dass du im Screencast erklären kannst, wie es gebaut ist. Wie du sie einsetzt, zeigen [Kapitel 0.3](../../start/tools-and-ai/) für das Lernen und [Kapitel 8.8](../../architecture/building-with-agents/) für die Arbeit mit einem Agenten an einem ganzen Projekt.
 
 Die Idee muss eigenständig sein. Eine nachgebaute Tutorial-App wie eine reine To-do-Liste gibt deine Lehrperson nicht frei. Anregungen findest du bei den [Projektideen](../ideas/).
 

@@ -21,7 +21,7 @@ After this chapter you can:
 
 ## The course at a glance
 
-Parts 0 to 7 teach you what a single page application is and how to build one with Vue. A single page application, SPA for short, loads one page and from then on only swaps its content, rather than fetching a new page from the server on every click. Part 7 is followed by an [exam](../../exam/), and you finish with a project of your own. Part 8 is optional self-study on structuring, testing and publishing an app and on making it accessible, and it helps with the project. The page on [assessment](../../assessment/) explains how the exam and the project are graded.
+Parts 0 to 7 teach you what a single page application is and how to build one with Vue. A single page application, SPA for short, loads one page and from then on only swaps its content, rather than fetching a new page from the server on every click. Part 7 is followed by an [exam](../../exam/), and you finish with a project of your own. Part 8 is optional self-study on structuring, testing and publishing an app, on making it accessible and on working with AI agents along the way, and it helps with the project. The page on [assessment](../../assessment/) explains how the exam and the project are graded.
 
 ![The course at a glance. A row of cards shows the order of the module from left to right. Parts 0 to 7 come first, followed by the exam and the project, which part 8 accompanies as optional self-study. The names of the parts are listed below.](../../../../assets/figures/en/p0c1-course-map.svg)
 

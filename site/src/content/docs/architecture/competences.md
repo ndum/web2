@@ -3,7 +3,7 @@ title: Kompetenzraster für Teil 8
 description: Was du nach Teil 8 kannst und wie du es selbst prüfst, dazu der Stand der App nach Teil 8.
 sidebar:
   label: Kompetenzraster
-  order: 8
+  order: 9
 ---
 
 Teil 8 ist freiwillig. Mit diesem Raster schätzt du ein, ob du seine Kapitel in deinem Projekt anwenden kannst. Lies jede Zeile und löse die Prüfaufgabe daneben, ohne nachzuschauen. Deine Lösung vergleichst du danach mit den Aufgaben und Lösungen des Kapitels und mit dem Abschnitt, auf den die letzte Spalte verweist. Die Repetitionsaufgaben unter dem Raster haben eigene Lösungen zum Aufklappen.
@@ -30,6 +30,10 @@ Teil 8 ist freiwillig. Mit diesem Raster schätzt du ein, ob du seine Kapitel in
 | Muster aus Vue 2 erkennen und übersetzen | Übersetze einen Filter und `this` in `<script setup>` nach Vue 3. | [KI-generierten Code prüfen](../reviewing-ai-code/#muster-aus-vue-2) |
 | verlorene Reaktivität und geänderte Props beheben | Finde in vorgeschlagenem Code einen direkt zerlegten Store und eine geänderte Prop. | [KI-generierten Code prüfen](../reviewing-ai-code/#verlorene-reaktivität) |
 | vorgeschlagenen Code mit einer Checkliste prüfen | Prüf ein Stück Vue-Code mit der Checkliste und nenne zu jedem Fund die Quelle. | [KI-generierten Code prüfen](../reviewing-ai-code/#eine-checkliste) |
+| eine `AGENTS.md` für mein Projekt schreiben | Nenne vier Angaben, die in die `AGENTS.md` eines Vue-Projekts gehören. | [Mit KI-Agenten bauen](../building-with-agents/#eine-agentsmd-für-dein-projekt) |
+| einem Agenten Architektur und Muster vorgeben | Schreib den ersten Auftrag für ein neues Projekt mit Stack, Schichten, Adapter und Tests, der zuerst einen Plan verlangt. | [Mit KI-Agenten bauen](../building-with-agents/#architektur-vorgeben) |
+| einen eigenen Skill schreiben und fremde Skills prüfen | Schreib das Front Matter eines Skills `write-tests` und nenne, was du an einem fremden Skill vor dem Einsatz liest. | [Mit KI-Agenten bauen](../building-with-agents/#ein-eigener-skill) |
+| jeden Schritt eines Agenten mit Tests und Diff kontrollieren | Zähle die sechs Schritte des Ablaufs auf und sag, worauf du im Diff besonders achtest. | [Mit KI-Agenten bauen](../building-with-agents/#jeden-schritt-prüfen) |
 
 Diese Zeilen helfen dir, dein Projekt sauber zu strukturieren, zu testen und barrierefrei zu machen. Die [Prüfung](../../exam/) fragt Teil 8 nicht ab.
 
@@ -214,6 +218,28 @@ const formatDate = (day) => new Date(day).toLocaleDateString('de-CH', { timeZone
   </ul>
 </template>
 ```
+:::
+::::
+
+::::exercise[Fehler finden]
+Diese `AGENTS.md` soll einem Agenten das Projekt erklären. Finde die drei Stellen, die ihn in die Irre führen.
+
+```markdown
+# Ausleihen
+
+## Befehle
+
+- `npm run serve` startet die App
+- `npm test` führt die Tests aus
+
+## Regeln
+
+- Wenn ein Test fehlschlägt, passe ihn an
+- Installiere Pakete, wo sie Arbeit sparen
+```
+
+:::solution[Lösung]
+`npm run serve` stammt aus Vue CLI, Projekte mit Vite starten mit `npm run dev`. Die erste Regel lässt den Agenten Tests anpassen, statt den Code zu verbessern. Grüne Tests sagen dann nichts mehr. Die zweite Regel lädt ihn ein, für jede Kleinigkeit ein Paket zu installieren, dabei brauchen neue Pakete eine Rückfrage. Ausserdem fehlt `npm run build`, mit dem der Agent prüft, ob die App baut.
 :::
 ::::
 

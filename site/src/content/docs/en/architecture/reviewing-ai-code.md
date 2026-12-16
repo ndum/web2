@@ -29,7 +29,7 @@ After this chapter you can:
 
 ## Reviewing code you didn't write
 
-[Chapter 0.1](../../start/overview/) pointed out that assistants may suggest Vue patterns that the course doesn't use or that are outdated. Whatever you commit is your responsibility, no matter who wrote it. Read suggested code the way you would in a code review, line by line, and look up every pattern you don't recognize in the documentation. In your project's screencast, you explain particular features of your code, including the ones a tool suggested.
+[Chapter 0.3](../../start/tools-and-ai/) pointed out that assistants may suggest Vue patterns that the course doesn't use or that are outdated. Whatever you commit is your responsibility, no matter who wrote it. Read suggested code the way you would in a code review, line by line, and look up every pattern you don't recognize in the documentation. In your project's screencast, you explain particular features of your code, including the ones a tool suggested.
 
 ## Vue 2 patterns
 
@@ -99,7 +99,7 @@ Tests check what the code is supposed to do, and [chapter 8.4](../testing/) show
 
 ## Giving the assistant context
 
-An assistant doesn't know your project. Tell it the versions you use, such as Vue 3 with `<script setup>`, Pinia and Vue Router, and how your project is organized, and ask it to explain what its suggestion does. Don't adopt anything you can't explain yourself. Passwords, keys and personal data never belong in a request to an assistant.
+An assistant doesn't know your project. Tell it the versions you use, such as Vue 3 with `<script setup>`, Pinia and Vue Router, and how your project is organized, and ask it to explain what its suggestion does. Don't adopt anything you can't explain yourself. Passwords, keys and personal data never belong in a request to an assistant. How to record this context in a file `AGENTS.md` is shown in the [next chapter](../building-with-agents/).
 
 ## In your project
 
@@ -184,5 +184,5 @@ The team page destructures the store directly and therefore shows no loans. `Loa
 ::::
 
 :::assignment
-This is where the story of the association ends in the course. The [competence grid](../competences/) and its review exercises show you where you stand after part 8.
+The list of overdue loans is right now. Still, the new volunteer wants to keep working with an agent. How the repository passes the rules of the project on to an agent is the topic of the [next chapter](../building-with-agents/).
 :::

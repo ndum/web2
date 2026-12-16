@@ -6,6 +6,7 @@
  */
 import {
   arrow,
+  badge,
   band,
   figure,
   fitted,
@@ -408,9 +409,89 @@ function deployFlow(lang) {
   return figure({ id, width: WIDTH, height: pages.y + pages.h + 16, title: t.title, desc: t.desc, body });
 }
 
+const AGENT_STEP = {
+  de: {
+    title: 'Ein Schritt mit einem Agenten',
+    desc:
+      'Sechs Karten bilden einen Kreislauf in zwei Reihen. Oben stehen der Auftrag mit einem Ziel, der Plan zum ' +
+      'Lesen und Freigeben und ein Test, der zuerst fehlschlägt. Unten ändert der Agent den Code, npm test und ' +
+      'npm run build prüfen ihn und du liest den Diff vor dem Commit. Ein gestrichelter Pfeil führt vom Diff ' +
+      'zurück zum nächsten Auftrag.',
+    steps: [
+      ['Auftrag', 'ein Ziel, eine Sitzung'],
+      ['Plan', 'lesen und freigeben'],
+      ['Test', 'schlägt zuerst fehl'],
+      ['Code', 'der Agent ändert Dateien'],
+      ['Prüfen', 'npm test, npm run build'],
+      ['Diff lesen', 'dann committen'],
+    ],
+    next: 'nächster Schritt',
+  },
+  en: {
+    title: 'One step with an agent',
+    desc:
+      'Six cards form a loop in two rows. The top row holds the task with one goal, the plan to read and ' +
+      'approve, and a test that fails first. In the bottom row the agent changes the code, npm test and npm run ' +
+      'build check it, and you read the diff before the commit. A dashed arrow leads from the diff back to the ' +
+      'next task.',
+    steps: [
+      ['Task', 'one goal, one session'],
+      ['Plan', 'read and approve'],
+      ['Test', 'fails first'],
+      ['Code', 'the agent edits files'],
+      ['Check', 'npm test, npm run build'],
+      ['Read the diff', 'then commit'],
+    ],
+    next: 'next step',
+  },
+};
+
+// Three columns in two rows: the first row runs to the right, the second back to the left, so the
+// dashed arrow from the last step to the next task closes the loop in the first column
+const STEP_W = 184;
+const STEP_H = 52;
+const STEP_GAP = 48;
+const STEP_TOP = 24;
+
+function agentStep(lang) {
+  const t = AGENT_STEP[lang];
+  const id = `p8c8-step-${lang}`;
+  const columns = [0, 1, 2].map((index) => 16 + index * (STEP_W + STEP_GAP));
+  const top = STEP_TOP;
+  const bottom = STEP_TOP + STEP_H + STEP_GAP;
+  // Steps 1 to 3 from left to right on top, 4 to 6 from right to left below
+  const places = [
+    [columns[0], top],
+    [columns[1], top],
+    [columns[2], top],
+    [columns[2], bottom],
+    [columns[1], bottom],
+    [columns[0], bottom],
+  ];
+  const topMid = top + STEP_H / 2;
+  const bottomMid = bottom + STEP_H / 2;
+  const center = (x) => x + STEP_W / 2;
+  const body = [
+    arrow(id, [[columns[0] + STEP_W, topMid], [columns[1] - 4, topMid]]),
+    arrow(id, [[columns[1] + STEP_W, topMid], [columns[2] - 4, topMid]]),
+    arrow(id, [[center(columns[2]), top + STEP_H + 1.5], [center(columns[2]), bottom - 4]]),
+    arrow(id, [[columns[2], bottomMid], [columns[1] + STEP_W + 4, bottomMid]]),
+    arrow(id, [[columns[1], bottomMid], [columns[0] + STEP_W + 4, bottomMid]]),
+    arrow(id, [[center(columns[0]), bottom], [center(columns[0]), top + STEP_H + 5.5]], { dashed: true }),
+    fitted(center(columns[0]) + 10, (top + STEP_H + bottom) / 2 + 4, t.next, STEP_W / 2 + STEP_GAP - 14),
+  ];
+  t.steps.forEach(([title, sub], index) => {
+    const [x, y] = places[index];
+    body.push(tile(x, y, STEP_W, STEP_H, title, sub, { accent: index === 5, code: index === 4 }));
+    body.push(badge(x + 4, y + 4, String(index + 1), { accent: index === 5 }));
+  });
+  return figure({ id, width: WIDTH, height: bottom + STEP_H + 20, title: t.title, desc: t.desc, body });
+}
+
 for (const lang of Object.keys(TEXT)) {
   save(lang, 'p8c1-folders', folders(lang));
   save(lang, 'p8c1-layers', layers(lang));
   save(lang, 'p8c3-adr-status', adrStatus(lang));
   save(lang, 'p8c6-deploy-flow', deployFlow(lang));
+  save(lang, 'p8c8-agent-step', agentStep(lang));
 }
