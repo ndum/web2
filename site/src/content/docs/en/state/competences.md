@@ -6,36 +6,36 @@ sidebar:
   order: 6
 ---
 
-Use this grid to judge whether you are ready for the exam and the project. Read each row and solve the check task next to it without looking anything up. If it feels easy, you have reached the goal. If not, the link in the last column takes you to the right place.
+Use this grid to judge whether you're ready for the exam and the project. Go through the rows one by one and solve each check task without looking anything up. If a task comes easily, you've reached the goal, and if it doesn't, the link in the last column takes you to the right section.
 
 | I can … | Check task | Look it up |
 |---|---|---|
-| tell the kinds of state apart | Assign the search text, an open dialog, the login and the catalog to a kind of state each. | [State in the right place](../where-state-belongs/#kinds-of-state) |
-| lift state into the parent | Show the same favorites in two siblings without either of them keeping a copy. | [State in the right place](../where-state-belongs/#lifting-state-into-the-parent) |
-| put shared state into a module | Hand out a list from a module so that other files can only read it. | [State in the right place](../where-state-belongs/#a-module-for-shared-state) |
+| tell the kinds of state apart | Assign the search text, an open dialog, the login and the catalog to one kind of state each. | [State in the right place](../where-state-belongs/#kinds-of-state) |
+| lift state into the parent | Show the same favorites in two siblings without either one keeping a copy. | [State in the right place](../where-state-belongs/#lifting-state-into-the-parent) |
+| put shared state into a module | Export a list from a module so that other files can only read it. | [State in the right place](../where-state-belongs/#a-module-for-shared-state) |
 | explain when an app needs no store | Explain why an open dialog needs no store. | [State in the right place](../where-state-belongs/#getting-by-without-a-store) |
 | write a setup store with Pinia | Write a store for the favorites with state, a getter and an action. | [Pinia](../pinia/#setup-stores) |
-| take a store apart without losing the connection | Explain why `const { count } = store` stays put, and fix it. | [Pinia](../pinia/#taking-stores-apart-with-storetorefs) |
-| use a store in a guard | Let a guard check the login from the store. | [Pinia](../pinia/#a-store-in-a-navigation-guard) |
-| test stores | Test a store with a fresh Pinia for every test. | [Pinia](../pinia/#testing-stores) |
+| take a store apart without losing the connection | Explain why `const { count } = store` never changes, and fix it. | [Pinia](../pinia/#taking-stores-apart-with-storetorefs) |
+| use a store in a guard | Have a guard check the login in the store. | [Pinia](../pinia/#a-store-in-a-navigation-guard) |
+| test stores | Test a store with a fresh Pinia in every test. | [Pinia](../pinia/#testing-stores) |
 | load data in an action and show every state | Load the catalog in an action and show loading, error and the list. | [Data from an API](../data-from-an-api/#loading-in-an-action) |
 | send data as JSON and evaluate the answers | Send a request with `POST` and show the messages for 422 and 409. | [Data from an API](../data-from-an-api/#sending-reservation-requests) |
-| abort a fetch call | Abort the loading when someone leaves the page before it is done. | [Data from an API](../data-from-an-api/#aborting-the-previous-call) |
+| abort a fetch call | Cancel the loading when someone leaves the page early. | [Data from an API](../data-from-an-api/#aborting-the-previous-call) |
 | set the address of an API and explain CORS | Explain why the app needs no CORS with the Vite proxy. | [Data from an API](../data-from-an-api/#the-address-of-the-api-and-cors) |
 | keep values in the browser's storage | Keep the favorites in `localStorage` and a draft in `sessionStorage`. | [Persistence](../persistence/#favorites-in-localstorage) |
-| keep several tabs in step | Let a store listen to the `storage` event. | [Persistence](../persistence/#several-tabs) |
+| keep several tabs in step | Have a store listen to the `storage` event. | [Persistence](../persistence/#several-tabs) |
 | explain what never belongs in the browser's storage | Explain why a login belongs in a cookie with `HttpOnly`. | [Persistence](../persistence/#nothing-secret-in-storage) |
 | ask about a login after a reload | Explain why the guard waits for the course API after a reload. | [Persistence](../persistence/#the-login-after-a-reload) |
 | load data with a server state library (deep dive) | Load the catalog with `useQuery` and explain what the key is for. | [Server state libraries](../server-state/#queries-with-usequery) |
 
-With part 7, the material of the [exam](../../exam/) is complete. For your project and the optional part 8 you mainly need components, the router, stores and data from an API. The last row belongs to the deep dive and is optional.
+With part 7, the material of the [exam](../../exam/) is complete. Your project and the optional part 8 mostly build on components, the router, stores and data from an API. The last row belongs to the deep dive and is optional.
 
 ## Review exercises
 
 These exercises review part 7. Solve them without an editor and without looking anything up before you open the solution.
 
 ::::exercise[Justify]
-The running case app holds the search text, the sort order, the state of the dialog, the favorites, the signed-in member, the member's own requests, the catalog and the draft of a request. Assign each of these pieces to a place and justify your choice in one sentence.
+The running case app holds the search text, the sort order, the state of the dialog, the favorites, the signed-in member, the requests this member has made, the catalog and the draft of a request. Assign each of these pieces to a place and justify your choice in one sentence.
 
 :::solution[Solution]
 | State | Place | Reason |
@@ -44,7 +44,7 @@ The running case app holds the search text, the sort order, the state of the dia
 | whether the dialog is open | a `ref` in the dialog | Only this component needs the value. |
 | favorites | a store, plus `localStorage` | The header, the catalog and the favorites page need them, and they should survive a reload and other tabs. |
 | signed-in member | a store | The header, the guard and the form need it, but the server decides with its cookie whether the login holds. |
-| own requests | the server, with a copy in a store in the browser | The team has to see them, and the header, the page of a thing and the overview show them. |
+| the member's requests | the server, with a copy in a store in the browser | The team has to see them, and the header, a thing's page and the overview show them. |
 | catalog | the server, with a copy in a store in the browser | Returns at the counter change it for everyone. |
 | draft of a request | the form, plus `sessionStorage` | Only the form needs it, but it should survive a reload in its tab. |
 
@@ -219,24 +219,24 @@ The store needs `'/session'`, and the guard `await auth.restore()`. After a relo
 
 ## The app after part 7
 
-What Martina Hostettler's assignments in this part added up to is in the course repo in the folder `case/07-state/en`. Pinia keeps the catalog, the login, the favorites and the requests in stores, and the data come from the course API. Members sign in at the API, stay signed in for one session and see their requests in the header and on the page "My requests". The team records returns at the API, the favorites are the same in every tab, and a request someone started stays in its tab. The tests in the folder `tests` check the wishes from this part.
+The result of Martina Hostettler's assignments in this part is in the course repo, in the folder `case/07-state/en`. Pinia keeps the catalog, the login, the favorites and the requests in stores, and the data comes from the course API. Members sign in at the API, stay signed in for one browser session and find their requests in the header and on the page "My requests". The team records returns at the API, the favorites match in every tab, and a request someone has started stays in its tab. The tests in the folder `tests` check the wishes of this part.
 
 ```bash
 npm install
 npm test
 ```
 
-For the app, start the course API in one terminal in the course repo.
+To run the app, start the course API in a terminal in the course repo.
 
 ```bash
 cd api
 npm start
 ```
 
-In a second terminal, start Vite in the folder of the app.
+Then start Vite in the folder of the app, in a second terminal.
 
 ```bash
 npm run dev
 ```
 
-If you didn't finish everything in part 7, start part 8 from this state.
+If you didn't get through all of part 7, start part 8 from this state.
