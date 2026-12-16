@@ -22,7 +22,7 @@ After this chapter you can
 
 ## The course at a glance
 
-In parts 0 to 7 you learn what makes a single page application and how to build one with Vue. A [practical exam](../../exam/) follows, and at the end you build a project of your own. Part 8 accompanies the project with chapters on architecture, testing, accessibility and deployment, each arriving when your project needs it. The [assessment](../../assessment/) page explains how the exam and the project are graded.
+In parts 0 to 7 you learn what makes a single page application and how to build one with Vue. An [exam](../../exam/) follows, and at the end you build a project of your own. Part 8 accompanies the project with chapters on architecture, testing, accessibility and deployment, each arriving when your project needs it. The [assessment](../../assessment/) page explains how the exam and the project are graded.
 
 ![The course at a glance. A row of cards shows the order of the module from left to right. Parts 0 to 7 come first, followed by the exam and the project with part 8. The names of the parts are listed below.](../../../../assets/figures/en/p0c1-course-map.svg)
 

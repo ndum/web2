@@ -1,9 +1,18 @@
 ---
 title: Exam
-description: Frame, competences, subject areas and learning goals of the practical exam after part 7.
+description: Structure, competences, subject areas and learning goals of the exam after part 7.
 ---
 
-After part 7 you take a practical exam. It lasts 60 minutes and is open book, which means you may use your own notes and materials. There is no practice exam. The [assessment](../assessment/) page explains how the exam and the [project](../project/assignment/) count toward the module grade. This page describes the competences the exam covers and the topics and learning goals that go with them. Your teacher tells you which other aids are allowed and how the exam will run.
+After part 7 you take an exam of 90 minutes. It is closed book, so you may not use notes or other materials. There is no practice exam. The [assessment](../assessment/) page explains how the exam and the [project](../project/assignment/) count toward the module grade. This page describes how the exam is built, the competences it covers and the topics and learning goals that go with them. Your teacher tells you how the exam will run.
+
+## Structure of the exam
+
+The exam has two parts.
+
+1. In the knowledge questions you explain terms and how they connect, predict what a short piece of code prints or shows, and justify decisions, for example whether a value belongs in a component, a composable or a store.
+2. In the practical tasks you read, complete and fix code, for example a component with props and events, a route with a parameter, a watcher or a store.
+
+Notes, the internet and AI tools are not allowed. For the practical tasks you therefore need the syntax and the common functions without looking them up, such as `defineProps`, `defineEmits`, `v-model`, `computed`, `watch`, `useRoute` and `defineStore`.
 
 ## Competences
 
@@ -125,4 +134,4 @@ Every part ends with a competence grid. Solve its check tasks without looking an
 
 The folder `case` in the course repo holds the state of the case app after every part. There you can see what the assignments of Martina Hostettler look like as finished code. Before the exam there is time for your questions, so bring the ones the grids raised.
 
-Since you may use your own materials, it pays to keep them in order. File your solutions to the exercise projects and your notes so that you find them quickly. Looking things up helps with details, but 60 minutes leaves no time to learn a topic from scratch.
+Since the exam is closed book, it pays to solve the exercises yourself instead of only reading the solutions. Write the most common building blocks from memory, such as a component with props and an event, a route with a parameter, a watcher and a store, and check them with the tests of the exercise projects.

@@ -1,9 +1,18 @@
 ---
 title: Prüfung
-description: Rahmen, Kompetenzen, Themengebiete und Lernziele der praktischen Prüfung nach Teil 7.
+description: Aufbau, Kompetenzen, Themengebiete und Lernziele der Prüfung nach Teil 7.
 ---
 
-Nach Teil 7 schreibst du eine praktische Prüfung. Sie dauert 60 Minuten und ist Open Book, du darfst also deine Unterlagen verwenden. Eine Übungsprüfung gibt es nicht. Wie die Prüfung und das [Projekt](../project/assignment/) in die Modulnote eingehen, steht unter [Leistungsbeurteilung](../assessment/). Diese Seite beschreibt, welche Kompetenzen die Prüfung abdeckt und welche Themen und Lernziele dazugehören. Welche Hilfsmittel darüber hinaus erlaubt sind und wie die Prüfung abläuft, sagt dir deine Lehrperson.
+Nach Teil 7 schreibst du eine Prüfung von 90 Minuten. Unterlagen sind dabei nicht erlaubt, die Prüfung ist also Closed Book. Eine Übungsprüfung gibt es nicht. Wie die Prüfung und das [Projekt](../project/assignment/) in die Modulnote eingehen, steht unter [Leistungsbeurteilung](../assessment/). Diese Seite beschreibt, wie die Prüfung aufgebaut ist, welche Kompetenzen sie abdeckt und welche Themen und Lernziele dazugehören. Wie die Prüfung abläuft, sagt dir deine Lehrperson.
+
+## Aufbau der Prüfung
+
+Die Prüfung hat zwei Teile.
+
+1. In den Wissensfragen erklärst du Begriffe und Zusammenhänge, sagst voraus, was ein kurzes Stück Code ausgibt oder anzeigt, und begründest Entscheide, etwa ob ein Wert in eine Komponente, in ein Composable oder in einen Store gehört.
+2. In den praktischen Aufgaben liest, ergänzt und korrigierst du Code, zum Beispiel eine Komponente mit Props und Events, eine Route mit Parameter, einen Watcher oder einen Store.
+
+Unterlagen, Internet und KI-Werkzeuge sind nicht erlaubt. Für die praktischen Aufgaben brauchst du die Syntax und die gängigen Funktionen deshalb ohne Nachschlagen, etwa `defineProps`, `defineEmits`, `v-model`, `computed`, `watch`, `useRoute` und `defineStore`.
 
 ## Kompetenzen
 
@@ -125,4 +134,4 @@ Am Ende jedes Teils steht ein Kompetenzraster. Löse seine Prüfaufgaben, ohne n
 
 Im Kursrepo liegt im Ordner `case` der Stand der Fallbeispiel-App nach jedem Teil. Dort siehst du, wie die Aufträge von Martina Hostettler als fertiger Code aussehen. Vor der Prüfung bleibt Zeit für deine Fragen, bring sie aus den Rastern mit.
 
-Weil du deine Unterlagen verwenden darfst, lohnt sich Ordnung. Leg deine Lösungen der Übungsprojekte und deine Notizen so ab, dass du sie schnell findest. Nachschlagen hilft bei Details, in 60 Minuten bleibt aber keine Zeit, ein Thema neu zu lernen.
+Weil du ohne Unterlagen schreibst, lohnt es sich, die Übungen selbst zu lösen, statt nur die Lösungen zu lesen. Schreib die häufigsten Bausteine aus dem Kopf, etwa eine Komponente mit Props und einem Event, eine Route mit Parameter, einen Watcher und einen Store, und prüf sie mit den Tests der Übungsprojekte.
