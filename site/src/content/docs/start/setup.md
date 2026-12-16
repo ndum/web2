@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::assignment
-Martina Hostettler möchte wissen, ob du loslegen kannst. «Mit welchen Werkzeugen arbeitest du, und läuft ein Projekt schon auf deinem Laptop?»
+Martina Hostettler möchte wissen, ob du loslegen kannst. «Mit welchen Werkzeugen arbeitest du? Läuft ein Projekt schon auf deinem Laptop?»
 :::
 
 :::goals
@@ -47,7 +47,7 @@ Visual Studio Code ist kostenlos und für Vue gut ausgerüstet. Installiere dari
 
 ## Git und GitHub
 
-Git verwaltet die Versionen deines Codes. Installiere es von [git-scm.com](https://git-scm.com/) oder mit `winget install Git.Git`. Prüfe danach in einem neuen Terminal mit `git --version`, ob Git bereit ist, und setze deinen Namen und deine E-Mail-Adresse.
+Git verwaltet die Versionen deines Codes. Installiere es von [git-scm.com](https://git-scm.com/) oder mit `winget install Git.Git`. Prüfe danach in einem neuen Terminal mit `git --version`, ob Git bereit ist. Setze dann deinen Namen und deine E-Mail-Adresse.
 
 ```bash
 git --version
@@ -55,7 +55,7 @@ git config --global user.name "Vorname Nachname"
 git config --global user.email "name@example.com"
 ```
 
-Für das Projekt brauchst du ein Konto auf [GitHub](https://github.com/). Das Kursrepo lädst du mit Git herunter. `git clone` legt dafür den Ordner `web2` an, und mit `cd` wechselst du hinein. Die Übungsprojekte liegen darin im Ordner `exercises`.
+Für das Projekt brauchst du ein Konto auf [GitHub](https://github.com/). Das Kursrepo lädst du mit Git herunter. `git clone` legt dafür den Ordner `web2` an und mit `cd` wechselst du hinein. Die Übungsprojekte liegen darin im Ordner `exercises`.
 
 ```bash
 git clone https://github.com/ndum/web2.git
@@ -68,7 +68,7 @@ Wenn du auf deinem Laptop nichts installieren darfst, arbeitest du im Browser mi
 
 ## Die DevTools des Browsers
 
-Jeder aktuelle Browser hat Entwicklerwerkzeuge eingebaut, du öffnest sie mit F12, auf dem Mac mit Cmd+Option+I. Für den Kurs brauchst du vor allem drei Bereiche. Die Konsole zeigt Ausgaben und Fehlermeldungen von JavaScript, und du kannst dort auch selbst JavaScript eintippen und mit der Eingabetaste ausführen. Unter «Elemente» oder «Inspektor» siehst du das HTML, das gerade angezeigt wird. Der Bereich «Netzwerk» listet jede Anfrage an einen Server. Für Vue gibt es zusätzlich die Vue DevTools, die du in Teil 3 kennenlernst.
+Jeder aktuelle Browser hat Entwicklerwerkzeuge eingebaut, du öffnest sie mit F12, auf dem Mac mit Cmd+Option+I. Für den Kurs brauchst du vor allem drei Bereiche. Die Konsole zeigt Ausgaben und Fehlermeldungen von JavaScript. Du kannst dort auch selbst JavaScript eintippen und mit der Eingabetaste ausführen. Unter «Elemente» oder «Inspektor» siehst du das HTML, das gerade angezeigt wird. Der Bereich «Netzwerk» listet jede Anfrage an einen Server. Für Vue gibt es zusätzlich die Vue DevTools, die du in Teil 3 kennenlernst.
 
 ## Das Setup-Projekt
 
@@ -90,7 +90,7 @@ Vite zeigt eine Adresse an, meist `http://localhost:5173/`. Öffne sie im Browse
 
 ## Aufgaben und Tests
 
-Die Übungsprojekte der Kapitel funktionieren wie das Setup-Projekt. Du bearbeitest sie aber in einer Kopie neben dem Kursrepo. So bleibt das Kursrepo unverändert, und `git pull` holt spätere Korrekturen des Kurses, ohne mit deinen Lösungen in Konflikt zu geraten. Steht das Terminal im Ordner `web2`, kopiert dieser Befehl das Übungsprojekt des Kapitels [Module und Pakete](../../javascript/modules/) in den Ordner `modules` neben dem Kursrepo. Er läuft in Git Bash und im Terminal von macOS und Linux.
+Die Übungsprojekte der Kapitel funktionieren wie das Setup-Projekt. Du bearbeitest sie aber in einer Kopie neben dem Kursrepo. So bleibt das Kursrepo unverändert und `git pull` holt spätere Korrekturen des Kurses, ohne mit deinen Lösungen in Konflikt zu geraten. Steht das Terminal im Ordner `web2`, kopiert dieser Befehl das Übungsprojekt des Kapitels [Module und Pakete](../../javascript/modules/) in den Ordner `modules` neben dem Kursrepo. Er läuft in Git Bash und im Terminal von macOS und Linux.
 
 ```bash
 cp -r exercises/01-javascript/modules/de ../modules
@@ -102,7 +102,7 @@ In der PowerShell von Windows heisst der Befehl `Copy-Item`.
 Copy-Item -Recurse exercises\01-javascript\modules\de ..\modules
 ```
 
-Danach wechselst du in die Kopie und installierst dort die Pakete. Für die anderen Kapitel ersetzt du den Pfad durch den Ordner, den das Kapitel nennt, und den Namen der Kopie durch einen eigenen.
+Danach wechselst du in die Kopie und installierst dort die Pakete. Für die anderen Kapitel ersetzt du den Namen der Kopie durch einen eigenen und den Pfad durch den Ordner, den das Kapitel nennt.
 
 ```bash
 cd ../modules
@@ -121,7 +121,7 @@ Willst du nur eine Stufe prüfen, gibst du die Datei an, zum Beispiel `npx vites
 | Das Terminal kennt `node` nach der Installation nicht. | Das Terminal schliessen und neu öffnen, damit es den neuen Pfad kennt. |
 | `npm install` bricht mit einem Fehler zum Netzwerk ab. | Ein anderes Netz versuchen, etwa den Hotspot des Handys. `npm config get proxy` zeigt, ob npm über einen Proxy-Server ins Internet geht, wie ihn manche Firmennetze verlangen. |
 | PowerShell meldet, dass `npm.ps1` nicht geladen werden kann, weil Skripte deaktiviert sind. | `npm.cmd` statt `npm` eintippen oder die Eingabeaufforderung oder Git Bash verwenden. Dort laufen die Befehle gleich. |
-| Die App läuft unter Port 5174 statt 5173. | Ein anderes Projekt belegt den Port noch, und Vite hat den nächsten freien genommen. Das alte Projekt im anderen Terminal mit Ctrl+C beenden. |
+| Die App läuft unter Port 5174 statt 5173. | Ein anderes Projekt belegt den Port noch und Vite hat den nächsten freien genommen. Das alte Projekt im anderen Terminal mit Ctrl+C beenden. |
 | Ein KI-Assistent empfiehlt die Vue CLI mit `vue create`. | Die Vue CLI wird nicht mehr weiterentwickelt. Neue Projekte entstehen mit `npm create vue@latest`, wie in Teil 3. |
 
 ## Aufgaben
@@ -146,7 +146,7 @@ Der Browser zeigt den neuen Text, ohne dass du die Seite neu lädst. Vite tausch
 Ändere in `src/App.vue` den Namen «Lorraine Commons» und führe `npm test` aus. Lies die Meldung des fehlgeschlagenen Tests und finde heraus, was der Test erwartet hat.
 
 :::solution[Lösung]
-Der Test «zeigt die Startseite» schlägt fehl. Die Meldung zeigt den Text, den die App jetzt anzeigt, und den Teil, der darin fehlt, nämlich «Lorraine Commons». So liest du künftig jede fehlgeschlagene Aufgabe. Danach stellst du den Namen wieder her.
+Der Test «zeigt die Startseite» schlägt fehl. Die Meldung zeigt den Text, den die App jetzt anzeigt. Sie nennt auch den Teil, der darin fehlt, nämlich «Lorraine Commons». So liest du künftig jede fehlgeschlagene Aufgabe. Danach stellst du den Namen wieder her.
 :::
 ::::
 
@@ -154,7 +154,7 @@ Der Test «zeigt die Startseite» schlägt fehl. Die Meldung zeigt den Text, den
 
 ::::selfcheck
 1. Wozu brauchst du Node.js, obwohl die App am Ende im Browser läuft?
-2. Was macht `npm install`, und wohin kommen die Pakete?
+2. Was macht `npm install` und wohin kommen die Pakete?
 3. In welchem Bereich der DevTools siehst du Fehlermeldungen von JavaScript?
 4. Wie prüfst du nur die Aufgabe «Einstieg» eines Übungsprojekts?
 

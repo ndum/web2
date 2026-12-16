@@ -8,11 +8,11 @@ sidebar:
 
 Die JS-Werkstatt frischt das JavaScript auf, das der Kurs voraussetzt. In zehn Schritten baust du dabei ein kleines Programm für die Theke von Lorraine Commons, den Theken-Helfer. Er beginnt mit einem einzigen Ding in ein paar Variablen und zeigt in Schritt 8 die neun Dinge von der Theke auf einer Seite, auf der ein Klick ein Ding reserviert. Am Schluss schreibt er Pfand und Rückgabedaten so, wie man sie in der Schweiz liest.
 
-Du kannst die Schritte der Reihe nach durcharbeiten oder nur die, die dir der [Einstiegstest](../start/entry-test/) empfiehlt. Jeder Schritt zeigt oben, was der Theken-Helfer schon kann, und den Code bis dahin, so kannst du auch mittendrin einsteigen. Wenn ein Kapitel ein Thema voraussetzt, verweist es auf den passenden Schritt.
+Du kannst die Schritte der Reihe nach durcharbeiten oder nur die, die dir der [Einstiegstest](../start/entry-test/) empfiehlt. Jeder Schritt zeigt oben den Code bis dahin und was der Theken-Helfer schon kann, so kannst du auch mittendrin einsteigen. Wenn ein Kapitel ein Thema voraussetzt, verweist es auf den passenden Schritt.
 
 ## Beispiele ausführen
 
-Unter jedem Beispiel steht der Knopf «Ausführen». Das Programm läuft dann direkt im Browser, und seine Ausgabe erscheint unter dem Code. Mit «Bearbeiten» änderst du den Code und führst ihn erneut aus, «Zurücksetzen» stellt das Original wieder her. Sag zuerst voraus, was ein Programm ausgibt, und prüfe es erst dann.
+Unter jedem Beispiel steht der Knopf «Ausführen». Das Programm läuft dann direkt im Browser und seine Ausgabe erscheint unter dem Code. Mit «Bearbeiten» änderst du den Code und führst ihn erneut aus, «Zurücksetzen» stellt das Original wieder her. Sag zuerst voraus, was ein Programm ausgibt. Prüfe es erst dann.
 
 Die Beispiele des Schritts «DOM und Events» sind kleine HTML-Seiten. Sie erscheinen in einem Rahmen unter dem Code, die Ausgabe der Konsole steht darunter.
 

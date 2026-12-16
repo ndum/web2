@@ -7,7 +7,7 @@ sidebar:
     text: Exkurs
 ---
 
-Dieses Kapitel ist ein Exkurs. Für die Prüfung brauchst du es nicht, und Vue funktioniert auch, ohne dass du es gelesen hast. Es zeigt aber, wie Vue merkt, dass sich Daten geändert haben, und warum manche Fehler mit Vue so aussehen, wie sie aussehen. In Teil 5 kommt der Kurs darauf zurück.
+Dieses Kapitel ist ein Exkurs. Für die Prüfung brauchst du es nicht und Vue funktioniert auch, ohne dass du es gelesen hast. Es zeigt aber, wie Vue merkt, dass sich Daten geändert haben. Ausserdem erklärt es, warum manche Fehler mit Vue so aussehen, wie sie aussehen. In Teil 5 kommt der Kurs darauf zurück.
 
 :::goals
 Nach diesem Kapitel kannst du
@@ -40,7 +40,7 @@ Mit einem Proxy lässt sich erkennen, welcher Code welche Felder liest. Ändert 
 
 ::code{file="examples/01-javascript/proxies/{lang}/reactive.mjs"}
 
-`watchEffect` merkt sich die Funktion als aktiven Effekt und führt sie einmal aus. Während sie läuft, liest sie `counts.available` und `counts.total`, und die Trap `get` notiert für beide Felder, dass dieser Effekt sie braucht. Diesen Schritt nennt Vue `track`. Schreibt später jemand eines der Felder, führt die Trap `set` alle notierten Effekte wieder aus. Diesen Schritt nennt Vue `trigger`. So erscheint nach jeder Änderung eine neue Zeile, ohne dass jemand die Ausgabe von Hand aufruft.
+`watchEffect` merkt sich die Funktion als aktiven Effekt und führt sie einmal aus. Während sie läuft, liest sie `counts.available` und `counts.total`. Die Trap `get` notiert für beide Felder, dass dieser Effekt sie braucht. Diesen Schritt nennt Vue `track`. Schreibt später jemand eines der Felder, führt die Trap `set` alle notierten Effekte wieder aus. Diesen Schritt nennt Vue `trigger`. So erscheint nach jeder Änderung eine neue Zeile, ohne dass jemand die Ausgabe von Hand aufruft.
 
 ## Der Unterschied zu Vue
 
@@ -51,7 +51,7 @@ Das Beispiel zeigt nur die Idee. Vue setzt sie so um.
 3. Vue führt Effekte nicht sofort nach jeder Änderung aus, sondern sammelt sie und aktualisiert die Oberfläche einmal, bevor der Browser die Seite neu zeichnet.
 4. Verschachtelte Objekte macht Vue erst reaktiv, wenn jemand sie liest.
 
-Daraus erklärt sich ein Fehler, den Teil 5 genauer zeigt. Zerlegst du ein reaktives Objekt mit Destrukturieren in einzelne Variablen, liest du die Werte einmal aus dem Proxy. Die Variablen sind danach gewöhnliche Werte, und kein Effekt wird mehr ausgelöst, wenn sich das Objekt ändert.
+Daraus erklärt sich ein Fehler, den Teil 5 genauer zeigt. Zerlegst du ein reaktives Objekt mit Destrukturieren in einzelne Variablen, liest du die Werte einmal aus dem Proxy. Die Variablen sind danach gewöhnliche Werte. Kein Effekt wird mehr ausgelöst, wenn sich das Objekt ändert.
 
 ## Aufgaben
 
@@ -92,13 +92,13 @@ Die `WeakMap` ordnet jedem Objekt eine eigene `Map` von Feldern zu Effekten zu. 
 ::::selfcheck
 1. Wann läuft der Code eines Getters?
 2. Was kann ein Proxy, was ein Setter nicht kann?
-3. Was notiert ein reaktives System beim Lesen, und was tut es beim Schreiben?
+3. Was notiert ein reaktives System beim Lesen und was tut es beim Schreiben?
 4. Warum verliert eine Variable aus einem destrukturierten reaktiven Objekt die Reaktivität?
 
 :::solution[Antworten]
 1. Bei jedem Lesen des Felds.
 2. Ein Proxy fängt Zugriffe auf alle Felder eines Objekts ab, auch auf Felder, die erst später dazukommen. Ein Setter gilt nur für das eine Feld, für das er geschrieben ist.
 3. Beim Lesen notiert es, welcher Effekt welches Feld braucht. Beim Schreiben führt es die Effekte aus, die das geänderte Feld brauchen.
-4. Destrukturieren liest den Wert einmal aus dem Proxy. Die Variable hält danach einen gewöhnlichen Wert, und Zugriffe auf sie gehen nicht mehr durch den Proxy.
+4. Destrukturieren liest den Wert einmal aus dem Proxy. Die Variable hält danach einen gewöhnlichen Wert. Zugriffe auf sie gehen nicht mehr durch den Proxy.
 :::
 ::::

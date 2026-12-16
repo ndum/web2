@@ -13,7 +13,7 @@ Er hält Reservationen als Objekte einer Klasse fest und rechnet ihre Tage aus. 
 :::
 ::::
 
-Programme scheitern an Eingaben, die nicht passen, und an Servern, die nicht antworten. Mit `try` und `catch` fängst du einen solchen Fehler dort ab, wo das Programm darauf reagieren kann, etwa mit einer Meldung an das Mitglied. Ohne `catch` bricht das ganze Programm ab. In Teil 1 und Teil 7 lädst du Daten von einem Server und brauchst dafür diese Grundlagen.
+Programme scheitern an Eingaben, die nicht passen. Sie scheitern auch an Servern, die nicht antworten. Mit `try` und `catch` fängst du einen solchen Fehler dort ab, wo das Programm darauf reagieren kann, etwa mit einer Meldung an das Mitglied. Ohne `catch` bricht das ganze Programm ab. In Teil 1 und Teil 7 lädst du Daten von einem Server und brauchst dafür diese Grundlagen.
 
 :::goals
 Nach diesem Schritt kannst du
@@ -30,7 +30,7 @@ Nach diesem Schritt kannst du
 
 ::code{file="examples/js/errors/{lang}/parse.mjs"}
 
-`parseDeposit` wirft einen `RangeError`, wenn der Text keine ganze Zahl von 10 bis 80 ergibt. `new RangeError(...)` erzeugt das Fehlerobjekt mit seiner Meldung, und `throw` wirft es. Die Schleife ruft die Funktion in einem `try`-Block auf. Bei `'40'` läuft alles normal. Bei `'5'` und `'vierzig'` springt das Programm in den `catch`-Block, der Name und Meldung des Fehlers ausgibt. Danach macht die Schleife mit dem nächsten Text weiter, denn der Fehler ist abgefangen. Der `finally`-Block läuft in jedem Fall, mit oder ohne Fehler. Er eignet sich zum Aufräumen, etwa um eine Ladeanzeige auszublenden.
+`parseDeposit` wirft einen `RangeError`, wenn der Text keine ganze Zahl von 10 bis 80 ergibt. `new RangeError(...)` erzeugt das Fehlerobjekt mit seiner Meldung und `throw` wirft es. Die Schleife ruft die Funktion in einem `try`-Block auf. Bei `'40'` läuft alles normal. Bei `'5'` und `'vierzig'` springt das Programm in den `catch`-Block, der Name und Meldung des Fehlers ausgibt. Danach macht die Schleife mit dem nächsten Text weiter, denn der Fehler ist abgefangen. Der `finally`-Block läuft in jedem Fall, mit oder ohne Fehler. Er eignet sich zum Aufräumen, etwa um eine Ladeanzeige auszublenden.
 
 ## Fehlertypen
 
@@ -38,7 +38,7 @@ JavaScript kennt mehrere eingebaute Fehlertypen. Die meisten wirft die Sprache s
 
 ::code{file="examples/js/errors/{lang}/types.mjs"}
 
-Jede Pfeilfunktion im Array enthält einen typischen Fehler, und die Schleife ruft sie der Reihe nach in `try` auf. In der ersten fehlt das Ding `items[1]`, weil das Array nur eines hat, und `undefined.name` wirft einen `TypeError`. Die zweite enthält den Tippfehler `itemz`, eine Variable, die es nicht gibt. In der dritten fehlen die doppelten Anführungszeichen, die `JSON.parse` erwartet, und die vierte verlangt von `toFixed` mehr als die erlaubten 100 Stellen nach dem Punkt.
+Jede Pfeilfunktion im Array enthält einen typischen Fehler. Die Schleife ruft sie der Reihe nach in `try` auf. In der ersten fehlt das Ding `items[1]`, weil das Array nur eines hat. `undefined.name` wirft dann einen `TypeError`. Die zweite enthält den Tippfehler `itemz`, eine Variable, die es nicht gibt. In der dritten fehlen die doppelten Anführungszeichen, die `JSON.parse` erwartet. Die vierte verlangt von `toFixed` mehr als die erlaubten 100 Stellen nach dem Punkt.
 
 | Typ | Wann er auftritt | Beispiel |
 |---|---|---|
@@ -52,7 +52,7 @@ Jeder Fehler hat ein Feld `name` mit dem Typ und ein Feld `message` mit der Meld
 
 ## Eine Anfrage prüfen
 
-Bevor der Theken-Helfer eine Anfrage annimmt, prüft er sie gegen die Regeln des Vereins. Abholen und Zurückbringen gehen nur am Mittwoch oder Samstag, eine Ausleihe dauert höchstens sieben Tage, und das Ding darf in dieser Zeit nicht schon reserviert sein. Wer am Rückgabetag einer anderen Ausleihe abholt, kommt niemandem in die Quere. Die Abbildung zeigt, an welcher Prüfung jede Anfrage des Theken-Helfers scheitert und welche durchkommt.
+Bevor der Theken-Helfer eine Anfrage annimmt, prüft er sie gegen die Regeln des Vereins. Abholen und Zurückbringen gehen nur am Mittwoch oder Samstag, eine Ausleihe dauert höchstens sieben Tage und das Ding darf in dieser Zeit nicht schon reserviert sein. Wer am Rückgabetag einer anderen Ausleihe abholt, kommt niemandem in die Quere. Die Abbildung zeigt, an welcher Prüfung jede Anfrage des Theken-Helfers scheitert und welche durchkommt.
 
 ![Eine Anfrage durch checkRequest. Links im Block try die drei Prüfungen von checkRequest untereinander, Mittwoch oder Samstag, höchstens sieben Tage und noch nicht reserviert, darunter angenommen. Wer eine Prüfung besteht, geht mit ja zur nächsten. Von jeder Prüfung führt ein Pfeil mit throw nach rechts in den Block catch zu der Anfrage, die dort scheitert. Die Bohrmaschine vom 2026-11-09 bis 2026-11-11 scheitert an der ersten Prüfung, der Raclette-Ofen vom 2026-11-07 bis 2026-11-18 an der zweiten und der Beamer vom 2026-11-07 bis 2026-11-11 an der dritten. Der Beamer vom 2026-11-11 bis 2026-11-14 besteht alle drei und wird angenommen, für ihn bleibt catch leer.](../../../assets/figures/de/j7-check-request.svg)
 
@@ -64,17 +64,17 @@ Für die Prüfung braucht der Theken-Helfer von einer Reservation nur die Nummer
 
 Die erste Prüfung braucht den Wochentag eines Datums. Den liest `isOpenOn` mit `getUTCDay`, 0 ist der Sonntag, 3 der Mittwoch und 6 der Samstag. `new Date('2026-11-09')` steht für Mitternacht in UTC, der koordinierten Weltzeit, darum liefert `getUTCDay` überall auf der Welt denselben Tag.
 
-`checkRequest` gibt nichts zurück. Läuft die Funktion ohne `throw` durch, ist die Anfrage in Ordnung, und die Schleife gibt «angenommen» aus. Sobald eine Prüfung einen Fehler wirft, verlässt das Programm `checkRequest` und den Rest des `try`-Blocks und landet im `catch`-Block, der den Grund aus `error.message` ausgibt. Die Anfrage für die Bohrmaschine scheitert an der ersten Prüfung, denn der 9. November ist ein Montag.
+`checkRequest` gibt nichts zurück. Läuft die Funktion ohne `throw` durch, ist die Anfrage in Ordnung und die Schleife gibt «angenommen» aus. Sobald eine Prüfung einen Fehler wirft, verlässt das Programm `checkRequest` und den Rest des `try`-Blocks und landet im `catch`-Block, der den Grund aus `error.message` ausgibt. Die Anfrage für die Bohrmaschine scheitert an der ersten Prüfung, denn der 9. November ist ein Montag.
 
 Die letzte Prüfung vergleicht ISO-Daten als Text. Zwei Ausleihen überschneiden sich, wenn jede beginnt, bevor die andere endet. Weil der Vergleich mit dem strengen `<` arbeitet, darf die erste Anfrage den Beamer am 11. November abholen, an dem Tag, an dem er zurückkommt.
 
 ## Eigene Fehlerklassen
 
-Für Fehler, die zur eigenen App gehören, schreibst du eine eigene Klasse. Sie erbt mit `extends` von `Error` und kann zusätzliche Felder tragen. Der `catch`-Block erkennt den Fehler dann an seiner Klasse statt an seinem Text, und die Meldung darf sich ändern, ohne dass die Fehlerbehandlung bricht.
+Für Fehler, die zur eigenen App gehören, schreibst du eine eigene Klasse. Sie erbt mit `extends` von `Error` und kann zusätzliche Felder tragen. Der `catch`-Block erkennt den Fehler dann an seiner Klasse statt an seinem Text. Die Meldung darf sich ändern, ohne dass die Fehlerbehandlung bricht.
 
 ::code{file="examples/js/errors/{lang}/custom.mjs"}
 
-`NotAvailableError` ruft mit `super` den Konstruktor von `Error` auf, der die Meldung speichert. Danach setzt die Klasse einen eigenen Namen und merkt sich das Ding im Feld `item`. Die Bohrmaschine ist da und wird ohne Fehler ausgegeben. Beim Zelt wirft `handOut` den neuen Fehler, und der `catch`-Block liest aus `error.item`, ab wann das Zelt wieder da ist. Vorher prüft er mit `instanceof`, ob es überhaupt dieser Fehler ist. Jeden anderen wirft er mit `throw error` weiter, denn an dieser Stelle weiss das Programm nicht, wie es mit einem Tippfehler oder einem fehlenden Feld umgehen soll.
+`NotAvailableError` ruft mit `super` den Konstruktor von `Error` auf, der die Meldung speichert. Danach setzt die Klasse einen eigenen Namen und merkt sich das Ding im Feld `item`. Die Bohrmaschine ist da und wird ohne Fehler ausgegeben. Beim Zelt wirft `handOut` den neuen Fehler und der `catch`-Block liest aus `error.item`, ab wann das Zelt wieder da ist. Vorher prüft er mit `instanceof`, ob es überhaupt dieser Fehler ist. Jeden anderen wirft er mit `throw error` weiter, denn an dieser Stelle weiss das Programm nicht, wie es mit einem Tippfehler oder einem fehlenden Feld umgehen soll.
 
 ## Aufgaben
 
@@ -84,7 +84,7 @@ Ein Mitglied vertauscht im Formular die Daten, abholen am 14. und zurückbringen
 :::solution[Lösung]
 ::code{file="examples/js/errors/{lang}/solution-1.mjs"}
 
-Ohne die neue Prüfung nimmt `checkRequest` die Anfrage an. Beide Tage sind Öffnungstage, und `loanDays` ergibt -3, was nicht mehr als sieben ist. Die neue Prüfung vergleicht die beiden ISO-Daten als Text und wirft einen Fehler, wenn das Zurückbringen vor dem Abholen liegt.
+Ohne die neue Prüfung nimmt `checkRequest` die Anfrage an. Beide Tage sind Öffnungstage und `loanDays` ergibt -3, was nicht mehr als sieben ist. Die neue Prüfung vergleicht die beiden ISO-Daten als Text und wirft einen Fehler, wenn das Zurückbringen vor dem Abholen liegt.
 :::
 ::::
 
@@ -99,12 +99,12 @@ Die Ausgabe ist `0 false` und `try > catch > finally`. `finally` läuft, nachdem
 ::::
 
 ::::exercise[Knobelei]
-Ist ein Ding schon reserviert, soll der Theken-Helfer den Tag nennen, ab dem es wieder frei ist. Schreib eine Fehlerklasse `ReservedError`, die diesen Tag im Feld `until` mitträgt, und eine Funktion `checkFree(request)`, die den Fehler wirft. Behandle im `catch`-Block nur diesen Fehler. Prüfe den Beamer vom 7. bis 11. November und vom 11. bis 14. November.
+Ist ein Ding schon reserviert, soll der Theken-Helfer den Tag nennen, ab dem es wieder frei ist. Schreib eine Fehlerklasse `ReservedError`, die diesen Tag im Feld `until` mitträgt. Schreib dazu eine Funktion `checkFree(request)`, die den Fehler wirft. Behandle im `catch`-Block nur diesen Fehler. Prüfe den Beamer vom 7. bis 11. November und vom 11. bis 14. November.
 
 :::solution[Lösung]
 ::code{file="examples/js/errors/{lang}/solution-3.mjs"}
 
-`ReservedError` gibt die Meldung mit `super` an `Error` weiter und speichert den Rückgabetag der anderen Reservation in `until`. Weil am Rückgabetag schon das nächste Mitglied abholen darf, ist das Ding genau ab diesem Tag frei. Der `catch`-Block liest den Tag aus dem Fehler, statt ihn aus der Meldung herauszusuchen, und wirft andere Fehler weiter.
+`ReservedError` gibt die Meldung mit `super` an `Error` weiter und speichert den Rückgabetag der anderen Reservation in `until`. Weil am Rückgabetag schon das nächste Mitglied abholen darf, ist das Ding genau ab diesem Tag frei. Der `catch`-Block liest den Tag aus dem Fehler, statt ihn aus der Meldung herauszusuchen. Andere Fehler wirft er weiter.
 :::
 ::::
 
@@ -112,12 +112,12 @@ Ist ein Ding schon reserviert, soll der Theken-Helfer den Tag nennen, ab dem es 
 
 | Fehler | Was hilft |
 |---|---|
-| Ein leerer `catch`-Block verschluckt jeden Fehler, und niemand merkt etwas. | Den Fehler mindestens mit `console.error` ausgeben oder weiterwerfen. |
+| Ein leerer `catch`-Block verschluckt jeden Fehler und niemand merkt etwas. | Den Fehler mindestens mit `console.error` ausgeben oder weiterwerfen. |
 | `catch` behandelt alle Fehler gleich, auch Programmierfehler wie einen `TypeError`. | Mit `instanceof` prüfen und unbekannte Fehler weiterwerfen. |
-| `throw 'Ungültig'` wirft einen Text statt eines Fehlers, und `error.message` ist `undefined`. | Immer ein Fehlerobjekt werfen, `throw new Error('Ungültig')`. |
+| `throw 'Ungültig'` wirft einen Text statt eines Fehlers und `error.message` ist `undefined`. | Immer ein Fehlerobjekt werfen, `throw new Error('Ungültig')`. |
 | Code nach einem `return` im `try`-Block soll aufräumen und läuft nicht. | Aufräumen in `finally` schreiben, das läuft auch nach einem `return`. |
-| Der Aufruf von `checkRequest` steht ausserhalb von `try`, und die erste abgelehnte Anfrage beendet das ganze Programm. | Den Aufruf, der werfen kann, in `try` setzen, wie in der Schleife des Theken-Helfers. |
-| Ein KI-Assistent packt jeden Aufruf in `try` und `catch` und gibt nur «Fehler» aus. | Fehler dort behandeln, wo du etwas Sinnvolles tun kannst, und eine Meldung zeigen, die sagt, was passiert ist. |
+| Der Aufruf von `checkRequest` steht ausserhalb von `try` und die erste abgelehnte Anfrage beendet das ganze Programm. | Den Aufruf, der werfen kann, in `try` setzen, wie in der Schleife des Theken-Helfers. |
+| Ein KI-Assistent packt jeden Aufruf in `try` und `catch` und gibt nur «Fehler» aus. | Fehler dort behandeln, wo du etwas Sinnvolles tun kannst. Eine Meldung zeigen, die sagt, was passiert ist. |
 
 ## Selbstcheck
 
@@ -127,8 +127,8 @@ Ist ein Ding schon reserviert, soll der Theken-Helfer den Tag nennen, ab dem es 
 3. Wann läuft ein `finally`-Block?
 
 :::solution[Antworten]
-1. Sie laufen nicht mehr. `throw` verlässt `checkRequest` sofort, und das Programm macht im `catch`-Block weiter. Danach kommt die nächste Anfrage an die Reihe, weil `try` und `catch` in der Schleife stehen.
-2. Die Prüfung verlangt `request.from < other.to`, und `'2026-11-11' < '2026-11-11'` ist `false`. Eine Abholung am Rückgabetag gilt nicht als Überschneidung.
+1. Sie laufen nicht mehr. `throw` verlässt `checkRequest` sofort und das Programm macht im `catch`-Block weiter. Danach kommt die nächste Anfrage an die Reihe, weil `try` und `catch` in der Schleife stehen.
+2. Die Prüfung verlangt `request.from < other.to`. Der Vergleich `'2026-11-11' < '2026-11-11'` ergibt `false`. Eine Abholung am Rückgabetag gilt nicht als Überschneidung.
 3. Immer, nach dem `try`-Block oder nach dem `catch`-Block, auch wenn einer davon mit `return` endet.
 :::
 ::::

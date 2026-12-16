@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 438" role="img" aria-labelledby="j9-json-de-title j9-json-de-desc">
 <title id="j9-json-de-title">Eine Reservation durch JSON und zurück</title>
-<desc id="j9-json-de-desc">Oben die Reservation als Objekt mit den Feldern itemId 6, member M-117, from als Date für den 7. November 2026, days 4 und note mit dem Wert undefined. JSON.stringify macht daraus einen einzigen String. Darin steht from als Text im Format ISO 8601, und note fehlt. JSON.parse liest den String als neues Objekt. Dort ist from ein String und kein Date mehr, und das Feld note gibt es nicht.</desc>
+<desc id="j9-json-de-desc">Oben die Reservation als Objekt mit den Feldern itemId 6, member M-117, from als Date für den 7. November 2026, days 4 und note mit dem Wert undefined. JSON.stringify macht daraus einen einzigen String. Darin steht from als Text im Format ISO 8601 und note fehlt. JSON.parse liest den String als neues Objekt. Dort ist from ein String und kein Date mehr. Das Feld note gibt es nicht.</desc>
 <defs><marker id="j9-json-de-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="j9-json-de-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-accent" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="j9-json-de-head-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-violet" d="M 0 1 L 9 5 L 0 9 z"/></marker></defs>
 <rect class="d-ground" x="0" y="0" width="680" height="438" rx="14"/>
 <rect class="d-band d-band-1" x="16" y="16" width="648" height="96" rx="12"/>
@@ -60,5 +60,5 @@
 <path class="d-arrow d-arrow-accent" d="M 56 248 L 56 276" marker-end="url(#j9-json-de-head-accent)"/>
 <text class="d-code" x="68" y="266" text-anchor="start">JSON.parse(text)</text>
 <rect class="d-strip" x="16" y="392" width="648" height="30" rx="8"/>
-<text class="d-sub" x="340" y="411" text-anchor="middle">Aus dem Date wird ein String, und das Feld mit undefined fehlt.</text>
+<text class="d-sub" x="340" y="411" text-anchor="middle">Aus dem Date wird ein String. Das Feld mit undefined fehlt.</text>
 </svg>

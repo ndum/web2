@@ -10,13 +10,13 @@ const TEXT = {
     title: 'Eine Reservation durch JSON und zurück',
     desc:
       'Oben die Reservation als Objekt mit den Feldern itemId 6, member M-117, from als Date für den 7. November 2026, days 4 und note mit dem Wert undefined. ' +
-      'JSON.stringify macht daraus einen einzigen String. Darin steht from als Text im Format ISO 8601, und note fehlt. ' +
-      'JSON.parse liest den String als neues Objekt. Dort ist from ein String und kein Date mehr, und das Feld note gibt es nicht.',
+      'JSON.stringify macht daraus einen einzigen String. Darin steht from als Text im Format ISO 8601 und note fehlt. ' +
+      'JSON.parse liest den String als neues Objekt. Dort ist from ein String und kein Date mehr. Das Feld note gibt es nicht.',
     object: ['Objekt', 'die Reservation im Programm'],
     json: ['JSON', 'ein einziger String'],
     back: ['Neues Objekt', 'aus dem String gelesen'],
     missing: 'note fehlt',
-    note: 'Aus dem Date wird ein String, und das Feld mit undefined fehlt.',
+    note: 'Aus dem Date wird ein String. Das Feld mit undefined fehlt.',
   },
   en: {
     title: 'A reservation through JSON and back',

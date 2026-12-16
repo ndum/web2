@@ -13,7 +13,7 @@ Er zeigt die neun Dinge auf einer Seite und schreibt sie als JSON. Beträge und 
 :::
 ::::
 
-Die App zeigt Beträge, Daten und Uhrzeiten. Wie sie aussehen, hängt von Sprache und Land ab. In der Schweiz steht vor einem Betrag `CHF`, ein Apostroph trennt die Tausender, und ein Datum schreibt man mit Punkten. JavaScript bringt dafür das Objekt `Intl` mit, das diese Regeln kennt.
+Die App zeigt Beträge, Daten und Uhrzeiten. Wie sie aussehen, hängt von Sprache und Land ab. In der Schweiz steht vor einem Betrag `CHF`, ein Apostroph trennt die Tausender. Ein Datum schreibt man mit Punkten. JavaScript bringt dafür das Objekt `Intl` mit, das diese Regeln kennt.
 
 :::goals
 Nach diesem Schritt kannst du
@@ -30,7 +30,7 @@ Nach diesem Schritt kannst du
 
 ::code{file="examples/js/formatting/{lang}/money.mjs"}
 
-Mit `style: 'currency'` und `currency: 'CHF'` steht der Code der Währung vor dem Betrag, und es gibt immer zwei Stellen nach dem Punkt. Die Beiträge von rund 300 Mitgliedern zu je CHF 40 ergeben einen Betrag mit einem Apostroph als Tausendertrennzeichen. Mit `style: 'percent'` wird aus 6 von 9 Dingen der Text `67%`, gerundet auf ganze Prozent. Einen Formatierer kannst du für viele Zahlen verwenden, du legst ihn deshalb nur einmal an.
+Mit `style: 'currency'` und `currency: 'CHF'` steht der Code der Währung vor dem Betrag und es gibt immer zwei Stellen nach dem Punkt. Die Beiträge von rund 300 Mitgliedern zu je CHF 40 ergeben einen Betrag mit einem Apostroph als Tausendertrennzeichen. Mit `style: 'percent'` wird aus 6 von 9 Dingen der Text `67%`, gerundet auf ganze Prozent. Einen Formatierer kannst du für viele Zahlen verwenden, du legst ihn deshalb nur einmal an.
 
 `toFixed(2)` genügt für einfache Fälle, setzt aber weder Tausendertrennzeichen noch eine Währung.
 
@@ -64,7 +64,7 @@ Der Theken-Helfer formatiert jetzt, was er bisher roh ausgegeben hat. Für jedes
 
 ::code{file="examples/js/formatting/{lang}/desk.mjs"}
 
-Die beiden Formatierer entstehen einmal vor der Schleife. `dateStyle: 'long'` schreibt den Monat aus, und `timeZone: 'UTC'` sorgt dafür, dass beim Zelt überall der 12. November steht. `continue` aus Schritt 2 überspringt die Dinge, die da sind. Aus der Zeile `Pfand ausgeliehen: 150` von Schritt 4 wird `Pfand ausgeliehen: CHF 150.00`. Die englische Seite zeigt die Daten auf Englisch, die Beträge bleiben in Schweizer Schreibweise, denn der Verein ist in Bern.
+Die beiden Formatierer entstehen einmal vor der Schleife. `dateStyle: 'long'` schreibt den Monat aus und `timeZone: 'UTC'` sorgt dafür, dass beim Zelt überall der 12. November steht. `continue` aus Schritt 2 überspringt die Dinge, die da sind. Aus der Zeile `Pfand ausgeliehen: 150` von Schritt 4 wird `Pfand ausgeliehen: CHF 150.00`. Die englische Seite zeigt die Daten auf Englisch, die Beträge bleiben in Schweizer Schreibweise, denn der Verein ist in Bern.
 
 ## Aufgaben
 
@@ -103,7 +103,7 @@ Die Formatierer funktionieren im Browser genauso wie in Node. `textContent` setz
 | Fehler | Was hilft |
 |---|---|
 | Ein Datum ohne Uhrzeit erscheint in manchen Zeitzonen als Vortag. | Mit `timeZone: 'UTC'` formatieren. |
-| Beträge werden mit `'CHF ' + amount` zusammengesetzt, und aus `40 / 12` wird `CHF 3.3333333333333335`. | `Intl.NumberFormat` mit `style: 'currency'` verwenden. |
+| Beträge werden mit `'CHF ' + amount` zusammengesetzt und aus `40 / 12` wird `CHF 3.3333333333333335`. | `Intl.NumberFormat` mit `style: 'currency'` verwenden. |
 | Der Monat ist um eins verschoben, `new Date(2026, 11, 12)` liegt im Dezember. | Bei `new Date(jahr, monat, tag)` zählen die Monate ab 0. Ein Text wie `'2026-11-12'` ist eindeutiger. |
 | Für jede Zahl entsteht ein neuer `Intl.NumberFormat`. | Den Formatierer einmal anlegen und wiederverwenden. |
 | Mit formatierten Beträgen wie `'CHF 30.00'` wird weitergerechnet. | Mit Zahlen rechnen und erst bei der Ausgabe formatieren. |

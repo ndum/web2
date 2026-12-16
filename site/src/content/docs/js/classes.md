@@ -6,7 +6,7 @@ sidebar:
 ---
 
 ::::step{n="6"}
-Er schreibt für jedes Ding eine Zeile und findet Dinge über ihren Namen. In diesem Schritt hält er Reservationen fest, mit Ding, Mitgliedernummer, Abhol- und Rückgabetag, und rechnet aus, wie viele Tage eine Ausleihe dauert.
+Er schreibt für jedes Ding eine Zeile und findet Dinge über ihren Namen. In diesem Schritt hält er Reservationen mit Ding, Mitgliedernummer, Abhol- und Rückgabetag fest und rechnet aus, wie viele Tage eine Ausleihe dauert.
 
 :::details[Code bis Schritt 5]
 ::code{file="examples/js/strings/{lang}/desk.mjs"}
@@ -21,7 +21,7 @@ Nach diesem Schritt kannst du
 - eine Klasse mit Konstruktor und Methoden schreiben und mit `new` Objekte daraus erzeugen,
 - Getter, Setter und `toString` einsetzen,
 - Felder mit `#` privat machen und statische Methoden schreiben,
-- erklären, wovon `this` abhängt, und eine Methode mit `bind` oder einer Pfeilfunktion weitergeben.
+- eine Methode mit `bind` oder einer Pfeilfunktion weitergeben und erklären, wovon `this` abhängt.
 :::
 
 ## Klassen und Objekte
@@ -30,9 +30,9 @@ Eine Klasse ist ein Bauplan für Objekte. Der Konstruktor legt die Felder eines 
 
 ::code{file="examples/js/classes/{lang}/item.mjs"}
 
-`new Item(...)` ruft den Konstruktor auf, und `this` zeigt dort auf das neue Objekt. `this.name = name` legt also ein Feld des Zelts an. Die Funktion `isIn` aus Schritt 3 steckt jetzt als Methode in der Klasse. Sie braucht keinen Parameter mehr, weil sie ihr Ding über `this` kennt. Fehlt beim Aufruf das vierte Argument, setzt der Standardwert `availableFrom` auf `null`.
+`new Item(...)` ruft den Konstruktor auf und `this` zeigt dort auf das neue Objekt. `this.name = name` legt also ein Feld des Zelts an. Die Funktion `isIn` aus Schritt 3 steckt jetzt als Methode in der Klasse. Sie braucht keinen Parameter mehr, weil sie ihr Ding über `this` kennt. Fehlt beim Aufruf das vierte Argument, setzt der Standardwert `availableFrom` auf `null`.
 
-`fromLine` ist eine statische Methode. Sie gehört zur Klasse selbst und nicht zu einem einzelnen Ding, darum rufst du sie über den Namen der Klasse auf, `Item.fromLine(...)`. Typisch sind solche Methoden für Objekte, die aus anderen Daten entstehen, hier aus einer Zeile Text. Zwei statische Methoden kennst du schon, `Object.keys` aus Schritt 4 und `Math.max` aus Schritt 5. `instanceof` prüft, ob ein Objekt nach dem Bauplan einer Klasse entstanden ist, und `typeof Item` ergibt `function`, denn eine Klasse ist in JavaScript eine besondere Art von Funktion.
+`fromLine` ist eine statische Methode. Sie gehört zur Klasse selbst und nicht zu einem einzelnen Ding, darum rufst du sie über den Namen der Klasse auf, `Item.fromLine(...)`. Typisch sind solche Methoden für Objekte, die aus anderen Daten entstehen, hier aus einer Zeile Text. Zwei statische Methoden kennst du schon, `Object.keys` aus Schritt 4 und `Math.max` aus Schritt 5. `instanceof` prüft, ob ein Objekt nach dem Bauplan einer Klasse entstanden ist. `typeof Item` ergibt `function`, denn eine Klasse ist in JavaScript eine besondere Art von Funktion.
 
 ## Getter und toString
 
@@ -44,7 +44,7 @@ Im Theken-Helfer sieht die Klasse so aus.
 
 ::code{file="examples/js/classes/{lang}/desk.mjs"}
 
-Der Konstruktor holt für jede neue Reservation eine Nummer aus `nextNumber`, der Closure aus Schritt 3, und speichert Ding, Mitgliedernummer und die beiden Daten. Abholen und Zurückbringen stehen als ISO-Datum wie `'2026-11-07'` im Objekt. So rechnet `loanDays` mit ihnen, und sie lassen sich als Text vergleichen, was Schritt 7 braucht.
+Der Konstruktor holt für jede neue Reservation eine Nummer aus `nextNumber`, der Closure aus Schritt 3. Dann speichert er Ding, Mitgliedernummer und die beiden Daten. Abholen und Zurückbringen stehen als ISO-Datum wie `'2026-11-07'` im Objekt. So rechnet `loanDays` mit ihnen und sie lassen sich als Text vergleichen, was Schritt 7 braucht.
 
 `days` ist ein Getter. Von aussen liest du ihn wie ein Feld, `reservation.days`, ohne Klammern. Dahinter steht eine Funktion, die bei jedem Lesen aus `from` und `to` neu rechnet. Ändert sich das Rückgabedatum, stimmen die Tage also sofort.
 
@@ -58,7 +58,7 @@ Felder wie `number` oder `member` kann jeder Code ändern, der das Objekt in der
 
 `#note` ist ein privates Feld. Nur Code innerhalb der Klasse kann es lesen und schreiben. Steht `reservation.#note` ausserhalb der Klasse, bricht das Programm schon beim Laden mit einem `SyntaxError` ab. So kann kein anderer Code die Regel für die Notiz umgehen.
 
-Von aussen führt der Weg über den Getter und den Setter `note`. Die Zuweisung `reservation.note = ...` ruft den Setter auf, der die Leerzeichen entfernt und den Text auf 200 Zeichen kürzt. Die zweite Zuweisung prüft das mit `'x'.repeat(250)`, einem Text aus 250 Zeichen, von dem der Setter nur 200 speichert. In der Liste von `Object.keys` stehen trotzdem nur `number` und `member`, denn das private Feld bleibt unsichtbar, und Getter und Setter gehören zur Klasse, nicht zum einzelnen Objekt.
+Von aussen führt der Weg über den Getter und den Setter `note`. Die Zuweisung `reservation.note = ...` ruft den Setter auf, der die Leerzeichen entfernt und den Text auf 200 Zeichen kürzt. Die zweite Zuweisung prüft das mit `'x'.repeat(250)`, einem Text aus 250 Zeichen, von dem der Setter nur 200 speichert. In der Liste von `Object.keys` stehen trotzdem nur `number` und `member`, denn das private Feld bleibt unsichtbar. Getter und Setter gehören zur Klasse, nicht zum einzelnen Objekt.
 
 ## Der Wert von this
 
@@ -66,9 +66,9 @@ In einer Methode zeigt `this` auf das Objekt, über das die Methode aufgerufen w
 
 ::code{file="examples/js/classes/{lang}/this.mjs"}
 
-`desk.lend()` ruft die Methode über `desk` auf, `this` ist also `desk`, und von 6 Dingen bleiben 5. `const lend = desk.lend` nimmt die Funktion aus dem Objekt heraus. Beim Aufruf `lend()` steht kein Objekt davor, und `this` ist `undefined`. Der Zugriff auf `this.inStock` wirft dann einen `TypeError`, den `try` und `catch` abfangen, mehr dazu in Schritt 7.
+`desk.lend()` ruft die Methode über `desk` auf, `this` ist also `desk` und von 6 Dingen bleiben 5. `const lend = desk.lend` nimmt die Funktion aus dem Objekt heraus. Beim Aufruf `lend()` steht kein Objekt davor und `this` ist `undefined`. Der Zugriff auf `this.inStock` wirft dann einen `TypeError`, den `try` und `catch` abfangen, mehr dazu in Schritt 7.
 
-Dass `this` hier `undefined` ist, liegt am Strict Mode. Das ist eine strengere Variante von JavaScript, die in Modulen und Klassen immer gilt und sich in einem gewöhnlichen Script mit der Zeile `'use strict'` einschalten lässt. Ohne Strict Mode zeigt `this` bei einem Aufruf ohne Objekt auf das globale Objekt, und der Fehler fällt oft erst viel später auf. Im Strict Mode meldet JavaScript ihn sofort, ebenso eine Zuweisung an eine Variable, die nie angelegt wurde.
+Dass `this` hier `undefined` ist, liegt am Strict Mode. Das ist eine strengere Variante von JavaScript, die in Modulen und Klassen immer gilt und sich in einem gewöhnlichen Script mit der Zeile `'use strict'` einschalten lässt. Ohne Strict Mode zeigt `this` bei einem Aufruf ohne Objekt auf das globale Objekt. Der Fehler fällt dann oft erst viel später auf. Im Strict Mode meldet JavaScript ihn sofort, ebenso eine Zuweisung an eine Variable, die nie angelegt wurde.
 
 Zwei Wege reparieren den Aufruf. `bind` erzeugt eine neue Funktion, deren `this` fest auf `desk` zeigt. Die Pfeilfunktion `later` ruft `lend` wieder über `desk` auf. Beide zählen richtig, am Schluss sind noch 3 Dinge da.
 
@@ -77,7 +77,7 @@ Eine Methode verliert ihr `this` oft, wenn sie als Callback weitergegeben wird, 
 ## Aufgaben
 
 ::::exercise[Einstieg]
-Schreib eine Klasse `Member` mit den Feldern `number` und `since` und einer Methode `toString`. Erzeuge das Mitglied M-117, das seit 2024 dabei ist, und gib es mit einem Template Literal aus.
+Schreib eine Klasse `Member` mit den Feldern `number` und `since` und einer Methode `toString`. Erzeuge das Mitglied M-117, das seit 2024 dabei ist. Gib es mit einem Template Literal aus.
 
 :::solution[Lösung]
 ::code{file="examples/js/classes/{lang}/solution-1.mjs"}

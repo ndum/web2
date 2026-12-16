@@ -19,7 +19,7 @@ Mit diesem Raster schätzt du ein, ob du für Teil 2 bereit bist. Lies jede Zeil
 | Listen mit `map`, `filter`, `find` und `some` auswerten | Liste die Namen der Dinge auf, die da sind und deren Pfand höher als CHF 40 ist. | [Funktionen und Arrays](../functions-and-arrays/) |
 | mit `reduce` zählen und Listen ohne Nebenwirkung sortieren | Zähle die ausgeliehenen Dinge pro Kategorie und sortiere ihre Namen mit `localeCompare`. | [Funktionen und Arrays](../functions-and-arrays/#reduce) |
 | die Reihenfolge von Code mit Promises und Timern vorhersagen | Sag die Ausgabe des Beispiels zur Ereignisschleife voraus und begründe sie. | [Asynchrones JavaScript](../async/#die-ereignisschleife) |
-| Daten mit `fetch` laden und Fehler verständlich melden | Erkläre, warum `fetch` bei Status 404 nicht ablehnt, und zeig, wie du den Fehler trotzdem bemerkst. | [Asynchrones JavaScript](../async/#fetch) |
+| Daten mit `fetch` laden und Fehler verständlich melden | Erkläre, warum `fetch` bei Status 404 nicht ablehnt. Zeig dann, wie du den Fehler trotzdem bemerkst. | [Asynchrones JavaScript](../async/#fetch) |
 | eine Anfrage nach einer Wartezeit abbrechen | Lade den Katalog mit einer Wartezeit von einer Sekunde vom Server, der mit `?delay=3000` antwortet. | [Asynchrones JavaScript](../async/#anfragen-abbrechen) |
 | erklären, wie ein Proxy Änderungen bemerkt (Exkurs) | Erkläre, was `track` und `trigger` im kleinen reaktiven System tun. | [Proxy und Getter](../proxies/) |
 
@@ -47,7 +47,7 @@ Die Ausgabe ist `Theke R-1` und danach `Übersicht R-2`. Bevor JavaScript den Co
 In `package.json` stehen drei Bereiche, `"a": "~1.4.2"`, `"b": "^1.4.2"` und `"c": "^0.4.2"`. Von `a` und `b` gibt es die Versionen 1.4.2, 1.4.9, 1.5.0, 1.9.3 und 2.0.0, von `c` die Versionen 0.4.2, 0.4.7, 0.5.0 und 1.0.0. Welche Version installiert `npm install` jeweils, solange es noch keine Lock-Datei gibt?
 
 :::solution[Lösung]
-In diesem Fall installiert npm jeweils die höchste Version, die der Bereich erlaubt. Für `a` mit `~1.4.2` sind nur Fehlerkorrekturen erlaubt, also `1.4.x` ab `1.4.2`, und npm installiert 1.4.9. Bei `b` mit `^1.4.2` kommen neue Funktionen bis vor `2.0.0` dazu, das ergibt 1.9.3. Für `c` mit `^0.4.2` gilt vor Version 1.0.0 dieselbe Grenze wie bei `~`, also Versionen bis vor `0.5.0`, und npm installiert 0.4.7.
+In diesem Fall installiert npm jeweils die höchste Version, die der Bereich erlaubt. Für `a` mit `~1.4.2` sind nur Fehlerkorrekturen erlaubt, also `1.4.x` ab `1.4.2`. Damit installiert npm 1.4.9. Bei `b` mit `^1.4.2` kommen neue Funktionen bis vor `2.0.0` dazu, das ergibt 1.9.3. Für `c` mit `^0.4.2` gilt vor Version 1.0.0 dieselbe Grenze wie bei `~`, also Versionen bis vor `0.5.0`. Hier installiert npm 0.4.7.
 :::
 ::::
 
@@ -57,7 +57,7 @@ Ein Zelt wird einmal mit Spread und einmal mit `structuredClone` kopiert. Was gi
 ::code{file="examples/01-javascript/review/{lang}/copies.mjs" run="false"}
 
 :::solution[Lösung]
-Die Ausgabe ist `2 3 true Zelt`. Spread kopiert flach, darum teilen sich `copy` und `tent` dasselbe Array `parts`, und die Plane landet auch beim Original. Aus demselben Grund ist `copy.parts === tent.parts` wahr. `structuredClone` kopiert das Zelt mit seinen inzwischen zwei Teilen in ein eigenes Array, das Gestänge kommt nur dort dazu. Den Namen hat `copy` mit einem eigenen Feld überschrieben, das Original heisst weiter `Zelt`.
+Die Ausgabe ist `2 3 true Zelt`. Spread kopiert flach, darum teilen sich `copy` und `tent` dasselbe Array `parts`. Die Plane landet auch beim Original. Aus demselben Grund ist `copy.parts === tent.parts` wahr. `structuredClone` kopiert das Zelt mit seinen inzwischen zwei Teilen in ein eigenes Array, das Gestänge kommt nur dort dazu. Den Namen hat `copy` mit einem eigenen Feld überschrieben, das Original heisst weiter `Zelt`.
 :::
 ::::
 
@@ -67,7 +67,7 @@ Das Programm soll die Namen aller Dinge und das Pfand der ausgeliehenen Dinge au
 ::code{file="examples/01-javascript/review/{lang}/names-and-deposits.mjs" run="false"}
 
 :::solution[Lösung]
-Das Programm gibt `[ undefined, undefined ]` und das ganze Objekt des Zelts aus. Die Pfeilfunktion in `map` hat geschweifte Klammern, aber kein `return`, darum liefert sie `undefined`. Richtig ist `items.map((item) => item.name)`. `reduce` fehlt der Startwert. Bei einer Liste mit einem einzigen Element gibt es dieses Element zurück, ohne den Callback aufzurufen, und bei einer leeren Liste wirft es einen `TypeError`. Mit dem Startwert, `reduce((sum, item) => sum + item.deposit, 0)`, ergibt sich 50.
+Das Programm gibt `[ undefined, undefined ]` und das ganze Objekt des Zelts aus. Die Pfeilfunktion in `map` hat geschweifte Klammern, aber kein `return`, darum liefert sie `undefined`. Richtig ist `items.map((item) => item.name)`. `reduce` fehlt der Startwert. Bei einer Liste mit einem einzigen Element gibt es dieses Element zurück, ohne den Callback aufzurufen. Bei einer leeren Liste wirft es einen `TypeError`. Mit dem Startwert, `reduce((sum, item) => sum + item.deposit, 0)`, ergibt sich 50.
 :::
 ::::
 
@@ -97,12 +97,12 @@ Die Reihenfolge ist 1, 4, 6, 3, 5, 2. Zuerst läuft der gewöhnliche Code. Er gi
 ::::
 
 ::::exercise[Fehler finden]
-`countItems` soll die Zahl der Dinge im Katalog liefern, hier 2. Das Programm gibt aber `undefined` aus. Finde den Fehler, der zu dieser Ausgabe führt, und einen zweiten, der sich erst zeigt, wenn der Server einen Fehler meldet.
+`countItems` soll die Zahl der Dinge im Katalog liefern, hier 2. Das Programm gibt aber `undefined` aus. Finde den Fehler, der zu dieser Ausgabe führt. Finde auch einen zweiten, der sich erst zeigt, wenn der Server einen Fehler meldet.
 
 ::code{file="examples/01-javascript/review/{lang}/count-items.mjs" run="false"}
 
 :::solution[Lösung]
-`response.json()` liefert ein Promise, und ohne `await` ist `items` dieses Promise statt des Arrays. Ein Promise hat kein Feld `length`, darum kommt `undefined` heraus. Mit `const items = await response.json()` gibt das Programm 2 aus. Der zweite Fehler ist die fehlende Prüfung von `response.ok`. `fetch` erfüllt sein Promise auch bei Status 404 oder 503, und `response.json()` scheitert dann an einer Fehlerseite. Vor dem Lesen gehört deshalb eine Prüfung mit `if (!response.ok)` hin, die bei einem Fehler des Servers selbst einen Fehler wirft.
+`response.json()` liefert ein Promise und ohne `await` ist `items` dieses Promise statt des Arrays. Ein Promise hat kein Feld `length`, darum kommt `undefined` heraus. Mit `const items = await response.json()` gibt das Programm 2 aus. Der zweite Fehler ist die fehlende Prüfung von `response.ok`. `fetch` erfüllt sein Promise auch bei Status 404 oder 503. `response.json()` scheitert dann an einer Fehlerseite. Vor dem Lesen gehört deshalb eine Prüfung mit `if (!response.ok)` hin, die bei einem Fehler des Servers selbst einen Fehler wirft.
 :::
 ::::
 
@@ -110,7 +110,7 @@ Die Reihenfolge ist 1, 4, 6, 3, 5, 2. Zuerst läuft der gewöhnliche Code. Er gi
 In der Übersicht fängt `loadItems` den `TypeError` von `fetch` ab und wirft stattdessen einen `LoadError` mit der Meldung «Der Server ist nicht erreichbar.» und dem ursprünglichen Fehler in `cause`. Begründe, warum die Funktion den `TypeError` nicht einfach weiterreicht.
 
 :::solution[Lösung]
-Die Meldung des `TypeError` stammt von der Laufzeitumgebung, in Node etwa `fetch failed`, und sagt Mitgliedern nichts. Der `LoadError` trägt eine Meldung, die die Übersicht direkt zeigen kann. An seiner Klasse erkennt der aufrufende Code ausserdem, dass das Laden gescheitert ist und kein Programmierfehler vorliegt. Mit `cause` geht der ursprüngliche Fehler trotzdem nicht verloren, er bleibt für die Fehlersuche erhalten.
+Die Meldung des `TypeError` stammt von der Laufzeitumgebung und sagt Mitgliedern nichts. In Node lautet sie etwa `fetch failed`. Der `LoadError` trägt eine Meldung, die die Übersicht direkt zeigen kann. An seiner Klasse erkennt der aufrufende Code ausserdem, dass das Laden gescheitert ist und kein Programmierfehler vorliegt. Mit `cause` geht der ursprüngliche Fehler trotzdem nicht verloren, er bleibt für die Fehlersuche erhalten.
 :::
 ::::
 

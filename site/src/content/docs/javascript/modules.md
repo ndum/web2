@@ -34,7 +34,7 @@ Das Skript des Freiwilligen liest den Export ein und gibt zwei Zeilen aus. Lies 
 
 ::code{file="exercises/01-javascript/modules/{lang}/src/overview.js"}
 
-Das Skript funktioniert. Die Funktionen `formatDeposit`, `countAvailable` und `findById` stecken aber in einer Datei, die beim Start sofort etwas ausgibt. Die App kann sie nicht verwenden, ohne die Datei zu kopieren, und mit einer Kopie müsstest du jeden Fehler an zwei Stellen korrigieren. Darum verteilt man solchen Code auf Module. Ein Modul ist eine Datei, die festlegt, was andere Dateien von ihr verwenden dürfen.
+Das Skript funktioniert. Die Funktionen `formatDeposit`, `countAvailable` und `findById` stecken aber in einer Datei, die beim Start sofort etwas ausgibt. Die App kann sie nicht verwenden, ohne die Datei zu kopieren. Mit einer Kopie müsstest du jeden Fehler an zwei Stellen korrigieren. Darum verteilt man solchen Code auf Module. Ein Modul ist eine Datei, die festlegt, was andere Dateien von ihr verwenden dürfen.
 
 ## Export und Import
 
@@ -54,7 +54,7 @@ Die Beispiele importieren andere Dateien aus ihrem Ordner. Der Knopf «Ausführe
 node main.mjs
 ```
 
-Die Ausgabe lautet `3 von 4 Dingen sind da.` und `Beamer, Pfand CHF 80.00`. Ein Modul hat seinen eigenen Gültigkeitsbereich. Variablen, die es nicht exportiert, sieht kein anderes Modul, und zwei Module dürfen dieselben Namen intern verwenden, ohne sich zu stören.
+Die Ausgabe lautet `3 von 4 Dingen sind da.` und `Beamer, Pfand CHF 80.00`. Ein Modul hat seinen eigenen Gültigkeitsbereich. Variablen, die es nicht exportiert, sieht kein anderes Modul. Zwei Module dürfen dieselben Namen intern verwenden, ohne sich zu stören.
 
 ## Namen beim Import
 
@@ -82,13 +82,13 @@ Bevor JavaScript den Code eines Moduls ausführt, löst es alle seine Importe au
 
 Node behandelt eine Datei mit der Endung `.mjs` als ES-Modul. Eine Datei mit der Endung `.js` gilt als ES-Modul, wenn in der nächsten `package.json` der Eintrag `"type": "module"` steht. Fehlt er, erkennen aktuelle Versionen von Node `import` und `export` zwar selbst, ältere Versionen und manche Werkzeuge erwarten dann aber das ältere Modulsystem CommonJS mit `require` und `module.exports`. Mit dem Eintrag ist der Fall für alle eindeutig, darum steht er in jedem Projekt des Kurses. CommonJS findest du in älterem Code und in vielen Antworten von KI-Assistenten.
 
-Im Browser lädt `<script type="module" src="main.js"></script>` ein Modul. Es läuft erst, wenn der Browser das HTML der Seite fertig gelesen hat, und in ihm gilt immer der Strict Mode. Das ist eine strengere Variante von JavaScript, die alte Fehlerquellen abschaltet. Eine Zuweisung an eine Variable, die nie angelegt wurde, wirft dort zum Beispiel einen `ReferenceError`, statt still eine globale Variable zu erzeugen. Was der Strict Mode für `this` bedeutet, zeigt die Einheit [J6 Klassen und this](../../js/classes/). Fehlt `type="module"`, meldet der Browser beim ersten `import` den Fehler `Cannot use import statement outside a module`.
+Im Browser lädt `<script type="module" src="main.js"></script>` ein Modul. Es läuft erst, wenn der Browser das HTML der Seite fertig gelesen hat. In ihm gilt immer der Strict Mode. Das ist eine strengere Variante von JavaScript, die alte Fehlerquellen abschaltet. Eine Zuweisung an eine Variable, die nie angelegt wurde, wirft dort zum Beispiel einen `ReferenceError`, statt still eine globale Variable zu erzeugen. Was der Strict Mode für `this` bedeutet, zeigt die Einheit [J6 Klassen und this](../../js/classes/). Fehlt `type="module"`, meldet der Browser beim ersten `import` den Fehler `Cannot use import statement outside a module`.
 
 Module lädt der Browser über HTTP. Öffnest du eine Seite direkt als Datei, blockieren die meisten Browser ihre Module. Auch einen Import wie `import { ref } from 'vue'` versteht der Browser ohne Hilfe nicht, weil er nicht weiss, wo das Paket `vue` liegt. Beides erledigt in Teil 2 Vite. Dieses Werkzeug läuft während der Entwicklung als Server und fasst für die Veröffentlichung alle Module zusammen.
 
 ## npm und package.json
 
-npm installiert Pakete, also Code anderer, und startet Skripte. Was ein Projekt braucht, steht in der Datei `package.json`. So sieht sie im Übungsprojekt dieses Kapitels aus.
+npm startet Skripte und installiert Pakete, also Code anderer. Was ein Projekt braucht, steht in der Datei `package.json`. So sieht sie im Übungsprojekt dieses Kapitels aus.
 
 ::code{file="exercises/01-javascript/modules/{lang}/package.json"}
 
@@ -116,23 +116,23 @@ Versionen von Paketen haben drei Zahlen, etwa `5.1.2`. Die erste steigt bei Änd
 | `^5.1.2` | neue Funktionen und Fehlerkorrekturen, alles ab `5.1.2` bis vor `6.0.0` |
 | `^0.4.2` | nur Fehlerkorrekturen, also `0.4.x` ab `0.4.2` |
 
-Vor Version 1.0.0 gilt ein Paket als noch nicht stabil, und schon eine neue zweite Zahl darf bestehenden Code brechen. Darum behandelt npm bei `^` und einer Version, die mit 0 beginnt, [die zweite Zahl wie sonst die erste](https://github.com/npm/node-semver#caret-ranges-123-025-004). `^0.4.2` erlaubt nur Versionen bis vor `0.5.0`.
+Vor Version 1.0.0 gilt ein Paket als noch nicht stabil. Schon eine neue zweite Zahl darf bestehenden Code brechen. Darum behandelt npm bei `^` und einer Version, die mit 0 beginnt, [die zweite Zahl wie sonst die erste](https://github.com/npm/node-semver#caret-ranges-123-025-004). `^0.4.2` erlaubt nur Versionen bis vor `0.5.0`.
 
 Der Kurs schreibt genaue Versionen, damit alle mit denselben Paketen arbeiten. Dafür sorgt beim Installieren die Option `-E`. Ohne sie trägt npm einen Bereich mit `^` ein. Genaue Versionen in `package.json` allein genügen aber nicht, denn die Pakete geben für ihre eigenen Abhängigkeiten wieder Bereiche an.
 
-Darum schreibt `npm install` die Datei `package-lock.json`. Sie hält die genaue Version jedes installierten Pakets fest, auch der Pakete, die andere Pakete brauchen, so installieren alle denselben Stand. Die Lock-Datei gehört ins Repo. `node_modules` gehört dagegen nie hinein, weil `npm install` den Ordner jederzeit neu erzeugt. `npm ci` installiert genau, was in der Lock-Datei steht, und eignet sich für Server, die Tests ausführen.
+Darum schreibt `npm install` die Datei `package-lock.json`. Sie hält die genaue Version jedes installierten Pakets fest, auch der Pakete, die andere Pakete brauchen, so installieren alle denselben Stand. Die Lock-Datei gehört ins Repo. `node_modules` gehört dagegen nie hinein, weil `npm install` den Ordner jederzeit neu erzeugt. `npm ci` installiert genau, was in der Lock-Datei steht. Es eignet sich für Server, die Tests ausführen.
 
 ## Im Code
 
 Für diese Fragen kopierst du den Ordner `examples/01-javascript/modules/de` wie ein Übungsprojekt, änderst die Beispiele darin und startest sie mit Node. Notiere jeweils zuerst, was du erwartest.
 
 1. Was gibt `node shared.mjs` aus, wenn du in `ids.mjs` die Zeile `let next = 1` auf `let next = 100` änderst?
-2. Entferne in `catalog.mjs` das Wort `export` vor `countAvailable` und starte `node main.mjs`. Welche Meldung erscheint, und erscheint sie vor oder nach der ersten Ausgabe?
+2. Entferne in `catalog.mjs` das Wort `export` vor `countAvailable` und starte `node main.mjs`. Welche Meldung erscheint? Erscheint sie vor oder nach der ersten Ausgabe?
 3. Lass in `main.mjs` beim Import von `catalog.mjs` die Endung `.mjs` weg. Was meldet Node jetzt?
 4. Stelle alles wieder her und importiere in `main.mjs` zusätzlich den Formatierer `chf` aus `format.mjs`. Warum klappt das nicht?
 
 :::solution[Antworten]
-1. `100 101 102`. Beide Importe teilen die eine Variable `next`, und die beginnt jetzt bei 100.
+1. `100 101 102`. Beide Importe teilen die eine Variable `next` und die beginnt jetzt bei 100.
 2. Node meldet einen `SyntaxError`, `./catalog.mjs` biete keinen Export namens `countAvailable` an. Die Meldung erscheint vor der ersten Ausgabe, denn JavaScript löst alle Importe auf, bevor es eine Zeile von `main.mjs` ausführt.
 3. Node meldet `ERR_MODULE_NOT_FOUND` und nennt den Pfad ohne Endung. Node ergänzt keine Endung, sondern sucht genau die Datei `catalog`, die es nicht gibt. Auch diese Meldung erscheint, bevor etwas ausgegeben wird.
 4. Node meldet einen `SyntaxError`, `./format.mjs` biete keinen Export namens `chf` an. Der Formatierer steht ohne `export` im Modul und bleibt darum intern.
@@ -160,7 +160,7 @@ In `src/overview.js` fällt die Funktion weg, dafür steht oben `import { format
 ::::
 
 ::::exercise[Vertiefung]
-Verschiebe `countAvailable` und `findById` in ein Modul `src/catalog.js` und importiere sie in der Übersicht. Füge danach in `package.json` ein Skript `overview` hinzu, das `node src/overview.js` ausführt, und starte die Übersicht mit `npm run overview`.
+Verschiebe `countAvailable` und `findById` in ein Modul `src/catalog.js` und importiere sie in der Übersicht. Füge danach in `package.json` ein Skript `overview` hinzu, das `node src/overview.js` ausführt. Starte die Übersicht mit `npm run overview`.
 
 :::solution[Lösung]
 ::code{file="exercises/01-javascript/modules/solution/{lang}/src/catalog.js"}
@@ -186,7 +186,7 @@ Die App soll später alle Funktionen von einer einzigen Stelle importieren könn
 | Fehler | Was hilft |
 |---|---|
 | Der Browser meldet `Cannot use import statement outside a module`. | Im Tag `<script>` fehlt `type="module"`. |
-| Ein Import ohne Endung wie `from './catalog'`, und Node meldet `ERR_MODULE_NOT_FOUND`. | In Node und im Browser die Endung angeben. Nur Werkzeuge wie Vite ergänzen sie selbst. |
+| Bei einem Import ohne Endung wie `from './catalog'` meldet Node `ERR_MODULE_NOT_FOUND`. | In Node und im Browser die Endung angeben. Nur Werkzeuge wie Vite ergänzen sie selbst. |
 | Node meldet `does not provide an export named`. | Den Namen beim `export` und beim `import` vergleichen, auch die Gross- und Kleinschreibung. |
 | `node_modules` landet im Repo. | `node_modules/` in die Datei `.gitignore` schreiben. `npm install` erzeugt den Ordner jederzeit neu. |
 | Ein Test vergleicht `formatDeposit(20)` mit `'CHF 20.00'` und schlägt fehl, obwohl die Ausgabe gleich aussieht. | `Intl` setzt nach `CHF` ein geschütztes Leerzeichen. Im Test die Leerzeichen vorher vereinheitlichen, wie es `level-1.test.js` tut. |
@@ -197,8 +197,8 @@ Die App soll später alle Funktionen von einer einzigen Stelle importieren könn
 
 ::::selfcheck
 1. Was ist der Unterschied zwischen einem benannten Export und einem Standardexport?
-2. Zwei Dateien importieren dasselbe Modul. Wie oft läuft sein Code, und was heisst das für seine Variablen?
-3. Wozu dient `package-lock.json`, und gehört die Datei ins Repo?
+2. Zwei Dateien importieren dasselbe Modul. Wie oft läuft sein Code und was heisst das für seine Variablen?
+3. Wozu dient `package-lock.json` und gehört die Datei ins Repo?
 4. Was erlaubt die Angabe `^5.1.2` in `package.json`?
 
 :::solution[Antworten]
@@ -210,5 +210,5 @@ Die App soll später alle Funktionen von einer einzigen Stelle importieren könn
 ::::
 
 :::assignment
-Martina Hostettler bedankt sich für die Übersicht. Inzwischen hat ein Freiwilliger zwei neue Zelte erfasst, und seither stimmt im Katalog etwas nicht.
+Martina Hostettler bedankt sich für die Übersicht. Inzwischen hat ein Freiwilliger zwei neue Zelte erfasst und seither stimmt im Katalog etwas nicht.
 :::

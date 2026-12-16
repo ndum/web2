@@ -6,14 +6,14 @@ sidebar:
 ---
 
 ::::step{n="3"}
-Er weiss, ob die Bohrmaschine da ist, und kennt die Tage, an denen die Theke offen ist. In diesem Schritt packt er seine Fragen in Funktionen, rechnet die Tage einer Ausleihe und vergibt Nummern für Reservationen.
+Er weiss, ob die Bohrmaschine da ist. Die Tage, an denen die Theke offen ist, kennt er auch. In diesem Schritt packt er seine Fragen in Funktionen, rechnet die Tage einer Ausleihe und vergibt Nummern für Reservationen.
 
 :::details[Code bis Schritt 2]
 ::code{file="examples/js/control-flow/{lang}/desk.mjs"}
 :::
 ::::
 
-In JavaScript sind Funktionen Werte. Du kannst sie in einer Variablen ablegen, einer anderen Funktion übergeben und aus einer Funktion zurückgeben. Vue nutzt das überall. Die Funktion, die bei einem Klick laufen soll, übergibst du als Wert, und ein Composable aus Teil 5 ist eine Funktion, die sich Werte merkt.
+In JavaScript sind Funktionen Werte. Du kannst sie in einer Variablen ablegen, einer anderen Funktion übergeben und aus einer Funktion zurückgeben. Vue nutzt das überall. Die Funktion, die bei einem Klick laufen soll, übergibst du als Wert. Ein Composable aus Teil 5 ist eine Funktion, die sich Werte merkt.
 
 :::goals
 Nach diesem Schritt kannst du
@@ -26,7 +26,7 @@ Nach diesem Schritt kannst du
 
 ## Funktionen schreiben
 
-Eine Funktion fasst Code unter einem Namen zusammen, und du rufst sie so oft auf, wie du willst. Zwei Schreibweisen siehst du im Kurs ständig. Eine Funktionsdeklaration beginnt mit `function` und einem Namen. Eine Pfeilfunktion ist ein Ausdruck, den du meist einer Konstanten zuweist.
+Eine Funktion fasst Code unter einem Namen zusammen und du rufst sie so oft auf, wie du willst. Zwei Schreibweisen siehst du im Kurs ständig. Eine Funktionsdeklaration beginnt mit `function` und einem Namen. Eine Pfeilfunktion ist ein Ausdruck, den du meist einer Konstanten zuweist.
 
 ::code{file="examples/js/functions/{lang}/open.mjs"}
 
@@ -54,7 +54,7 @@ Eine Variable, die du mit `const` oder `let` anlegst, gilt im Block, in dem sie 
 
 `maxDays` steht ausserhalb aller Funktionen und Blöcke und gilt darum in der ganzen Datei, aber nicht in anderen Dateien. Die Funktion `allowed` liest es, denn von innen sieht man nach aussen. `tooLong` dagegen gibt es nur im Körper von `allowed`, von aussen sieht man nicht nach innen. Entferne mit «Bearbeiten» die beiden Schrägstriche vor der letzten Zeile, dann bricht das Programm mit einem `ReferenceError` ab.
 
-Die Schleife legt in jedem Durchgang ihr eigenes `days` an, und der Parameter `days` von `allowed` ist eine zweite Variable mit demselben Namen. Jede gilt nur in ihrem Block, darum kommen sich die beiden nicht in die Quere.
+Die Schleife legt in jedem Durchgang ihr eigenes `days` an und der Parameter `days` von `allowed` ist eine zweite Variable mit demselben Namen. Jede gilt nur in ihrem Block, darum kommen sich die beiden nicht in die Quere.
 
 ## isIn und loanDays
 
@@ -115,22 +115,22 @@ Die Freiwilligen wollen wissen, wie viele Nummern der Theken-Helfer schon vergeb
 | Fehler | Was hilft |
 |---|---|
 | Eine Pfeilfunktion mit geschweiften Klammern gibt `undefined` zurück, etwa `(day) => { isOpen(day) }`. | Im Block `return` schreiben oder die Klammern weglassen, `(day) => isOpen(day)`. |
-| Eine Pfeilfunktion soll ein Objekt zurückgeben, und `() => { count: 1 }` liefert `undefined`. | Das Objekt in runde Klammern setzen, `() => ({ count: 1 })`. |
+| Eine Pfeilfunktion soll ein Objekt zurückgeben und `() => { count: 1 }` liefert `undefined`. | Das Objekt in runde Klammern setzen, `() => ({ count: 1 })`. |
 | Eine Funktion wird übergeben und dabei aus Versehen aufgerufen, etwa `addEventListener('click', reserve())`. | Die Funktion selbst übergeben, `addEventListener('click', reserve)`. |
 | Ein Standardwert soll auch bei `null` greifen. | Im Körper der Funktion `??` verwenden, Standardwerte greifen nur bei `undefined`. |
-| `makeNumbering('R')` steht vor jeder Reservation, und jede bekommt die Nummer R-1. | `makeNumbering` einmal aufrufen und die zurückgegebene Funktion behalten. |
+| `makeNumbering('R')` steht vor jeder Reservation und jede bekommt die Nummer R-1. | `makeNumbering` einmal aufrufen und die zurückgegebene Funktion behalten. |
 
 ## Selbstcheck
 
 ::::selfcheck
-1. Was liefert eine Pfeilfunktion ohne geschweifte Klammern, und was eine mit Klammern, aber ohne `return`?
+1. Was liefert eine Pfeilfunktion ohne geschweifte Klammern und was eine mit Klammern, aber ohne `return`?
 2. Warum ergibt `requestLabel('Stichsäge', null)` den Text «Stichsäge für null» und nicht «Stichsäge für M-117»?
 3. Warum zählt `nextNumber` weiter, obwohl `makeNumbering` längst fertig ist?
 
 :::solution[Antworten]
-1. Ohne Klammern ist der Wert des Ausdrucks das Ergebnis. Mit Klammern ist der Körper ein Block, und ohne `return` liefert die Funktion `undefined`.
+1. Ohne Klammern ist der Wert des Ausdrucks das Ergebnis. Mit Klammern ist der Körper ein Block und ohne `return` liefert die Funktion `undefined`.
 2. Ein Standardwert gilt nur, wenn das Argument fehlt oder `undefined` ist. `null` ist ein Wert, den jemand absichtlich übergibt.
-3. `nextNumber` ist eine Closure. Sie merkt sich das `count` aus dem Aufruf von `makeNumbering`, in dem sie entstanden ist, und jeder Aufruf ändert dieses `count`.
+3. `nextNumber` ist eine Closure. Sie merkt sich das `count` aus dem Aufruf von `makeNumbering`, in dem sie entstanden ist. Jeder Aufruf ändert dieses `count`.
 :::
 ::::
 

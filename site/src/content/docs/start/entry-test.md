@@ -22,7 +22,7 @@ Nach diesem Kapitel kannst du
 
 Vue setzt modernes JavaScript voraus. Wer beim Lesen von Vue-Code über `??`, eine Pfeilfunktion oder eine Destrukturierung stolpert, hat für Vue selbst kaum noch Aufmerksamkeit übrig. Der Test prüft deshalb die Grundlagen aus WEB1 und ein paar Dinge, die dort vielleicht zu kurz kamen.
 
-Der Test hat dreizehn Fragen und dauert etwa 20 Minuten. Zu jeder Frage gehört ein kurzes Programm. Lies es, ohne es auszuführen, und schreib in das Feld, was es in der Konsole ausgibt. Gibt das Programm mehrere Werte oder mehrere Zeilen aus, trennst du sie mit Leerzeichen. Gross- und Kleinschreibung zählen. Mit «Prüfen» siehst du sofort, ob deine Antwort stimmt, und bei einer falschen Antwort öffnet sich die Lösung. Unter dem Test erscheint eine Liste der Einheiten aus der JS-Werkstatt, die zu den Fragen passen, die noch nicht geklappt haben. Den Test bewertet niemand, er ist nur für dich.
+Der Test hat dreizehn Fragen und dauert etwa 20 Minuten. Zu jeder Frage gehört ein kurzes Programm. Lies es, ohne es auszuführen. Schreib dann in das Feld, was es in der Konsole ausgibt. Gibt das Programm mehrere Werte oder mehrere Zeilen aus, trennst du sie mit Leerzeichen. Gross- und Kleinschreibung zählen. Mit «Prüfen» siehst du sofort, ob deine Antwort stimmt. Bei einer falschen Antwort öffnet sich die Lösung. Unter dem Test erscheint eine Liste der Einheiten aus der JS-Werkstatt, die zu den Fragen passen, die noch nicht geklappt haben. Den Test bewertet niemand, er ist nur für dich.
 
 :::::quiz
 ::::question{answer="object" unit="variables"}
@@ -41,7 +41,7 @@ Von den neun Dingen auf dem Regal hinter der Theke ist keines für Kinder da, `k
 ::code{file="examples/js/entry-test/{lang}/q02.mjs" run="false"}
 
 :::solution[Lösung]
-`||` nimmt den rechten Wert, sobald der linke als falsch gilt, und 0 gilt als falsch. `??` nimmt den rechten Wert nur, wenn der linke `null` oder `undefined` ist. Die Ausgabe ist `keine 0`. Für eine Anzahl, die 0 sein darf, ist `??` die richtige Wahl. Mehr dazu in der Einheit [J1 Variablen, Typen und Operatoren](../../js/variables/).
+`||` nimmt den rechten Wert, sobald der linke als falsch gilt. Die Zahl 0 gilt als falsch. `??` nimmt den rechten Wert nur, wenn der linke `null` oder `undefined` ist. Die Ausgabe ist `keine 0`. Für eine Anzahl, die 0 sein darf, ist `??` die richtige Wahl. Mehr dazu in der Einheit [J1 Variablen, Typen und Operatoren](../../js/variables/).
 :::
 ::::
 
@@ -111,7 +111,7 @@ Die Methode wird ohne Objekt davor aufgerufen, das Programm ist ein Modul. Was g
 ::code{file="examples/js/entry-test/{lang}/q09.mjs" run="false"}
 
 :::solution[Lösung]
-`getName` ist hier eine Funktion, die nichts mehr von `shop` weiss. Beim Aufruf ohne Objekt davor ist `this` in einem Modul `undefined`, und `this.name` wirft einen `TypeError`. Der `catch`-Block gibt den Namen des Fehlers aus. Mehr dazu in der Einheit [J6 Klassen und this](../../js/classes/).
+`getName` ist hier eine Funktion, die nichts mehr von `shop` weiss. Beim Aufruf ohne Objekt davor ist `this` in einem Modul `undefined` und `this.name` wirft einen `TypeError`. Der `catch`-Block gibt den Namen des Fehlers aus. Mehr dazu in der Einheit [J6 Klassen und this](../../js/classes/).
 :::
 ::::
 
@@ -121,7 +121,7 @@ In welcher Reihenfolge erscheinen die Ausgaben?
 ::code{file="examples/js/entry-test/{lang}/q10.mjs" run="false"}
 
 :::solution[Lösung]
-Der `try`-Block gibt `a` aus und wirft dann einen Fehler. Das Programm springt in den `catch`-Block, der die Meldung `b` ausgibt. Der `finally`-Block läuft immer, mit oder ohne Fehler, und gibt `c` aus. Die Antwort ist `a b c`. Mehr dazu in der Einheit [J7 Fehler behandeln](../../js/errors/).
+Der `try`-Block gibt `a` aus und wirft dann einen Fehler. Das Programm springt in den `catch`-Block, der die Meldung `b` ausgibt. Der `finally`-Block läuft immer, mit oder ohne Fehler. Er gibt `c` aus. Die Antwort ist `a b c`. Mehr dazu in der Einheit [J7 Fehler behandeln](../../js/errors/).
 :::
 ::::
 
@@ -141,7 +141,7 @@ Welchen Text erzeugt `JSON.stringify`?
 ::code{file="examples/js/entry-test/{lang}/q12.mjs" run="false"}
 
 :::solution[Lösung]
-JSON kennt den Wert `undefined` nicht, darum lässt `JSON.stringify` das Feld `note` weg. Schlüssel und Strings stehen in doppelten Anführungszeichen, und ohne weitere Argumente gibt es keine Leerzeichen. Die Ausgabe ist `{"name":"Zelt"}`. Mehr dazu in der Einheit [J9 JSON und Datenformate](../../js/json/).
+JSON kennt den Wert `undefined` nicht, darum lässt `JSON.stringify` das Feld `note` weg. Schlüssel und Strings stehen in doppelten Anführungszeichen. Ohne weitere Argumente gibt es keine Leerzeichen. Die Ausgabe ist `{"name":"Zelt"}`. Mehr dazu in der Einheit [J9 JSON und Datenformate](../../js/json/).
 :::
 ::::
 

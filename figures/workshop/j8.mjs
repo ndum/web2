@@ -12,8 +12,8 @@ const TEXT = {
       'Links der Weg eines Klicks im DOM. Er trifft den Knopf Reservieren des Beamers mit data-id 6, steigt zu dessen Eintrag li auf, ' +
       'dann zur Liste ul mit der id items und weiter bis zum Dokument. Auf der Liste sitzt der einzige Listener. ' +
       'Rechts oben steht der Aufruf list.addEventListener, der ihn anmeldet, darunter in drei Schritten, was er mit dem Klick macht. ' +
-      'event.target ist das angeklickte Element, closest liefert den Knopf oder null, ' +
-      'und Number macht aus dataset.id die Zahl 6 des Beamers. So bedient ein Listener alle Knöpfe der Liste.',
+      'event.target ist das angeklickte Element, closest liefert den Knopf oder null. ' +
+      'Number macht aus dataset.id die Zahl 6 des Beamers. So bedient ein Listener alle Knöpfe der Liste.',
     page: ['Seite', 'der Weg eines Klicks'],
     listener: ['Listener', 'einer für alle Knöpfe'],
     document: 'weiter bis zum Dokument',

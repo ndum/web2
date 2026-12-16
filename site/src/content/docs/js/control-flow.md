@@ -1,12 +1,12 @@
 ---
 title: Kontrollstrukturen
-description: Der Theken-Helfer entscheidet, ob die Bohrmaschine da ist und ob die Theke offen ist, und geht die Tage einer Woche durch. if und else, der Bedingungsoperator, switch, Schleifen mit for...of, for und while, break und continue.
+description: Der Theken-Helfer entscheidet, ob die Bohrmaschine da ist und ob die Theke offen ist. Ausserdem geht er die Tage einer Woche durch. if und else, der Bedingungsoperator, switch, Schleifen mit for...of, for und while, break und continue.
 sidebar:
   order: 2
 ---
 
 ::::step{n="2"}
-Er kennt die Bohrmaschine mit Namen, Pfand und `availableFrom` und macht aus dem Text eines Formularfelds eine Zahl. In diesem Schritt entscheidet er, ob die Bohrmaschine da ist und ob die Theke offen ist, und geht die Tage einer Woche durch.
+Er kennt die Bohrmaschine mit Namen, Pfand und `availableFrom` und macht aus dem Text eines Formularfelds eine Zahl. In diesem Schritt entscheidet er, ob die Bohrmaschine da ist und ob die Theke offen ist. Danach geht er die Tage einer Woche durch.
 
 :::details[Code bis Schritt 1]
 ::code{file="examples/js/variables/{lang}/desk.mjs"}
@@ -30,7 +30,7 @@ Nach diesem Schritt kannst du
 
 ::code{file="examples/js/control-flow/{lang}/pickup.mjs"}
 
-Die Festbankgarnitur ist ausgeliehen, `availableFrom` ist also nicht `null`, und der erste Fall trifft nicht zu. Der zweite vergleicht zwei Daten. Texte im Format JJJJ-MM-TT lassen sich mit `<` und `<=` vergleichen, weil vorne das Jahr steht, dann der Monat und am Schluss der Tag, und JavaScript Texte Zeichen für Zeichen vergleicht. Der 3. November liegt vor dem 7. November, die Festbankgarnitur ist also bis zur Abholung zurück. Sobald ein Fall zutrifft, überspringt JavaScript alle weiteren, auch den Block von `else`.
+Die Festbankgarnitur ist ausgeliehen, `availableFrom` ist also nicht `null` und der erste Fall trifft nicht zu. Der zweite vergleicht zwei Daten. Texte im Format JJJJ-MM-TT lassen sich mit `<` und `<=` vergleichen, weil JavaScript Texte Zeichen für Zeichen vergleicht. Vorne steht das Jahr, dann der Monat und am Schluss der Tag. Der 3. November liegt vor dem 7. November, die Festbankgarnitur ist also bis zur Abholung zurück. Sobald ein Fall zutrifft, überspringt JavaScript alle weiteren, auch den Block von `else`.
 
 Bedingungen verknüpfst du mit `&&` für «und», `||` für «oder» und `!` für «nicht». `availableFrom !== null && availableFrom > pickup` ist wahr, wenn ein Ding ausgeliehen ist und erst nach der Abholung zurückkommt. `!` kehrt einen Wahrheitswert um, `!(availableFrom === null)` ist dasselbe wie `availableFrom !== null`.
 
@@ -40,7 +40,7 @@ Prüfst du einen Wert auf mehrere feste Fälle, ist `switch` übersichtlicher al
 
 ::code{file="examples/js/control-flow/{lang}/hours.mjs"}
 
-`switch` vergleicht `day` der Reihe nach mit jedem `case`, und zwar mit `===`. Trifft ein Fall zu, läuft der Code ab dort weiter, bis ein `break` kommt. Fehlt das `break`, läuft er in den nächsten Fall hinein, auf Englisch «fall through». Das ist eine häufige Fehlerquelle. `default` greift, wenn kein Fall passt. Setz mit «Bearbeiten» einen anderen Tag ein, etwa `'Donnerstag'`, und führe das Programm erneut aus. `hours` steht mit `let` da, weil die Variable ihren Wert erst im passenden Fall bekommt.
+`switch` vergleicht `day` der Reihe nach mit jedem `case`. Der Vergleich läuft mit `===`. Trifft ein Fall zu, läuft der Code ab dort weiter, bis ein `break` kommt. Fehlt das `break`, läuft er in den nächsten Fall hinein, auf Englisch «fall through». Das ist eine häufige Fehlerquelle. `default` greift, wenn kein Fall passt. Setz mit «Bearbeiten» einen anderen Tag ein, etwa `'Donnerstag'`. Führe das Programm dann erneut aus. `hours` steht mit `let` da, weil die Variable ihren Wert erst im passenden Fall bekommt.
 
 ## Schleifen
 
@@ -58,13 +58,13 @@ Die Bedingung `day === 'Mittwoch' || day === 'Samstag'` steht zweimal im Theken-
 
 ## for und while
 
-Neben `for...of` gibt es zwei weitere Schleifen. Die klassische Zählschleife `for` zählt einen Zähler hoch und passt, wenn du die Stelle eines Werts brauchst. Eine Schleife mit `while` läuft, solange ihre Bedingung gilt, und passt, wenn vorher nicht feststeht, wie viele Durchgänge es braucht. Das Beispiel zeigt beide mit dem Pfand der vier Dinge, die ein Mitglied am Samstag abholen möchte, der Bohrmaschine, des Raclette-Ofens, des Beamers und der Leiter.
+Neben `for...of` gibt es zwei weitere Schleifen. Die klassische Zählschleife `for` zählt einen Zähler hoch und passt, wenn du die Stelle eines Werts brauchst. Eine Schleife mit `while` läuft, solange ihre Bedingung gilt. Sie passt, wenn vorher nicht feststeht, wie viele Durchgänge es braucht. Das Beispiel zeigt beide mit dem Pfand der vier Dinge, die ein Mitglied am Samstag abholen möchte, der Bohrmaschine, des Raclette-Ofens, des Beamers und der Leiter.
 
 ::code{file="examples/js/control-flow/{lang}/loops.mjs"}
 
-In der Klammer von `for` stehen drei Teile. `let index = 0` legt den Zähler an, `index < deposits.length` ist die Bedingung vor jedem Durchgang, und `index++` zählt nach jedem Durchgang eins dazu, so wie `index += 1`. Die Zählschleife zählt so das Pfand aller vier Dinge zusammen, 150 Franken. Der Zähler beginnt bei 0, weil die erste Stelle eines Arrays die 0 ist, und endet vor `deposits.length`, weil die letzte Stelle um eins kleiner ist als die Länge.
+In der Klammer von `for` stehen drei Teile. `let index = 0` legt den Zähler an, `index < deposits.length` ist die Bedingung vor jedem Durchgang und `index++` zählt nach jedem Durchgang eins dazu, so wie `index += 1`. Die Zählschleife zählt so das Pfand aller vier Dinge zusammen, 150 Franken. Der Zähler beginnt bei 0, weil die erste Stelle eines Arrays die 0 ist. Er endet vor `deposits.length`, weil die letzte Stelle um eins kleiner ist als die Länge.
 
-`while` prüft seine Bedingung vor jedem Durchgang. Das Mitglied hat 100 Franken dabei und nimmt die Dinge der Reihe nach mit, solange das Geld für das nächste Pfand reicht. Nach der Bohrmaschine und dem Raclette-Ofen bleiben 50 Franken, für die 80 Franken des Beamers reicht das nicht, und die Schleife endet. Der erste Teil der Bedingung, `taken < deposits.length`, verhindert, dass sie über das Ende des Arrays hinaus liest. Im Block ändern sich `cash` und `taken`, also die Werte, die in der Bedingung stehen. Fehlt eine solche Änderung, bleibt die Bedingung wahr, und die Schleife läuft endlos.
+`while` prüft seine Bedingung vor jedem Durchgang. Das Mitglied hat 100 Franken dabei und nimmt die Dinge der Reihe nach mit, solange das Geld für das nächste Pfand reicht. Nach der Bohrmaschine und dem Raclette-Ofen bleiben 50 Franken, für die 80 Franken des Beamers reicht das nicht und die Schleife endet. Der erste Teil der Bedingung, `taken < deposits.length`, verhindert, dass sie über das Ende des Arrays hinaus liest. Im Block ändern sich `cash` und `taken`, also die Werte, die in der Bedingung stehen. Fehlt eine solche Änderung, bleibt die Bedingung wahr und die Schleife läuft endlos.
 
 | Schleife | Wiederholt | Passt, wenn |
 |---|---|---|
@@ -80,7 +80,7 @@ Manchmal soll eine Schleife früher aufhören oder einen Wert überspringen. Der
 
 `days` hält die acht Tage von heute bis zum nächsten Samstag. Weil die Suche wissen muss, wie viele Tage es bis zum offenen Tag sind, läuft hier die Zählschleife aus dem vorigen Abschnitt. Ihr Zähler `ahead` beginnt bei 1 und nicht bei 0, weil heute nicht zählt.
 
-Die Bedingung vor `continue` ist das Gegenteil der Bedingung im Theken-Helfer. Ist ein Tag weder Mittwoch noch Samstag, überspringt `continue` den Rest des Durchgangs, und die Schleife macht mit dem nächsten Tag weiter. Am Mittwoch gibt sie den Tag aus, und `break` beendet die ganze Schleife. Ohne `break` würde sie weiterlaufen und auch den Samstag in 7 Tagen ausgeben.
+Die Bedingung vor `continue` ist das Gegenteil der Bedingung im Theken-Helfer. Ist ein Tag weder Mittwoch noch Samstag, überspringt `continue` den Rest des Durchgangs. Die Schleife macht dann mit dem nächsten Tag weiter. Am Mittwoch gibt sie den Tag aus und `break` beendet die ganze Schleife. Ohne `break` würde sie weiterlaufen und auch den Samstag in 7 Tagen ausgeben.
 
 Dieselbe Suche lässt sich auch mit `while` schreiben, das übst du in der Aufgabe «Vertiefung». In Teil 1 lernst du die Methoden `map`, `filter` und `find` kennen, die viele Schleifen über Arrays kürzer machen. Die Schleifen dieses Schritts bleiben trotzdem nützlich, etwa wenn du früh abbrechen willst.
 
@@ -102,7 +102,7 @@ Wer am Mittwoch etwas abholt, will wissen, wann die Theke das nächste Mal offen
 :::solution[Lösung]
 ::code{file="examples/js/control-flow/{lang}/solution-2.mjs"}
 
-Die Schleife läuft, solange der Tag weder Mittwoch noch Samstag ist. Am Samstag ist die Bedingung falsch, die Schleife endet, und `ahead` steht auf 3. Weil `days` mit dem nächsten Mittwoch endet, findet die Schleife sicher einen offenen Tag und liest nicht über das Ende des Arrays hinaus.
+Die Schleife läuft, solange der Tag weder Mittwoch noch Samstag ist. Am Samstag ist die Bedingung falsch, die Schleife endet und `ahead` steht auf 3. Weil `days` mit dem nächsten Mittwoch endet, findet die Schleife sicher einen offenen Tag und liest nicht über das Ende des Arrays hinaus.
 :::
 ::::
 
@@ -120,7 +120,7 @@ Die Prüfung auf `NaN` steht zuerst. Jeder Vergleich mit `NaN` ergibt `false`, a
 
 | Fehler | Was hilft |
 |---|---|
-| `if (today = 'Samstag')` weist zu, statt zu vergleichen, und ist immer wahr. | Mit `===` vergleichen. |
+| `if (today = 'Samstag')` weist zu, statt zu vergleichen. Die Bedingung ist immer wahr. | Mit `===` vergleichen. |
 | `if (day === 'Mittwoch' \|\| 'Samstag')` gilt immer als wahr. | Beide Vergleiche ausschreiben, `day === 'Mittwoch' \|\| day === 'Samstag'`. |
 | Ein `case` ohne `break` läuft in den nächsten Fall. | Jeden Fall mit `break` beenden. |
 | `for (const day in week)` liefert die Stellen als Text, nicht die Tage. | Für Arrays `for...of` verwenden. |

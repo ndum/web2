@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::assignment
-Martina Hostettler meldet einen Fehler. Der Verein hat zwei weitere Zelte für vier Personen gekauft, und ein Freiwilliger hat sie mit einer kleinen Funktion in den Katalog eingetragen.
+Martina Hostettler meldet einen Fehler. Der Verein hat zwei weitere Zelte für vier Personen gekauft und ein Freiwilliger hat sie mit einer kleinen Funktion in den Katalog eingetragen.
 
 > Seit die neuen Zelte im Katalog sind, passiert etwas Seltsames. Leiht jemand eines davon aus, steht das andere auch als ausgeliehen da. Dabei haben wir zwei.
 
@@ -32,7 +32,7 @@ Weist du eine Zahl einer zweiten Variablen zu, bekommt diese eine Kopie des Wert
 
 ::code{file="examples/01-javascript/values-and-references/{lang}/references.mjs"}
 
-`copy += 1` ändert nur `copy`, `count` bleibt 3. `sameTent` zeigt dagegen auf dasselbe Zelt wie `tent`, darum ist das Datum über beide Namen zu sehen, und `===` meldet `true`. So verhalten sich alle Objekte, also auch Arrays, Datumswerte und Funktionen. Kopiert werden beim Zuweisen nur primitive Werte wie Strings, Zahlen, Wahrheitswerte, `null` und `undefined`.
+`copy += 1` ändert nur `copy`, `count` bleibt 3. `sameTent` zeigt dagegen auf dasselbe Zelt wie `tent`, darum ist das Datum über beide Namen zu sehen und `===` meldet `true`. So verhalten sich alle Objekte, also auch Arrays, Datumswerte und Funktionen. Kopiert werden beim Zuweisen nur primitive Werte wie Strings, Zahlen, Wahrheitswerte, `null` und `undefined`.
 
 ## Objekte in Funktionen
 
@@ -62,7 +62,7 @@ Das nächste Beispiel kopiert ein Zelt, das ein Array mit seinen Teilen hat.
 
 Nach `{ ...tent }` hat die Kopie ihr eigenes Feld `availableFrom`, das Ausleihen der Kopie lässt das Original unverändert. Das Array `parts` hat Spread aber nicht kopiert, nur den Verweis darauf. Original und Kopie teilen sich die Teile, darum hat das Original danach drei. Spread kopiert also flach, nur die oberste Ebene.
 
-`structuredClone` aus der Einheit [J9 JSON und Datenformate](../../js/json/#kopien) kopiert dagegen tief, mit allen Objekten und Arrays darin. Die Kopie `deepCopy` hat darum eigene Teile, und `pop` nimmt dem Original keines weg. Funktionen kann `structuredClone` nicht kopieren und meldet dann einen Fehler, und bei Objekten einer Klasse geht die Klasse verloren. Für Daten wie den Katalog, die als JSON vom Server kommen, passt es.
+`structuredClone` aus der Einheit [J9 JSON und Datenformate](../../js/json/#kopien) kopiert dagegen tief, mit allen Objekten und Arrays darin. Die Kopie `deepCopy` hat darum eigene Teile und `pop` nimmt dem Original keines weg. Funktionen kann `structuredClone` nicht kopieren und meldet dann einen Fehler. Bei Objekten einer Klasse geht die Klasse verloren. Für Daten wie den Katalog, die als JSON vom Server kommen, passt es.
 
 ## Vergleichen
 
@@ -78,23 +78,23 @@ Statt ein Ding im Katalog zu ändern, kann eine Funktion eine neue Liste zurück
 
 ::code{file="examples/01-javascript/values-and-references/{lang}/update.mjs"}
 
-Die Pfeilfunktion in `map` gibt für das Ding mit der gesuchten `id` ein neues Objekt mit dem Datum zurück und für alle anderen Dinge das alte Objekt. Die neue Liste übernimmt so alle Dinge, die sich nicht geändert haben, als Verweis, nur das ausgeliehene Zelt ist neu. Das kostet wenig Speicher, und ein einziger Vergleich mit `===` zeigt, ob sich ein Ding geändert hat. React zum Beispiel erkennt Änderungen am Zustand auf diese Weise. Vue bemerkt zwar auch Änderungen an bestehenden Objekten, wie Teil 5 zeigt. Eine Funktion ohne Nebenwirkung bleibt trotzdem leichter zu verstehen und zu testen, weil sie nur über ihren Rückgabewert wirkt.
+Die Pfeilfunktion in `map` gibt für das Ding mit der gesuchten `id` ein neues Objekt mit dem Datum zurück und für alle anderen Dinge das alte Objekt. Die neue Liste übernimmt so alle Dinge, die sich nicht geändert haben, als Verweis, nur das ausgeliehene Zelt ist neu. Das kostet wenig Speicher und ein einziger Vergleich mit `===` zeigt, ob sich ein Ding geändert hat. React zum Beispiel erkennt Änderungen am Zustand auf diese Weise. Vue bemerkt zwar auch Änderungen an bestehenden Objekten, wie Teil 5 zeigt. Eine Funktion ohne Nebenwirkung bleibt trotzdem leichter zu verstehen und zu testen, weil sie nur über ihren Rückgabewert wirkt.
 
 ## Im Code
 
-Hier untersuchst du die beiden Funktionen aus `params.mjs`. Schreib vor jeder Änderung auf, was du erwartest, und prüf es dann mit «Bearbeiten» und «Ausführen».
+Hier untersuchst du die beiden Funktionen aus `params.mjs`. Schreib vor jeder Änderung auf, was du erwartest. Prüf es dann mit «Bearbeiten» und «Ausführen».
 
 ::code{file="examples/01-javascript/values-and-references/{lang}/params.mjs"}
 
 1. Ersetze in `markAsLent` die Zeile durch `item = { ...item, availableFrom: '2026-11-14' }`. Was gibt das Programm jetzt aus?
 2. Stelle die Zeile wieder her. Lass `shout` den Namen mit `return name.toUpperCase()` zurückgeben und hänge am Schluss `console.log(shout(name), name)` an. Was zeigt die neue Zeile?
-3. Hänge stattdessen `console.log(drill === { ...drill }, drill.name === name)` an. Was erscheint, und warum?
+3. Hänge stattdessen `console.log(drill === { ...drill }, drill.name === name)` an. Was erscheint und warum?
 4. Warum darf `markAsLent` das Objekt ändern, obwohl `drill` mit `const` angelegt ist?
 
 :::solution[Antworten]
-1. `null Bohrmaschine`. Die Zuweisung gibt nur dem Parameter `item` ein neues Objekt. `drill` zeigt weiter auf das alte, und das hat niemand geändert.
+1. `null Bohrmaschine`. Die Zuweisung gibt nur dem Parameter `item` ein neues Objekt. `drill` zeigt weiter auf das alte. Das hat niemand geändert.
 2. `BOHRMASCHINE Bohrmaschine`. `toUpperCase` liefert einen neuen String, den `shout` jetzt zurückgibt. `name` behält seinen Wert, denn ein String lässt sich nicht verändern.
-3. `false true`. Spread legt ein neues Objekt an, und `===` vergleicht bei Objekten die Verweise. Zwei Strings vergleicht `===` dagegen nach ihrem Inhalt.
+3. `false true`. Spread legt ein neues Objekt an und `===` vergleicht bei Objekten die Verweise. Zwei Strings vergleicht `===` dagegen nach ihrem Inhalt.
 4. `const` verhindert nur, dass `drill` einen anderen Wert bekommt. Die Felder des Objekts, auf das die Variable zeigt, lassen sich trotzdem ändern, auch über den Parameter einer Funktion.
 :::
 
@@ -108,7 +108,7 @@ npm test
 ```
 
 ::::exercise[Einstieg]
-Korrigiere `addCopies` in `src/catalog.js`. Jede Kopie soll ein eigenes Objekt mit der nächsten freien Nummer sein, und das übergebene Ding soll unverändert bleiben. Die Tests in `level-1.test.js` prüfen das.
+Korrigiere `addCopies` in `src/catalog.js`. Jede Kopie soll ein eigenes Objekt mit der nächsten freien Nummer sein und das übergebene Ding soll unverändert bleiben. Die Tests in `level-1.test.js` prüfen das.
 
 :::solution[Lösung]
 Eine Zeile genügt, `items.push({ ...thing, id: items.length + 1 })`. Spread legt bei jedem Durchgang ein neues Objekt an und übernimmt alle Felder, `id` dahinter überschreibt die Nummer. Weil die Funktion `thing.id` nicht mehr setzt, bleibt das übergebene Ding unverändert.
@@ -116,12 +116,12 @@ Eine Zeile genügt, `items.push({ ...thing, id: items.length + 1 })`. Spread leg
 ::::
 
 ::::exercise[Vertiefung]
-Ein Freiwilliger ergänzt bei einem Ding ein Teil, etwa beim Zelt eine Plane. `addPart` in `src/catalog.js` ändert dafür das Ding im übergebenen Array. Schreib die Funktion so um, dass sie eine neue Liste zurückgibt, in der das Ding ein neues Array `parts` mit dem zusätzlichen Teil hat. Die alte Liste, ihre Dinge und deren Teile bleiben unverändert, und alle anderen Dinge bleiben dieselben Objekte.
+Ein Freiwilliger ergänzt bei einem Ding ein Teil, etwa beim Zelt eine Plane. `addPart` in `src/catalog.js` ändert dafür das Ding im übergebenen Array. Schreib die Funktion so um, dass sie eine neue Liste zurückgibt, in der das Ding ein neues Array `parts` mit dem zusätzlichen Teil hat. Die alte Liste, ihre Dinge und deren Teile bleiben unverändert. Alle anderen Dinge bleiben dieselben Objekte.
 
 :::solution[Lösung]
 ::code{file="exercises/01-javascript/references/solution/{lang}/src/catalog.js" lines="9-13"}
 
-`map` baut die neue Liste. Für das gesuchte Ding entsteht mit `{ ...item }` ein neues Objekt, doch Spread kopiert nur die oberste Ebene, und das Array `parts` wäre noch dasselbe wie im alten Ding. Darum bekommt das neue Objekt mit `[...item.parts, part]` ein eigenes Array mit dem zusätzlichen Teil. Alle anderen Dinge übernimmt `map` unverändert, der dritte Test prüft das mit `toBe`, also mit `===`. Eine Schleife `for...of`, die eine neue Liste füllt, besteht die Tests ebenso.
+`map` baut die neue Liste. Für das gesuchte Ding entsteht mit `{ ...item }` ein neues Objekt, doch Spread kopiert nur die oberste Ebene. Das Array `parts` wäre noch dasselbe wie im alten Ding. Darum bekommt das neue Objekt mit `[...item.parts, part]` ein eigenes Array mit dem zusätzlichen Teil. Alle anderen Dinge übernimmt `map` unverändert, der dritte Test prüft das mit `toBe`, also mit `===`. Eine Schleife `for...of`, die eine neue Liste füllt, besteht die Tests ebenso.
 :::
 ::::
 
@@ -149,8 +149,8 @@ Mit Spread allein teilen sich alle Kopien dasselbe Array `parts`. `structuredClo
 ## Selbstcheck
 
 ::::selfcheck
-1. Was gibt `const a = { n: 1 }; const b = a; b.n = 2; console.log(a.n)` aus, und warum?
-2. Wann genügt eine Kopie mit Spread, und wann braucht es `structuredClone`?
+1. Was gibt `const a = { n: 1 }; const b = a; b.n = 2; console.log(a.n)` aus und warum?
+2. Wann genügt eine Kopie mit Spread und wann braucht es `structuredClone`?
 3. Eine Funktion bekommt ein Array und ruft darauf `sort()` auf. Was merkt die Stelle, die sie aufgerufen hat?
 4. Warum lässt sich mit `===` schnell erkennen, ob sich ein Ding geändert hat, wenn Funktionen nie bestehende Objekte ändern?
 

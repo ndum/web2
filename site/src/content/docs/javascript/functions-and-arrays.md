@@ -37,7 +37,7 @@ Eine Funktion, die du einer anderen Funktion übergibst, damit diese sie aufruft
 
 ::code{file="examples/01-javascript/functions-and-arrays/{lang}/callbacks.mjs"}
 
-`forEachItem` zeigt, was dabei passiert. Die Schleife steckt in der Funktion, und der Callback sagt, was mit jedem Element geschehen soll. `forEach` ist die eingebaute Variante und übergibt dem Callback neben dem Element auch seine Stelle. Die folgenden Methoden funktionieren alle nach diesem Muster, sie unterscheiden sich darin, was sie mit den Ergebnissen des Callbacks machen.
+`forEachItem` zeigt, was dabei passiert. Die Schleife steckt in der Funktion und der Callback sagt, was mit jedem Element geschehen soll. `forEach` ist die eingebaute Variante und übergibt dem Callback neben dem Element auch seine Stelle. Die folgenden Methoden funktionieren alle nach diesem Muster, sie unterscheiden sich darin, was sie mit den Ergebnissen des Callbacks machen.
 
 ## map und filter
 
@@ -45,7 +45,7 @@ Eine Funktion, die du einer anderen Funktion übergibst, damit diese sie aufruft
 
 ::code{file="examples/01-javascript/functions-and-arrays/{lang}/map-filter.mjs"}
 
-Beide Methoden ändern die alte Liste nicht, sie liefern eine neue. Darum lassen sie sich verketten. Die letzte Anweisung filtert zuerst das Werkzeug, das da ist, und macht aus den übrigen Dingen eine Liste von Namen. `filter` steht dabei vorne, weil nach `map` nur noch Namen übrig sind und sich Kategorie und Verfügbarkeit nicht mehr prüfen lassen.
+Beide Methoden ändern die alte Liste nicht, sie liefern eine neue. Darum lassen sie sich verketten. Die letzte Anweisung filtert zuerst das Werkzeug, das da ist. Aus den übrigen Dingen macht sie dann eine Liste von Namen. `filter` steht dabei vorne, weil nach `map` nur noch Namen übrig sind und sich Kategorie und Verfügbarkeit nicht mehr prüfen lassen.
 
 ## find, some und every
 
@@ -70,11 +70,11 @@ Ein Zugriff wie `items.find((item) => item.id === 99).name` wirft deshalb einen 
 
 ::code{file="examples/01-javascript/functions-and-arrays/{lang}/reduce.mjs"}
 
-Die erste Summe beginnt beim Startwert 0, und jeder Aufruf des Callbacks zählt ein Pfand dazu. Die zweite Auswertung beginnt mit einem leeren Objekt und zählt für jede Kategorie mit, wie oft sie vorkommt. `counts[item.category] ?? 0` liefert 0, solange eine Kategorie noch fehlt. Der Callback gibt `counts` am Schluss zurück, denn sein Rückgabewert ist das bisherige Ergebnis der nächsten Runde. Seit 2024 kennt JavaScript für das Gruppieren auch `Object.groupBy`, das die Dinge einer Kategorie als Liste sammelt. Für eine Zählung genügt `reduce`.
+Die erste Summe beginnt beim Startwert 0 und jeder Aufruf des Callbacks zählt ein Pfand dazu. Die zweite Auswertung beginnt mit einem leeren Objekt und zählt für jede Kategorie mit, wie oft sie vorkommt. `counts[item.category] ?? 0` liefert 0, solange eine Kategorie noch fehlt. Der Callback gibt `counts` am Schluss zurück, denn sein Rückgabewert ist das bisherige Ergebnis der nächsten Runde. Seit 2024 kennt JavaScript für das Gruppieren auch `Object.groupBy`, das die Dinge einer Kategorie als Liste sammelt. Für eine Zählung genügt `reduce`.
 
 ## Sortieren ohne Nebenwirkung
 
-`sort` sortiert ein Array an Ort und Stelle und ändert damit das Original. `toSorted` liefert eine sortierte Kopie. Wie verglichen wird, sagt eine Vergleichsfunktion. Sie liefert eine negative Zahl, wenn `a` vor `b` kommt, eine positive, wenn `b` vor `a` kommt, und 0, wenn beide gleich sind.
+`sort` sortiert ein Array an Ort und Stelle und ändert damit das Original. `toSorted` liefert eine sortierte Kopie. Wie verglichen wird, sagt eine Vergleichsfunktion. Sie liefert eine negative Zahl, wenn `a` vor `b` kommt. Kommt `b` vor `a`, liefert sie eine positive Zahl. Sind beide gleich, liefert sie 0.
 
 ::code{file="examples/01-javascript/functions-and-arrays/{lang}/sort.mjs"}
 
@@ -100,9 +100,9 @@ Mit `reduce` lässt sich manches falsch machen, ohne dass JavaScript sofort eine
 4. Was gibt `[].reduce((sum, item) => sum + item.deposit)` aus, ohne Startwert und mit einer leeren Liste?
 
 :::solution[Antworten]
-1. Die erste Zählung gibt `[object Object]502020` aus. Ohne Startwert nimmt `reduce` das erste Element als Startwert, die Bohrmaschine, und ein Objekt plus eine Zahl ergibt Text. Die zweite Zählung zählt in die Bohrmaschine hinein. Das Objekt bekommt die Felder `Camping: 1` und `Werkzeug: 2`, und weil die Bohrmaschine selbst nicht gezählt wird, fehlt ein Werkzeug.
+1. Die erste Zählung gibt `[object Object]502020` aus. Ohne Startwert nimmt `reduce` das erste Element als Startwert, also die Bohrmaschine. Ein Objekt plus eine Zahl ergibt Text. Die zweite Zählung zählt in die Bohrmaschine hinein. Das Objekt bekommt die Felder `Camping: 1` und `Werkzeug: 2`. Weil die Bohrmaschine selbst nicht gezählt wird, fehlt ein Werkzeug.
 2. `50`. `Math.max` gibt in jeder Runde den grösseren der beiden Werte zurück, das bisher grösste Pfand oder das des nächsten Dings. Am Schluss bleibt das Pfand des Zelts.
-3. Zum Beispiel `const counts = {}` und darunter `for (const item of items) counts[item.category] = (counts[item.category] ?? 0) + 1`. Die Schleife ändert eine Variable ausserhalb, `reduce` liefert das Ergebnis als einen Ausdruck. Beides ergibt dasselbe Objekt, und viele finden die Schleife leichter zu lesen.
+3. Zum Beispiel `const counts = {}` und darunter `for (const item of items) counts[item.category] = (counts[item.category] ?? 0) + 1`. Die Schleife ändert eine Variable ausserhalb, `reduce` liefert das Ergebnis als einen Ausdruck. Beides ergibt dasselbe Objekt und viele finden die Schleife leichter zu lesen.
 4. Nichts, das Programm bricht mit dem `TypeError` `Reduce of empty array with no initial value` ab. Ohne Startwert und ohne Element hat `reduce` nichts, womit es beginnen könnte. Gib den Startwert deshalb immer an.
 :::
 
@@ -115,7 +115,7 @@ npm install
 npm test
 ```
 
-Mit `npm run overview` siehst du die Übersicht, die deine Funktionen verwendet. Zu Beginn fehlen darin die Beträge, und beide Reservationen gelten als unvollständig.
+Mit `npm run overview` siehst du die Übersicht, die deine Funktionen verwendet. Zu Beginn fehlen darin die Beträge. Beide Reservationen gelten als unvollständig.
 
 ::::exercise[Einstieg]
 Schreib in `src/catalog.js` die Funktion `allBack(items, ids)`. Sie bekommt die Nummern der Dinge einer Reservation und liefert `true`, wenn alle diese Dinge da sind. Eine Nummer, die es im Katalog nicht gibt, zählt als nicht da, ohne dass die Funktion abbricht. Für die Bohrmaschine und den Raclette-Ofen, `[1, 3]`, liefert sie `true`, zusammen mit dem Zelt, `[1, 2, 3]`, aber `false`.
@@ -123,7 +123,7 @@ Schreib in `src/catalog.js` die Funktion `allBack(items, ids)`. Sie bekommt die 
 :::solution[Lösung]
 ::code{file="exercises/01-javascript/arrays/solution/{lang}/src/catalog.js" lines="1-5"}
 
-`every` liefert `true`, wenn der Callback für jede Nummer `true` liefert, und hört bei der ersten Nummer auf, für die das nicht gilt. Für jede Nummer sucht `find` das passende Ding. Gibt es die Nummer nicht, liefert `find` `undefined`, und `?.` gibt dann ebenfalls `undefined` zurück, statt einen `TypeError` zu werfen. `undefined === null` ist falsch, darum zählt eine fehlende Nummer als nicht da.
+`every` liefert `true`, wenn der Callback für jede Nummer `true` liefert. Bei der ersten Nummer, für die das nicht gilt, hört es auf. Für jede Nummer sucht `find` das passende Ding. Gibt es die Nummer nicht, liefert `find` `undefined` und `?.` gibt dann ebenfalls `undefined` zurück, statt einen `TypeError` zu werfen. `undefined === null` ist falsch, darum zählt eine fehlende Nummer als nicht da.
 :::
 ::::
 
@@ -138,12 +138,12 @@ Schreib die Funktion `depositByCategory(items)`. Sie liefert ein Objekt, das fü
 ::::
 
 ::::exercise[Knobelei]
-Schreib die Funktion `createFilter(criteria)`. Sie bekommt ein Objekt mit den Kriterien `category`, `query` und `onlyAvailable`, jedes davon optional, und liefert eine Funktion, die `filter` verwenden kann. Der Suchtext soll ohne Rücksicht auf Gross- und Kleinschreibung im Namen vorkommen.
+Schreib die Funktion `createFilter(criteria)`. Sie bekommt ein Objekt mit den Kriterien `category`, `query` und `onlyAvailable`, jedes davon optional. Sie liefert eine Funktion, die `filter` verwenden kann. Der Suchtext soll ohne Rücksicht auf Gross- und Kleinschreibung im Namen vorkommen.
 
 :::solution[Lösung]
 ::code{file="exercises/01-javascript/arrays/solution/{lang}/src/catalog.js" lines="17-24"}
 
-Die Funktion zerlegt das Objekt mit den Kriterien schon in der Parameterliste, und `= {}` erlaubt auch einen Aufruf ohne Argument. Den Suchtext bereitet sie einmal vor, nicht bei jedem Ding. Die zurückgegebene Funktion prüft jedes Kriterium nur, wenn es angegeben ist, `!category ||` lässt jedes Ding durch, solange keine Kategorie gesetzt ist. Einen solchen Filter brauchst du in Teil 3 wieder, wenn der Katalog in Vue ein Suchfeld bekommt.
+Die Funktion zerlegt das Objekt mit den Kriterien schon in der Parameterliste und `= {}` erlaubt auch einen Aufruf ohne Argument. Den Suchtext bereitet sie einmal vor, nicht bei jedem Ding. Die zurückgegebene Funktion prüft jedes Kriterium nur, wenn es angegeben ist, `!category ||` lässt jedes Ding durch, solange keine Kategorie gesetzt ist. Einen solchen Filter brauchst du in Teil 3 wieder, wenn der Katalog in Vue ein Suchfeld bekommt.
 :::
 ::::
 
@@ -153,7 +153,7 @@ Die Funktion zerlegt das Objekt mit den Kriterien schon in der Parameterliste, u
 |---|---|
 | `map` mit geschweiften Klammern liefert eine Liste voller `undefined`. | Im Block `return` schreiben oder die Klammern weglassen. |
 | Das Ergebnis von `forEach` wird weiterverwendet und ist `undefined`. | `forEach` liefert nichts. Für eine neue Liste `map` oder `filter` nehmen. |
-| `find` findet nichts, und der Zugriff auf `.name` wirft einen `TypeError`. | Das Ergebnis prüfen oder `?.name` schreiben. |
+| `find` findet nichts und der Zugriff auf `.name` wirft einen `TypeError`. | Das Ergebnis prüfen oder `?.name` schreiben. |
 | `reduce` ohne Startwert meldet bei einer leeren Liste einen `TypeError`. | Den Startwert immer angeben. |
 | `sort` ändert den Katalog für alle, die ihn verwenden. | `toSorted` verwenden. |
 | Zahlen werden mit `sort()` als Text sortiert, 10 kommt vor 9. | Eine Vergleichsfunktion wie `(a, b) => a - b` übergeben. |
@@ -163,7 +163,7 @@ Die Funktion zerlegt das Objekt mit den Kriterien schon in der Parameterliste, u
 
 ::::selfcheck
 1. Was ist der Unterschied zwischen `map` und `forEach`?
-2. Was liefert `find`, wenn kein Element passt, und was `filter`?
+2. Was liefern `find` und `filter`, wenn kein Element passt?
 3. Wozu dient das zweite Argument von `reduce`?
 4. Warum verwendet der Kurs `toSorted` statt `sort`?
 
@@ -176,5 +176,5 @@ Die Funktion zerlegt das Objekt mit den Kriterien schon in der Parameterliste, u
 ::::
 
 :::assignment
-Die Auswertungen haben den Vorstand überzeugt. Als Nächstes zieht der Katalog auf den Server des Vereins, und die Übersicht soll ihn von dort holen.
+Die Auswertungen haben den Vorstand überzeugt. Als Nächstes zieht der Katalog auf den Server des Vereins. Die Übersicht soll ihn von dort holen.
 :::

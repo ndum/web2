@@ -6,7 +6,7 @@ sidebar:
 ---
 
 ::::step{n="4"}
-Er kennt die Bohrmaschine, weiss, ob ein Ding da ist, und rechnet die Tage einer Ausleihe. In diesem Schritt nimmt er die neun Dinge von der Theke als Objekte in ein Array auf und zählt, was da ist.
+Er kennt die Bohrmaschine, rechnet die Tage einer Ausleihe und weiss, ob ein Ding da ist. In diesem Schritt nimmt er die neun Dinge von der Theke als Objekte in ein Array auf und zählt, was da ist.
 
 :::details[Code bis Schritt 3]
 ::code{file="examples/js/functions/{lang}/desk.mjs"}
@@ -26,7 +26,7 @@ Nach diesem Schritt kannst du
 
 ## Ein Ding als Objekt
 
-In Schritt 1 standen die Angaben zur Bohrmaschine in einzelnen Variablen, und `isIn` aus Schritt 3 bekam schon ein kleines Objekt. Ein Objekt fasst solche Werte unter Namen zusammen, den Schlüsseln. Du liest einen Wert mit einem Punkt, `item.deposit`, oder mit eckigen Klammern, wenn der Schlüssel in einer Variablen steht.
+In Schritt 1 standen die Angaben zur Bohrmaschine in einzelnen Variablen und `isIn` aus Schritt 3 bekam schon ein kleines Objekt. Ein Objekt fasst solche Werte unter Namen zusammen, den Schlüsseln. Du liest einen Wert mit einem Punkt, `item.deposit`, oder mit eckigen Klammern, wenn der Schlüssel in einer Variablen steht.
 
 ::code{file="examples/js/objects-and-arrays/{lang}/item.mjs"}
 
@@ -34,11 +34,11 @@ In Schritt 1 standen die Angaben zur Bohrmaschine in einzelnen Variablen, und `i
 
 ## Der Katalog als Array
 
-Ein Array ist eine geordnete Liste. Die Zählung der Stellen beginnt bei 0, `items[0]` ist das erste Ding, und `items.length` sagt, wie viele es sind. Die Abbildung zeigt, wo der Raclette-Ofen im Array der neun Dinge von der Theke landet.
+Ein Array ist eine geordnete Liste. Die Zählung der Stellen beginnt bei 0, `items[0]` ist das erste Ding und `items.length` sagt, wie viele es sind. Die Abbildung zeigt, wo der Raclette-Ofen im Array der neun Dinge von der Theke landet.
 
 ![Der Raclette-Ofen als Objekt im Array. Links ein Objekt für den Raclette-Ofen mit den Schlüsseln id, name, deposit und availableFrom und ihren Werten 3, Raclette-Ofen, 30 und null. Ein Pfeil führt in ein Array mit den neun Dingen von der Theke. Das Objekt steht dort an der dritten Stelle, items\[2\], nach der Bohrmaschine in items\[0\] und dem Zelt für vier Personen in items\[1\]. Die übrigen sechs Dinge stehen in items\[3\] bis items\[8\].](../../../assets/figures/de/j4-object-in-array.svg)
 
-Im Theken-Helfer stehen die neun Dinge von der Theke in einem Array, eines pro Zeile. Eine Schleife aus Schritt 2 geht sie der Reihe nach durch, und `isIn` aus Schritt 3 sagt, ob ein Ding da ist. Was da ist, zählt `inStock`, das Pfand der ausgeliehenen Dinge zählt `depositOut`.
+Im Theken-Helfer stehen die neun Dinge von der Theke in einem Array, eines pro Zeile. Eine Schleife aus Schritt 2 geht sie der Reihe nach durch und `isIn` aus Schritt 3 sagt, ob ein Ding da ist. Was da ist, zählt `inStock`, das Pfand der ausgeliehenen Dinge zählt `depositOut`.
 
 ::code{file="examples/js/objects-and-arrays/{lang}/desk.mjs"}
 
@@ -57,7 +57,7 @@ Das nächste Beispiel führt eine Liste mit den ids der Dinge, die ausgeliehen s
 
 ::code{file="examples/js/objects-and-arrays/{lang}/methods.mjs"}
 
-Wird der Velo-Anhänger ausgeliehen, kommt seine `id` 9 mit `push` ans Ende der Liste. Ob der Beamer ausgeliehen ist, beantwortet `lent.includes(6)` mit `false`, denn die 6 steht nicht in der Liste. Kommt die Festbankgarnitur zurück, braucht `splice` die Stelle ihrer `id`, und die liefert `indexOf`. Weil `push` und `splice` das Array selbst ändern, sieht jede Stelle im Code, die `lent` verwendet, die neue Liste.
+Wird der Velo-Anhänger ausgeliehen, kommt seine `id` 9 mit `push` ans Ende der Liste. Ob der Beamer ausgeliehen ist, beantwortet `lent.includes(6)` mit `false`, denn die 6 steht nicht in der Liste. Kommt die Festbankgarnitur zurück, braucht `splice` die Stelle ihrer `id`. Die liefert `indexOf`. Weil `push` und `splice` das Array selbst ändern, sieht jede Stelle im Code, die `lent` verwendet, die neue Liste.
 
 ## Verweise und Kopien
 
@@ -75,7 +75,7 @@ Mit Destrukturieren holst du mehrere Werte auf einmal aus einem Array oder einem
 
 ::code{file="examples/js/objects-and-arrays/{lang}/destructure.mjs"}
 
-`const [first, ...rest] = items` nimmt das erste Ding und sammelt den Rest in einem neuen Array. `const { name, availableFrom, category = 'ohne Kategorie' } = items[1]` holt zwei Felder und setzt einen Standardwert, weil das Zelt in diesem Array keine Kategorie hat. Die letzte Zeile fragt nach dem Namen des Besitzers, den es nicht gibt. Ohne Schutz würde `items[1].owner.name` einen `TypeError` werfen, denn `owner` ist `undefined`. Die optionale Verkettung `?.` bricht in diesem Fall ab und liefert `undefined`, und `??` setzt dafür «Verein» ein.
+`const [first, ...rest] = items` nimmt das erste Ding und sammelt den Rest in einem neuen Array. `const { name, availableFrom, category = 'ohne Kategorie' } = items[1]` holt zwei Felder und setzt einen Standardwert, weil das Zelt in diesem Array keine Kategorie hat. Die letzte Zeile fragt nach dem Namen des Besitzers, den es nicht gibt. Ohne Schutz würde `items[1].owner.name` einen `TypeError` werfen, denn `owner` ist `undefined`. Die optionale Verkettung `?.` bricht in diesem Fall ab und liefert `undefined`. `??` setzt dafür «Verein» ein.
 
 Destrukturieren funktioniert auch bei Parametern, `function describe({ name, deposit })` holt die Felder direkt aus dem übergebenen Objekt. In Vue begegnet dir das bei Composables, die mehrere Werte in einem Objekt zurückgeben, etwa `const { favorites, toggle } = useFavorites()`.
 
@@ -97,12 +97,12 @@ Schreibe eine Funktion `byId(items, id)`, die das Ding mit dieser `id` liefert, 
 :::solution[Lösung]
 ::code{file="examples/js/objects-and-arrays/{lang}/solution-2.mjs"}
 
-Die Schleife gibt das Ding zurück, sobald die `id` passt, und beendet damit auch die Funktion. Findet sie keines, liefert die letzte Zeile `undefined`. Kürzer geht es mit `items.find((item) => item.id === id)`, Teil 1 zeigt diese Methoden der Arrays.
+Sobald die `id` passt, gibt die Schleife das Ding zurück und beendet damit auch die Funktion. Findet sie keines, liefert die letzte Zeile `undefined`. Kürzer geht es mit `items.find((item) => item.id === id)`, Teil 1 zeigt diese Methoden der Arrays.
 :::
 ::::
 
 ::::exercise[Knobelei]
-Ein Mitglied merkt sich seine Favoriten als Array von ids, `[3, 6, 8]`. Es will den Beamer mit der `id` 6 von der Liste nehmen. Kopiere die Liste, bevor du die `id` entfernst, und zeige mit einer Ausgabe, dass die alte Liste gleich bleibt.
+Ein Mitglied merkt sich seine Favoriten als Array von ids, `[3, 6, 8]`. Es will den Beamer mit der `id` 6 von der Liste nehmen. Kopiere die Liste, bevor du die `id` entfernst. Zeige dann mit einer Ausgabe, dass die alte Liste gleich bleibt.
 
 :::solution[Lösung]
 ::code{file="examples/js/objects-and-arrays/{lang}/solution-3.mjs"}
@@ -126,7 +126,7 @@ Ein Mitglied merkt sich seine Favoriten als Array von ids, `[3, 6, 8]`. Es will 
 ::::selfcheck
 1. Warum ändert `sameDrill.deposit = 25` auch `items[0]`?
 2. Wann brauchst du `item[key]` statt `item.key`?
-3. Was liefert `items.length` nach einem `push`, und an welcher Stelle steht das neue Ding?
+3. Was liefert `items.length` nach einem `push` und an welcher Stelle steht das neue Ding?
 
 :::solution[Antworten]
 1. `sameDrill` und `items[0]` sind zwei Namen für dasselbe Objekt. Die Zuweisung ändert das Objekt selbst, nicht eine der Variablen.
