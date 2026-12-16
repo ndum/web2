@@ -6,25 +6,25 @@ sidebar:
   order: 4
 ---
 
-Use this grid to judge whether you are ready for part 1. Read each row and solve the check task next to it without looking anything up. If it feels easy, you have reached the goal. If not, the link in the last column takes you to the right place.
+This grid helps you decide whether you're ready for part 1. Go through the rows and solve each check task without looking anything up. If a task comes easily, you have reached that goal, and if it doesn't, the link in the last column leads you to the place to review.
 
 | I can … | Check task | Look it up |
 |---|---|---|
-| explain how a chapter is structured and where to find exercises, tests and solutions | List the parts of a chapter in the right order. | [Course overview](../overview/#working-with-the-course) |
-| describe what the app should do for the members of Lorraine Commons | Write a user story following the pattern "As a member, I want …, so that …". | [Course overview](../overview/#lorraine-commons) |
-| use AI tools in a way that makes me learn | Write a request that asks for a hint instead of a solution, and explain how you show in the screencast of your project that you understand your code. | [Course overview](../overview/#learning-with-ai) |
+| explain how a chapter is laid out and where to find exercises, tests and solutions | List the parts of a chapter in the right order. | [Course overview](../overview/#working-with-the-course) |
+| describe what the app should do for the members of Lorraine Commons | Write a user story in the form "As a member, I want …, so that …". | [Course overview](../overview/#lorraine-commons) |
+| use AI tools in a way that keeps me learning | Write a request that asks for a hint instead of a solution, and explain how you show in the screencast of your project that you understand your code. | [Course overview](../overview/#learning-with-ai) |
 | set up Node.js, npm, Git and an editor for Vue | Print the versions of Node.js, npm and Git in the terminal. | [Setup](../setup/) |
 | install, test and start an exercise project | Run `npm install`, `npm test` and `npm run dev` in the setup project and open the app in the browser. | [Setup](../setup/#the-setup-project) |
-| read the message of a failing test | Change the name in `App.vue` of the setup project and explain what the test's message says. | [Setup](../setup/#exercises-and-tests) |
+| read the message of a failing test | Change the name in `App.vue` of the setup project and explain what the message of the test says. | [Setup](../setup/#exercises-and-tests) |
 | run JavaScript in the DevTools console and read error messages | Open the console on this page and type `typeof null`. | [Setup](../setup/#the-browser-devtools) |
 | predict the output of short JavaScript code | Take the entry test and work through the units it names. | [Entry test](../entry-test/) |
-| use values, functions, objects and arrays in JavaScript with confidence | Solve the "Challenge" exercise of the unit "J3 Functions and scope" without help. | [JS workshop](../../js/) |
+| use values, functions, objects and arrays in JavaScript with confidence | Solve the exercise "Challenge" of the unit "J3 Functions and scope" without help. | [JS workshop](../../js/) |
 
-For part 1 you mainly need a setup that works and the basics from the entry test. Whatever you still lack from the JS workshop you can also refresh along the way, since the chapters point to the matching units.
+What part 1 needs most is a setup that works and the basics from the entry test. Gaps from the JS workshop can be filled along the way, because the chapters point to the units they rely on.
 
 ## Review exercises
 
-These exercises go over the basics of JavaScript from the JS workshop and the setup once more. Solve them without an editor and without looking anything up before you open the solution.
+These exercises take you through the basics of JavaScript from the JS workshop and through the setup once more. Solve them without an editor and without looking anything up before you open the solution.
 
 ::::exercise[Predict]
 The counter helper is supposed to print the opening hours for two days. What does the program print?
@@ -32,7 +32,7 @@ The counter helper is supposed to print the opening hours for two days. What doe
 ::code{file="examples/js/review/{lang}/fall-through.mjs" run="false"}
 
 :::solution[Solution]
-The program prints three lines, `Wednesday 5 to 7 p.m.`, `Wednesday 10 a.m. to 1 p.m.` and `Friday closed`. The case `'Wednesday'` has no `break`, so execution falls through into the case `'Saturday'` and only stops at the `break` there. No case matches Friday, so `default` takes over. With a `break` after the first output, Wednesday would show only its own hours.
+The program prints three lines, `Wednesday 5 to 7 p.m.`, `Wednesday 10 a.m. to 1 p.m.` and `Friday closed`. The case `'Wednesday'` has no `break`, so execution falls through into the case `'Saturday'` and stops only at the `break` there. No case matches Friday, and `default` takes over. With a `break` after the first output, Wednesday shows only its own hours.
 :::
 ::::
 
@@ -42,7 +42,7 @@ The program prints three lines, `Wednesday 5 to 7 p.m.`, `Wednesday 10 a.m. to 1
 ::code{file="examples/js/review/{lang}/shelf.mjs" run="false"}
 
 :::solution[Solution]
-The output is `3 Tent, Ladder, Projector`, followed by `1`. `add` and `list` are closures that keep the array `names` from their call of `makeShelf`. `list` returns a reference to that array rather than a copy, so `list.push` puts the ladder into the very same array. That is why the third call of `add` counts three names. `other` comes from a second call of `makeShelf` and gets an empty array of its own.
+The output is `3 Tent, Ladder, Projector`, followed by `1`. `add` and `list` are closures that keep the array `names` from their call of `makeShelf`. `list` hands out a reference to that array rather than a copy, so `list.push` puts the ladder into the very same array, and the third call of `add` counts three names. `other` comes from a second call of `makeShelf` and gets an empty array of its own.
 :::
 ::::
 
@@ -52,7 +52,7 @@ A reservation request goes to the server as JSON. What does the program print?
 ::code{file="examples/js/review/{lang}/json.mjs" run="false"}
 
 :::solution[Solution]
-The first line is `{"itemId":6,"from":"2026-11-07T00:00:00.000Z","days":null}`, the second `3 string`. JSON has no type for dates, so `JSON.stringify` writes the date as text in the ISO 8601 format. It drops the field `note` because JSON has no `undefined`, and it turns `NaN` into `null`. After `JSON.parse` the object therefore has three keys, and `from` is a string.
+The first line is `{"itemId":6,"from":"2026-11-07T00:00:00.000Z","days":null}`, the second `3 string`. JSON has no type for dates, so `JSON.stringify` writes the date as text in the ISO 8601 format. It drops the field `note`, since JSON has no `undefined`, and turns `NaN` into `null`. After `JSON.parse` the object therefore has three keys, and `from` is a string.
 :::
 ::::
 
@@ -62,7 +62,7 @@ The program should add up the days from two form fields and print 6, but it prin
 ::code{file="examples/js/review/{lang}/form-fields.mjs" run="false"}
 
 :::solution[Solution]
-On an array, `for...in` yields the positions as strings, `'0'` and `'1'`, not the values. Arrays call for `for...of`. The second mistake is in `+=`. Form fields deliver strings, and `+` appends a string instead of adding numbers, so `0 + '0' + '1'` becomes `'001'`. With `for (const field of fields)` and `total += Number(field)` the program prints 6.
+On an array, `for...in` yields the positions as strings, `'0'` and `'1'`, and not the values, so the loop calls for `for...of`. The second mistake is in `+=`. Form fields deliver strings, and `+` appends a string instead of adding numbers, which turns `0 + '0' + '1'` into `'001'`. With `for (const field of fields)` and `total += Number(field)` the program prints 6.
 :::
 ::::
 
@@ -72,7 +72,7 @@ After `desk.lend()`, 5 things should be left, but the program prints `TypeError`
 ::code{file="examples/js/review/{lang}/arrow-method.mjs" run="false"}
 
 :::solution[Solution]
-`lend` is written as an arrow function. Arrow functions have no `this` of their own and use the `this` of the code around them. Outside of any function, `this` is `undefined` in a module, so `this.inStock` throws a `TypeError`. Written in the short form `lend() { this.inStock -= 1 }`, `this` points to `desk` when you call `desk.lend()`, and the program prints 5.
+`lend` is written as an arrow function. Arrow functions have no `this` of their own and take the `this` of the code around them. Outside of any function, `this` is `undefined` in a module, so `this.inStock` throws a `TypeError`. In the short form `lend() { this.inStock -= 1 }`, `this` points to `desk` when you call `desk.lend()`, and the program prints 5.
 :::
 ::::
 
@@ -98,7 +98,7 @@ The first gap takes `closest`. Starting from the clicked element, it searches up
 `checkRequest` from the unit [J7 Handling errors](../../js/errors/) throws an error with the reason when a request breaks a rule. Explain why that is better than returning `false`.
 
 :::solution[Solution]
-An error carries the reason in `message`, for example that the loan is too long. With `false`, the caller only learns that something is wrong, not what. `throw` also ends the check at once, so the remaining rules don't run. Most important, nobody can overlook an error, because without a `catch` the program stops. A forgotten `false`, on the other hand, slips through silently.
+An error carries the reason in `message`, for example that the loan is too long, while `false` only tells the caller that something is wrong, not what. `throw` also ends the check at once, so the remaining rules don't run. Above all, nobody can overlook an error, because without a `catch` the program stops. A forgotten `false`, in contrast, slips through silently.
 :::
 ::::
 
