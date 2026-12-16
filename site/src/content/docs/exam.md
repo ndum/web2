@@ -3,7 +3,7 @@ title: Prüfung
 description: Aufbau, Kompetenzen, Themengebiete und Lernziele der Prüfung nach Teil 7.
 ---
 
-Nach Teil 7 schreibst du eine Prüfung von 90 Minuten. Als Unterlage darfst du nur eine Zusammenfassung mitnehmen, die du selbst geschrieben hast, höchstens zwei Seiten A4. Eine Übungsprüfung gibt es nicht. Wie die Prüfung und das [Projekt](../project/assignment/) in die Modulnote eingehen, steht unter [Leistungsbeurteilung](../assessment/). Diese Seite beschreibt, wie die Prüfung aufgebaut ist, welche Kompetenzen sie abdeckt und welche Themen und Lernziele dazugehören. Wie die Prüfung abläuft, sagt dir deine Lehrperson.
+Nach Teil 7 schreibst du eine Prüfung von 90 Minuten. Sie prüft die Kompetenzen 1 bis 7 aus den Teilen 0 bis 7, mit Wissensfragen und mit praktischen Aufgaben zu Code. Als Unterlage darfst du nur eine Zusammenfassung mitnehmen, die du selbst geschrieben hast, höchstens zwei Seiten A4. Eine Übungsprüfung gibt es nicht. Wie die Prüfung und das [Projekt](../project/assignment/) in die Modulnote eingehen, steht unter [Leistungsbeurteilung](../assessment/). Wie die Prüfung abläuft, sagt dir deine Lehrperson.
 
 ## Aufbau der Prüfung
 
@@ -117,11 +117,11 @@ Teil 7 gehört zu den Kompetenzen 6 und 7.
 
 ## Nicht Teil der Prüfung
 
-Nicht zur Prüfung gehören die fünf Exkurse, die Kapitel [Proxy und Getter](../javascript/proxies/) und [Server-State-Bibliotheken](../state/server-state/) und die Kästen [Props destrukturieren](../components/props/#exkurs-props-destrukturieren), [Dynamische Komponenten und KeepAlive](../components/provide-and-inject/#exkurs-dynamische-komponenten-und-keepalive) und [Dateibasiertes Routing](../routing/vue-router/#exkurs-dateibasiertes-routing). Auch die [Wahlthemen](../optional/overview/) und der freiwillige Teil 8 gehören nicht dazu. Die [JS-Werkstatt](../js/) ist kein eigenes Themengebiet, ihre Grundlagen brauchst du aber in jeder Aufgabe.
+Nicht zur Prüfung gehören die fünf Exkurse. Das sind die beiden Kapitel [Proxy und Getter](../javascript/proxies/) und [Server-State-Bibliotheken](../state/server-state/) und die drei Kästen [Props destrukturieren](../components/props/#exkurs-props-destrukturieren), [Dynamische Komponenten und KeepAlive](../components/provide-and-inject/#exkurs-dynamische-komponenten-und-keepalive) und [Dateibasiertes Routing](../routing/vue-router/#exkurs-dateibasiertes-routing). Auch die [Wahlthemen](../optional/overview/) und der freiwillige Teil 8 gehören nicht dazu. Die [JS-Werkstatt](../js/) ist kein eigenes Themengebiet, ihre Grundlagen brauchst du aber in jeder Aufgabe.
 
 ## Vorbereitung
 
-Am Ende jedes Teils steht ein Kompetenzraster. Löse seine Prüfaufgaben, ohne nachzuschauen, und arbeite die Zeilen nach, bei denen du unsicher bist. Die Raster der Teile 0 bis 7 findest du auf diesen Seiten.
+Am Ende jedes Teils steht ein Kompetenzraster. Löse seine Prüfaufgaben, ohne nachzuschauen, und arbeite die Zeilen nach, bei denen du unsicher bist. Unter jedem Raster folgen Repetitionsaufgaben mit Lösungen zum Aufklappen. Die Raster der Teile 0 bis 7 findest du auf diesen Seiten.
 
 - [Kompetenzraster für Teil 0](../start/competences/)
 - [Kompetenzraster für Teil 1](../javascript/competences/)
@@ -132,6 +132,10 @@ Am Ende jedes Teils steht ein Kompetenzraster. Löse seine Prüfaufgaben, ohne n
 - [Kompetenzraster für Teil 6](../routing/competences/)
 - [Kompetenzraster für Teil 7](../state/competences/)
 
+Für die Wissensfragen übst du mit den Selbstchecks am Ende jedes Kapitels und mit den Fragen der Abschnitte «Im Code». Beantworte jede Frage zuerst schriftlich und klapp erst dann die Antworten auf. Wo du danebenlagst, liest du den Abschnitt des Kapitels noch einmal.
+
+Für die praktischen Aufgaben löst du die Aufgaben der Kapitel ein zweites Mal, ohne in die Lösungen zu schauen, und prüfst dein Ergebnis mit den Tests der Übungsprojekte. Weil du ausser deiner Zusammenfassung keine Unterlagen hast, schreibst du die häufigsten Bausteine aus dem Kopf, etwa eine Komponente mit Props und einem Event, eine Route mit Parameter, einen Watcher und einen Store. Ohne Editor übst du mit den Repetitionsaufgaben unter den Rastern. Dort sagst du voraus, was Code ausgibt, findest Fehler, ergänzt Lücken und begründest Entscheide.
+
 Im Kursrepo liegt im Ordner `case` der Stand der Fallbeispiel-App nach jedem Teil. Dort siehst du, wie die Aufträge von Martina Hostettler als fertiger Code aussehen. Vor der Prüfung bleibt Zeit für deine Fragen, bring sie aus den Rastern mit.
 
-Weil du ausser deiner Zusammenfassung keine Unterlagen hast, lohnt es sich, die Übungen selbst zu lösen, statt nur die Lösungen zu lesen. Schreib die häufigsten Bausteine aus dem Kopf, etwa eine Komponente mit Props und einem Event, eine Route mit Parameter, einen Watcher und einen Store, und prüf sie mit den Tests der Übungsprojekte. In die Zusammenfassung gehört, was du dir schlecht merken kannst. Schon das Auswählen ist eine gute Repetition.
+In die Zusammenfassung gehört, was du dir schlecht merken kannst. Schon das Auswählen ist eine gute Repetition.

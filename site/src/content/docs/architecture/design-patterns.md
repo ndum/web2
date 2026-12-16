@@ -29,11 +29,11 @@ Nach diesem Kapitel kannst du
 
 ## Muster als gemeinsame Sprache
 
-Ein Entwurfsmuster beschreibt eine bewährte Lösung für ein Problem, das beim Entwerfen von Software immer wieder auftaucht. Bekannt wurden viele davon durch das Buch «Design Patterns» von Gamma, Helm, Johnson und Vlissides aus dem Jahr 1994, das 23 Muster für objektorientierte Software beschreibt. Ihre Namen erleichtern das Gespräch über Code. «Hinter den Stores steckt ein Adapter» sagt in einem Satz, wofür sonst ein Absatz nötig wäre. In einer SPA mit Vue tauchen die Muster selten als Klassen auf, sondern als Funktionen, Module und Komponenten.
+Ein Entwurfsmuster beschreibt eine bewährte Lösung für ein Problem, das beim Entwerfen von Software immer wieder auftaucht. Bekannt wurden viele davon durch das Buch «Design Patterns» von Gamma, Helm, Johnson und Vlissides aus dem Jahr 1994, das 23 Muster für objektorientierte Software beschreibt. Ihre Namen erleichtern das Gespräch über Code. «Hinter den Stores steckt ein Adapter» sagt in einem Satz, wofür sonst ein Absatz nötig wäre. In einer SPA mit Vue erscheinen die Muster meist als Funktionen, Module und Komponenten, kaum als Klassen.
 
 ## Der Beobachter in der Reaktivität
 
-Das Muster Beobachter sorgt dafür, dass alle abhängigen Objekte automatisch erfahren, wenn sich ein Objekt ändert. Genau das tut die Reaktivität von Vue. Laut [Vue-Dokumentation](https://vuejs.org/guide/extras/reactivity-in-depth.html) merkt sich Vue, welche Effekte einen reaktiven Wert lesen, und führt sie nach einer Änderung erneut aus. Vue zeichnet jede Komponente in einem solchen Effekt, und ein `watch` ist ein Beobachter, den du selbst schreibst. Der Exkurs 1.5 hat ein kleines System dieser Art mit einem Proxy gebaut.
+Beim Muster Beobachter erfahren alle abhängigen Objekte automatisch, dass sich ein Objekt geändert hat. Die Reaktivität von Vue arbeitet nach diesem Muster. Vue merkt sich, [welche Effekte einen reaktiven Wert lesen](https://vuejs.org/guide/extras/reactivity-in-depth.html), und führt sie nach einer Änderung erneut aus. Jede Komponente zeichnet Vue in einem solchen Effekt, und ein `watch` ist ein Beobachter, den du selbst schreibst. Der Exkurs 1.5 hat ein kleines System dieser Art mit einem Proxy gebaut.
 
 ## Darstellung und Container
 
@@ -41,7 +41,7 @@ Eine Darstellungskomponente zeigt nur, was sie als Props bekommt, und meldet Kli
 
 ::playground{dir="examples/08-architecture/presentational-container"}
 
-Dan Abramov hat diese Trennung 2015 im Artikel [Presentational and Container Components](https://medium.com/@dan_abramov/smart-and-dumb-components-7ca2f9a7c7d0) für React beschrieben. 2019 schrieb er dazu, dass er sie nicht mehr empfiehlt, weil Hooks die Logik mit Zustand auch ohne diese Aufteilung auslagern, in Vue tun das Composables. Die Idee bleibt nützlich, wo eine Komponente an mehreren Orten erscheint. In der Fallbeispiel-App zeigen Katalog und Favoriten dieselbe Karte `ItemCard`, die keinen Store kennt, und die Seiten entscheiden, was ein Klick auf «Favorit» bedeutet. Nicht jede Komponente muss eines von beidem sein.
+Dan Abramov hat diese Trennung 2015 im Artikel [Presentational and Container Components](https://medium.com/@dan_abramov/smart-and-dumb-components-7ca2f9a7c7d0) für React beschrieben. 2019 schrieb er dazu, er empfehle sie nicht mehr, weil Hooks die Logik mit Zustand auch ohne diese Aufteilung auslagern. In Vue tun das die Composables. Die Idee bleibt nützlich, wo eine Komponente an mehreren Orten erscheint. In der Fallbeispiel-App zeigen Katalog und Favoriten dieselbe Karte `ItemCard`, die keinen Store kennt, und die Seiten entscheiden, was ein Klick auf «Favorit» bedeutet. Nicht jede Komponente muss eines von beidem sein.
 
 ## Abhängigkeiten mit provide und inject
 
@@ -57,11 +57,11 @@ Pinia führt einen Setup Store im Kontext der App aus, darum funktioniert `injec
 
 ::code{file="case/08-architecture/{lang}/src/api/index.js" lines="9-23"}
 
-Der Schlüssel ist ein `Symbol`, das andere Dateien importieren, wie die Vue-Dokumentation für grössere Apps rät. Tests stellen dieselbe API bereit oder eine Attrappe und rufen so die echten Stores auf.
+Der Schlüssel ist ein `Symbol`, das andere Dateien importieren. Ein Symbol kann mit keinem anderen Schlüssel zusammenfallen, darum empfiehlt die Vue-Dokumentation [Symbole als Schlüssel](https://vuejs.org/guide/components/provide-inject.html#working-with-symbol-keys) für grössere Apps. Tests stellen dieselbe API bereit oder eine Attrappe und rufen so die echten Stores auf.
 
 ## Ein Adapter für die API
 
-Ein Adapter übersetzt eine Schnittstelle in die, die ein anderer Teil des Codes erwartet. Die Stores erwarten Funktionen wie `loadItems()`, die mit `ok`, `status` und `data` antworten. `createHttpApi` übersetzt dafür Adressen, Methoden, Statuscodes und JSON der Kurs-API, wie Kapitel 8.1 gezeigt hat. `createMemoryApi` gibt dieselben Antworten aus dem Speicher des Browsers, ohne Server. `createApi` wählt eine der beiden, und kein Store merkt den Unterschied. Kapitel 8.6 zeigt, wie die Demo für die Mitgliederversammlung davon Gebrauch macht.
+Ein Adapter übersetzt eine Schnittstelle in die, die ein anderer Teil des Codes erwartet. Die Stores erwarten Funktionen wie `loadItems()`, die mit `ok`, `status` und `data` antworten. Für die Kurs-API übersetzt `createHttpApi` dafür Adressen, Methoden, Statuscodes und JSON, wie Kapitel 8.1 gezeigt hat. Dieselben Antworten gibt `createMemoryApi` aus dem Speicher des Browsers, ohne Server. Welche der beiden die App bekommt, entscheidet `createApi`, und kein Store merkt den Unterschied. Die Demo für die Mitgliederversammlung in Kapitel 8.6 läuft darum mit derselben App und `createMemoryApi`.
 
 ## Der Store als Fassade
 
@@ -69,7 +69,7 @@ Eine Fassade gibt einem ganzen Teilsystem einen einfachen Eingang. Der Store des
 
 ::code{file="case/08-architecture/{lang}/src/features/catalog/catalogStore.js" lines="6-25"}
 
-Pinia nennt seine Stores nicht Fassaden. Ein Store, der seine Daten selbst lädt und nur fertige Werte und Actions zeigt, erfüllt aber genau diese Aufgabe.
+Pinia spricht nicht von Fassaden. Ein Store, der seine Daten selbst lädt und nur fertige Werte und Actions zeigt, erfüllt aber diese Aufgabe. Ändert sich, wie der Katalog lädt, ändert sich nur der Store, und die Seiten bleiben, wie sie sind.
 
 ## Strategien fürs Sortieren
 
@@ -77,24 +77,33 @@ Eine Strategie ist ein austauschbares Verfahren für dieselbe Aufgabe. Jede Sort
 
 ::playground{dir="examples/08-architecture/sort-strategies"}
 
-Die Fallbeispiel-App hält ihre Sortierungen in `src/features/catalog/sorters.js` und baut das Menü daraus. Die Sortierung nach Verfügbarkeit ist ein weiterer Eintrag, die Vorlage des Katalogs blieb dabei gleich.
+Die Fallbeispiel-App hält ihre Sortierungen in `src/features/catalog/sorters.js` und baut das Menü daraus. Die Sortierung nach Verfügbarkeit ist ein weiterer Eintrag, die Vorlage des Katalogs bleibt dabei gleich.
 
 ## In deinem Projekt
 
-Setz ein Muster dort ein, wo du sein Problem hast, nicht als Schmuck. Hast du eine API, die du später austauschen oder in Tests ersetzen willst, lohnt sich ein Adapter. Nenn das Muster im README oder in einem Architekturentscheid, dann weiss deine Lehrperson im Screencast, wonach sie schauen kann.
+Setz ein Muster erst ein, wenn du das Problem hast, das es löst. Hast du eine API, die du später austauschen oder in Tests ersetzen willst, lohnt sich ein Adapter. Nenn das Muster im README oder in einem Architekturentscheid, dann weiss deine Lehrperson im Screencast, wonach sie schauen kann.
 
 ## Im Code
 
-Arbeite mit den Beispielen dieses Kapitels. Lies den Code und schreib auf, was du erwartest, bevor du etwas änderst.
+Die ersten drei Fragen gehen von den Beispielen oben aus, die letzten beiden von der Fallbeispiel-App. Schreib auf, was du erwartest, bevor du etwas änderst.
 
-1. Gib im ersten Beispiel jeder `ItemCard` eine eigene Liste der Favoriten und nimm die Prop `favorite` weg. Was zeigt die Zahl oben?
+1. Lass im ersten Beispiel jede `ItemCard` mit einem eigenen `ref` festhalten, ob sie Favorit ist, statt das Event zu melden, und nimm die Prop `favorite` weg. Was zeigt die Zahl oben nach drei Klicks auf verschiedene Karten?
 2. Ersetze im Beispiel mit dem Adapter in `main.js` den Aufruf `createMemoryApi()` durch `createBrokenApi()`. Was ändert sich in `App.vue`, und was auf der Seite?
 3. Ergänze im Beispiel mit den Strategien eine Sortierung «Pfand absteigend». In welchen Dateien schreibst du?
 4. Die Kurs-API liefert die Dinge in einem anderen Format. Welche Dateien der Fallbeispiel-App ändern sich?
+5. Der Katalog soll später auch Spenden zeigen, die über eine zweite Funktion der API kommen. Wo änderst du die Fallbeispiel-App, und welche Seiten merken etwas davon?
+
+:::solution[Antworten]
+1. Oben steht weiter `Favoriten: 0`. Jede Karte kennt nur ihren eigenen Zustand, und weil keine Karte mehr ein Event meldet, erfährt `App.vue` von keinem Klick. Den Zustand hält darum der Container, denn nur er kennt alle Karten.
+2. In `App.vue` ändert sich nichts, du passt nur Import und Aufruf in `main.js` an. Statt der Liste zeigt die Seite die Meldung «Der Server ist nicht erreichbar.» mit `role="alert"`, denn `App.vue` wertet nur aus, was `loadItems` zurückgibt.
+3. Nur in `sorters.js`. Ein neuer Eintrag mit `label: 'Pfand absteigend'` und `compare: (a, b) => b.deposit - a.deposit || byName(a, b)` erscheint von selbst im Menü, weil `App.vue` das Menü aus den Einträgen baut.
+4. Nur `src/api/http.js`. Dort übersetzt `loadItems` das neue Format in das der App, wie `toItem` in der Vertiefung unten. Stores, Seiten und die Attrappe `memory.js` bleiben gleich. Die Attrappe der Kurs-API in `tests/fake-api.js` liefert danach das neue Format, damit die Tests die Übersetzung prüfen.
+5. Die Schicht für die API bekommt eine zweite Funktion, und `load` im Store des Katalogs ruft beide auf und führt die Listen in `items` zusammen. Keine Seite merkt etwas davon. Sie lesen weiter `items`, und `App.vue` zeigt weiter `status` und `error`, denn der Store ist ihre Fassade.
+:::
 
 ## Aufgaben
 
-Die Aufgaben bauen einen Katalog mit Darstellung und Container, einem Adapter und Strategien. Du findest das Projekt im Kursrepo im Ordner `exercises/08-architecture/patterns/de`. Kopiere den Ordner, installiere die Pakete und starte die Tests.
+In den Aufgaben trennst du einen Katalog in Darstellung und Container, schreibst einen Adapter für ein fremdes Format und sortierst mit Strategien. Du findest das Projekt im Kursrepo im Ordner `exercises/08-architecture/patterns/de`. Kopiere den Ordner, installiere die Pakete und starte die Tests.
 
 ```bash
 npm install
@@ -144,7 +153,7 @@ Ein Ding, das da ist, hat kein Datum. `?? ''` macht daraus einen leeren Text, de
 | `inject` liefert `undefined`. | `provide` fehlt oder steht unter einem anderen Schlüssel. Den Schlüssel als `Symbol` aus einer Datei importieren. |
 | Felder der fremden API tauchen in Komponenten auf. | Nur der Adapter kennt das fremde Format. |
 | Eine neue Sortierung bringt ein weiteres `if` in die Seite. | Jede Sortierung als Strategie in eine Tabelle legen. |
-| Ein KI-Assistent schlägt einen globalen Event-Bus mit `$on` vor. | Vue 3 hat `$on` laut [Migrationsleitfaden](https://v3-migration.vuejs.org/breaking-changes/events-api.html) entfernt. Props und Events, `provide` und `inject` oder einen Store verwenden. |
+| Ein KI-Assistent schlägt einen globalen Event-Bus mit `$on` vor. | Vue 3 hat `$on` [entfernt](https://v3-migration.vuejs.org/breaking-changes/events-api.html). Props und Events, `provide` und `inject` oder einen Store verwenden. |
 
 ## Selbstcheck
 
@@ -163,5 +172,5 @@ Ein Ding, das da ist, hat kein Datum. `?? ''` macht daraus einen leeren Text, de
 ::::
 
 :::assignment
-Die Stores wissen nicht mehr, woher die Daten kommen, und die Karte eines Dings passt auf jede Seite. Die neue Freiwillige fragt jetzt, warum die App Pinia verwendet, warum die API über einen Proxy läuft und warum das Formular beim Verlassen nicht mehr nachfragt. Niemand erinnert sich an alle Gründe. Das nächste Kapitel hält solche Entscheide fest.
+Die neue Freiwillige liest sich weiter in den Code ein und stösst auf Entscheide, deren Gründe niemand mehr ganz kennt.
 :::

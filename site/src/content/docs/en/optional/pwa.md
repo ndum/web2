@@ -5,7 +5,7 @@ sidebar:
   order: 5
 ---
 
-A progressive web app, PWA for short, is a web app that behaves like an installed app. Two files make the difference. The manifest describes the name, icons and colors of the app, so the browser and the operating system can install it and start it in a window of its own. The service worker is a script that sits between the app and the network. It answers requests from a cache when the network is gone.
+A progressive web app, PWA for short, is a web app that behaves like an installed app. It needs two files for that. The manifest describes the name, icons and colors of the app, so the browser and the operating system can install it and start it in a window of its own. The service worker is a script that sits between the app and the network. It answers requests from a cache when the network is gone.
 
 ## In your project
 
@@ -21,7 +21,7 @@ When it installs, the service worker stores the shell of the app in a cache, whi
 
 ::code{file="optional/pwa/{lang}/public/sw.js" lines="10-21"}
 
-From then on, every request of the app passes through the listener for `fetch`. Pages, which are requests with the mode `navigate`, come from the network first and from the cache when offline. Since an SPA needs the same `index.html` for every address, the service worker always takes that file when offline. Data under `/api/` also comes from the network first, so it stays current. The files of the app only change with a new build, so they come from the cache first.
+From then on, every request of the app passes through the listener for `fetch`. Pages, which are requests with the mode `navigate`, come from the network first and only from the cache when offline. This strategy is called network first. Since an SPA needs the same `index.html` for every address, the service worker always takes that file when offline. Data under `/api/` also follows network first, so it stays current. The files of the app only change with a new build, so they come from the cache first and only from the network the first time. This strategy is called cache first.
 
 ::code{file="optional/pwa/{lang}/public/sw.js" lines="49-61"}
 
@@ -31,7 +31,11 @@ The app only registers the service worker in the build. During development it wo
 
 The tests in `tests/sw.test.js` run the service worker in Node with small stand-ins for `self`, `caches` and `fetch`. That way they check without a browser that an address gets `index.html` when offline and that files come from the network only once.
 
-Chrome and Edge offer installation when the manifest has a name, icons of 192 and 512 pixels, `start_url` and `display`, and the page comes over HTTPS. Safari puts any website into the Dock of a Mac or onto the Home Screen of an iPhone on request, and desktop Firefox does not install PWAs from a manifest. All apps of the same origin also share their caches, for example all projects under one GitHub Pages account. That is why the service worker recognizes its own caches by the prefix `catalog-` and deletes only those. If you want to put many files into the cache in advance, let vite-plugin-pwa generate the service worker, which builds on Workbox.
+Chrome and Edge offer installation when the manifest has a name, icons of 192 and 512 pixels, `start_url` and `display`, and the page comes over HTTPS. Safari puts any website into the Dock of a Mac or onto the Home Screen of an iPhone on request, and desktop Firefox does not install PWAs from a manifest.
+
+All apps of the same origin share their caches, for example all projects under one GitHub Pages account. That is why the service worker recognizes its own caches by the prefix `catalog-` and deletes only those.
+
+If you want to put many files into the cache in advance, let vite-plugin-pwa generate the service worker, which builds on Workbox.
 
 ## Official links
 

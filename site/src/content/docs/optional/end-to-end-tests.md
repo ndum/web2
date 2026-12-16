@@ -9,7 +9,7 @@ Die Tests aus dem Kapitel [Testen](../../architecture/testing/) laufen in happy-
 
 ## In deinem Projekt
 
-Im [Projektauftrag](../../project/assignment/) zählen End-to-End-Tests bei der Qualität. Sie sind langsamer und brechen leichter als Tests mit Vitest, schreib deshalb nur wenige, für die Abläufe, die nie kaputtgehen dürfen, etwa Suchen, Anmelden und Reservieren. Laut der Vue-Dokumentation finden sie Fehler im Router, im Zustand und bei Anfragen an den Server, die Tests einzelner Komponenten übersehen. Komponenten testest du weiterhin mit Vitest.
+Im [Projektauftrag](../../project/assignment/) zählen End-to-End-Tests bei der Qualität. Sie sind langsamer und brechen leichter als Tests mit Vitest, schreib deshalb nur wenige, für die Abläufe, die nie kaputtgehen dürfen, etwa Suchen, Anmelden und Reservieren. Sie finden [Fehler im Router, im Zustand und bei Anfragen an den Server](https://vuejs.org/guide/scaling-up/testing.html), die Tests einzelner Komponenten übersehen. Komponenten testest du weiterhin mit Vitest.
 
 ## Ein kleines Beispiel
 
@@ -17,7 +17,7 @@ Das Beispiel unter `optional/end-to-end/de` prüft die Demo der Fallbeispiel-App
 
 ::code{file="optional/end-to-end/{lang}/playwright.config.js"}
 
-Die Tests finden Elemente so, wie ein Screenreader sie kennt, über ihre Rolle und ihren Namen. Playwright wartet bei jeder Aktion, bis das Element bereit ist, und `expect` wiederholt seine Prüfung bis zu fünf Sekunden lang. Deshalb wartet der Test nicht selbst auf das Ende der Suche. Jeder Test bekommt einen frischen Kontext des Browsers, ohne Favoriten und Anmeldung aus anderen Tests.
+Die Tests finden Elemente so, wie ein Screenreader sie kennt, über ihre Rolle und ihren Namen. Playwright wartet bei jeder Aktion, bis das Element bereit ist, und `expect` wiederholt seine Prüfung bis zu fünf Sekunden lang. Deshalb wartet der Test nicht selbst auf das Ende der Suche. Jeder Test bekommt einen frischen Browserkontext, ohne Favoriten und Anmeldung aus anderen Tests.
 
 ::code{file="optional/end-to-end/{lang}/tests/catalog.spec.js"}
 

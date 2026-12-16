@@ -9,7 +9,7 @@ Das Kapitel [Frameworks im Vergleich](../../vue/frameworks/) hat Vue, React und 
 
 ## In deinem Projekt
 
-Das Framework deines Projekts wählst du laut [Projektauftrag](../../project/assignment/) selbst. React lohnt sich, wenn du es im Beruf brauchst oder schon kennst. Komponenten, Props, Zustand, abgeleitete Werte und Routing kennst du aus dem Kurs, nur die Namen und einige Regeln ändern sich. Die Tabelle im Abschnitt [Übertragbarkeit](../../vue/frameworks/#übertragbarkeit) ordnet die Begriffe einander zu.
+Das Framework deines Projekts wählst du selbst, so sieht es der [Projektauftrag](../../project/assignment/) vor. React lohnt sich, wenn du es im Beruf brauchst oder schon kennst. Komponenten, Props, Zustand, abgeleitete Werte und Routing kennst du aus dem Kurs, nur die Namen und einige Regeln ändern sich. Die Tabelle im Abschnitt [Übertragbarkeit](../../vue/frameworks/#übertragbarkeit) ordnet die Begriffe einander zu.
 
 Für ein neues Projekt empfiehlt [react.dev](https://react.dev/learn/creating-a-react-app) ein Framework wie Next.js oder React Router. Eine SPA ohne eigenen Server baust du auch mit Vite, so wie das Beispiel. Einige Regeln sind in React anders als in Vue. Den Zustand änderst du nie direkt, sondern setzt mit der Funktion von `useState` einen neuen Wert, bei einem Array eine Kopie. Hooks wie `useState` rufst du nur auf der obersten Ebene der Komponente auf und nie in einer Bedingung, und `useEffect` brauchst du nur, um die Komponente mit etwas ausserhalb von React abzugleichen.
 

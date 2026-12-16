@@ -6,7 +6,7 @@ Angenommen in Teil 8.
 
 ## Kontext
 
-Martina Hostettler will die App an der Mitgliederversammlung zeigen, bevor der Verein einen eigenen Server hat. Die Kurs-API läuft nur lokal. Die Demo soll öffentlich auf der Kursseite liegen, in einem Ordner einer Site, deren Seite für unbekannte Adressen dem Kurs gehört.
+Martina Hostettler will die App an der Mitgliederversammlung zeigen, bevor der Verein einen eigenen Server hat. Die Kurs-API läuft nur lokal. Die Demo soll öffentlich auf der Kursseite liegen, in einem Ordner einer Site, deren Fehlerseite dem Kurs gehört.
 
 ## Entscheid
 

@@ -25,7 +25,18 @@ With `<style scoped>`, Vue gives every element of the component an attribute of 
 
 ::code{file="examples/optional/css-module/{lang}/StatusBadge.vue"}
 
-The well-known libraries for Vue 3 differ mostly in their look. Vuetify follows Material Design, Quasar brings more than 120 components and its own build tools, and Element Plus and Naive UI have designs of their own. Reka UI, formerly Radix Vue, ships components without styles that only bring behavior and accessibility. These libraries are under the MIT license. Since version 5, PrimeVue needs a license key and comes under a license of its own, PrimeVue 4 is still under MIT. Read the license and the page on accessibility before you choose, not every library has one.
+The well-known libraries for Vue 3 differ mostly in their look and their license.
+
+| Library | What stands out | License |
+|---|---|---|
+| Vuetify | components in Material Design | MIT |
+| Quasar | more than 120 components and its own build tools | MIT |
+| Element Plus | components with a design of their own | MIT |
+| Naive UI | components with a design of their own | MIT |
+| Reka UI, formerly Radix Vue | components without styles that only bring behavior and accessibility | MIT |
+| PrimeVue | needs a license key from version 5 on | a license of its own, PrimeVue 4 under MIT |
+
+Read the license and the page on accessibility before you choose, not every library has one.
 
 Tailwind CSS takes a different path. Instead of ready-made components, you write small classes such as `flex` or `p-4` straight into the template. With Vite you add it through the plugin `@tailwindcss/vite` and the line `@import "tailwindcss";` in the CSS. Tailwind looks for the classes as plain text in your files, so a class name that the code puts together at run time gets no CSS. Tailwind also removes the bullets of lists, and VoiceOver then no longer announces such lists as lists unless they carry `role="list"`.
 

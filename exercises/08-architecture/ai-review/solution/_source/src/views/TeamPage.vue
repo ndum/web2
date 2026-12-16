@@ -16,7 +16,7 @@ loansStore.load()
 </script>
 
 <template>
-  <h1>[%Team am Tresen|Team at the counter%]</h1>
+  <h1>[%Team an der Theke|Team at the counter%]</h1>
   <OverdueList :loans="loans" :today="today" />
   <h2>[%Alle Ausleihen|All loans%]</h2>
   <ul class="loans">

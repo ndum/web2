@@ -1,6 +1,6 @@
 ---
 title: Authentifizierung
-description: Anmelden mit einer Sitzung im Cookie, was die SPA davon wissen muss, was der Server prüfen muss und wann sich ein Anbieter für Identitäten lohnt.
+description: Anmelden mit einer Sitzung im Cookie, was die SPA davon wissen muss, was der Server prüfen muss und wann sich ein Identitätsanbieter lohnt.
 sidebar:
   order: 4
 ---
@@ -9,7 +9,7 @@ Authentifizierung beantwortet die Frage, wer eine Anfrage an den Server schickt.
 
 ## In deinem Projekt
 
-Im [Projektauftrag](../../project/assignment/) hebt eine Anmeldung dein Projekt bei den externen Schnittstellen und bei Navigation und Abläufen. Sie lohnt sich, sobald bestimmte Daten nur angemeldeten Personen gehören, etwa eigene Einträge oder ein Bereich für ein Team. Die Anmeldung gehört ins Backend. Eine SPA allein kann niemanden sicher anmelden, denn alles, was im Browser läuft, kann die Person dort lesen und ändern. Passwörter speicherst du nie im Klartext, sondern nur als Hash mit einem Verfahren wie Argon2id, wie es OWASP empfiehlt. Für ein Projekt ist ein Anbieter für Identitäten oft der sicherere Weg.
+Im [Projektauftrag](../../project/assignment/) hebt eine Anmeldung dein Projekt bei den externen Schnittstellen und bei Navigation und Abläufen. Sie lohnt sich, sobald bestimmte Daten nur angemeldeten Personen gehören, etwa eigene Einträge oder ein Bereich für ein Team. Die Anmeldung gehört ins Backend. Eine SPA allein kann niemanden sicher anmelden, denn alles, was im Browser läuft, kann die Person dort lesen und ändern. Passwörter speicherst du nie im Klartext, sondern nur als Hash mit einem Verfahren wie Argon2id, wie es OWASP [empfiehlt](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html). Für ein Projekt ist ein Identitätsanbieter oft der sicherere Weg. Das ist ein Dienst, der Konten und Anmeldung für andere Apps übernimmt, sodass deine App keine Passwörter speichert.
 
 ## Ein kleines Beispiel
 
@@ -33,9 +33,15 @@ Schützen muss die Daten der Server. Das Authorization Cheat Sheet von OWASP ver
 
 ::code{file="api/src/app.js" lines="91-100"}
 
-Echte Anmeldungen laufen oft über einen Anbieter für Identitäten mit OAuth 2.0 und OpenID Connect, einer Schicht über OAuth, die festhält, wer sich angemeldet hat. Für SPAs beschreibt RFC 10017 vom August 2026 drei Muster, geordnet nach ihrer Sicherheit. Am sichersten ist ein Backend for Frontend, ein eigener Server, der die Tokens hält, der SPA nur eine Sitzung im Cookie gibt und die Aufrufe der API weiterreicht. Holt die SPA die Tokens selbst, muss sie PKCE nach RFC 7636 verwenden. Ein Token oder eine Session-ID gehört laut OWASP nie in `localStorage` oder `sessionStorage`, denn dort kann jedes Skript der Seite sie lesen.
+Echte Anmeldungen laufen oft über einen Identitätsanbieter mit OAuth 2.0 und OpenID Connect. Nach der Anmeldung stellt der Anbieter Tokens aus. Ein Token ist eine Zeichenfolge, mit der die App im Namen der Person eine API aufruft, und wer es besitzt, kann es benutzen wie einen Schlüssel. OpenID Connect ist eine Schicht über OAuth und hält in einem eigenen Token fest, wer sich angemeldet hat.
 
-Liegen SPA und API auf verschiedenen Sites, etwa die SPA auf github.io und die API bei einem anderen Anbieter, schickt der Browser ein Cookie mit `SameSite=Strict` oder `Lax` nicht mit. Das Cookie braucht dann `SameSite=None` und `Secure`, und die API einen Schutz gegen Cross-Site Request Forgery, wie ihn OWASP beschreibt. Safari sperrt solche Cookies laut [WebKit](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/) aber standardmässig. Betreib SPA und API darum unter derselben Site oder leite die Anfragen an die API über einen eigenen Server.
+Für SPAs beschreibt RFC 10017 vom August 2026 drei Muster, geordnet nach ihrer Sicherheit. Am sichersten ist ein Backend for Frontend. Das ist ein eigener Server der App, der die Tokens hält, der SPA nur eine Sitzung im Cookie gibt und ihre Aufrufe an die API weiterreicht, so bekommt die SPA nie ein Token zu sehen. Holt die SPA die Tokens selbst, muss sie PKCE nach [RFC 7636](https://www.rfc-editor.org/rfc/rfc7636) verwenden, kurz für Proof Key for Code Exchange. Dabei erzeugt sie vor der Anmeldung einen geheimen Zufallswert und schickt dem Anbieter nur dessen Hash. Den Wert selbst legt sie erst vor, wenn sie den Code der Anmeldung gegen die Tokens tauscht, und wer den Code unterwegs abfängt, kann ihn ohne den Wert nicht einlösen.
+
+Eine Session-ID oder ein Token gehört [nie in den Speicher des Browsers](https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html#local-storage) wie `localStorage` oder `sessionStorage`, denn dort kann jedes Skript der Seite sie lesen.
+
+Eine Site ist grösser als eine Origin. Zu ihr gehören alle Adressen mit demselben Schema und derselben [registrierbaren Domain](https://developer.mozilla.org/en-US/docs/Glossary/Site), etwa `https://app.example.com` und `https://api.example.com`, gleich welcher Port. Bei `github.io` ist jede Unterdomain wie `name.github.io` eine eigene Site, weil `github.io` auf der Public Suffix List steht, der Liste der Domains, unter denen verschiedene Besitzer eigene Adressen bekommen. Liegen SPA und API auf verschiedenen Sites, etwa die SPA auf `name.github.io` und die API bei einem anderen Anbieter, schickt der Browser ein Cookie mit `SameSite=Strict` oder `Lax` nicht mit. Das Cookie braucht dann `SameSite=None` und `Secure`, und die API einen Schutz gegen [Cross-Site Request Forgery](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html), also gegen Anfragen, die eine fremde Seite im Namen der angemeldeten Person auslöst.
+
+Safari sperrt solche Cookies aber [standardmässig](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/). Betreib SPA und API darum unter derselben Site oder leite die Anfragen an die API über einen eigenen Server.
 
 ## Offizielle Links
 

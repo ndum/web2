@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::assignment
-A second volunteer has started helping with the app. After a week she writes to Martina Hostettler that she can't find her way around.
+A second volunteer joined the work on the app a week ago. She writes to Martina Hostettler that she can't find her way around it.
 
 > As a new volunteer, I want to find everything about one function of the app in one place, so that I can change the requests without knowing the whole app.
 
@@ -53,11 +53,11 @@ In the running case app after part 8, only `src/api/http.js` knows the addresses
 
 ::code{file="case/08-architecture/{lang}/src/api/http.js" lines="30-40"}
 
-If the API renames an address, one line in this file changes and no store notices. The next chapter shows how the stores get hold of this layer.
+Each function only names a path and a method. The function `call`, higher up in the file, puts the address of the course API in front and turns every response into the same object with `ok`, `status` and `data`. So when the API renames an address, one line in this file changes and no store notices. The next chapter shows how the stores get hold of this layer.
 
 ## Shared code
 
-Whatever only one feature needs lives in that feature's folder. As soon as a second feature needs the same thing, it moves to the shared building blocks. In the running case app, the catalog and the favorites show the same card, so `ItemCard.vue` lives in `src/components`, the composable `useLocalStorage` in `src/composables` and the formatting of dates and amounts in `src/utils`. The header and the footer belong to the frame of the app and live in `src/layout`, because they read the stores of several features.
+Whatever only one feature needs lives in that feature's folder. As soon as a second feature needs the same thing, it moves to the shared building blocks. In the running case app, the catalog and the favorites show the same card, so `ItemCard.vue` lives in `src/components`, the composable `useLocalStorage` in `src/composables` and the formatting of dates and amounts in `src/utils`. The header and the footer live in `src/layout`. They read the stores of several features, which puts them in the top layer next to `App.vue` rather than among the shared building blocks.
 
 ## An interface per feature
 
@@ -73,11 +73,11 @@ When a file inside a feature changes, only the other files in it are affected, a
 
 ## Checking the rules
 
-A rule that only lives in people's heads breaks with the first change made under time pressure. So a test reads the sources of the running case app and checks the rules of the structure.
+A rule that only lives in people's heads is easily forgotten during a rushed change. That's why a test reads the sources of the running case app and names every file that calls `fetch` outside `src/api` or imports another feature without going through its `index.js`.
 
-::code{file="case/08-architecture/{lang}/tests/architecture.test.js" lines="24-34"}
+::code{file="case/08-architecture/{lang}/tests/architecture.test.js" lines="18-50"}
 
-The test needs no browser, it reads the files with `node:fs`. If someone breaks a rule, the test names the file.
+`sources` holds every `.js` and `.vue` file below `src`, and `importsOf` uses a regular expression to find what a file imports, including the `import()` calls of routes that load on demand. `featureOf` reads the feature of a file from its path, so files of the same feature may import each other directly. The test needs no browser because it reads the files with `node:fs`. When someone breaks a rule, the file ends up in the list `offenders`, and the test's message names it.
 
 ## In your project
 
@@ -85,16 +85,23 @@ Decide on the folders of your project before the first page exists, by kind or b
 
 ## In code
 
-Work with the running case app after part 8 in the folder `case/08-architecture/en` of the course repo. Read first and write down what you expect before you change anything.
+These questions use the running case app after part 8, in the folder `case/08-architecture/en` of the course repo. Write down what you expect before you change anything, and undo each change afterwards.
 
 1. Count the folders that hold the files of the requests now. Where were they in `case/07-state/en`?
 2. Add a call `fetch('/api/en/items')` to `src/features/catalog/CatalogView.vue` and run the tests. Which test speaks up, and what does it name?
 3. In `src/features/catalog/ItemView.vue`, import the store from `@/features/reservations/reservationsStore.js` instead of `@/features/reservations`. What does the test report now?
 4. The course API renames `/reservations` to `/requests`. Which files do you have to change?
 
+:::solution[Answers]
+1. The six files of the requests now share one folder, `src/features/reservations`. Only the calls to the course API stay in `src/api/http.js`. In `case/07-state/en`, the page sat in `views`, the form in `components`, the store in `stores` and the rules in `src/reservation.js`.
+2. Two tests fail. The architecture test names `features/catalog/CatalogView.vue`, because `fetch` appears there outside `src/api`. The demo test notices that the app calls `fetch` although the stand-in for the API is supposed to answer without a server.
+3. The test "reaches other features only through their index.js" fails and names `features/catalog/ItemView.vue -> @/features/reservations/reservationsStore.js`. The app still runs, because the rule guards the interface of the feature.
+4. In the app, only `src/api/http.js`, where the three lines with `/reservations` change. The stand-in in `tests/fake-api.js` imitates the server, so it needs the new address too, and so do the tests that look for calls to `/reservations`. The route `/reservations` stays, because it is a page of the app and not an address of the API.
+:::
+
 ## Exercises
 
-The exercises sort a small app with a catalog and favorites by feature. You'll find the project in the folder `exercises/08-architecture/structure/en` of the course repo. Copy the folder, install the packages and start the tests.
+In the exercises, you sort a small app with a catalog and favorites by feature. You'll find the project in the folder `exercises/08-architecture/structure/en` of the course repo. Copy the folder, install the packages and start the tests.
 
 ```bash
 npm install
@@ -163,10 +170,10 @@ The favorites page gets the catalog through `@/features/catalog`, the header get
 1. By kind, files of the same kind sit together, such as all pages. By feature, everything that belongs to one function sits together.
 2. App and router, features, shared building blocks and the layer for the API. Imports only point down.
 3. It defines what other features may use. Whatever isn't in it may change without others noticing.
-4. A rule that only someone remembers breaks easily. The test reports every violation together with the file.
+4. A rule that only lives in people's heads is easily forgotten during a change. The test reports every violation together with the file.
 :::
 ::::
 
 :::assignment
-The new volunteer finds her way around now. Martina Hostettler wants to show the app at the general meeting, and no course API runs there. The volunteer also wants to sort by availability, and the new volunteer asks why the card of a thing knows no store. The answers come from the next chapter on design patterns.
+The general meeting is coming up, and Martina Hostettler wants to show the members what the app can already do.
 :::

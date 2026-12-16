@@ -9,7 +9,7 @@ The chapter [Frameworks compared](../../vue/frameworks/) set Vue, React and Angu
 
 ## In your project
 
-According to the [project assignment](../../project/assignment/), you choose the framework of your project yourself. React pays off if you need it at work or already know it. You know components, props, state, derived values and routing from the course, only the names and some rules change. The table in the section [Transfer](../../vue/frameworks/#transfer) maps the terms onto each other.
+You choose the framework of your project yourself, as the [project assignment](../../project/assignment/) provides. React pays off if you need it at work or already know it. You know components, props, state, derived values and routing from the course, only the names and some rules change. The table in the section [Transfer](../../vue/frameworks/#transfer) maps the terms onto each other.
 
 For a new project, [react.dev](https://react.dev/learn/creating-a-react-app) recommends a framework such as Next.js or React Router. You can also build an SPA without a server of its own with Vite, as the example does. Some rules differ from Vue. You never change state directly but set a new value with the function from `useState`, a copy in the case of an array. You only call Hooks like `useState` at the top level of the component and never inside a condition, and you only need `useEffect` to keep the component in sync with something outside React.
 

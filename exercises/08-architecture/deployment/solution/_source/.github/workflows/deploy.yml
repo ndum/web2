@@ -3,17 +3,15 @@ name: Deploy
 on:
   push:
     branches: [main]
+  # Tests and build also run for every pull request to main, before anyone merges it
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
   pages: write
   id-token: write
-
-# One deployment at a time, a newer push waits for the one that runs
-concurrency:
-  group: pages
-  cancel-in-progress: false
 
 jobs:
   build:
@@ -34,8 +32,15 @@ jobs:
           path: dist
 
   deploy:
+    # A pull request is not merged yet, only a push to main goes online
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
+    # One deployment at a time. At the level of the job, a run for a pull request never replaces a
+    # deployment that waits in the group.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

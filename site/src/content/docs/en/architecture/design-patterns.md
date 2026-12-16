@@ -29,11 +29,11 @@ After this chapter you can
 
 ## Patterns as a shared language
 
-A design pattern describes a proven solution to a problem that keeps coming up when designing software. Many of them became known through the book "Design Patterns" by Gamma, Helm, Johnson and Vlissides from 1994, which describes 23 patterns for object-oriented software. Their names make it easier to talk about code. "There's an adapter behind the stores" says in one sentence what would otherwise take a paragraph. In an SPA with Vue, the patterns rarely show up as classes. They appear as functions, modules and components.
+A design pattern describes a proven solution to a problem that keeps coming up when designing software. Many of them became known through the book "Design Patterns" by Gamma, Helm, Johnson and Vlissides from 1994, which describes 23 patterns for object-oriented software. Their names make it easier to talk about code. "There's an adapter behind the stores" says in one sentence what would otherwise take a paragraph. In an SPA with Vue, the patterns mostly take the form of functions, modules and components and seldom that of classes.
 
 ## The observer in reactivity
 
-The observer pattern makes sure that all dependent objects find out automatically when an object changes. That's exactly what Vue's reactivity does. According to the [Vue documentation](https://vuejs.org/guide/extras/reactivity-in-depth.html), Vue keeps track of which effects read a reactive value and runs them again after a change. Every component renders inside such an effect, and a `watch` is an observer you write yourself. The deep dive 1.5 built a small system of this kind with a proxy.
+In the observer pattern, all dependent objects learn automatically that an object has changed. Vue's reactivity follows this pattern. Vue keeps track of [which effects read a reactive value](https://vuejs.org/guide/extras/reactivity-in-depth.html) and runs them again after a change. Every component renders inside such an effect, and a `watch` is an observer you write yourself. The deep dive 1.5 built a small system of this kind with a proxy.
 
 ## Presentational and container components
 
@@ -57,11 +57,11 @@ Pinia runs a setup store in the context of the app, so `inject` works inside a s
 
 ::code{file="case/08-architecture/{lang}/src/api/index.js" lines="9-23"}
 
-The key is a `Symbol` that other files import, as the Vue documentation advises for larger apps. Tests provide the same API or a stand-in, and that way they call the real stores.
+The key is a `Symbol` that other files import. A symbol can't collide with any other key, which is why the Vue documentation recommends [symbol keys](https://vuejs.org/guide/components/provide-inject.html#working-with-symbol-keys) for larger apps. Tests provide the same API or a stand-in, and that way they call the real stores.
 
 ## An adapter for the API
 
-An adapter translates one interface into the one another piece of code expects. The stores expect functions like `loadItems()` that answer with `ok`, `status` and `data`. `createHttpApi` translates the addresses, methods, status codes and JSON of the course API for them, as chapter 8.1 showed. `createMemoryApi` gives the same answers from the browser's memory, without a server. `createApi` picks one of the two, and no store notices the difference. Chapter 8.6 shows how the demo for the general meeting makes use of it.
+An adapter translates one interface into the one another piece of code expects. The stores expect functions like `loadItems()` that answer with `ok`, `status` and `data`. For the course API, `createHttpApi` translates addresses, methods, status codes and JSON into exactly that, as chapter 8.1 showed. The same answers come from the browser's memory through `createMemoryApi`, without a server. Which of the two the app gets is up to `createApi`, and no store notices the difference. That's why the demo for the general meeting in chapter 8.6 runs the same app with `createMemoryApi`.
 
 ## The store as a facade
 
@@ -69,7 +69,7 @@ A facade gives a whole subsystem one simple entry point. The catalog store offer
 
 ::code{file="case/08-architecture/{lang}/src/features/catalog/catalogStore.js" lines="6-25"}
 
-Pinia doesn't call its stores facades. But a store that loads its own data and only exposes finished values and actions does exactly that job.
+Pinia doesn't use the word facade. Still, a store that loads its own data and only exposes finished values and actions does that job. When the way the catalog loads changes, only the store changes, and the pages stay as they are.
 
 ## Strategies for sorting
 
@@ -77,24 +77,33 @@ A strategy is an interchangeable procedure for the same task. Each sort order is
 
 ::playground{dir="examples/08-architecture/sort-strategies"}
 
-The running case app keeps its sort orders in `src/features/catalog/sorters.js` and builds the menu from them. Sorting by availability is one more entry, and the template of the catalog stayed the same.
+The running case app keeps its sort orders in `src/features/catalog/sorters.js` and builds the menu from them. Sorting by availability is one more entry, and the template of the catalog stays the same.
 
 ## In your project
 
-Use a pattern where you actually have its problem, not as decoration. If you have an API that you want to swap later or replace in tests, an adapter pays off. Name the pattern in your README or in an architecture decision, so your teacher knows what to look for in the screencast.
+Use a pattern once you have the problem it solves. If you have an API that you want to swap later or replace in tests, an adapter pays off. Name the pattern in your README or in an architecture decision, so your teacher knows what to look for in the screencast.
 
 ## In code
 
-Work with the examples of this chapter. Read the code and write down what you expect before you change anything.
+The first three questions use the examples above, the last two the running case app. Write down what you expect before you change anything.
 
-1. In the first example, give every `ItemCard` its own list of favorites and remove the prop `favorite`. What does the number at the top show?
+1. In the first example, let every `ItemCard` keep track of whether it is a favorite with a `ref` of its own instead of reporting the event, and remove the prop `favorite`. What does the number at the top show after three clicks on different cards?
 2. In the example with the adapter, replace the call `createMemoryApi()` in `main.js` with `createBrokenApi()`. What changes in `App.vue`, and what on the page?
 3. In the example with the strategies, add a sort order "Deposit, highest first". Which files do you write in?
 4. The course API delivers the things in another format. Which files of the running case app change?
+5. Later, the catalog should also show donations that come through a second function of the API. Where do you change the running case app, and which pages notice?
+
+:::solution[Answers]
+1. The top still reads `Favorites: 0`. Each card only knows its own state, and since no card reports an event anymore, `App.vue` never hears about a click. The container holds the state because it is the only part that knows all the cards.
+2. Nothing changes in `App.vue`, you only adjust the import and the call in `main.js`. Instead of the list, the page shows the message "The server cannot be reached." with `role="alert"`, because `App.vue` only evaluates what `loadItems` returns.
+3. Only `sorters.js`. A new entry with `label: 'Deposit, highest first'` and `compare: (a, b) => b.deposit - a.deposit || byName(a, b)` shows up in the menu by itself, because `App.vue` builds the menu from the entries.
+4. Only `src/api/http.js`. There, `loadItems` translates the new format into the app's format, like `toItem` in going further below. The stores, the pages and the stand-in `memory.js` stay the same. The stand-in for the course API in `tests/fake-api.js` then delivers the new format, so the tests check the translation.
+5. The layer for the API gets a second function, and `load` in the catalog store calls both and merges the lists into `items`. No page notices. They keep reading `items`, and `App.vue` keeps showing `status` and `error`, because the store is their facade.
+:::
 
 ## Exercises
 
-The exercises build a catalog with presentational and container components, an adapter and strategies. You'll find the project in the folder `exercises/08-architecture/patterns/en` of the course repo. Copy the folder, install the packages and start the tests.
+In the exercises, you split a catalog into presentational and container components, write an adapter for a foreign format and sort with strategies. You'll find the project in the folder `exercises/08-architecture/patterns/en` of the course repo. Copy the folder, install the packages and start the tests.
 
 ```bash
 npm install
@@ -144,7 +153,7 @@ A thing that's in has no date. `?? ''` turns that into an empty text, which come
 | `inject` returns `undefined`. | `provide` is missing or uses another key. Import the key as a `Symbol` from one file. |
 | Fields of the other API show up in components. | Only the adapter knows the other format. |
 | A new sort order brings another `if` into the page. | Put each sort order into a table as a strategy. |
-| An AI assistant suggests a global event bus with `$on`. | According to the [migration guide](https://v3-migration.vuejs.org/breaking-changes/events-api.html), Vue 3 removed `$on`. Use props and events, `provide` and `inject` or a store. |
+| An AI assistant suggests a global event bus with `$on`. | Vue 3 [removed `$on`](https://v3-migration.vuejs.org/breaking-changes/events-api.html). Use props and events, `provide` and `inject` or a store. |
 
 ## Self-check
 
@@ -163,5 +172,5 @@ A thing that's in has no date. `?? ''` turns that into an empty text, which come
 ::::
 
 :::assignment
-The stores no longer know where the data come from, and the card of a thing fits on every page. Now the new volunteer asks why the app uses Pinia, why the API goes through a proxy and why the form no longer asks before leaving. Nobody remembers all the reasons. The next chapter records decisions like these.
+As the new volunteer reads on through the code, she runs into decisions whose reasons nobody fully remembers.
 :::

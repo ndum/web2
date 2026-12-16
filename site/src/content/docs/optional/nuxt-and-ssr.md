@@ -5,7 +5,9 @@ sidebar:
   order: 2
 ---
 
-Eine SPA schickt dem Browser zuerst eine fast leere Seite und baut den Inhalt mit JavaScript auf. Beim serverseitigen Rendern, kurz SSR, rendert der Server dieselben Komponenten schon zu HTML. Der Browser zeigt den Inhalt sofort, und danach übernimmt dieselbe App im Browser die Seite. Dieser Schritt heisst Hydration. Vue bringt beides mit. `createSSRApp` erzeugt eine App für dieses Zusammenspiel, `renderToString` macht auf dem Server HTML daraus, und `mount` übernimmt dieses HTML im Browser. Nuxt ist ein Framework auf der Grundlage von Vue, das SSR, Routing und Datenladen für ganze Projekte einrichtet.
+Eine SPA schickt dem Browser zuerst eine fast leere Seite und baut den Inhalt mit JavaScript auf. Beim serverseitigen Rendern, kurz SSR, rendert der Server dieselben Komponenten schon zu HTML. Der Browser zeigt den Inhalt sofort, und danach übernimmt dieselbe App im Browser die Seite. Diesen Schritt nennt man Hydration.
+
+Vue bringt beides mit. `createSSRApp` erzeugt eine App für dieses Zusammenspiel, `renderToString` macht auf dem Server HTML daraus, und `mount` übernimmt dieses HTML im Browser. Nuxt ist ein Framework auf der Grundlage von Vue, das SSR, Routing und Datenladen für ganze Projekte einrichtet.
 
 ## In deinem Projekt
 
@@ -27,7 +29,11 @@ Im Browser ruft `client.js` dieselbe Funktion auf. Weil die App mit `createSSRAp
 
 Mit `npm start` liefert `server.js` die Seite unter `http://localhost:3002` aus. Im Quelltext der Seite steht die Liste schon im HTML, ohne dass JavaScript gelaufen ist. Liefert der Server anderes HTML, als die App im Browser rendern würde, meldet Vue beim Hydrieren einen Mismatch. Das passiert etwa, wenn eine Komponente beim Rendern die aktuelle Uhrzeit oder eine Zufallszahl verwendet.
 
-Nuxt richtet all das für ein ganzes Projekt ein. Die aktuelle Version ist Nuxt 4, ein neues Projekt legst du mit `npm create nuxt@latest` an. Seiten liegen als Komponenten im Ordner `app/pages`, und Nuxt macht aus den Dateinamen die Routen, statt dass du sie von Hand einträgst. Komponenten und Composables importiert Nuxt automatisch. `useFetch` lädt Daten auf dem Server und gibt sie der Seite mit, damit der Browser sie nicht noch einmal holt, und Dateien im Ordner `server/api` werden zu Routen einer API. Ob eine Seite auf dem Server, nur im Browser oder schon beim Build entsteht, legst du pro Route fest. Der Entwicklungsserver von Nuxt nimmt wie die Kurs-API den Port 3000, starte also nicht beide auf demselben Port.
+Nuxt richtet all das für ein ganzes Projekt ein. Die aktuelle Version ist Nuxt 4, ein neues Projekt legst du mit `npm create nuxt@latest` an. Seiten liegen als Komponenten im Ordner `app/pages`, und Nuxt macht aus den Dateinamen die Routen, statt dass du sie von Hand einträgst. Komponenten und Composables importiert Nuxt automatisch.
+
+Mit `useFetch` lädt eine Seite Daten auf dem Server und gibt sie dem Browser mit, damit er sie nicht noch einmal holt. Dateien im Ordner `server/api` werden zu Routen einer API. Ob eine Seite auf dem Server, nur im Browser oder schon beim Build entsteht, legst du pro Route fest.
+
+Der Entwicklungsserver von Nuxt startet auf Port 3000, auf dem auch die Kurs-API läuft. Ist der Port besetzt, weicht `nuxt dev` auf einen freien aus und nennt ihn beim Start. Einen festen Port wählst du mit der Option [`--port`](https://nuxt.com/docs/4.x/api/commands/dev), etwa `npx nuxt dev --port 3003`.
 
 ## Offizielle Links
 

@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::assignment
-Eine zweite Freiwillige hilft neu bei der App. Nach einer Woche schreibt sie Martina Hostettler, dass sie sich nicht zurechtfindet.
+Seit einer Woche arbeitet eine zweite Freiwillige an der App mit. Sie schreibt Martina Hostettler, dass sie sich darin nicht zurechtfindet.
 
 > Als neue Freiwillige möchte ich alles zu einer Funktion der App an einem Ort finden, damit ich die Anfragen ändern kann, ohne die ganze App zu kennen.
 
@@ -53,11 +53,11 @@ In der Fallbeispiel-App nach Teil 8 kennt nur `src/api/http.js` die Adressen und
 
 ::code{file="case/08-architecture/{lang}/src/api/http.js" lines="30-40"}
 
-Benennt die API eine Adresse um, ändert sich eine Zeile in dieser Datei, und kein Store merkt etwas davon. Wie die Stores an diese Schicht kommen, zeigt das nächste Kapitel.
+Jede Funktion nennt nur Pfad und Methode. Die Funktion `call` weiter oben in der Datei setzt die Adresse der Kurs-API davor und macht aus jeder Antwort dasselbe Objekt mit `ok`, `status` und `data`. Benennt die API eine Adresse um, ändert sich darum eine Zeile in dieser Datei, und kein Store merkt etwas davon. Wie die Stores an diese Schicht kommen, zeigt das nächste Kapitel.
 
 ## Gemeinsamer Code
 
-Was nur ein Feature braucht, liegt im Ordner dieses Features. Sobald ein zweites Feature dasselbe braucht, wandert es zu den gemeinsamen Bausteinen. In der Fallbeispiel-App zeigen Katalog und Favoriten dieselbe Karte, darum liegt `ItemCard.vue` in `src/components`, das Composable `useLocalStorage` in `src/composables` und das Formatieren von Datumsangaben und Beträgen in `src/utils`. Kopf und Fuss der Seite gehören zum Rahmen der App und liegen in `src/layout`, denn sie lesen die Stores mehrerer Features.
+Was nur ein Feature braucht, liegt im Ordner dieses Features. Sobald ein zweites Feature dasselbe braucht, wandert es zu den gemeinsamen Bausteinen. In der Fallbeispiel-App zeigen Katalog und Favoriten dieselbe Karte, darum liegt `ItemCard.vue` in `src/components`, das Composable `useLocalStorage` in `src/composables` und das Formatieren von Datumsangaben und Beträgen in `src/utils`. Kopf und Fuss der Seite liegen in `src/layout`. Sie lesen die Stores mehrerer Features und gehören darum wie `App.vue` zur obersten Schicht, nicht zu den gemeinsamen Bausteinen.
 
 ## Eine Schnittstelle pro Feature
 
@@ -73,11 +73,11 @@ Die Routen bringt jedes Feature in einer `routes.js` mit, und der Router setzt s
 
 ## Regeln prüfen
 
-Eine Regel, die nur im Kopf der Beteiligten steht, bricht bei der ersten Änderung unter Zeitdruck. Ein Test liest darum die Quellen der Fallbeispiel-App und prüft die Regeln der Struktur.
+Eine Regel, die nur in den Köpfen steht, geht bei einer Änderung unter Zeitdruck leicht vergessen. Darum liest ein Test die Quellen der Fallbeispiel-App und nennt jede Datei, die `fetch` ausserhalb von `src/api` aufruft oder ein anderes Feature an dessen `index.js` vorbei importiert.
 
-::code{file="case/08-architecture/{lang}/tests/architecture.test.js" lines="24-34"}
+::code{file="case/08-architecture/{lang}/tests/architecture.test.js" lines="18-50"}
 
-Der Test braucht keinen Browser, er liest die Dateien mit `node:fs`. Bricht jemand eine Regel, nennt der Test die Datei.
+`sources` enthält alle Dateien mit `.js` und `.vue` unter `src`, und `importsOf` sucht mit einem regulären Ausdruck, was eine Datei importiert, auch mit `import()` für Routen, die erst bei Bedarf laden. Aus dem Pfad liest `featureOf`, zu welchem Feature eine Datei gehört, damit Dateien desselben Features einander direkt importieren dürfen. Der Test braucht keinen Browser, denn er liest die Dateien mit `node:fs`. Bricht jemand eine Regel, landet die Datei in der Liste `offenders`, und die Meldung des Tests nennt sie.
 
 ## In deinem Projekt
 
@@ -85,16 +85,23 @@ Leg in deinem Projekt die Ordner fest, bevor die erste Seite entsteht, nach Art 
 
 ## Im Code
 
-Arbeite mit der Fallbeispiel-App nach Teil 8 im Kursrepo im Ordner `case/08-architecture/de`. Lies zuerst und schreib auf, was du erwartest, bevor du etwas änderst.
+Die Fragen gehen von der Fallbeispiel-App nach Teil 8 im Kursrepo aus, im Ordner `case/08-architecture/de`. Schreib auf, was du erwartest, bevor du etwas änderst, und mach jede Änderung danach rückgängig.
 
 1. Zähle, in wie vielen Ordnern die Dateien der Anfragen jetzt liegen. Wo lagen sie in `case/07-state/de`?
 2. Füg in `src/features/catalog/CatalogView.vue` einen Aufruf `fetch('/api/de/items')` ein und starte die Tests. Welcher Test meldet sich, und was nennt er?
 3. Importiere in `src/features/catalog/ItemView.vue` den Store aus `@/features/reservations/reservationsStore.js` statt aus `@/features/reservations`. Was meldet der Test jetzt?
 4. Die Kurs-API benennt `/reservations` in `/requests` um. Welche Dateien musst du ändern?
 
+:::solution[Antworten]
+1. Die sechs Dateien der Anfragen liegen jetzt in einem Ordner, `src/features/reservations`. Nur die Aufrufe der Kurs-API stehen weiter in `src/api/http.js`. In `case/07-state/de` lag die Seite in `views`, das Formular in `components`, der Store in `stores` und die Regeln in `src/reservation.js`.
+2. Zwei Tests scheitern. Der Test der Architektur nennt `features/catalog/CatalogView.vue`, weil dort `fetch` ausserhalb von `src/api` steht. Der Test der Demo bemerkt, dass die App `fetch` aufruft, obwohl die Attrappe der API ohne Server antworten soll.
+3. Der Test «erreicht andere Features nur über ihre index.js» scheitert und nennt `features/catalog/ItemView.vue -> @/features/reservations/reservationsStore.js`. Die App läuft trotzdem, denn die Regel schützt die Schnittstelle des Features.
+4. In der App nur `src/api/http.js`, dort ändern sich die drei Zeilen mit `/reservations`. Die Attrappe der Kurs-API in `tests/fake-api.js` ahmt den Server nach und braucht die neue Adresse auch, ebenso die Tests, die nach `/reservations` fragen. Die Route `/reservations` bleibt, denn sie ist eine Seite der App und keine Adresse der API.
+:::
+
 ## Aufgaben
 
-Die Aufgaben ordnen eine kleine App mit Katalog und Favoriten nach Features. Du findest das Projekt im Kursrepo im Ordner `exercises/08-architecture/structure/de`. Kopiere den Ordner, installiere die Pakete und starte die Tests.
+In den Aufgaben ordnest du eine kleine App mit Katalog und Favoriten nach Features. Du findest das Projekt im Kursrepo im Ordner `exercises/08-architecture/structure/de`. Kopiere den Ordner, installiere die Pakete und starte die Tests.
 
 ```bash
 npm install
@@ -163,10 +170,10 @@ Die Seite der Favoriten holt den Katalog über `@/features/catalog`, der Kopf di
 1. Nach Art liegen gleiche Arten von Dateien zusammen, etwa alle Seiten. Nach Feature liegt alles zusammen, was zu einer Funktion gehört.
 2. App und Router, Features, gemeinsame Bausteine und die Schicht für die API. Die Imports zeigen nur nach unten.
 3. Sie legt fest, was andere Features verwenden dürfen. Was nicht darin steht, darf sich ändern, ohne dass andere es merken.
-4. Eine Regel, die nur jemand im Kopf hat, bricht leicht. Der Test meldet jede Verletzung mit der Datei.
+4. Eine Regel, die nur in den Köpfen steht, geht bei einer Änderung leicht vergessen. Der Test meldet jeden Verstoss mit der Datei.
 :::
 ::::
 
 :::assignment
-Die neue Freiwillige findet sich jetzt zurecht. Martina Hostettler will die App an der Mitgliederversammlung zeigen, und dort läuft keine Kurs-API. Der Freiwillige möchte ausserdem nach Verfügbarkeit sortieren, und die neue Freiwillige fragt, warum die Karte eines Dings keinen Store kennt. Die Antworten kommen aus dem nächsten Kapitel über Entwurfsmuster.
+Bald ist Mitgliederversammlung, und Martina Hostettler möchte dort zeigen, was die App schon kann.
 :::

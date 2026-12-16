@@ -6,7 +6,7 @@
 
 ## [%Kontext|Context%]
 
-[%Mitglieder wollen ihre Favoriten am Tresen und auf dem Handy sehen, nicht nur im Browser, in dem sie sie markiert haben. Die API des Vereins kennt angemeldete Mitglieder.|Members want to see their favorites at the counter and on their phone, not only in the browser where they marked them. The API of the association knows signed-in members.%]
+[%Mitglieder wollen ihre Favoriten an der Theke und auf dem Handy sehen, nicht nur im Browser, in dem sie sie markiert haben. Die API des Vereins kennt angemeldete Mitglieder.|Members want to see their favorites at the counter and on their phone, not only in the browser where they marked them. The API of the association knows signed-in members.%]
 
 ## [%Entscheid|Decision%]
 

@@ -13,7 +13,7 @@ Martina Hostettler meldet einen alten Fehler. Nach einer Änderung an den Regeln
 Der Freiwillige findet in den Tests der App keinen, der einen Tag in der Vergangenheit prüft. Die Akzeptanzkriterien lauten:
 
 1. Die Regeln einer Anfrage haben Tests, die jeden Fehler bemerken, der schon einmal aufgetreten ist.
-2. Komponenten haben Tests, die prüfen, was jemand sieht und was sie melden.
+2. Komponenten haben Tests, die prüfen, was jemand sieht und was die Komponente meldet.
 3. Stores haben Tests, die eine Antwort der API vorgeben, ohne Server.
 :::
 
@@ -29,11 +29,19 @@ Nach diesem Kapitel kannst du
 
 ## Arten von Tests
 
-Die [Vue-Dokumentation](https://vuejs.org/guide/scaling-up/testing.html) unterscheidet drei Arten. Unit-Tests prüfen eine Funktion, ein Composable oder einen Store für sich, sie empfiehlt dafür Vitest. Komponententests zeigen eine Komponente und prüfen, was sie darstellt und meldet, mit Vitest und Vue Test Utils. End-to-End-Tests steuern die ganze App in einem echten Browser, dafür nennt sie Playwright und Cypress. Alle Übungsprojekte dieses Kurses haben Tests, die du seit Teil 0 mit `npm test` startest, ab Teil 3 auch Komponententests.
+Die [Vue-Dokumentation](https://vuejs.org/guide/scaling-up/testing.html) unterscheidet drei Arten von Tests und empfiehlt für jede ein Werkzeug.
+
+| Art | Prüft | Werkzeug |
+|---|---|---|
+| Unit-Test | eine Funktion, ein Composable oder einen Store für sich, mit bekannten Eingaben und erwarteten Ergebnissen | Vitest |
+| Komponententest | eine Komponente, was sie darstellt und meldet und wie sie auf Eingaben reagiert | Vitest mit Vue Test Utils |
+| End-to-End-Test | Abläufe über mehrere Seiten der ganzen App in einem echten Browser | Playwright oder Cypress |
+
+Je weiter unten in der Tabelle, desto mehr prüft ein Test auf einmal und desto langsamer läuft er. Alle Übungsprojekte dieses Kurses haben Tests, die du seit Teil 0 mit `npm test` startest, ab Teil 3 auch Komponententests.
 
 ## Eine Funktion testen
 
-Ein Test ruft eine Funktion mit bekannten Werten auf und vergleicht ihr Ergebnis mit `expect`. `describe` fasst Tests zusammen, `it` beschreibt einen Test in einem Satz. Die Regeln einer Anfrage haben in der Fallbeispiel-App jetzt einen Test für den Fehler, der zurückgekommen ist.
+Ein Test ruft eine Funktion mit bekannten Werten auf und vergleicht ihr Ergebnis mit `expect`. Mit `describe` fasst du Tests zusammen, und `it` beschreibt jeden Test in einem Satz, der in der Meldung erscheint, wenn er scheitert. Die Regeln einer Anfrage haben in der Fallbeispiel-App jetzt einen Test für den Fehler, der zurückgekommen ist.
 
 ::code{file="case/08-architecture/{lang}/tests/reservation.test.js" lines="17-33"}
 
@@ -41,11 +49,11 @@ Der Tag steht als Argument im Test, darum gibt der Test morgen dasselbe Ergebnis
 
 ## Eine Komponente testen
 
-Vue Test Utils zeigt eine Komponente mit `mount`, findet Elemente mit `find`, füllt Felder mit `setValue` und löst Events mit `trigger` aus. Beide geben ein Promise zurück, und erst nach `await` steht der neue Stand im DOM. Was eine Komponente gemeldet hat, steht in `emitted`.
+Vue Test Utils zeigt eine Komponente mit `mount`, findet Elemente mit `find`, füllt Felder mit `setValue` und löst Events mit `trigger` aus. `setValue` und `trigger` geben ein Promise zurück. Vue sammelt Änderungen und aktualisiert das DOM kurz danach auf einmal, darum steht der neue Stand erst nach `await` im DOM. Was eine Komponente gemeldet hat, steht in `emitted`.
 
 ::code{file="exercises/08-architecture/testing/solution/{lang}/tests/level-2.test.js" lines="6-25"}
 
-Laut Vue-Dokumentation prüft ein Komponententest die öffentliche Schnittstelle, also Props, Slots und Events, und was danach im DOM steht. Interne Variablen prüft er nicht, sonst bricht er bei jedem Umbau, auch wenn die Komponente noch tut, was sie soll. Auch ein Schnappschuss des HTML allein sagt nach der Dokumentation nicht, ob die Komponente richtig arbeitet.
+Ein Komponententest prüft die [öffentliche Schnittstelle](https://vuejs.org/guide/scaling-up/testing.html#component-testing), also Props, Slots und Events, und was danach im DOM steht. Interne Variablen prüft er nicht, sonst bricht er bei jedem Umbau, auch wenn die Komponente noch tut, was sie soll. Ein Schnappschuss des HTML allein sagt nicht, ob die Komponente richtig arbeitet, denn er hält nur fest, wie sie einmal aussah.
 
 ## Einen Store testen und fetch ersetzen
 
@@ -57,13 +65,23 @@ Ein Store braucht für jeden Test ein frisches Pinia, wie in Kapitel 7.2. `fetch
 
 ## Composables testen
 
-Ein Composable, das nur `ref`, `computed` und `watch` verwendet, ruft ein Test direkt auf und prüft die zurückgegebenen Refs, wie die Tests zu Kapitel 5.4. Verwendet es Hooks des Lebenszyklus wie `onMounted` oder holt es Werte mit `inject`, braucht es laut Vue-Dokumentation eine Komponente als Wirt. Die Dokumentation zeigt dafür eine kleine Funktion, die eine App nur für das Composable anlegt und montiert.
+Ein Composable, das nur `ref`, `computed` und `watch` verwendet, ruft ein Test direkt auf und prüft die zurückgegebenen Refs, wie die Tests zu Kapitel 5.4. Hooks des Lebenszyklus wie `onMounted` und `inject` funktionieren dagegen nur, während Vue eine Komponente aufbaut. Ein Composable, das sie verwendet, braucht im Test eine Komponente als [Wirt](https://vuejs.org/guide/scaling-up/testing.html#testing-composables). Die Fallbeispiel-App hat dafür eine kleine Hilfsfunktion nach dem Vorbild der Vue-Dokumentation.
+
+::code{file="case/08-architecture/{lang}/tests/with-setup.js"}
+
+`withSetup` legt eine App an, deren einzige Komponente das Composable in `setup` aufruft. Die Werte für `inject` stellt die Funktion bereit, bevor sie die App einhängt, denn `inject` liest sie, während `setup` läuft. Sie gibt das Ergebnis und die App zurück, damit der Test die App am Ende mit `unmount` abbauen kann.
+
+::code{file="case/08-architecture/{lang}/tests/composables.test.js" lines="13-41"}
+
+Der erste Test gibt `useApi` eine Attrappe der API und prüft, dass das Composable genau diese bekommt. Der dritte baut die App mit `unmount` ab. `useLocalStorage` meldet mit `onScopeDispose` eine Funktion an, die seinen Listener für andere Tabs entfernt. Vue ruft sie auf, wenn es den Effect Scope der Komponente beendet, den Bereich, der ihre Watcher und Aufräumfunktionen sammelt. Das geschieht beim Abbauen, danach hört das Composable nicht mehr auf andere Tabs.
 
 ## Die App im Test
 
 Die Tests der Fallbeispiel-App zeigen die ganze App mit Router, Pinia und der API und ersetzen nur `fetch` durch eine Attrappe der Kurs-API in `tests/fake-api.js`. Eine Hilfsfunktion führt zu einer Adresse, wie nach dem Eintippen im Browser.
 
 ::code{file="case/08-architecture/{lang}/tests/visit.js" lines="14-38"}
+
+Am Ende wartet `visit` mit `flushPromises` aus Vue Test Utils. Die Funktion führt alle Promises aus, die schon erfüllt sind, etwa die Antworten der Attrappe, und wartet, bis Vue das DOM danach aktualisiert hat. Ein `await` vor `trigger` wartet nur auf eine Aktualisierung des DOM. Kommt eine Antwort der API erst danach, sieht der Test sie ohne `flushPromises` noch nicht.
 
 Solche Tests prüfen das Zusammenspiel von Seiten, Stores und Router und brauchen trotzdem keinen Browser. Sie laufen in happy-dom, einer Nachbildung des Browsers in Node, die nichts zeichnet. Ob ein Knopf sichtbar über einem anderen liegt, prüft erst ein End-to-End-Test.
 
@@ -73,7 +91,7 @@ Am meisten bringen Tests für Regeln mit Grenzen, für Fehlerzustände, für das
 
 ## Tests prüfen mit Mutanten
 
-Die Abdeckung zeigt, welche Zeilen ein Test ausgeführt hat. Vitest misst sie mit dem Paket `@vitest/coverage-v8` und `vitest run --coverage`, laut [Vitest-Dokumentation](https://vitest.dev/guide/coverage.html). Ob ein Test einen Fehler in diesen Zeilen bemerken würde, zeigt sie nicht. Das prüft ein Mutationstest. Er baut kleine Fehler in den Code ein, sogenannte Mutanten, und schaut, ob die Tests danach scheitern. Ein Mutant, der alle Tests besteht, zeigt eine Lücke. Werkzeuge wie [StrykerJS](https://stryker-mutator.io/) tun das für ganze Projekte. Das Übungsprojekt dieses Kapitels bringt eine kleine Fassung davon mit.
+Die Abdeckung zeigt, welche Zeilen ein Test ausgeführt hat. Vitest [misst sie](https://vitest.dev/guide/coverage.html) mit dem Paket `@vitest/coverage-v8` und dem Befehl `vitest run --coverage`. Ob ein Test einen Fehler in diesen Zeilen bemerken würde, zeigt sie nicht. Das prüft ein Mutationstest. Er baut kleine Fehler in den Code ein, sogenannte Mutanten, und schaut, ob die Tests danach scheitern. Ein Mutant, der alle Tests besteht, zeigt eine Lücke. Werkzeuge wie [StrykerJS](https://stryker-mutator.io/) tun das für ganze Projekte. Das Übungsprojekt dieses Kapitels bringt eine kleine Fassung davon mit.
 
 ## In deinem Projekt
 
@@ -81,12 +99,21 @@ Im Raster des Projekts zählen Tests zur Qualität, und Tests der wichtigen Abl�
 
 ## Im Code
 
-Arbeite mit der Fallbeispiel-App im Kursrepo im Ordner `case/08-architecture/de` und mit dem Übungsprojekt dieses Kapitels. Schreib auf, was du erwartest, bevor du etwas ausführst.
+Die Fragen gehen von der Fallbeispiel-App im Ordner `case/08-architecture/de` und vom Übungsprojekt dieses Kapitels aus. Schreib auf, was du erwartest, bevor du etwas ausführst.
 
-1. Setz in `src/features/reservations/rules.js` die Grenze `MAX_DAYS` auf `9` und starte die Tests. Bemerkt einer den Fehler? Warum nicht?
-2. Nimm im zweiten Komponententest der Lösung das `await` vor `trigger('submit')` weg. Was passiert, und warum?
+1. Setz in `src/features/reservations/rules.js` der Fallbeispiel-App die Grenze `MAX_DAYS` auf `9` und starte die Tests. Bemerkt einer den Fehler? Warum nicht?
+2. Nimm im zweiten Komponententest oben das `await` vor `trigger('submit')` weg. Was passiert, und warum?
 3. Starte im Übungsprojekt `npm test`, bevor du Tests schreibst. Was meldet die Prüfung?
 4. Ein Test vergleicht nur `wrapper.html()` mit einem gespeicherten Schnappschuss. Welche Fehler findet er, und welche nicht?
+5. Ruf in einem Test der Fallbeispiel-App `useLocalStorage('test', [])` ohne `withSetup` auf. Was meldet Vue in der Konsole, und was fehlt dem Composable dadurch?
+
+:::solution[Antworten]
+1. Kein Test bemerkt den Fehler. Der Test der Regeln prüft drei und zehn Tage, und beides bleibt auch mit `MAX_DAYS = 9` richtig. Erst ein Test mit acht Tagen, gerade nicht mehr erlaubt, würde scheitern.
+2. Der Test scheitert mit «Cannot call text on an empty DOMWrapper.». Ohne `await` prüft er, bevor Vue die Meldung ins DOM geschrieben hat, und `find('.error')` findet noch nichts.
+3. Für jede Stufe meldet die Prüfung, dass deine Tests gegen den richtigen Code nicht durchlaufen oder dass es noch keine gibt. In den Dateien stehen nur Tests mit `it.todo`, und die zählen nicht als bestanden.
+4. Er findet jede Änderung am HTML, auch eine gewollte, und muss danach neu aufgenommen werden. Ob die Komponente richtig arbeitet, findet er nicht. Ein Fehler, der beim Aufnehmen schon im HTML stand, gilt für ihn als richtig, und ein Event, das fehlt, sieht er gar nicht.
+5. Vue warnt, dass `onScopeDispose()` ohne aktiven Effect Scope aufgerufen wird. Ohne Komponente gibt es keinen Effect Scope, den Vue beim Abbauen beendet, darum räumt das Composable nie auf. Sein Listener für andere Tabs bleibt, solange die Seite offen ist.
+:::
 
 ## Aufgaben
 
@@ -143,11 +170,11 @@ Schreib in `tests/level-3.test.js` Tests für den Store `useRequestsStore`, mit 
 :::solution[Antworten]
 1. Unit-Tests und Komponententests mit Vitest und Vue Test Utils, End-to-End-Tests mit Playwright oder Cypress.
 2. Was die Komponente darstellt und meldet, nach Props, Slots und Eingaben. Interne Variablen prüft er nicht.
-3. Mit einem frischen Pinia und einem `fetch`, das `vi.stubGlobal` durch eine Attrappe mit vorbereiteter Antwort ersetzt.
+3. Mit einem frischen Pinia für jeden Test. `vi.stubGlobal` ersetzt `fetch` durch eine Attrappe mit vorbereiteter Antwort, und `vi.unstubAllGlobals` stellt danach das echte `fetch` wieder her.
 4. Ob ein Test einen Fehler in einer ausgeführten Zeile auch bemerkt.
 :::
 ::::
 
 :::assignment
-Der Fehler mit dem Tag in der Vergangenheit hat jetzt einen Test, der ihn bemerkt. Wenig später schreibt ein Mitglied, das mit einem Screenreader arbeitet, an den Verein. Die Zahl der Treffer im Katalog bleibe stumm, alle Knöpfe «Favorit» klängen gleich, und nach dem Zurück-Knopf lande der Fokus im Suchfeld statt beim Ding. Das nächste Kapitel kümmert sich um die Barrierefreiheit.
+Wenig später schreibt ein Mitglied an den Verein, das die App mit einem Screenreader bedient.
 :::

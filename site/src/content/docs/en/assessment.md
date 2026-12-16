@@ -14,11 +14,11 @@ The module grade is the weighted average of the exam grade and the project grade
 
 ## Exam
 
-The exam lasts 90 minutes. The only material allowed is a summary you wrote yourself, at most two A4 pages. The exam consists of knowledge questions and practical tasks. The [exam](../exam/) page explains how it is built, lists the competences, topics and learning goals it covers and says what it leaves out. Your teacher tells you how the exam will run.
+The exam lasts 90 minutes and consists of knowledge questions and practical tasks. The only material allowed is a summary you wrote yourself, at most two A4 pages. The [exam](../exam/) page explains how it is built, lists the competences, topics and learning goals it covers and says what it leaves out. Your teacher tells you how the exam will run.
 
 ## Project
 
-In the project you build a single page application of your own, and it covers competences 3 to 9. A rubric of ten criteria grades scope and complexity, the implementation and the screencast, each criterion with 0 to 3 points. The points give the grade of the project. The rubric is in the [project assignment](../project/assignment/#grading).
+In the project you build a single page application of your own. It covers competences 3 to 9. A rubric of ten criteria grades scope and complexity, the implementation and the screencast, each criterion with 0 to 3 points. The points give the grade of the project. The rubric is in the [project assignment](../project/assignment/#grading).
 
 ## Dates and submission
 

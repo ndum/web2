@@ -14,11 +14,11 @@ Die Modulnote ist der gewichtete Durchschnitt der Noten von Prüfung und Projekt
 
 ## Prüfung
 
-Die Prüfung dauert 90 Minuten. Als Unterlage ist nur eine Zusammenfassung erlaubt, die du selbst geschrieben hast, höchstens zwei Seiten A4. Die Prüfung besteht aus Wissensfragen und praktischen Aufgaben. Wie sie aufgebaut ist, welche Kompetenzen, Themen und Lernziele dazugehören und was nicht geprüft wird, steht auf der Seite [Prüfung](../exam/). Wie die Prüfung abläuft, sagt dir deine Lehrperson.
+Die Prüfung dauert 90 Minuten und besteht aus Wissensfragen und praktischen Aufgaben. Als Unterlage ist nur eine Zusammenfassung erlaubt, die du selbst geschrieben hast, höchstens zwei Seiten A4. Ihren Aufbau, die Kompetenzen, Themen und Lernziele und was nicht dazugehört, beschreibt die Seite [Prüfung](../exam/). Wie die Prüfung abläuft, sagt dir deine Lehrperson.
 
 ## Projekt
 
-Im Projekt entwickelst du eine eigene Single Page Application, es deckt die Kompetenzen 3 bis 9 ab. Ein Raster mit zehn Kriterien bewertet Umfang und Komplexität, die Umsetzung und den Screencast, jedes Kriterium mit 0 bis 3 Punkten. Aus den Punkten ergibt sich die Note des Projekts. Das Raster steht im [Projektauftrag](../project/assignment/#bewertung).
+Im Projekt entwickelst du eine eigene Single Page Application. Es deckt die Kompetenzen 3 bis 9 ab. Ein Raster mit zehn Kriterien bewertet Umfang und Komplexität, die Umsetzung und den Screencast, jedes Kriterium mit 0 bis 3 Punkten. Aus den Punkten ergibt sich die Note des Projekts. Das Raster steht im [Projektauftrag](../project/assignment/#bewertung).
 
 ## Termine und Abgabe
 

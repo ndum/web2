@@ -5,7 +5,9 @@ sidebar:
   order: 2
 ---
 
-An SPA first sends the browser an almost empty page and builds the content with JavaScript. With server-side rendering, SSR for short, the server already renders the same components to HTML. The browser shows the content right away, and then the same app takes over the page in the browser. That step is called hydration. Vue ships both parts. `createSSRApp` creates an app for this interplay, `renderToString` turns it into HTML on the server, and `mount` takes that HTML over in the browser. Nuxt is a framework on top of Vue that sets up SSR, routing and data loading for whole projects.
+An SPA first sends the browser an almost empty page and builds the content with JavaScript. With server-side rendering, SSR for short, the server already renders the same components to HTML. The browser shows the content right away, and then the same app takes over the page in the browser. That step is called hydration.
+
+Vue ships both parts. `createSSRApp` creates an app for this interplay, `renderToString` turns it into HTML on the server, and `mount` takes that HTML over in the browser. Nuxt is a framework on top of Vue that sets up SSR, routing and data loading for whole projects.
 
 ## In your project
 
@@ -27,7 +29,11 @@ In the browser, `client.js` calls the same function. Since the app comes from `c
 
 With `npm start`, `server.js` serves the page at `http://localhost:3002`. The page source already contains the list in its HTML before any JavaScript has run. If the server delivers different HTML than the app would render in the browser, Vue reports a mismatch during hydration. That happens, for example, when a component uses the current time or a random number while rendering.
 
-Nuxt sets all of this up for a whole project. The current version is Nuxt 4, and you create a new project with `npm create nuxt@latest`. Pages are components in the folder `app/pages`, and Nuxt turns the file names into routes instead of you listing them by hand. Nuxt imports components and composables automatically. `useFetch` loads data on the server and hands it to the page, so the browser does not fetch it a second time, and files in the folder `server/api` become routes of an API. Whether a page is rendered on the server, only in the browser or already during the build is something you decide per route. The Nuxt dev server uses port 3000, just like the course API, so don't start both on the same port.
+Nuxt sets all of this up for a whole project. The current version is Nuxt 4, and you create a new project with `npm create nuxt@latest`. Pages are components in the folder `app/pages`, and Nuxt turns the file names into routes instead of you listing them by hand. Nuxt imports components and composables automatically.
+
+With `useFetch`, a page loads data on the server and hands it to the browser, so the browser does not fetch it a second time. Files in the folder `server/api` become routes of an API. Whether a page is rendered on the server, only in the browser or already during the build is something you decide per route.
+
+The Nuxt dev server starts on port 3000, which the course API uses as well. If the port is taken, `nuxt dev` moves to a free one and names it at startup. To pick a fixed port, use the option [`--port`](https://nuxt.com/docs/4.x/api/commands/dev), such as `npx nuxt dev --port 3003`.
 
 ## Official links
 

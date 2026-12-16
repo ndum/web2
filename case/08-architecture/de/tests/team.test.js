@@ -15,7 +15,7 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
-describe('Der Bereich des Teams am Tresen', () => {
+describe('Der Bereich des Teams an der Theke', () => {
   // Runs first, after the first visit the router replaces the function with the loaded component
   it('lädt den Code des Bereichs erst, wenn ihn jemand öffnet', () => {
     const team = router.getRoutes().find((route) => route.path === '/team' && route.children.length > 0)
@@ -24,10 +24,10 @@ describe('Der Bereich des Teams am Tresen', () => {
 
   it('zeigt die Ausleihen, die nächste Rückgabe zuerst', async () => {
     const wrapper = await visit('/team', { member: 'M-117' })
-    expect(wrapper.find('h1').text()).toBe('Team am Tresen')
+    expect(wrapper.find('h1').text()).toBe('Team an der Theke')
     expect(wrapper.findAll('.loans li')).toHaveLength(11)
     expect(wrapper.find('.loans li').text()).toBe('Festbankgarnitur, zurück ab 3.11.2026')
-    expect(document.title).toBe('Team am Tresen · Lorraine Commons')
+    expect(document.title).toBe('Team an der Theke · Lorraine Commons')
   })
 
   it('erfasst eine Rückgabe bei der API, und der Katalog zeigt das Ding als verfügbar', async () => {

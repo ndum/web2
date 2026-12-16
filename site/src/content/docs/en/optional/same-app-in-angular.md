@@ -9,11 +9,13 @@ Angular is a complete framework from Google with a router, forms, an HTTP client
 
 ## In your project
 
-According to the [project assignment](../../project/assignment/), you may use Angular in your project too. It pays off if you need it at work or want to build a larger project with firm rules. You create a new project with `ng new` after `npm install -g @angular/cli`. Since version 22, a new major version comes out once a year and is usually supported for 24 months. Before you start, check which versions of Node and TypeScript it requires, Angular 22 needs TypeScript 6.0. The table in the section [Transfer](../../vue/frameworks/#transfer) maps the terms of Vue and Angular onto each other.
+The [project assignment](../../project/assignment/) allows Angular in your project too. It pays off if you need it at work or want to build a larger project with firm rules. You create a new project with `ng new` after `npm install -g @angular/cli`. Since version 22, a new major version comes out once a year and is usually supported for 24 months. Before you start, check which versions of Node and TypeScript it requires, Angular 22 needs TypeScript 6.0. The table in the section [Transfer](../../vue/frameworks/#transfer) maps the terms of Vue and Angular onto each other.
 
 ## A small example
 
-The example under `optional/angular/en` does without the CLI. `npm run build` compiles the components with the Angular compiler `ngc`, which also checks the templates against the types. To see them in the browser, copy the files of `src/app` into a project of the CLI.
+The example under `optional/angular/en` does without the CLI. `npm run build` compiles the components with the Angular compiler `ngc`, which also checks the templates against the types.
+
+To see the catalog in the browser, create a project with `ng new`, copy `catalog.ts`, `item-card.ts` and `item.ts` into its `src/app` and the folder `data` into the project folder. Replace the content of `src/main.ts` with the example's, which starts the app with `bootstrapApplication(Catalog)`. In `src/index.html`, replace `<app-root>` with `<app-catalog>`, because Angular mounts the app where the selector of its starting component appears. If the compiler needs the option `resolveJsonModule` for `items.json`, take it from the example's `tsconfig.json`. After that, `ng serve` shows the catalog at `http://localhost:4200`.
 
 Signals hold the state, much like `ref` in Vue. `signal('')` creates a value that the template reads with `query()` and the code changes with `set` or `update`. `computed` derives the hits from it. `@for` needs a key through `track`, and `@empty` shows a text when the list is empty.
 

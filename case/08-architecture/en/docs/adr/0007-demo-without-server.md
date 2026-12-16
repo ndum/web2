@@ -6,7 +6,7 @@ Accepted in part 8.
 
 ## Context
 
-Martina Hostettler wants to show the app at the general meeting before the association has a server of its own. The course API only runs locally. The demo should live publicly on the course site, in a folder of a site whose page for unknown addresses belongs to the course.
+Martina Hostettler wants to show the app at the general meeting before the association has a server of its own. The course API only runs locally. The demo should live publicly on the course site, in a folder of a site whose 404 page belongs to the course.
 
 ## Decision
 

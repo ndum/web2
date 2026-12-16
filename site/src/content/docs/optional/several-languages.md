@@ -21,7 +21,7 @@ In der Komponente liefert `useI18n` die Funktionen `t` für Texte, `n` für Zahl
 
 ::code{file="optional/i18n/{lang}/src/App.vue"}
 
-Die Namen der Dinge kommen aus den Daten und bleiben beim Wechsel gleich. Eine API liefert sie wie die Kurs-API pro Sprache, im Fallbeispiel unter `/api/de/items` und `/api/en/items`. Formatierte Zahlen vergleichst du in Tests nie mit festen Texten. `Intl` setzt zwischen Währung und Betrag ein geschütztes Leerzeichen, und das Trennzeichen für Tausender sieht in `de-CH` je nach Stand der Sprachdaten des Browsers anders aus.
+Die Namen der Dinge kommen aus den Daten und bleiben beim Wechsel gleich. Eine API liefert sie wie die Kurs-API pro Sprache, im Fallbeispiel unter `/api/de/items` und `/api/en/items`. Formatierte Zahlen vergleichst du in Tests nie mit festen Texten. `Intl` setzt zwischen Währung und Betrag ein geschütztes Leerzeichen, und das Tausendertrennzeichen sieht in `de-CH` je nach Stand der Sprachdaten des Browsers anders aus.
 
 ## Offizielle Links
 

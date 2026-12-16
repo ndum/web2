@@ -8,4 +8,4 @@ npm run dev
 npm test
 ```
 
-The tests of the first two levels build the project with Vite into a temporary folder, which takes a few seconds. The workflow of the challenge only runs once the project lives in a repository of its own on GitHub.
+The tests of the first two levels build the project with Vite into a temporary folder, which takes a few seconds. The workflow in `.github/workflows/deploy.yml` only runs once the project lives in a repository of its own on GitHub. The tests of the challenge only read its file.

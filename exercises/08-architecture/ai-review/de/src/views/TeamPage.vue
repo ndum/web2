@@ -12,7 +12,7 @@ load()
 </script>
 
 <template>
-  <h1>Team am Tresen</h1>
+  <h1>Team an der Theke</h1>
   <OverdueList :loans="loans" :today="today" />
   <h2>Alle Ausleihen</h2>
   <ul class="loans">

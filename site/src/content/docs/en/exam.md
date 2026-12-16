@@ -3,7 +3,7 @@ title: Exam
 description: Structure, competences, subject areas and learning goals of the exam after part 7.
 ---
 
-After part 7 you take an exam of 90 minutes. The only material you may bring is a summary you wrote yourself, at most two A4 pages. There is no practice exam. The [assessment](../assessment/) page explains how the exam and the [project](../project/assignment/) count toward the module grade. This page describes how the exam is built, the competences it covers and the topics and learning goals that go with them. Your teacher tells you how the exam will run.
+After part 7 you take an exam of 90 minutes. It tests competences 1 to 7 from parts 0 to 7, with knowledge questions and with practical tasks on code. The only material you may bring is a summary you wrote yourself, at most two A4 pages. There is no practice exam. The [assessment](../assessment/) page explains how the exam and the [project](../project/assignment/) count toward the module grade. Your teacher tells you how the exam will run.
 
 ## Structure of the exam
 
@@ -117,11 +117,11 @@ Part 7 belongs to competences 6 and 7.
 
 ## Not part of the exam
 
-The exam leaves out the five deep dives, the chapters [Proxies and getters](../javascript/proxies/) and [Server state libraries](../state/server-state/) and the boxes [Destructuring props](../components/props/#deep-dive-destructuring-props), [Dynamic components and KeepAlive](../components/provide-and-inject/#deep-dive-dynamic-components-and-keepalive) and [File-based routing](../routing/vue-router/#deep-dive-file-based-routing). It also leaves out the [optional topics](../optional/overview/) and the optional part 8. The [JS workshop](../js/) is not a subject area of its own, but you need its basics in every task.
+The exam leaves out the five deep dives. They are the two chapters [Proxies and getters](../javascript/proxies/) and [Server state libraries](../state/server-state/) and the three boxes [Destructuring props](../components/props/#deep-dive-destructuring-props), [Dynamic components and KeepAlive](../components/provide-and-inject/#deep-dive-dynamic-components-and-keepalive) and [File-based routing](../routing/vue-router/#deep-dive-file-based-routing). It also leaves out the [optional topics](../optional/overview/) and the optional part 8. The [JS workshop](../js/) is not a subject area of its own, but you need its basics in every task.
 
 ## Preparation
 
-Every part ends with a competence grid. Solve its check tasks without looking anything up and go back over the rows where you are unsure. The grids of parts 0 to 7 are on these pages.
+Every part ends with a competence grid. Solve its check tasks without looking anything up and go back over the rows where you are unsure. Each grid is followed by review exercises with solutions you can expand. The grids of parts 0 to 7 are on these pages.
 
 - [Competence grid for part 0](../start/competences/)
 - [Competence grid for part 1](../javascript/competences/)
@@ -132,6 +132,10 @@ Every part ends with a competence grid. Solve its check tasks without looking an
 - [Competence grid for part 6](../routing/competences/)
 - [Competence grid for part 7](../state/competences/)
 
+For the knowledge questions, practice with the self-checks at the end of every chapter and with the questions in the sections "In code". Answer each question in writing first, and only then expand the answers. Where you were off, read that section of the chapter again.
+
+For the practical tasks, solve the chapters' exercises a second time without looking at the solutions, and check your result with the tests of the exercise projects. Since your summary is the only material you have, write the most common building blocks from memory, such as a component with props and an event, a route with a parameter, a watcher and a store. To practice without an editor, use the review exercises below the grids. There you predict what code prints, find mistakes, fill in gaps and justify decisions.
+
 The folder `case` in the course repo holds the state of the case app after every part. There you can see what the assignments of Martina Hostettler look like as finished code. Before the exam there is time for your questions, so bring the ones the grids raised.
 
-Since your summary is the only material you have, it pays to solve the exercises yourself instead of only reading the solutions. Write the most common building blocks from memory, such as a component with props and an event, a route with a parameter, a watcher and a store, and check them with the tests of the exercise projects. Put into the summary what you find hard to remember. Choosing it is good revision in itself.
+Put into the summary what you find hard to remember. Choosing it is good revision in itself.

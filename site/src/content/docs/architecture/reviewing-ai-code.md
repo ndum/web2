@@ -6,9 +6,9 @@ sidebar:
 ---
 
 :::assignment
-Das Team am Tresen braucht eine Übersicht der Ausleihen, die überfällig sind.
+Das Team an der Theke braucht eine Übersicht der Ausleihen, die überfällig sind.
 
-> Als Team am Tresen möchte ich die überfälligen Ausleihen sehen und Mitglieder daran erinnern, damit die Dinge rechtzeitig zurückkommen.
+> Als Team an der Theke möchte ich die überfälligen Ausleihen sehen und Mitglieder daran erinnern, damit die Dinge rechtzeitig zurückkommen.
 
 Die neue Freiwillige hat einen KI-Assistenten um die Komponenten gebeten. Der Code sieht vernünftig aus, die Listen bleiben aber leer, und die Konsole meldet Fehler. Die Akzeptanzkriterien lauten:
 
@@ -33,13 +33,25 @@ Kapitel 0.1 hat festgehalten, dass Assistenten bei Vue Muster vorschlagen könne
 
 ## Muster aus Vue 2
 
-Vue 2 hat laut [vuejs.org](https://v2.vuejs.org/eol/) am 31. Dezember 2023 sein Lebensende erreicht. Der [Migrationsleitfaden](https://v3-migration.vuejs.org/) nennt, was sich in Vue 3 geändert hat. Statt `new Vue` startet `createApp` eine App, und globale Funktionen wie `Vue.component` hängen an der App. Filter gibt es nicht mehr, eine Funktion oder ein berechneter Wert übernimmt ihre Arbeit. `$on`, `$off` und `$once` sind entfernt, ebenso der Modifier `.native` und `$listeners`, und `Vue.set` braucht es nicht mehr.
+Vue 2 hat am 31. Dezember 2023 sein [Lebensende](https://v2.vuejs.org/eol/) erreicht und bekommt seither keine Korrekturen mehr. Der [Migrationsleitfaden](https://v3-migration.vuejs.org/) nennt, was sich in Vue 3 geändert hat, darunter diese Muster.
+
+| Vue 2 | Vue 3 | Quelle |
+|---|---|---|
+| `new Vue({ … })` startet eine App | `createApp(App).mount('#app')` | [Global API](https://v3-migration.vuejs.org/breaking-changes/global-api.html) |
+| globale Funktionen wie `Vue.component` | Funktionen der App wie `app.component` | [Global API](https://v3-migration.vuejs.org/breaking-changes/global-api.html) |
+| Filter wie `{{ day \| date }}` | eine Funktion oder ein berechneter Wert | [Filters](https://v3-migration.vuejs.org/breaking-changes/filters.html) |
+| `$on`, `$off` und `$once` | entfernt, dafür Props und Events, `provide` und `inject` oder ein Store | [Events API](https://v3-migration.vuejs.org/breaking-changes/events-api.html) |
+| der Modifier `.native` | entfernt, Listener ohne Eintrag in `emits` landen am äussersten Element des Kinds | [v-on.native](https://v3-migration.vuejs.org/breaking-changes/v-on-native-modifier-removed.html) |
+| `$listeners` | entfernt, die Listener stehen in `$attrs` | [$listeners](https://v3-migration.vuejs.org/breaking-changes/listeners-removed.html) |
+| `Vue.set` und `this.$set` für neue Eigenschaften | nicht mehr nötig | [Removed APIs](https://v3-migration.vuejs.org/breaking-changes/) |
+
+Vue 2 machte die Eigenschaften eines Objekts beim Anlegen mit Gettern und Settern reaktiv. Eine Eigenschaft, die erst später dazukam, oder einen Eintrag, den jemand über den Index eines Arrays setzte, [bemerkte es darum nicht](https://v2.vuejs.org/v2/guide/reactivity.html#Change-Detection-Caveats), und `Vue.set` holte das nach. Vue 3 arbeitet mit einem Proxy, der jeden Zugriff abfängt, auch auf neue Eigenschaften.
 
 Manches davon fällt nicht sofort auf. Ein Filter wie `{{ loan.until | date }}` kompiliert in Vue 3 ohne Fehler, denn Vue liest den Ausdruck als JavaScript, und `|` ist dort ein bitweises Oder. Auf der Seite steht dann eine Zahl statt eines Datums.
 
 ## Die Options API in script setup
 
-Code in `<script setup>` läuft wie der Inhalt von `setup()`, und dort gibt es laut [Vue-Dokumentation](https://vuejs.org/api/composition-api-setup.html) kein `this`. Ein vorgeschlagenes `this.loans` in einem berechneten Wert scheitert darum zur Laufzeit. Felder wie `data`, `methods` oder `computed` in einem zweiten `<script>` gehören zur Options API und passen nicht zu `<script setup>`. `defineProps` und `defineEmits` muss niemand importieren. Wer es trotzdem tut, bekommt beim Kompilieren die Warnung, dass `defineProps` ein Makro des Compilers sei. Props ohne Typen wie `defineProps(['loans'])` taugen laut [Styleguide](https://vuejs.org/style-guide/rules-essential.html) nur für Prototypen.
+Code in `<script setup>` läuft wie der Inhalt von `setup()`, und dort gibt es [kein `this`](https://vuejs.org/api/composition-api-setup.html). Ein vorgeschlagenes `this.loans` in einem berechneten Wert scheitert darum zur Laufzeit. Felder wie `data`, `methods` oder `computed` in einem zweiten `<script>` gehören zur Options API und passen nicht zu `<script setup>`. `defineProps` und `defineEmits` muss niemand importieren. Wer es trotzdem tut, bekommt beim Kompilieren die Warnung, dass `defineProps` ein Makro des Compilers sei. Props ohne Typen wie `defineProps(['loans'])` lässt der [Styleguide](https://vuejs.org/style-guide/rules-essential.html) nur für Prototypen gelten.
 
 ## Vuex und Vue CLI
 
@@ -51,11 +63,11 @@ Wer ein reaktives Objekt oder einen Store direkt zerlegt, bekommt Kopien der Wer
 
 ::playground{dir="examples/08-architecture/lost-reactivity"}
 
-`toRefs` hält die Verbindung für ein reaktives Objekt, `storeToRefs` für einen Store. Props darf man seit Vue 3.5 zerlegen, laut [Vue-Dokumentation](https://vuejs.org/guide/components/props.html#reactive-props-destructure) braucht `watch` eine zerlegte Prop aber als Funktion, etwa `watch(() => loans, …)`.
+`toRefs` hält die Verbindung für ein reaktives Objekt, `storeToRefs` für einen Store. Props darf man seit Vue 3.5 zerlegen, eine zerlegte Prop braucht `watch` aber [als Funktion](https://vuejs.org/guide/components/props.html#reactive-props-destructure), etwa `watch(() => loans, …)`.
 
 ## Geänderte Props
 
-Daten fliessen laut Vue-Dokumentation nur von der Elternkomponente zum Kind. Weist ein Kind einer Prop einen neuen Wert zu, warnt Vue in der Konsole, und die Zuweisung wirkt nicht. Ändert es dagegen ein Array oder Objekt aus einer Prop, etwa mit `splice`, warnt Vue nicht, und die Änderung trifft die Daten der Elternkomponente.
+Daten fliessen in Vue nur von der Elternkomponente zum Kind, wie Kapitel 4.2 gezeigt hat. Weist ein Kind einer Prop einen neuen Wert zu, warnt Vue in der Konsole, und die Zuweisung wirkt nicht. Ändert es dagegen ein Array oder Objekt aus einer Prop, etwa mit `splice`, warnt Vue nicht, und die Änderung trifft die Daten der Elternkomponente.
 
 ::playground{dir="examples/08-architecture/mutated-prop"}
 
@@ -67,7 +79,7 @@ Der Styleguide verlangt zu jedem `v-for` einen `key`. Ohne Schlüssel oder mit d
 
 ::playground{dir="examples/08-architecture/missing-key"}
 
-`v-if` und `v-for` gehören laut Styleguide nie an dasselbe Element. In Vue 3 wertet Vue `v-if` zuerst aus, die Variable der Schleife gibt es dann noch nicht. Ein berechneter Wert filtert die Liste vorher, oder ein `<template v-for>` umschliesst das Element mit `v-if`.
+`v-if` und `v-for` gehören nie an dasselbe Element, auch das verlangt der Styleguide. In Vue 3 wertet Vue `v-if` zuerst aus, die Variable der Schleife gibt es dann noch nicht. Ein berechneter Wert filtert die Liste vorher, oder ein `<template v-for>` umschliesst das Element mit `v-if`.
 
 ## Eine Checkliste
 
@@ -95,16 +107,23 @@ Im Projekt darfst du KI einsetzen. Im Screencast erklärst du Eigenheiten deines
 
 ## Im Code
 
-Arbeite mit den Beispielen dieses Kapitels. Lies den Code und schreib auf, was du erwartest, bevor du etwas änderst.
+Die ersten drei Fragen gehen von den Beispielen oben aus, die vierte vom Übungsprojekt dieses Kapitels. Schreib auf, was du erwartest, bevor du etwas änderst.
 
 1. Klick im Beispiel mit der geänderten Prop auf «Dazuzählen». Was meldet die Konsole, und was zeigt die Zahl? Schreib das Kind so um, dass es ein Event meldet.
 2. Tipp im Beispiel mit dem Index als Schlüssel einen Text in die zweite Zeile und entferne die erste. Wo steht dein Text jetzt? Ändere den Schlüssel auf `note.id` und wiederhole es.
 3. Klick im Beispiel mit der verlorenen Reaktivität mehrmals. Welche Zahl folgt? Ersetze das Zerlegen durch `toRefs(state)`.
 4. Starte im Übungsprojekt dieses Kapitels die Tests, bevor du etwas änderst. Welche Meldungen deuten auf Muster aus Vue 2?
 
+:::solution[Antworten]
+1. Die Konsole meldet `[Vue warn] Set operation on key "count" failed: target is readonly.`, und die Zahl bleibt bei 0, denn eine Prop ist im Kind nur lesbar. Das Kind meldet stattdessen mit `defineEmits(['add'])` ein Event `add`, und `App.vue` zählt mit `@add="count++"` selbst hoch.
+2. Dein Text steht danach in der Zeile «Bänke reservieren», nicht mehr bei «Zelt trocknen». Vue verwendet die Elemente nach ihrer Position wieder, und das Feld der zweiten Zeile behält seinen Text. Mit `note.id` als Schlüssel rückt der Text zusammen mit «Zelt trocknen» an die erste Stelle.
+3. `state.count` zählt hoch, `count` bleibt bei 0, denn das Zerlegen hat die Zahl beim Start kopiert. Mit `toRefs(state)` folgen beide Zahlen jedem Klick.
+4. Die Tests zum Einstieg scheitern mit «Cannot read properties of undefined (reading 'filter')» in der Zeile mit `this.loans`, denn in `<script setup>` gibt es kein `this`. Ein Test findet ausserdem `this.` und `filters:` im Quelltext. In der Knobelei warnt Vue, dass `note` beim Zeichnen nicht definiert sei, weil Vue 3 `v-if` vor `v-for` auswertet.
+:::
+
 ## Aufgaben
 
-Die Aufgaben korrigieren den Code, den der Assistent für das Team vorgeschlagen hat. Du findest das Projekt im Kursrepo im Ordner `exercises/08-architecture/ai-review/de`. Kopiere den Ordner, installiere die Pakete und starte die Tests.
+In den Aufgaben korrigierst du den Code, den der Assistent für das Team vorgeschlagen hat. Du findest das Projekt im Kursrepo im Ordner `exercises/08-architecture/ai-review/de`. Kopiere den Ordner, installiere die Pakete und starte die Tests.
 
 ```bash
 npm install
@@ -165,5 +184,5 @@ Die Seite des Teams zerlegt den Store direkt und zeigt darum keine Ausleihen. `L
 ::::
 
 :::assignment
-Das Team sieht die überfälligen Ausleihen und erinnert die Mitglieder daran. Damit ist die App für den Kurs fertig. Das [Kompetenzraster](../competences/) zeigt dir, wo du nach Teil 8 stehst, und dein eigenes Projekt wendet die Kapitel dieses Teils an.
+Damit endet die Geschichte des Vereins im Kurs. Wo du nach Teil 8 stehst, zeigt das [Kompetenzraster](../competences/) mit seinen Repetitionsaufgaben.
 :::

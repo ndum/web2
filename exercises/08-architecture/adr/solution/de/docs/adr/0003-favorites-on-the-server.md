@@ -6,7 +6,7 @@ Angenommen, ersetzt [ADR 2](0002-favorites-in-local-storage.md)
 
 ## Kontext
 
-Mitglieder wollen ihre Favoriten am Tresen und auf dem Handy sehen, nicht nur im Browser, in dem sie sie markiert haben. Die API des Vereins kennt angemeldete Mitglieder.
+Mitglieder wollen ihre Favoriten an der Theke und auf dem Handy sehen, nicht nur im Browser, in dem sie sie markiert haben. Die API des Vereins kennt angemeldete Mitglieder.
 
 ## Entscheid
 

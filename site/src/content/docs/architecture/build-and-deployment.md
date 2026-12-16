@@ -29,23 +29,25 @@ Nach diesem Kapitel kannst du
 
 ## Der Build
 
-`npm run build` macht aus den Quellen den Ordner `dist` mit `index.html` und den Dateien in `assets`, deren Namen einen Hash tragen, wie in Kapitel 2.3. In der Fallbeispiel-App liegt der Bereich des Teams in eigenen Dateien, die erst laden, wenn jemand ihn öffnet. `npm run preview` zeigt den Build lokal. Laut [Vite-Dokumentation](https://vite.dev/guide/static-deploy.html) dient das nur zum Prüfen und ist kein Server für den Betrieb. Ausgeliefert wird `dist` von einem Host für statische Seiten.
+`npm run build` macht aus den Quellen den Ordner `dist` mit `index.html` und den Dateien in `assets`, deren Namen einen Hash tragen, wie in Kapitel 2.3. In der Fallbeispiel-App liegt der Bereich des Teams in eigenen Dateien, die erst laden, wenn jemand ihn öffnet. `npm run preview` zeigt den Build lokal. Der Befehl ist [nur zum Prüfen gedacht](https://vite.dev/guide/static-deploy.html) und kein Server für den Betrieb. Ausgeliefert wird `dist` von einem Host für statische Seiten.
 
 ## Der Basispfad
 
-Eine Projektseite auf GitHub Pages liegt unter `https://name.github.io/repo/`, also in einem Unterordner. Laut Vite-Dokumentation setzt du dafür `base` auf `/repo/`, und der Router übernimmt den Pfad mit `import.meta.env.BASE_URL`, wie Kapitel 6.1 gezeigt hat. Statt in `vite.config.js` lässt sich der Pfad auch beim Bauen mit `vite build --base /repo/` angeben.
+Eine Projektseite auf GitHub Pages liegt unter `https://name.github.io/repo/`, also in einem Unterordner. Ohne Basispfad sucht der Browser die Dateien der App ab der Wurzel der Domain, unter `/assets/`, wo es sie nicht gibt. Darum setzt du in `vite.config.js` die Option [`base`](https://vite.dev/guide/static-deploy.html#github-pages) auf `/repo/`, und der Router übernimmt den Pfad aus `import.meta.env.BASE_URL`, wie Kapitel 6.1 gezeigt hat. Statt in `vite.config.js` lässt sich der Pfad auch beim Bauen mit `vite build --base /repo/` angeben.
 
 ## Eine Rückfallseite für GitHub Pages
 
-GitHub Pages kennt nur die Dateien in `dist`. Ruft jemand `/repo/items/6` direkt auf, gibt es keine solche Datei. Laut [GitHub Docs](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-custom-404-page-for-your-github-pages-site) zeigt Pages dann die Datei `404.html`, wenn ein Projekt eine hat. Ist sie eine Kopie von `index.html`, startet dort die App, und der Router zeigt die Seite der Adresse. Ein kleines Plugin für Vite legt die Kopie bei jedem Build an.
+GitHub Pages kennt nur die Dateien in `dist`. Ruft jemand `/repo/items/6` direkt auf, gibt es keine solche Datei. Pages zeigt dann die Datei [`404.html`](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-custom-404-page-for-your-github-pages-site), wenn ein Projekt eine hat, und schickt sie mit dem Status 404. Ist sie eine Kopie von `index.html`, startet dort die App, und der Router zeigt die Seite der Adresse. Der Browser zeigt die Seite trotz des Status an, nur die Entwicklertools führen die Anfrage als Fehler 404.
 
-::code{file="exercises/08-architecture/deployment/solution/{lang}/vite.config.js" lines="9-28"}
+Die Kopie legt ein kleines Plugin für Vite bei jedem Build an. Ein Plugin ist ein Objekt mit einem Namen und Funktionen, die Vite zu bestimmten Zeitpunkten aufruft, den [Hooks](https://vite.dev/guide/api-plugin.html). Den Hook `closeBundle` ruft Vite nach dem Build auf, wenn alle Dateien im Ausgabeordner liegen. In diesem Hook kopiert das Plugin `index.html`. Mit [`apply: 'build'`](https://vite.dev/guide/api-plugin.html#conditional-application) läuft es nur beim Build. Sonst würde Vite `closeBundle` auch beim Beenden des Entwicklungsservers aufrufen, und dort gibt es keinen gebauten Ordner.
 
 Andere Anbieter wie Netlify oder Vercel leiten mit eigenen Regeln jede Adresse auf `index.html`, ihre Dokumentation beschreibt sie.
 
 ## Umgebungsvariablen und Modi
 
-Laut [Vite-Dokumentation](https://vite.dev/guide/env-and-mode.html) liest Vite Variablen aus `.env` und `.env.local`, dazu aus den Dateien für den Modus, etwa `.env.demo` und `.env.demo.local`. Die Dateien des Modus gehen den allgemeinen Dateien vor, und Variablen, die beim Start schon in der Shell stehen, gehen allen Dateien vor. `npm run dev` läuft im Modus `development`, `npm run build` im Modus `production`, und `--mode demo` wählt einen eigenen. In den Code im Browser gelangen nur Variablen, die mit `VITE_` beginnen, und sie stehen danach lesbar in den gebauten Dateien. Ein Schlüssel für eine API oder ein Passwort gehört darum nie in eine solche Variable.
+Ein Modus ist ein Name, unter dem Vite startet. `npm run dev` läuft im Modus `development`, `npm run build` im Modus `production`, und `--mode demo` wählt einen eigenen. Vite [liest Variablen](https://vite.dev/guide/env-and-mode.html) aus `.env` und `.env.local` und dazu aus den Dateien des Modus, etwa `.env.demo` und `.env.demo.local`. Die Dateien des Modus gehen den allgemeinen vor, und Variablen, die beim Start schon in der Shell stehen, gehen allen Dateien vor.
+
+In den Code im Browser gelangen nur Variablen, die mit `VITE_` beginnen, und sie stehen danach lesbar in den gebauten Dateien. Ein API-Schlüssel oder ein Passwort gehört darum nie in eine solche Variable.
 
 ## Eine Attrappe der API für die Demo
 
@@ -57,7 +59,9 @@ Die Demo der Fallbeispiel-App läuft im Modus `demo`. Seine Datei stellt zwei Va
 
 ::code{file="case/08-architecture/{lang}/src/router/index.js" lines="13-18"}
 
-Der Grund für den Hash-Modus ist der Ort der Demo. Sie liegt in einem Ordner der Kursseite, und eine Site auf GitHub Pages hat nur eine `404.html`, die hier dem Kurs gehört. Mit dem Hash fragt der Browser den Server nur nach dem Ordner der Demo, und jede Adresse funktioniert auch beim Neuladen. Die Demo teilt sich ausserdem die Origin mit der Kursseite und damit den Speicher des Browsers. Favoriten aus den Beispielen von Kapitel 7.4 erscheinen darum auch in der Demo. Dasselbe gilt für alle Projektseiten eines Kontos auf GitHub Pages, die unter derselben Adresse `name.github.io` liegen. Schlüssel im `localStorage` brauchen darum einen Namen, der zur App gehört.
+Den Hash-Modus braucht die Demo wegen ihres Orts. Sie liegt in einem Ordner der Kursseite, und eine Site auf GitHub Pages hat nur eine `404.html`, die hier dem Kurs gehört. Den Teil nach `#` schickt der Browser nie an den Server, er fragt nur nach dem Ordner der Demo. So funktioniert jede Adresse der Demo auch beim Neuladen.
+
+Unabhängig vom Modus teilt sich die Demo die Origin mit der Kursseite und damit den Speicher des Browsers. Favoriten aus den Beispielen von Kapitel 7.4 erscheinen darum auch in der Demo. Dasselbe gilt für alle Projektseiten eines Kontos auf GitHub Pages, denn sie liegen unter derselben Adresse `name.github.io`. Schlüssel im `localStorage` brauchen deshalb einen Namen, der zur App gehört.
 
 Eine andere Art von Attrappe fängt Anfragen an den Server im Netz ab statt im Code. [Mock Service Worker](https://mswjs.io/) installiert dafür einen Service Worker, und die App ruft weiter `fetch` auf. Die Fallbeispiel-App braucht das nicht, weil ihre Stores die API schon über einen Adapter bekommen.
 
@@ -67,9 +71,13 @@ Ein Workflow beschreibt in einer Datei unter `.github/workflows`, was GitHub nac
 
 ![Veröffentlichen mit GitHub Actions und Pages. Ein Ablauf von oben nach unten in zwei Bereichen, GitHub Actions und GitHub Pages. Ein Push auf main startet einen Workflow, der die Pakete mit npm ci installiert, die Tests mit npm test ausführt und mit npm run build baut. Schlägt ein Test fehl, endet der Workflow, und nichts geht online. Der Ordner dist geht als Artefakt an GitHub Pages, das die App unter name.github.io/lorraine-commons/ ausliefert. Rechts zweigt eine Adresse ab, die GitHub Pages nicht kennt, etwa /lorraine-commons/items/6. Dafür liefert Pages die Datei 404.html, eine Kopie von index.html, und der Router zeigt die Seite des Beamers.](../../../assets/figures/de/p8c6-deploy-flow.svg)
 
-::code{file="exercises/08-architecture/deployment/solution/{lang}/.github/workflows/deploy.yml"}
+Im Übungsprojekt dieses Kapitels liegt der folgende Workflow in `.github/workflows/deploy.yml`.
 
-Der Job `build` testet und baut, der Job `deploy` veröffentlicht erst danach. Scheitert ein Test, endet `build`, und `deploy` startet nicht. Damit der Workflow veröffentlichen darf, braucht er die Rechte `pages: write` und `id-token: write`, und unter «Settings» und «Pages» steht als Quelle «GitHub Actions». Die Aktionen sind hier wie im Kursrepo auf einen Commit festgelegt, der Kommentar nennt die Version. Laut [GitHub Docs](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site) muss das Repository öffentlich sein, wenn sein Konto GitHub Free verwendet. Erlaubt ein anderer Plan ein privates Repository, ist die Seite auf Pages trotzdem öffentlich.
+::code{file="exercises/08-architecture/deployment/{lang}/.github/workflows/deploy.yml"}
+
+Der Job `build` testet und baut, der Job `deploy` veröffentlicht erst danach. Scheitert ein Test, endet `build`, und `deploy` startet nicht, denn er wartet mit `needs` auf `build`. Damit der Workflow veröffentlichen darf, braucht er die Rechte `pages: write` und `id-token: write`, und unter «Settings» und «Pages» steht als Quelle «GitHub Actions». Die Aktionen sind hier wie im Kursrepo auf einen Commit festgelegt, der Kommentar nennt die Version. Ein Tag wie `v6` lässt sich [verschieben oder löschen](https://docs.github.com/en/actions/reference/security/secure-use#using-third-party-actions), etwa von jemandem, der in das Repository der Aktion eingedrungen ist. Ein Commit lässt sich nicht verschieben, darum läuft immer genau der Code, der beim Festlegen dort stand.
+
+Mit GitHub Free [muss das Repository öffentlich sein](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site), damit Pages es veröffentlicht. Erlaubt ein anderer Plan ein privates Repository, ist die Seite auf Pages trotzdem öffentlich.
 
 ## Die Demo des Kurses
 
@@ -81,16 +89,23 @@ Dein Projekt muss nicht öffentlich laufen. Ein Workflow, der testet und baut, i
 
 ## Im Code
 
-Arbeite mit der Fallbeispiel-App im Kursrepo im Ordner `case/08-architecture/de`. Schreib auf, was du erwartest, bevor du etwas ausführst.
+Die Fragen gehen von der Fallbeispiel-App im Kursrepo aus, im Ordner `case/08-architecture/de`. Schreib auf, was du erwartest, bevor du etwas ausführst.
 
-1. Bau die App mit `npm run build` und öffne `dist/index.html`. Mit welchem Pfad beginnen die Verweise auf die Dateien?
+1. Bau die App mit `npm run build` und öffne `dist/index.html` im Editor. Mit welchem Pfad beginnen die Verweise auf die Dateien?
 2. Bau sie noch einmal mit `npx vite build --base /lorraine-commons/`. Was ändert sich in `dist/index.html`?
 3. Starte die Demo mit `npm run demo` und öffne ein Ding. Wie sieht die Adresse aus, und warum?
 4. Schreib `VITE_API=memory` in eine Datei `.env.local` und starte `npm run dev`. Was ändert sich, was bleibt gleich? Lösch die Datei danach wieder.
 
+:::solution[Antworten]
+1. Mit `/assets/`, denn `base` steht in `vite.config.js` auf `/`. Die Namen der Dateien tragen einen Hash, etwa `index-` und acht Zeichen.
+2. Die Verweise beginnen jetzt mit `/lorraine-commons/assets/`. Auch der Name der JavaScript-Datei ändert sich, denn der Router liest den Basispfad aus `import.meta.env.BASE_URL`, und dieser Wert steht im gebauten Code.
+3. Die Adresse sieht etwa so aus, `http://localhost:5173/#/items/6`. `npm run demo` startet Vite im Modus `demo`, `.env.demo` setzt `VITE_HISTORY=hash`, und der Router führt den Pfad darum hinter dem `#`.
+4. Die App läuft ohne Kurs-API und zeigt den Katalog aus dem Speicher des Browsers, denn `createApi` gibt den Stores jetzt die Attrappe. Die Adressen bleiben ohne `#`, weil `VITE_HISTORY` nicht gesetzt ist. `.env.local` gilt in jedem Modus, darum löschst du die Datei wieder.
+:::
+
 ## Aufgaben
 
-Die Aufgaben machen eine kleine App mit Router bereit für GitHub Pages. Du findest das Projekt im Kursrepo im Ordner `exercises/08-architecture/deployment/de`. Die Tests der ersten beiden Stufen bauen das Projekt in einen temporären Ordner, das dauert ein paar Sekunden.
+In den Aufgaben machst du eine kleine App mit Router bereit für GitHub Pages. Du findest das Projekt im Kursrepo im Ordner `exercises/08-architecture/deployment/de`. Die Tests der ersten beiden Stufen bauen das Projekt in einen temporären Ordner, das dauert ein paar Sekunden.
 
 ```bash
 npm install
@@ -108,20 +123,22 @@ Der Router liest den Pfad mit `import.meta.env.BASE_URL` und braucht keine eigen
 ::::
 
 ::::exercise[Vertiefung]
-Ein direkter Link auf `/lorraine-commons/items/6` landet auf der Seite für Fehler von GitHub Pages. Schreib in `vite.config.js` ein Plugin, das nach jedem Build `dist/index.html` nach `dist/404.html` kopiert.
+Ein direkter Link auf `/lorraine-commons/items/6` landet auf der Fehlerseite von GitHub Pages. Schreib in `vite.config.js` ein Plugin, das nach jedem Build `index.html` im Ausgabeordner nach `404.html` kopiert. Die Tests bauen in einen anderen Ordner als `dist`, das Plugin liest den Ausgabeordner darum aus der Konfiguration.
 
 :::solution[Lösung]
 ::code{file="exercises/08-architecture/deployment/solution/{lang}/vite.config.js" lines="9-23"}
 
-`apply: 'build'` beschränkt das Plugin auf den Build. `configResolved` merkt sich den Ordner der Ausgabe, auch wenn jemand ihn mit `--outDir` ändert.
+In `configResolved` merkt sich das Plugin den Ausgabeordner, auch wenn jemand ihn mit `--outDir` ändert, und in `closeBundle` kopiert es die Datei. Wegen `apply: 'build'` läuft es nur beim Build.
 :::
 ::::
 
 ::::exercise[Knobelei]
-Schreib den Workflow `.github/workflows/deploy.yml`. Er startet bei jedem Push auf `main`, installiert mit `npm ci`, testet mit `npm test`, baut mit `npm run build`, lädt `dist` hoch und veröffentlicht in einem eigenen Job auf GitHub Pages.
+Der Freiwillige möchte scheiternde Tests sehen, bevor eine Änderung auf `main` kommt. Erweitere den Workflow im Übungsprojekt, sodass er auch bei jedem Pull Request auf `main` installiert, testet und baut. Veröffentlichen darf er nur nach einem Push, nie für einen Pull Request. Ein Job läuft nur, wenn seine Bedingung `if` zutrifft, und `github.event_name` nennt das Ereignis, das den Workflow gestartet hat.
 
 :::solution[Lösung]
-Die Lösung steht oben im Abschnitt über den Workflow. Er läuft erst, wenn das Projekt in einem eigenen Repository auf GitHub liegt und unter «Settings» und «Pages» die Quelle «GitHub Actions» gewählt ist.
+::code{file="exercises/08-architecture/deployment/solution/{lang}/.github/workflows/deploy.yml"}
+
+Der Job `deploy` läuft nur, wenn das Ereignis kein Pull Request ist, also nach einem Push oder einem Start von Hand. Die Gruppe `concurrency` steht jetzt beim Job `deploy`. Auf der Ebene des Workflows würde ein neuer Lauf für einen Pull Request sonst einen Lauf ersetzen, der in der Gruppe auf das Veröffentlichen wartet. Auch dieser Workflow läuft erst, wenn das Projekt in einem eigenen Repository auf GitHub liegt und unter «Settings» und «Pages» die Quelle «GitHub Actions» gewählt ist.
 :::
 ::::
 
@@ -131,10 +148,10 @@ Die Lösung steht oben im Abschnitt über den Workflow. Er läuft erst, wenn das
 |---|---|
 | Die veröffentlichte App zeigt eine leere Seite. | `base` fehlt oder passt nicht zum Namen des Repositorys. |
 | Ein direkter Link auf eine Seite zeigt die Fehlerseite von GitHub Pages. | `404.html` als Kopie von `index.html` mitliefern. |
-| Ein Schlüssel für eine API steht in einer Variable mit `VITE_`. | Alles mit `VITE_` landet lesbar im Code des Browsers. Geheimnisse gehören auf einen Server. |
+| Ein API-Schlüssel steht in einer Variable mit `VITE_`. | Alles mit `VITE_` landet lesbar im Code des Browsers. Geheimnisse gehören auf einen Server. |
 | Der Workflow veröffentlicht, obwohl Tests scheitern. | `npm test` vor dem Build und das Veröffentlichen in einem Job, der auf den Build wartet. |
 | Der Workflow scheitert, weil Rechte fehlen. | `pages: write` und `id-token: write` setzen und als Quelle von Pages «GitHub Actions» wählen. |
-| Ein KI-Assistent schlägt Vue CLI oder `vite preview` als Server für die Veröffentlichung vor. | Vue CLI ist laut seiner [Dokumentation](https://cli.vuejs.org/) im Wartungsmodus, und `vite preview` ist kein Server für den Betrieb. Gebaut wird mit `vite build`, ausgeliefert von einem Host für statische Seiten. |
+| Ein KI-Assistent schlägt Vue CLI oder `vite preview` als Server für die Veröffentlichung vor. | [Vue CLI](https://cli.vuejs.org/) ist im Wartungsmodus, und `vite preview` ist kein Server für den Betrieb. Gebaut wird mit `vite build`, ausgeliefert von einem Host für statische Seiten. |
 
 ## Selbstcheck
 
@@ -153,5 +170,5 @@ Die Lösung steht oben im Abschnitt über den Workflow. Er läuft erst, wenn das
 ::::
 
 :::assignment
-Die Demo läuft an der Mitgliederversammlung, und Mitglieder probieren sie danach zu Hause aus. Die neue Freiwillige hat inzwischen einen KI-Assistenten um eine Liste der überfälligen Ausleihen für das Team gebeten. Der Code sieht vernünftig aus, die Listen bleiben aber leer, und die Konsole meldet Fehler. Das nächste Kapitel zeigt, wie du solchen Code prüfst.
+Während die Mitglieder die Demo zu Hause ausprobieren, lässt sich die neue Freiwillige von einem KI-Assistenten Code für das Team schreiben.
 :::

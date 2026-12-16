@@ -33,13 +33,25 @@ Chapter 0.1 noted that assistants can suggest Vue patterns that the course doesn
 
 ## Vue 2 patterns
 
-According to [vuejs.org](https://v2.vuejs.org/eol/), Vue 2 reached its end of life on December 31, 2023. The [migration guide](https://v3-migration.vuejs.org/) lists what changed in Vue 3. Instead of `new Vue`, `createApp` starts an app, and global functions like `Vue.component` hang off the app. Filters are gone, and a function or a computed value takes over their job. `$on`, `$off` and `$once` were removed, as were the modifier `.native` and `$listeners`, and `Vue.set` is no longer needed.
+Vue 2 reached its [end of life](https://v2.vuejs.org/eol/) on December 31, 2023 and has received no fixes since. The [migration guide](https://v3-migration.vuejs.org/) lists what changed in Vue 3, these patterns among them.
+
+| Vue 2 | Vue 3 | Source |
+|---|---|---|
+| `new Vue({ … })` starts an app | `createApp(App).mount('#app')` | [Global API](https://v3-migration.vuejs.org/breaking-changes/global-api.html) |
+| global functions like `Vue.component` | functions of the app like `app.component` | [Global API](https://v3-migration.vuejs.org/breaking-changes/global-api.html) |
+| filters like `{{ day \| date }}` | a function or a computed value | [Filters](https://v3-migration.vuejs.org/breaking-changes/filters.html) |
+| `$on`, `$off` and `$once` | removed, use props and events, `provide` and `inject` or a store | [Events API](https://v3-migration.vuejs.org/breaking-changes/events-api.html) |
+| the modifier `.native` | removed, listeners not declared in `emits` land on the child's root element | [v-on.native](https://v3-migration.vuejs.org/breaking-changes/v-on-native-modifier-removed.html) |
+| `$listeners` | removed, the listeners are part of `$attrs` | [$listeners](https://v3-migration.vuejs.org/breaking-changes/listeners-removed.html) |
+| `Vue.set` and `this.$set` for new properties | no longer needed | [Removed APIs](https://v3-migration.vuejs.org/breaking-changes/) |
+
+Vue 2 made the properties of an object reactive with getters and setters when the object was created. So it [didn't notice](https://v2.vuejs.org/v2/guide/reactivity.html#Change-Detection-Caveats) a property added later, or an entry someone set through an array index, and `Vue.set` made up for that. Vue 3 uses a proxy that intercepts every access, to new properties as well.
 
 Some of this doesn't stand out right away. A filter like `{{ loan.until | date }}` compiles without an error in Vue 3, because Vue reads the expression as JavaScript, where `|` is a bitwise OR. The page then shows a number instead of a date.
 
 ## The Options API in script setup
 
-Code in `<script setup>` runs like the body of `setup()`, and according to the [Vue documentation](https://vuejs.org/api/composition-api-setup.html) there's no `this` there. A suggested `this.loans` in a computed value therefore fails at runtime. Fields like `data`, `methods` or `computed` in a second `<script>` belong to the Options API and don't fit `<script setup>`. Nobody needs to import `defineProps` and `defineEmits`. Whoever does gets a warning while compiling that `defineProps` is a compiler macro. Props without types, such as `defineProps(['loans'])`, are only fit for prototypes according to the [style guide](https://vuejs.org/style-guide/rules-essential.html).
+Code in `<script setup>` runs like the body of `setup()`, and there's [no `this`](https://vuejs.org/api/composition-api-setup.html) in there. A suggested `this.loans` in a computed value therefore fails at runtime. Fields like `data`, `methods` or `computed` in a second `<script>` belong to the Options API and don't fit `<script setup>`. Nobody needs to import `defineProps` and `defineEmits`. Whoever does gets a warning while compiling that `defineProps` is a compiler macro. The [style guide](https://vuejs.org/style-guide/rules-essential.html) only accepts props without types, such as `defineProps(['loans'])`, in prototypes.
 
 ## Vuex and Vue CLI
 
@@ -51,11 +63,11 @@ Whoever takes a reactive object or a store apart directly gets copies of the val
 
 ::playground{dir="examples/08-architecture/lost-reactivity"}
 
-`toRefs` keeps the connection for a reactive object, `storeToRefs` for a store. Since Vue 3.5 you may destructure props, but according to the [Vue documentation](https://vuejs.org/guide/components/props.html#reactive-props-destructure) `watch` needs a destructured prop as a function, such as `watch(() => loans, …)`.
+`toRefs` keeps the connection for a reactive object, `storeToRefs` for a store. Since Vue 3.5 you may destructure props, but `watch` needs a destructured prop [as a function](https://vuejs.org/guide/components/props.html#reactive-props-destructure), such as `watch(() => loans, …)`.
 
 ## Changed props
 
-According to the Vue documentation, data only flow from the parent to the child. When a child assigns a new value to a prop, Vue warns in the console, and the assignment has no effect. When it changes an array or an object from a prop instead, for example with `splice`, Vue doesn't warn, and the change hits the parent's data.
+In Vue, data only flow from the parent to the child, as chapter 4.2 showed. When a child assigns a new value to a prop, Vue warns in the console, and the assignment has no effect. When it changes an array or an object from a prop instead, for example with `splice`, Vue doesn't warn, and the change hits the parent's data.
 
 ::playground{dir="examples/08-architecture/mutated-prop"}
 
@@ -67,7 +79,7 @@ The style guide asks for a `key` with every `v-for`. Without a key, or with the 
 
 ::playground{dir="examples/08-architecture/missing-key"}
 
-According to the style guide, `v-if` and `v-for` never belong on the same element. In Vue 3, Vue evaluates `v-if` first, when the loop variable doesn't exist yet. A computed value filters the list beforehand, or a `<template v-for>` wraps the element with `v-if`.
+The style guide also says that `v-if` and `v-for` never belong on the same element. In Vue 3, Vue evaluates `v-if` first, when the loop variable doesn't exist yet. A computed value filters the list beforehand, or a `<template v-for>` wraps the element with `v-if`.
 
 ## A checklist
 
@@ -95,16 +107,23 @@ In the project you may use AI. In the screencast you explain particular features
 
 ## In code
 
-Work with the examples of this chapter. Read the code and write down what you expect before you change anything.
+The first three questions use the examples above, the fourth the exercise project of this chapter. Write down what you expect before you change anything.
 
 1. In the example with the changed prop, click "Count up". What does the console report, and what does the number show? Rewrite the child so that it reports an event.
 2. In the example with the index as the key, type some text into the second row and remove the first. Where is your text now? Change the key to `note.id` and repeat it.
 3. In the example with the lost reactivity, click several times. Which number follows? Replace the destructuring with `toRefs(state)`.
 4. In the exercise project of this chapter, run the tests before you change anything. Which messages point to Vue 2 patterns?
 
+:::solution[Answers]
+1. The console reports `[Vue warn] Set operation on key "count" failed: target is readonly.`, and the number stays at 0, because a prop is read-only in the child. Instead, the child declares an event with `defineEmits(['add'])` and emits it, and `App.vue` counts up itself with `@add="count++"`.
+2. Your text is now in the row "Reserve the benches" and no longer next to "Dry the tent". Vue reuses the elements by their position, and the field of the second row keeps its text. With `note.id` as the key, the text moves up to the first row together with "Dry the tent".
+3. `state.count` counts up while `count` stays at 0, because the destructuring copied the number at the start. With `toRefs(state)`, both numbers follow every click.
+4. The tests for getting started fail with "Cannot read properties of undefined (reading 'filter')" in the line with `this.loans`, because there's no `this` in `<script setup>`. One test also finds `this.` and `filters:` in the source. In the challenge, Vue warns that `note` was accessed during render but isn't defined, because Vue 3 evaluates `v-if` before `v-for`.
+:::
+
 ## Exercises
 
-The exercises fix the code the assistant suggested for the team. You'll find the project in the folder `exercises/08-architecture/ai-review/en` of the course repo. Copy the folder, install the packages and start the tests.
+In the exercises, you fix the code the assistant suggested for the team. You'll find the project in the folder `exercises/08-architecture/ai-review/en` of the course repo. Copy the folder, install the packages and start the tests.
 
 ```bash
 npm install
@@ -165,5 +184,5 @@ The team page takes the store apart directly and therefore shows no loans. `Loan
 ::::
 
 :::assignment
-The team sees the overdue loans and reminds the members of them. With that, the app is complete for the course. The [competence grid](../competences/) shows you where you stand after part 8, and your own project applies the chapters of this part.
+This is where the story of the association ends in the course. The [competence grid](../competences/) and its review exercises show you where you stand after part 8.
 :::

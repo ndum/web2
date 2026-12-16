@@ -6,7 +6,7 @@
 
 ## [%Kontext|Context%]
 
-[%Die Rückfrage aus ADR 2 stört, wer kurz im Katalog nachschauen will, und beim Neuladen hilft sie nicht. Am Tresen arbeiten mehrere Mitglieder nacheinander am selben Gerät.|The question of ADR 2 bothers whoever wants to look into the catalog for a moment, and it does not help on a reload. At the counter, several members work one after the other at the same device.%]
+[%Die Rückfrage aus ADR 2 stört, wer kurz im Katalog nachschauen will, und beim Neuladen hilft sie nicht. An der Theke arbeiten mehrere Mitglieder nacheinander am selben Gerät.|The question of ADR 2 bothers whoever wants to look into the catalog for a moment, and it does not help on a reload. At the counter, several members work one after the other at the same device.%]
 
 ## [%Entscheid|Decision%]
 

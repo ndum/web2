@@ -64,7 +64,7 @@ export function fakeApi({ member = null, requests = [] } = {}) {
       'POST',
       /^\/items\/(\d+)\/return$/,
       (body, [id]) => {
-        if (!state.member?.team) return [403, { error: '[%Das darf nur das Team am Tresen.|Only the team at the counter may do this.%]' }]
+        if (!state.member?.team) return [403, { error: '[%Das darf nur das Team an der Theke.|Only the team at the counter may do this.%]' }]
         const item = state.items.find((entry) => entry.id === Number(id))
         item.availableFrom = null
         return [200, item]

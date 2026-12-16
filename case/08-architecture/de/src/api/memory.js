@@ -37,7 +37,7 @@ export function createMemoryApi(storage = sessionStorage) {
     loadItems: () => answer(200, items.map(withReturns)),
 
     recordReturn(id) {
-      if (!current()?.team) return answer(403, { error: 'Das darf nur das Team am Tresen.' })
+      if (!current()?.team) return answer(403, { error: 'Das darf nur das Team an der Theke.' })
       if (!state.returned.includes(id)) state.returned.push(id)
       return answer(200, withReturns(items.find((item) => item.id === id)))
     },

@@ -1,0 +1,10 @@
+{
+  "de": {
+    "mutants.mjs": "MAX_DAYS = 7: alle Tests bestehen\nMAX_DAYS = 6: alle Tests bestehen\nMAX_DAYS = 9: alle Tests bestehen\nMAX_DAYS = 10: 1 Test scheitert\n",
+    "sorters.mjs": "deposit: Bohrmaschine, Stichsäge, Festbankgarnitur, Zelt für vier Personen, Velo-Anhänger, Beamer\navailability: Beamer, Bohrmaschine, Stichsäge, Festbankgarnitur, Velo-Anhänger, Zelt für vier Personen\n"
+  },
+  "en": {
+    "mutants.mjs": "MAX_DAYS = 7: all tests pass\nMAX_DAYS = 6: all tests pass\nMAX_DAYS = 9: all tests pass\nMAX_DAYS = 10: 1 test fails\n",
+    "sorters.mjs": "deposit: Drill, Jigsaw, Beer bench set, Tent for four, Bike trailer, Projector\navailability: Drill, Jigsaw, Projector, Beer bench set, Bike trailer, Tent for four\n"
+  }
+}

@@ -6,7 +6,7 @@ Angenommen in Teil 7, nachträglich festgehalten in Teil 8. Ersetzt [ADR 2](0002
 
 ## Kontext
 
-Die Rückfrage aus ADR 2 stört, wer kurz im Katalog nachschauen will, und beim Neuladen hilft sie nicht. Am Tresen arbeiten mehrere Mitglieder nacheinander am selben Gerät.
+Die Rückfrage aus ADR 2 stört, wer kurz im Katalog nachschauen will, und beim Neuladen hilft sie nicht. An der Theke arbeiten mehrere Mitglieder nacheinander am selben Gerät.
 
 ## Entscheid
 

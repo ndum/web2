@@ -33,11 +33,21 @@ Code shows what an app does, but not why it does it that way. For this, Michael 
 
 ## The structure
 
-Nygard proposes a few parts. The title is a short noun phrase. The context describes the forces at play in neutral terms. The decision is written in full sentences and in the active voice. The status says whether the decision holds, and the consequences list everything that follows, good, bad and neutral. The running case app records its decisions in this structure.
+Nygard proposes five parts, in the order title, context, decision, status and consequences. The running case app moves the status right below the title, so anyone who opens a decision sees at once whether it still holds.
+
+| Part | Content |
+|---|---|
+| Title | a short noun phrase after the number, such as "3. Shared state with Pinia" |
+| Status | proposed, accepted, rejected, deprecated or superseded, a superseded decision with a link to the new one |
+| Context | the forces that act on the decision, described in neutral terms |
+| Decision | what the team does, in full sentences and in the active voice |
+| Consequences | everything that follows, good, bad and neutral |
+
+Nygard calls everything that bears on a decision its forces, technical reasons as well as those of the team and the project. They often pull against each other, and the context describes them without deciding yet. In ADR 3 of the running case app, many places need the same state, which speaks for Pinia. Against it stands a module with `ref`, which would have needed no extra package.
 
 ::code{file="case/08-architecture/{lang}/docs/adr/0003-shared-state-with-pinia.md"}
 
-The context also names what spoke against Pinia, and the consequences name the extra dependency. Those are exactly the sentences that help later, when someone reconsiders the decision.
+So the context also names what spoke against Pinia, and the consequences name the extra dependency. These sentences help later, when someone reconsiders the decision, because they show which price the team accepted on purpose.
 
 ## Numbers and statuses
 
@@ -59,11 +69,11 @@ Whoever asks later why the app stopped asking finds both reasons, the one for th
 
 ## Weighing options
 
-If the choice wasn't obvious, a section with the options that were on the table pays off. The template [MADR](https://adr.github.io/madr/), in version 4.0.0 from 2024, provides "Considered Options" for this and, if you like, pros and cons of each option. The decision then says which option was chosen and why the others weren't.
+If the choice wasn't obvious, a section with the options that were on the table pays off. The template [MADR](https://adr.github.io/madr/), short for Markdown Architectural Decision Records, provides the section "Considered Options" for this in version 4.0.0 from 2024 and, if you like, the pros and cons of each option. The decision then says which option was chosen and why the others weren't.
 
 ## The place in the repository
 
-ADRs belong in the repository, next to the code they explain. Nygard suggested `doc/arch/adr-NNN.md`, MADR keeps them in `docs/decisions`, and the running case app in `docs/adr` with a file `README.md` that lists every decision with its status. Public administrations work with them as well, the UK government published a [framework for ADRs](https://www.gov.uk/government/publications/architectural-decision-record-framework) for the public sector in 2025.
+ADRs belong in the repository, next to the code they explain. That way a new decision changes in the same commit as the code it affects. Nygard suggested `doc/arch/adr-NNN.md`, MADR keeps them in `docs/decisions`, and the running case app in `docs/adr` with a file `README.md` that lists every decision with its status.
 
 ## Decisions that deserve an ADR
 
@@ -75,16 +85,23 @@ The [project assignment](../../project/assignment/) asks for no ADRs. Architectu
 
 ## In code
 
-Work with the decisions of the running case app in the folder `case/08-architecture/en/docs/adr` of the course repo. Read first, before you write anything.
+The decisions of the running case app are in the folder `case/08-architecture/en/docs/adr` of the course repo. Read them before you write anything.
 
 1. Read ADR 3. Which sentence of the context would you miss most if it weren't there?
-2. Compare ADR 2 and ADR 5. What's left of ADR 2, and why is it worth keeping?
+2. Compare ADR 2 and ADR 5. What does ADR 2 still say, and why does it stay in the repository?
 3. The login with an `HttpOnly` cookie from chapter 7.4 has no ADR yet. Write its context in two sentences.
-4. Which of these decisions deserve an ADR? The color of the header, Pinia for state, sorting by name as the default, hash mode for the demo.
+4. Which of these decisions deserve an ADR? The color of the header, Pinia for state, sorting by name as the default, the router's hash mode for the demo that chapter 8.6 builds.
+
+:::solution[Answers]
+1. Most likely the last sentence. It says that a module with `ref` would have been enough but doesn't show its changes in the developer tools and is harder to set up in tests. Without it, nobody would know that a simpler solution existed or why the team didn't choose it.
+2. ADR 2 is still there in full, only its status now reads "Superseded by ADR 5" with a link. It explains why the app used to ask, namely because a member had lost a half-filled request. ADR 5 builds on that reason, and the number 2 stays unique.
+3. One possible context reads "A login at the counter should survive a reload, but not the night. Any script on the page could read a token in `localStorage`, while no JavaScript can reach a cookie with `HttpOnly`."
+4. Pinia for state and the hash mode for the demo, because both are hard to undo or would surprise a newcomer. The running case app records them in ADR 3 and ADR 7. The color of the header and the default sort order change in a single line and don't deserve one.
+:::
 
 ## Exercises
 
-The exercises record decisions about the favorites and the search. You'll find the project in the folder `exercises/08-architecture/adr/en` of the course repo. You write the decisions in `docs/adr`, `template.md` shows the structure, and ADR 1 serves as an example. The tests check the structure, the status and the links, not the content.
+In the exercises, you record decisions about the favorites and the search. You'll find the project in the folder `exercises/08-architecture/adr/en` of the course repo. You write the decisions in `docs/adr`, `template.md` shows the structure, and ADR 1 serves as an example. The tests check the structure, the status and the links, not the content.
 
 ```bash
 npm install
@@ -112,7 +129,7 @@ Members want to see their favorites at the counter and on their phone too. The a
 ::::
 
 ::::exercise[Challenge]
-A new volunteer suggests putting the search text into a store. Record this as ADR 4 with the status "Proposed". Between context and decision there's a section "Options" with at least two options as a list, and the decision says which option you propose and why.
+The new volunteer suggests putting the search text into a store. Record this as ADR 4 with the status "Proposed". Between context and decision there's a section "Options" with at least two options as a list, and the decision says which option you propose and why.
 
 :::solution[Solution]
 ::code{file="exercises/08-architecture/adr/solution/{lang}/docs/adr/0004-search-text-without-a-store.md"}
@@ -134,7 +151,7 @@ A proposal is accepted or rejected only after a discussion. Until then, the ADR 
 ## Self-check
 
 ::::selfcheck
-1. Which parts does an ADR have according to Nygard?
+1. Which parts does Nygard propose for an ADR?
 2. Why does a superseded decision stay?
 3. When is a section with options worth it?
 4. Name two decisions in your project that deserve an ADR.
@@ -148,5 +165,5 @@ A proposal is accepted or rejected only after a discussion. Until then, the ADR 
 ::::
 
 :::assignment
-The decisions of the app are in `docs/adr` now, and the new volunteer looks things up there. Shortly afterwards, Martina Hostettler reports an old bug. After a change to the rules, the app accepts requests whose first day has already passed again, although that was fixed once. The next chapter makes sure with tests that a bug like this doesn't come back a third time.
+Shortly afterwards, a bug that had been fixed once shows up in the app again.
 :::

@@ -15,7 +15,7 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
-describe('[%Der Bereich des Teams am Tresen|The area of the team at the counter%]', () => {
+describe('[%Der Bereich des Teams an der Theke|The area of the team at the counter%]', () => {
   // Runs first, after the first visit the router replaces the function with the loaded component
   it('[%lädt den Code des Bereichs erst, wenn ihn jemand öffnet|loads the code of the area only when someone opens it%]', () => {
     const team = router.getRoutes().find((route) => route.path === '/team' && route.children.length > 0)
@@ -24,10 +24,10 @@ describe('[%Der Bereich des Teams am Tresen|The area of the team at the counter%
 
   it('[%zeigt die Ausleihen, die nächste Rückgabe zuerst|shows the loans, the next return first%]', async () => {
     const wrapper = await visit('/team', { member: 'M-117' })
-    expect(wrapper.find('h1').text()).toBe('[%Team am Tresen|Team at the counter%]')
+    expect(wrapper.find('h1').text()).toBe('[%Team an der Theke|Team at the counter%]')
     expect(wrapper.findAll('.loans li')).toHaveLength(11)
     expect(wrapper.find('.loans li').text()).toBe('[%Festbankgarnitur, zurück ab 3.11.2026|Beer bench set, back from 11/3/2026%]')
-    expect(document.title).toBe('[%Team am Tresen|Team at the counter%] · Lorraine Commons')
+    expect(document.title).toBe('[%Team an der Theke|Team at the counter%] · Lorraine Commons')
   })
 
   it('[%erfasst eine Rückgabe bei der API, und der Katalog zeigt das Ding als verfügbar|records a return at the API, and the catalog shows the thing as available%]', async () => {
