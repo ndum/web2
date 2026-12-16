@@ -171,7 +171,7 @@ Wer einen Favoriten entfernt, verliert mit dem Knopf den Fokus. Setz ihn auf den
 
 :::solution[Antworten]
 1. Die Stufe AA, aktuell ist die WCAG 2.2.
-2. Aus seinem Text, aus `aria-label` oder aus Text, der nur für Screenreader da ist.
+2. Aus seinem Text, aus `aria-label` oder aus visuell verstecktem Text.
 3. Ohne neue Seite bleibt der Fokus, wo er war, und ein Screenreader merkt den Wechsel nicht.
 4. Mit einer Live-Region, etwa einem Element mit `role="status"`, das schon auf der Seite steht.
 :::

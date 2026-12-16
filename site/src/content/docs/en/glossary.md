@@ -3,7 +3,7 @@ title: Glossary
 description: The terms of the course in a sentence or two, with the chapter that introduces them.
 ---
 
-This glossary explains the terms of the course briefly and links to the chapter that introduces each one. The German pages keep many of these terms in English, such as props, slots, store, router or composable, because that is how you meet them in documentation, error messages and code.
+Each entry explains a term from the course in a sentence or two and links to the chapter that introduces it. Many of these terms stay in English on the German pages too, such as props, slots, store, router and composable, because that's how you meet them in documentation, error messages and code.
 
 | Term | Meaning | Chapter |
 |---|---|---|
@@ -31,13 +31,13 @@ This glossary explains the terms of the course briefly and links to the chapter 
 | Environment variable | A value such as the address of the API that Vite reads from files like `.env.local`. In code it is available under `import.meta.env`. | [2.3](../spa/tools/) |
 | Event | Something that happens in the browser, such as a click or an input, for which you attach a function to an element with `addEventListener`. In Vue also a message from a child component to its parent, raised with `emit`. | [0.3](../start/entry-test/), [J8](../js/dom-and-events/), [4.3](../components/events-and-v-model/) |
 | Event loop | The mechanism that runs waiting tasks such as timers or responses from a server once the call stack is empty. | [1.4](../javascript/async/) |
-| Facade | A design pattern that gives a whole subsystem one simple entry point. In the running case app, the catalog store hides from the pages how it loads and how the API answers. | [8.2](../architecture/design-patterns/) |
+| Facade | A design pattern that gives a whole subsystem one simple entry point. In the running case app, the catalog store keeps the pages from seeing how it loads and how the API answers. | [8.2](../architecture/design-patterns/) |
 | Framework | A foundation that takes care of rendering, reactivity and routing for an app, such as Vue, React or Angular. | [3.1](../vue/frameworks/) |
 | Getter | A derived value in a store, like `computed` in a component. In JavaScript in general, a function that runs when a property is read. | [1.5](../javascript/proxies/), [7.2](../state/pinia/) |
 | Hash mode | Routing in which the path follows the `#` sign in the address. The browser never sends that part to the server. | [2.2](../spa/spa-by-hand/), [6.1](../routing/vue-router/) |
 | History mode | Routing with ordinary paths such as `/items/6`. The server has to deliver the app for every such address. | [6.1](../routing/vue-router/) |
 | Hot module replacement | Swapping changed parts such as CSS or a Vue component in the running browser without reloading the whole page, as Vite's dev server does. | [2.3](../spa/tools/) |
-| Layer | A part of an app with a job of its own, such as the features, the shared building blocks or the layer for the API. Imports only point from one layer to the layers below it. | [8.1](../architecture/structure-and-layers/) |
+| Layer | A part of an app with a job of its own, such as the features, the shared building blocks or the layer for the API. Imports only point from a layer to the ones below it. | [8.1](../architecture/structure-and-layers/) |
 | Lazy loading | Loading the code of a route only when someone opens it. | [6.5](../routing/lazy-loading-and-404/) |
 | Lifecycle | The phases of a component from creation through mounting to removal. Hooks such as `onMounted` run in these phases. | [5.3](../reactivity/lifecycle/) |
 | Linter | A tool such as ESLint that reads code without running it and reports errors and suspicious spots. | [3.2](../vue/first-project/) |
@@ -51,7 +51,7 @@ This glossary explains the terms of the course briefly and links to the chapter 
 | Navigation guard | A function that Vue Router calls during a navigation. A guard that runs before the change can allow it, redirect it or cancel it. | [6.4](../routing/navigation-guards/) |
 | npm | The package manager of Node.js. It installs packages and runs the scripts in `package.json`. | [1.1](../javascript/modules/) |
 | Observer | A design pattern in which dependent parts learn automatically that an object has changed. Vue's reactivity follows this pattern. | [8.2](../architecture/design-patterns/) |
-| Origin | The combination of scheme, host and port of an address, such as `http://localhost:5173`. The browser keeps storage such as `localStorage` apart by origin and only hands a script responses from another origin when that server allows it with CORS. | [7.3](../state/data-from-an-api/) |
+| Origin | The scheme, host and port of an address taken together, such as `http://localhost:5173`. The browser keeps storage such as `localStorage` apart by origin and only hands a script responses from another origin when that server allows it with CORS. | [7.3](../state/data-from-an-api/) |
 | Parameter | A variable part of a path, such as `:id` in `/items/:id`. | [6.2](../routing/params-and-query/) |
 | Persistence | Keeping state across a reload of the page or a later visit. | [7.4](../state/persistence/) |
 | Pinia | The library for stores that the Vue documentation recommends for shared state. | [7.2](../state/pinia/) |
@@ -60,7 +60,7 @@ This glossary explains the terms of the course briefly and links to the chapter 
 | Provide and inject | A way to pass values to components further down the tree without handing them down as props. A component makes them available with `provide`, and the others get them with `inject`. | [4.5](../components/provide-and-inject/) |
 | Proxy | An object that intercepts access to another object, in JavaScript the basis of Vue's reactivity. In Vite, the part of the dev server that forwards requests to another server is called a proxy too. | [1.5](../javascript/proxies/), [2.3](../spa/tools/) |
 | Query | The part of the address after the `?` sign, such as `?q=saw`, used for search and filters. | [6.2](../routing/params-and-query/) |
-| Reactivity | Vue's ability to keep track of which values a template or a `computed` reads and to update the interface when those values change. | [5.1](../reactivity/in-detail/) |
+| Reactivity | Vue's ability to track which values a template or a `computed` reads and to update the interface when those values change. | [5.1](../reactivity/in-detail/) |
 | `ref` | A reactive container for a value. In the script you read and write it through `.value`. | [3.4](../vue/reactive-state/) |
 | Render function | A function that turns state into HTML. In the course you first write one by hand. | [2.2](../spa/spa-by-hand/) |
 | Route | The mapping of a path to a page of the app. | [6.1](../routing/vue-router/) |

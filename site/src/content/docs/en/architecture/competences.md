@@ -1,41 +1,41 @@
 ---
 title: Competence grid for part 8
-description: What you can do after part 8 and how to check it yourself, plus the state of the app after part 8.
+description: What you can do after part 8, how to check it on your own, and the state of the app at the end of the part.
 sidebar:
   label: Competence grid
   order: 8
 ---
 
-Part 8 is optional. Use this grid to judge whether you can apply its chapters in your project. Read each row and solve the check next to it without looking anything up. Then compare your answer with the section the last column links to and with the chapter's exercises and solutions. The review exercises below the grid come with solutions of their own that you can expand.
+Part 8 is optional. This grid helps you judge whether you can apply its chapters in your own project. Go through it row by row and solve each check without looking anything up. Afterwards, compare your answer with the section that the last column links to and with the exercises and solutions of that chapter. The review exercises below the grid come with their own solutions, which you can expand.
 
 | I can … | Check | Look it up |
 |---|---|---|
-| organize an app by feature | Sort an app with a catalog and favorites by feature and explain where the card of a thing belongs. | [Project structure and layers](../structure-and-layers/#folders-by-feature) |
+| organize an app by feature | Sort an app with a catalog and favorites by feature and explain where the card for a thing belongs. | [Project structure and layers](../structure-and-layers/#folders-by-feature) |
 | name the layers of an SPA | Draw the layers of the running case app and the direction of their imports. | [Project structure and layers](../structure-and-layers/#layers) |
-| check the rules of the structure with a test | Write a test that reports `fetch` outside of `src/api`. | [Project structure and layers](../structure-and-layers/#checking-the-rules) |
+| check the rules of a project structure with a test | Write a test that reports any `fetch` outside `src/api`. | [Project structure and layers](../structure-and-layers/#checking-the-rules) |
 | separate presentational and container components | Make a card independent of every store. | [Design patterns in SPAs](../design-patterns/#presentational-and-container-components) |
 | pass dependencies with `provide` and `inject` | Give a store the API through `inject` and replace it in a test. | [Design patterns in SPAs](../design-patterns/#dependencies-with-provide-and-inject) |
-| write an adapter and strategies | Translate another format with an adapter and sort with a table of strategies. | [Design patterns in SPAs](../design-patterns/#an-adapter-for-the-api) |
+| write an adapter and strategies | Translate a foreign format with an adapter and sort with a table of strategies. | [Design patterns in SPAs](../design-patterns/#an-adapter-for-the-api) |
 | record an architecture decision | Write an ADR with status, context, decision and consequences. | [Recording architecture decisions](../architecture-decisions/#the-structure) |
 | supersede a decision | Supersede an ADR with a new one without deleting the old one. | [Recording architecture decisions](../architecture-decisions/#a-decision-supersedes-another) |
 | test components through their behavior | Test a form through input, messages and events. | [Testing](../testing/#testing-a-component) |
 | test stores with a replaced `fetch` | Test a store that sends a request, without a server. | [Testing](../testing/#testing-a-store-and-replacing-fetch) |
 | check my tests with mutants | Explain what a mutant that passes all tests says about your tests. | [Testing](../testing/#checking-tests-with-mutants) |
-| name and label controls | Give a button that only shows a sign a name. | [Accessibility](../accessibility/#names-for-buttons-and-links) |
+| name and label controls | Give a name to a button that only shows a symbol. | [Accessibility](../accessibility/#names-for-buttons-and-links) |
 | set the focus after a change | Move the focus to the next entry after removing one. | [Accessibility](../accessibility/#the-focus-after-a-change) |
 | announce status messages | Announce the number of hits in a live region. | [Accessibility](../accessibility/#status-messages) |
 | build an SPA for GitHub Pages | Set the base path and `404.html` for a project page. | [Build and deployment](../build-and-deployment/#a-fallback-page-for-github-pages) |
-| use environment variables and modes | Explain which files `vite build --mode demo` reads and what of them reaches the browser. | [Build and deployment](../build-and-deployment/#environment-variables-and-modes) |
+| use environment variables and modes | Explain which files `vite build --mode demo` reads and which of their values reach the browser. | [Build and deployment](../build-and-deployment/#environment-variables-and-modes) |
 | write a workflow that tests, builds and publishes | Write a workflow for GitHub Pages that publishes nothing when a test fails. | [Build and deployment](../build-and-deployment/#a-github-actions-workflow) |
 | spot and translate Vue 2 patterns | Translate a filter and `this` in `<script setup>` into Vue 3. | [Reviewing AI-generated code](../reviewing-ai-code/#vue-2-patterns) |
-| fix lost reactivity and changed props | Find a store that was taken apart directly and a changed prop in suggested code. | [Reviewing AI-generated code](../reviewing-ai-code/#lost-reactivity) |
+| fix lost reactivity and changed props | Find a directly destructured store and a changed prop in suggested code. | [Reviewing AI-generated code](../reviewing-ai-code/#lost-reactivity) |
 | check suggested code with a checklist | Check a piece of Vue code with the checklist and name the source of every finding. | [Reviewing AI-generated code](../reviewing-ai-code/#a-checklist) |
 
-These rows help you structure, test and make your project accessible. The [exam](../../exam/) doesn't cover part 8.
+These skills help you give your project a clear structure, tests and accessibility. The [exam](../../exam/) doesn't cover part 8.
 
 ## Review exercises
 
-These exercises review part 8. Solve them without an editor and without looking anything up before you expand the solution.
+These exercises review part 8. Solve them without an editor and without looking anything up before you open the solution.
 
 ::::exercise[Find the error]
 This page lives in `src/features/catalog/ItemView.vue` of the running case app. Which two rules of the structure does it break, and how do you fix them?
@@ -73,12 +73,12 @@ deposit: Drill, Jigsaw, Beer bench set, Tent for four, Bike trailer, Projector
 availability: Drill, Jigsaw, Projector, Beer bench set, Bike trailer, Tent for four
 ```
 
-With the same deposit, `byName` decides, which puts the drill before the jigsaw. For availability, `null` turns into an empty text that comes before every date, so the things that are in come first. The bike trailer and the tent are both back on 11/12/2026, and there the name decides again.
+With the same deposit, `byName` decides, which puts the drill before the jigsaw. For availability, `null` turns into an empty string that sorts before every date, so the things that are in come first. The bike trailer and the tent are both back on 11/12/2026, and there the name decides again.
 :::
 ::::
 
 ::::exercise[Justify]
-ADR 4 of the running case app records that the app reaches the course API through the proxy of Vite. Later, a server of the association delivers the app and the API at the same address, and the proxy goes away. What happens to ADR 4, and what goes into the new ADR? Justify both.
+ADR 4 of the running case app records that the app reaches the course API through Vite's proxy. Later, a server of the association delivers the app and the API at the same address, and the proxy goes away. What happens to ADR 4, and what goes into the new ADR? Justify both.
 
 :::solution[Solution]
 ADR 4 stays, and its status reads "Superseded by ADR 8" with a link. Anyone who later wonders why the app once needed a proxy finds the reason there, namely the two origins during development. The new ADR gets the next free number, 8, and says in its status that it supersedes ADR 4. Its context describes the server that delivers the app and the API together, the decision states the new approach in full sentences, and the consequences list the pros and cons.
@@ -98,7 +98,7 @@ MAX_DAYS = 9: all tests pass
 MAX_DAYS = 10: 1 test fails
 ```
 
-Three days are allowed under each of these limits, and the test with ten days only fails once the limit itself allows ten days. That's why the mutants 6 and 9 go unnoticed. A test with exactly seven days, which are allowed, catches the limit 6, and a test with eight days, which aren't, catches the limits 9 and 10. So a test checks a limit from both sides.
+Three days are allowed under each of these limits, and the test with ten days only fails once the limit itself allows ten days. The mutants 6 and 9 go unnoticed. A test with exactly seven days, which are allowed, catches the limit 6, and a test with eight days, which aren't, catches the limits 9 and 10. A test should therefore check a limit from both sides.
 :::
 ::::
 
@@ -169,7 +169,7 @@ The field only has a placeholder. It disappears while you type and usually doesn
 The demo on the course site runs in hash mode. Your own project, on the other hand, can run in history mode on GitHub Pages if it brings a `404.html`. Justify both decisions.
 
 :::solution[Solution]
-The demo lives in a folder of the course site, and that site's `404.html` belongs to the course. So the demo can't bring a fallback page of its own there. The browser never sends the part after `#` to the server, which is why every address of the demo also works on a reload. Your project lives in a repository of its own, and you decide on the `404.html` of its page on GitHub Pages yourself. As a copy of `index.html`, it starts the app at every address, and the addresses stay free of `#`.
+The demo lives in a folder of the course site, and that site's `404.html` belongs to the course. So the demo can't bring a fallback page of its own there. The browser never sends the part after `#` to the server, so every address of the demo also works on a reload. Your project lives in a repository of its own, and you decide on the `404.html` of its page on GitHub Pages yourself. As a copy of `index.html`, it starts the app at every address, and the addresses stay free of `#`.
 :::
 ::::
 
@@ -194,7 +194,7 @@ const overdue = computed(() => loans.filter((loan) => loan.until < '2026-11-18')
 ```
 
 :::solution[Solution]
-Destructuring the store directly takes the list that's in the store at the moment of the call and loses the connection to the store. When the store replaces the list after loading, the page keeps showing the old, empty one. `storeToRefs` keeps the connection, and the computed value then reads `loans.value`. The filter `| date` comes from Vue 2. In Vue 3, `|` is a bitwise OR, and as soon as the list has entries, a 0 appears instead of the date. A function takes over the job of the filter.
+Destructuring the store directly grabs the list it holds at that moment and loses the connection to the store. Once the store replaces that list after loading, the page keeps showing the old, empty one. `storeToRefs` keeps the connection, and the computed value then reads `loans.value`. The filter `| date` comes from Vue 2. In Vue 3, `|` is a bitwise OR, and as soon as the list has entries, a 0 appears instead of the date. A plain function takes over the filter's job.
 
 ```vue
 <script setup>
@@ -219,7 +219,7 @@ const formatDate = (day) => new Date(day).toLocaleDateString('en-US', { timeZone
 
 ## The app after part 8
 
-What Martina Hostettler's assignments in this part have led to is in the folder `case/08-architecture/en` of the course repo. The files are organized by feature, only `src/api` talks to the server, and the stores get the API from `main.js`. The decisions are in `docs/adr`. The app works with the keyboard and a screen reader, and the [demo](../../../demo/en/) runs without a server on the course site. The tests in the folder `tests` check the wishes from all parts, plus the rules of the structure and the accessibility.
+The app that Martina Hostettler's assignments in this part produced is in the folder `case/08-architecture/en` of the course repo. Its files are sorted by feature, only `src/api` talks to the server, and the stores get the API from `main.js`. The decisions are written down in `docs/adr`. You can use the app with the keyboard and with a screen reader, and its [demo](../../../demo/en/) runs on the course site without a server. The tests in the folder `tests` cover the wishes from all parts as well as the rules of the structure and the accessibility.
 
 ```bash
 npm install

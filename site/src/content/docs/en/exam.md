@@ -1,22 +1,22 @@
 ---
 title: Exam
-description: Structure, competences, subject areas and learning goals of the exam after part 7.
+description: How the exam after part 7 is built, which competences it covers and which subject areas and learning goals belong to it.
 ---
 
-After part 7 you take an exam of 90 minutes. It tests competences 1 to 7 from parts 0 to 7, with knowledge questions and with practical tasks on code. The only material you may bring is a summary you wrote yourself, at most two A4 pages. There is no practice exam. The [assessment](../assessment/) page explains how the exam and the [project](../project/assignment/) count toward the module grade. Your teacher tells you how the exam will run.
+After part 7 you take a 90-minute exam. It covers competences 1 to 7 from parts 0 to 7 with knowledge questions and practical tasks on code. The only material you may bring is a summary you wrote yourself, two A4 pages at most. There is no practice exam. How the exam and the [project](../project/assignment/) add up to the module grade is explained on the [assessment](../assessment/) page, and your teacher will tell you how the exam itself runs.
 
 ## Structure of the exam
 
 The exam has two parts.
 
-1. In the knowledge questions you explain terms and how they connect, predict what a short piece of code prints or shows, and justify decisions, for example whether a value belongs in a component, a composable or a store.
-2. In the practical tasks you read, complete and fix code, for example a component with props and events, a route with a parameter, a watcher or a store.
+1. In the knowledge questions, you explain terms and how they relate, predict what a short piece of code prints or displays, and justify decisions, such as whether a value belongs in a component, a composable or a store.
+2. In the practical tasks, you read, complete and fix code, for example a component with props and events, a route with a parameter, a watcher or a store.
 
-Apart from your summary, no notes are allowed, nor the internet or AI tools. You should therefore be able to write the common functions without looking them up, such as `defineProps`, `defineEmits`, `v-model`, `computed`, `watch`, `useRoute` and `defineStore`.
+Apart from your summary, you may not use notes, the internet or AI tools. Make sure you can write the common functions without looking them up, such as `defineProps`, `defineEmits`, `v-model`, `computed`, `watch`, `useRoute` and `defineStore`.
 
 ## Competences
 
-The course describes nine competences. The exam covers the first seven, which you build up in parts 0 to 7. After part 7 you can
+The course is built around nine competences. The exam covers the first seven, which you develop in parts 0 to 7. After part 7 you can
 
 1. use the JavaScript features that SPA frameworks rely on, such as modules, destructuring, array methods and `async` and `await`,
 2. explain how an SPA is built and how it works, and tell it apart from web pages that the server renders,
@@ -26,19 +26,19 @@ The course describes nine competences. The exam covers the first seven, which yo
 6. place state on purpose (local, global, on the server or in the address) and manage shared state with Pinia,
 7. load and save data through an HTTP API and handle loading, error and empty states along the way.
 
-You show competences 8 and 9 in your project, in which you design, structure and test an SPA of your own and use AI tools responsibly. Part 8 helps you with that as optional self-study. The project builds on competences 3 to 7.
+Competences 8 and 9 come into play in your project, where you design, structure and test an SPA of your own and use AI tools responsibly. Part 8 supports you there as optional self-study. The project also builds on competences 3 to 7.
 
 ## Subject areas and learning goals
 
-The sections follow the parts of the course. Each one names the competences its part belongs to and sums up the learning goals of its chapters. The full list of learning goals is at the start of each chapter.
+The following sections go through the course part by part. Each one names the competences of its part and sums up the learning goals of its chapters, which every chapter lists in full at its start.
 
 ### Part 0, Getting started
 
-Part 0 sets up your working environment. After the chapter [Setup](../start/setup/) you can install a project, start it, run its tests and read errors in the console of the DevTools. You need this for every practical task. The exam assumes the JavaScript basics that the [entry test](../start/entry-test/) asks about.
+Part 0 sets up your working environment. After the chapter [Setup](../start/setup/), you can install a project, start it, run its tests and read errors in the DevTools console, which every practical task requires. The exam takes for granted the JavaScript basics that the [entry test](../start/entry-test/) asks about.
 
 ### Part 1, JavaScript for SPAs
 
-Part 1 belongs to competence 1. Loading data with `fetch` also belongs to competence 7.
+Part 1 serves competence 1. Loading data with `fetch` also counts toward competence 7.
 
 | Chapter | You can … |
 |---|---|
@@ -49,7 +49,7 @@ Part 1 belongs to competence 1. Loading data with `fetch` also belongs to compet
 
 ### Part 2, SPA basics
 
-Part 2 belongs to competence 2.
+Part 2 serves competence 2.
 
 | Chapter | You can … |
 |---|---|
@@ -59,7 +59,7 @@ Part 2 belongs to competence 2.
 
 ### Part 3, Getting started with Vue
 
-Part 3 lays the groundwork for competences 3 and 4.
+Part 3 lays the foundation for competences 3 and 4.
 
 | Chapter | You can … |
 |---|---|
@@ -71,7 +71,7 @@ Part 3 lays the groundwork for competences 3 and 4.
 
 ### Part 4, Components
 
-Part 4 belongs to competence 3.
+Part 4 serves competence 3.
 
 | Chapter | You can … |
 |---|---|
@@ -83,7 +83,7 @@ Part 4 belongs to competence 3.
 
 ### Part 5, Reactivity and composables
 
-Part 5 belongs to competence 4.
+Part 5 serves competence 4.
 
 | Chapter | You can … |
 |---|---|
@@ -94,7 +94,7 @@ Part 5 belongs to competence 4.
 
 ### Part 6, Routing
 
-Part 6 belongs to competence 5.
+Part 6 serves competence 5.
 
 | Chapter | You can … |
 |---|---|
@@ -106,7 +106,7 @@ Part 6 belongs to competence 5.
 
 ### Part 7, State and data
 
-Part 7 belongs to competences 6 and 7.
+Part 7 serves competences 6 and 7.
 
 | Chapter | You can … |
 |---|---|
@@ -117,11 +117,11 @@ Part 7 belongs to competences 6 and 7.
 
 ## Not part of the exam
 
-The exam leaves out the five deep dives. They are the two chapters [Proxies and getters](../javascript/proxies/) and [Server state libraries](../state/server-state/) and the three boxes [Destructuring props](../components/props/#deep-dive-destructuring-props), [Dynamic components and KeepAlive](../components/provide-and-inject/#deep-dive-dynamic-components-and-keepalive) and [File-based routing](../routing/vue-router/#deep-dive-file-based-routing). It also leaves out the [optional topics](../optional/overview/) and the optional part 8. The [JS workshop](../js/) is not a subject area of its own, but you need its basics in every task.
+The five deep dives are not part of the exam. They consist of the two chapters [Proxies and getters](../javascript/proxies/) and [Server state libraries](../state/server-state/) and the three boxes [Destructuring props](../components/props/#deep-dive-destructuring-props), [Dynamic components and KeepAlive](../components/provide-and-inject/#deep-dive-dynamic-components-and-keepalive) and [File-based routing](../routing/vue-router/#deep-dive-file-based-routing). The [optional topics](../optional/overview/) and the optional part 8 aren't part of it either. The [JS workshop](../js/) is no subject area of its own, but every task relies on its basics.
 
 ## Preparation
 
-Every part ends with a competence grid. Solve its check tasks without looking anything up and go back over the rows where you are unsure. Each grid is followed by review exercises with solutions you can expand. The grids of parts 0 to 7 are on these pages.
+Every part ends with a competence grid. Work through its checks without looking anything up, and revisit the rows where you feel unsure. Each grid is followed by review exercises whose solutions you can expand. The grids of parts 0 to 7 are on these pages.
 
 - [Competence grid for part 0](../start/competences/)
 - [Competence grid for part 1](../javascript/competences/)
@@ -132,10 +132,10 @@ Every part ends with a competence grid. Solve its check tasks without looking an
 - [Competence grid for part 6](../routing/competences/)
 - [Competence grid for part 7](../state/competences/)
 
-For the knowledge questions, practice with the self-checks at the end of every chapter and with the questions in the sections "In code". Answer each question in writing first, and only then expand the answers. Where you were off, read that section of the chapter again.
+To prepare for the knowledge questions, use the self-checks at the end of every chapter and the questions in the sections "In code". Write down your answer to each question first, and only then expand the answers. Wherever you were off, read that section of the chapter again.
 
-For the practical tasks, solve the chapters' exercises a second time without looking at the solutions, and check your result with the tests of the exercise projects. Since your summary is the only material you have, write the most common building blocks from memory, such as a component with props and an event, a route with a parameter, a watcher and a store. To practice without an editor, use the review exercises below the grids. There you predict what code prints, find mistakes, fill in gaps and justify decisions.
+To prepare for the practical tasks, solve the exercises of the chapters a second time without peeking at the solutions, and check your result with the tests of the exercise projects. Your summary will be your only material, so practice writing the most common building blocks from memory, such as a component with props and an event, a route with a parameter, a watcher and a store. For practice without an editor, turn to the review exercises below the grids, where you predict what code prints, find mistakes, fill in gaps and justify decisions.
 
-The folder `case` in the course repo holds the state of the case app after every part. There you can see what the assignments of Martina Hostettler look like as finished code. Before the exam there is time for your questions, so bring the ones the grids raised.
+The folder `case` in the course repo holds the running case app as it stands after each part, so you can see Martina Hostettler's assignments as finished code. Before the exam there is time for your questions, so bring along the ones the grids raised.
 
-Put into the summary what you find hard to remember. Choosing it is good revision in itself.
+Your summary should hold whatever you find hard to remember. Choosing what goes into it is good revision in itself.

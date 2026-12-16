@@ -1,25 +1,25 @@
 ---
 title: Assessment
-description: What the module grade is made of, how the exam and the project count and where to find the details.
+description: What goes into the module grade, how much the exam and the project count and where to find the details.
 ---
 
-Your module grade is made up of two pieces of work, an exam after part 7 and a project of your own that you build afterwards.
+Two pieces of work make up your module grade, an exam after part 7 and a project of your own that follows it.
 
 | Piece of work | Weight | What is assessed |
 |---|---|---|
 | [Exam](../exam/) | 50% | competences 1 to 7 from parts 0 to 7 |
 | [Project](../project/assignment/) | 50% | your own single page application with code, product and screencast |
 
-The module grade is the weighted average of the exam grade and the project grade, rounded to tenths.
+The module grade is the weighted average of the two grades, rounded to the nearest tenth.
 
 ## Exam
 
-The exam lasts 90 minutes and consists of knowledge questions and practical tasks. The only material allowed is a summary you wrote yourself, at most two A4 pages. The [exam](../exam/) page explains how it is built, lists the competences, topics and learning goals it covers and says what it leaves out. Your teacher tells you how the exam will run.
+The exam takes 90 minutes and combines knowledge questions with practical tasks. The only material allowed is a summary you wrote yourself, two A4 pages at most. The [exam](../exam/) page describes how it's built, lists the competences, topics and learning goals it covers and names what it leaves out. Your teacher will tell you how the exam runs.
 
 ## Project
 
-In the project you build a single page application of your own. It covers competences 3 to 9. A rubric of ten criteria grades scope and complexity, the implementation and the screencast, each criterion with 0 to 3 points. The points give the grade of the project. The rubric is in the [project assignment](../project/assignment/#grading).
+In the project you build a single page application of your own, which covers competences 3 to 9. A rubric with ten criteria assesses scope and complexity, the implementation and the screencast, and each criterion earns 0 to 3 points. The points determine the project grade. You'll find the rubric in the [project assignment](../project/assignment/#grading).
 
 ## Dates and submission
 
-Your teacher gives you the dates, the way to hand in your work and the rules on late submissions and plagiarism. These details only apply to your class, so they are not part of the course.
+Your teacher gives you the dates, explains how to hand in your work and sets the rules on late submissions and plagiarism. These details apply to your class only and are therefore not part of the course.

@@ -11,11 +11,11 @@ hero:
       icon: right-arrow
 ---
 
-In this course you build single page applications with Vue. You refresh the JavaScript these applications rely on, build a first single page application by hand and then learn with Vue how components, reactivity, routing and state work together. At the end you build a project of your own, with a framework of your choice.
+In this course you build single page applications with Vue. You brush up on the JavaScript such applications rely on, build a first single page application by hand and then learn with Vue how components, reactivity, routing and state fit together. At the end you build a project of your own, using a framework of your choice.
 
-All chapters follow one app. The association Lorraine Commons runs a library of things in the Lorraine quarter of Bern, where members borrow drills, tents or raclette ovens. Martina Hostettler from the board brings a new assignment in every part, and you extend the app step by step.
+Every chapter works on the same app. The association Lorraine Commons runs a library of things in the Lorraine quarter of Bern, where members borrow drills, tents or raclette ovens. In each part, Martina Hostettler from the board brings a new assignment, and you extend the app step by step.
 
-The course has nine parts, the exam and a project of your own.
+The course consists of nine parts, the exam and a project of your own.
 
 - Part 0 with the [course overview](start/overview/), the [setup](start/setup/) and the [entry test](start/entry-test/)
 - Part 1 [JavaScript for SPAs](javascript/modules/)
