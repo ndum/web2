@@ -1,6 +1,6 @@
 ---
 title: Testen
-description: Arten von Tests, Funktionen mit Vitest, Komponenten mit Vue Test Utils, Stores und Composables mit ersetztem fetch, die ganze App im Test, Tests, die sich lohnen, und Mutanten, die die Tests selbst prüfen.
+description: Arten von Tests, Funktionen mit Vitest, Komponenten mit Vue Test Utils, Stores und Composables mit ersetztem fetch, die ganze App im Test, Tests, die sich lohnen, sowie Mutanten, die die Tests selbst prüfen.
 sidebar:
   order: 4
 ---
@@ -24,7 +24,7 @@ Nach diesem Kapitel kannst du
 - Funktionen mit Vitest testen,
 - Komponenten mit Vue Test Utils über ihr Verhalten testen,
 - Stores und Composables testen und `fetch` dabei ersetzen,
-- entscheiden, was sich zu testen lohnt, und deine Tests mit Mutanten prüfen.
+- deine Tests mit Mutanten prüfen und entscheiden, was sich zu testen lohnt.
 :::
 
 ## Arten von Tests
@@ -41,7 +41,7 @@ Je weiter unten in der Tabelle, desto mehr prüft ein Test auf einmal und desto 
 
 ## Eine Funktion testen
 
-Ein Test ruft eine Funktion mit bekannten Werten auf und vergleicht ihr Ergebnis mit `expect`. Mit `describe` fasst du Tests zusammen, und `it` beschreibt jeden Test in einem Satz, der in der Meldung erscheint, wenn er scheitert. Die Regeln einer Anfrage haben in der Fallbeispiel-App jetzt einen Test für den Fehler, der zurückgekommen ist.
+Ein Test ruft eine Funktion mit bekannten Werten auf und vergleicht ihr Ergebnis mit `expect`. Mit `describe` fasst du Tests zusammen und `it` beschreibt jeden Test in einem Satz, der in der Meldung erscheint, wenn er scheitert. Die Regeln einer Anfrage haben in der Fallbeispiel-App jetzt einen Test für den Fehler, der zurückgekommen ist.
 
 ::code{file="case/08-architecture/{lang}/tests/reservation.test.js" lines="17-33"}
 
@@ -53,7 +53,7 @@ Vue Test Utils zeigt eine Komponente mit `mount`, findet Elemente mit `find`, f�
 
 ::code{file="exercises/08-architecture/testing/solution/{lang}/tests/level-2.test.js" lines="6-25"}
 
-Ein Komponententest prüft die [öffentliche Schnittstelle](https://vuejs.org/guide/scaling-up/testing.html#component-testing), also Props, Slots und Events, und was danach im DOM steht. Interne Variablen prüft er nicht, sonst bricht er bei jedem Umbau, auch wenn die Komponente noch tut, was sie soll. Ein Schnappschuss des HTML allein sagt nicht, ob die Komponente richtig arbeitet, denn er hält nur fest, wie sie einmal aussah.
+Ein Komponententest prüft die [öffentliche Schnittstelle](https://vuejs.org/guide/scaling-up/testing.html#component-testing), also Props, Slots und Events. Dazu prüft er, was danach im DOM steht. Interne Variablen prüft er nicht, sonst bricht er bei jedem Umbau, auch wenn die Komponente noch tut, was sie soll. Ein Schnappschuss des HTML allein sagt nicht, ob die Komponente richtig arbeitet, denn er hält nur fest, wie sie einmal aussah.
 
 ## Einen Store testen und fetch ersetzen
 
@@ -81,43 +81,43 @@ Die Tests der Fallbeispiel-App zeigen die ganze App mit Router, Pinia und der AP
 
 ::code{file="case/08-architecture/{lang}/tests/visit.js" lines="14-38"}
 
-Am Ende wartet `visit` mit `flushPromises` aus Vue Test Utils. Die Funktion führt alle Promises aus, die schon erfüllt sind, etwa die Antworten der Attrappe, und wartet, bis Vue das DOM danach aktualisiert hat. Ein `await` vor `trigger` wartet nur auf eine Aktualisierung des DOM. Kommt eine Antwort der API erst danach, sieht der Test sie ohne `flushPromises` noch nicht.
+Am Ende wartet `visit` mit `flushPromises` aus Vue Test Utils. Die Funktion führt alle Promises aus, die schon erfüllt sind, etwa die Antworten der Attrappe. Dann wartet sie, bis Vue das DOM aktualisiert hat. Ein `await` vor `trigger` wartet nur auf eine Aktualisierung des DOM. Kommt eine Antwort der API erst danach, sieht der Test sie ohne `flushPromises` noch nicht.
 
 Solche Tests prüfen das Zusammenspiel von Seiten, Stores und Router und brauchen trotzdem keinen Browser. Sie laufen in happy-dom, einer Nachbildung des Browsers in Node, die nichts zeichnet. Ob ein Knopf sichtbar über einem anderen liegt, prüft erst ein End-to-End-Test.
 
 ## Tests, die sich lohnen
 
-Am meisten bringen Tests für Regeln mit Grenzen, für Fehlerzustände, für das, was Mitglieder sehen, und für jeden Fehler, der schon einmal aufgetreten ist. Ein solcher Test entsteht am besten vor der Korrektur. Er scheitert erst, und nach der Korrektur besteht er. Wenig bringen Tests, die Vue selbst oder eine Bibliothek prüfen, und Tests, die jede interne Zeile festschreiben.
+Am meisten bringen Tests für Regeln mit Grenzen, für Fehlerzustände und für das, was Mitglieder sehen. Ebenso viel bringt ein Test für jeden Fehler, der schon einmal aufgetreten ist. Ein solcher Test entsteht am besten vor der Korrektur. Er scheitert erst und nach der Korrektur besteht er. Wenig bringen Tests, die Vue selbst oder eine Bibliothek prüfen. Dasselbe gilt für Tests, die jede interne Zeile festschreiben.
 
 ## Tests prüfen mit Mutanten
 
-Die Abdeckung zeigt, welche Zeilen ein Test ausgeführt hat. Vitest [misst sie](https://vitest.dev/guide/coverage.html) mit dem Paket `@vitest/coverage-v8` und dem Befehl `vitest run --coverage`. Ob ein Test einen Fehler in diesen Zeilen bemerken würde, zeigt sie nicht. Das prüft ein Mutationstest. Er baut kleine Fehler in den Code ein, sogenannte Mutanten, und schaut, ob die Tests danach scheitern. Ein Mutant, der alle Tests besteht, zeigt eine Lücke. Werkzeuge wie [StrykerJS](https://stryker-mutator.io/) tun das für ganze Projekte. Das Übungsprojekt dieses Kapitels bringt eine kleine Fassung davon mit.
+Die Abdeckung zeigt, welche Zeilen ein Test ausgeführt hat. Vitest [misst sie](https://vitest.dev/guide/coverage.html) mit dem Paket `@vitest/coverage-v8` und dem Befehl `vitest run --coverage`. Ob ein Test einen Fehler in diesen Zeilen bemerken würde, zeigt sie nicht. Das prüft ein Mutationstest. Er baut kleine Fehler in den Code ein, sogenannte Mutanten. Danach schaut er, ob die Tests scheitern. Ein Mutant, der alle Tests besteht, zeigt eine Lücke. Werkzeuge wie [StrykerJS](https://stryker-mutator.io/) tun das für ganze Projekte. Das Übungsprojekt dieses Kapitels bringt eine kleine Fassung davon mit.
 
 ## In deinem Projekt
 
-Im Raster des Projekts zählen Tests zur Qualität, und Tests der wichtigen Abläufe sind ein Beispiel für die Stufe 3. Wähl sie so, dass sie etwas Wichtiges prüfen, etwa eine Regel deiner App, eine Komponente mit Verhalten und einen Store mit ersetztem `fetch`. Schreib einen Test, sobald du einen Fehler behebst, dann kommt er nicht unbemerkt zurück.
+Im Raster des Projekts zählen Tests zur Qualität. Tests der wichtigen Abläufe sind ein Beispiel für die Stufe 3. Wähl sie so, dass sie etwas Wichtiges prüfen, etwa eine Regel deiner App, eine Komponente mit Verhalten und einen Store mit ersetztem `fetch`. Schreib einen Test, sobald du einen Fehler behebst, dann kommt er nicht unbemerkt zurück.
 
 ## Im Code
 
 Die Fragen gehen von der Fallbeispiel-App im Ordner `case/08-architecture/de` und vom Übungsprojekt dieses Kapitels aus. Schreib auf, was du erwartest, bevor du etwas ausführst.
 
 1. Setz in `src/features/reservations/rules.js` der Fallbeispiel-App die Grenze `MAX_DAYS` auf `9` und starte die Tests. Bemerkt einer den Fehler? Warum nicht?
-2. Nimm im zweiten Komponententest oben das `await` vor `trigger('submit')` weg. Was passiert, und warum?
+2. Nimm im zweiten Komponententest oben das `await` vor `trigger('submit')` weg. Was passiert und warum?
 3. Starte im Übungsprojekt `npm test`, bevor du Tests schreibst. Was meldet die Prüfung?
-4. Ein Test vergleicht nur `wrapper.html()` mit einem gespeicherten Schnappschuss. Welche Fehler findet er, und welche nicht?
-5. Ruf in einem Test der Fallbeispiel-App `useLocalStorage('test', [])` ohne `withSetup` auf. Was meldet Vue in der Konsole, und was fehlt dem Composable dadurch?
+4. Ein Test vergleicht nur `wrapper.html()` mit einem gespeicherten Schnappschuss. Welche Fehler findet er und welche nicht?
+5. Ruf in einem Test der Fallbeispiel-App `useLocalStorage('test', [])` ohne `withSetup` auf. Was meldet Vue in der Konsole und was fehlt dem Composable dadurch?
 
 :::solution[Antworten]
-1. Kein Test bemerkt den Fehler. Der Test der Regeln prüft drei und zehn Tage, und beides bleibt auch mit `MAX_DAYS = 9` richtig. Erst ein Test mit acht Tagen, gerade nicht mehr erlaubt, würde scheitern.
-2. Der Test scheitert mit «Cannot call text on an empty DOMWrapper.». Ohne `await` prüft er, bevor Vue die Meldung ins DOM geschrieben hat, und `find('.error')` findet noch nichts.
-3. Für jede Stufe meldet die Prüfung, dass deine Tests gegen den richtigen Code nicht durchlaufen oder dass es noch keine gibt. In den Dateien stehen nur Tests mit `it.todo`, und die zählen nicht als bestanden.
-4. Er findet jede Änderung am HTML, auch eine gewollte, und muss danach neu aufgenommen werden. Ob die Komponente richtig arbeitet, findet er nicht. Ein Fehler, der beim Aufnehmen schon im HTML stand, gilt für ihn als richtig, und ein Event, das fehlt, sieht er gar nicht.
+1. Kein Test bemerkt den Fehler. Der Test der Regeln prüft drei und zehn Tage. Beides bleibt auch mit `MAX_DAYS = 9` richtig. Erst ein Test mit acht Tagen, gerade nicht mehr erlaubt, würde scheitern.
+2. Der Test scheitert mit «Cannot call text on an empty DOMWrapper.». Ohne `await` prüft er, bevor Vue die Meldung ins DOM geschrieben hat. `find('.error')` findet darum noch nichts.
+3. Für jede Stufe meldet die Prüfung, dass deine Tests gegen den richtigen Code nicht durchlaufen oder dass es noch keine gibt. In den Dateien stehen nur Tests mit `it.todo`. Sie zählen nicht als bestanden.
+4. Er findet jede Änderung am HTML, auch eine gewollte. Danach muss er neu aufgenommen werden. Ob die Komponente richtig arbeitet, findet er nicht. Ein Fehler, der beim Aufnehmen schon im HTML stand, gilt für ihn als richtig. Ein Event, das fehlt, sieht er gar nicht.
 5. Vue warnt, dass `onScopeDispose()` ohne aktiven Effect Scope aufgerufen wird. Ohne Komponente gibt es keinen Effect Scope, den Vue beim Abbauen beendet, darum räumt das Composable nie auf. Sein Listener für andere Tabs bleibt, solange die Seite offen ist.
 :::
 
 ## Aufgaben
 
-In diesem Projekt schreibst du die Tests selbst. Du findest es im Kursrepo im Ordner `exercises/08-architecture/testing/de`, mit Regeln für Anfragen in `src/rules.js`, einem Formular und einem Store. `npm test` lässt deine Tests zuerst gegen den richtigen Code laufen, dort müssen sie bestehen. Danach laufen die Tests jeder Stufe gegen Mutanten, und `npm test` meldet, wie viele Fehler deine Tests finden. Mit `npm run test:watch` laufen nur deine Tests, bei jeder Änderung neu.
+In diesem Projekt schreibst du die Tests selbst. Du findest es im Kursrepo im Ordner `exercises/08-architecture/testing/de`, mit Regeln für Anfragen in `src/rules.js`, einem Formular und einem Store. `npm test` lässt deine Tests zuerst gegen den richtigen Code laufen, dort müssen sie bestehen. Danach laufen die Tests jeder Stufe gegen Mutanten und `npm test` meldet, wie viele Fehler deine Tests finden. Mit `npm run test:watch` laufen nur deine Tests, bei jeder Änderung neu.
 
 ```bash
 npm install
@@ -133,7 +133,7 @@ Schreib in `tests/level-1.test.js` Tests für `validateRequest`. Eine Anfrage, d
 ::::
 
 ::::exercise[Vertiefung]
-Schreib in `tests/level-2.test.js` Tests für `RequestForm.vue`. Eine gültige Anfrage meldet das Formular als Event `send`, eine Anfrage mit Fehlern nicht, und Meldungen erscheinen erst nach dem ersten Senden. Deine Tests finden alle drei Mutanten dieser Stufe.
+Schreib in `tests/level-2.test.js` Tests für `RequestForm.vue`. Eine gültige Anfrage meldet das Formular als Event `send`, eine Anfrage mit Fehlern nicht. Meldungen erscheinen erst nach dem ersten Senden. Deine Tests finden alle drei Mutanten dieser Stufe.
 
 :::solution[Lösung]
 ::code{file="exercises/08-architecture/testing/solution/{lang}/tests/level-2.test.js"}
@@ -162,15 +162,15 @@ Schreib in `tests/level-3.test.js` Tests für den Store `useRequestsStore`, mit 
 ## Selbstcheck
 
 ::::selfcheck
-1. Welche Arten von Tests unterscheidet die Vue-Dokumentation, und womit schreibt man sie?
-2. Was prüft ein Komponententest, und was nicht?
+1. Welche Arten von Tests unterscheidet die Vue-Dokumentation und womit schreibt man sie?
+2. Was prüft ein Komponententest und was nicht?
 3. Wie testet ein Test einen Store, der `fetch` aufruft, ohne Server?
 4. Was zeigt ein Mutant, was die Abdeckung nicht zeigt?
 
 :::solution[Antworten]
 1. Unit-Tests und Komponententests mit Vitest und Vue Test Utils, End-to-End-Tests mit Playwright oder Cypress.
 2. Was die Komponente darstellt und meldet, nach Props, Slots und Eingaben. Interne Variablen prüft er nicht.
-3. Mit einem frischen Pinia für jeden Test. `vi.stubGlobal` ersetzt `fetch` durch eine Attrappe mit vorbereiteter Antwort, und `vi.unstubAllGlobals` stellt danach das echte `fetch` wieder her.
+3. Mit einem frischen Pinia für jeden Test. `vi.stubGlobal` ersetzt `fetch` durch eine Attrappe mit vorbereiteter Antwort. `vi.unstubAllGlobals` stellt danach das echte `fetch` wieder her.
 4. Ob ein Test einen Fehler in einer ausgeführten Zeile auch bemerkt.
 :::
 ::::

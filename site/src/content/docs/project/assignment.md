@@ -12,9 +12,9 @@ Nach der Prüfung baust du eine eigene Single Page Application. Die Idee wählst
 
 ## Rahmen
 
-Für das Projekt sind etwa 20 Lektionen pro Person vorgesehen, und fast alle davon finden im Unterricht statt. Du arbeitest allein oder nach Absprache mit deiner Lehrperson zu zweit. Ein Zweierteam bekommt eine gemeinsame Note, und für dieselbe Stufe im Raster erwartet deine Lehrperson mehr Umfang und Komplexität.
+Für das Projekt sind etwa 20 Lektionen pro Person vorgesehen und fast alle davon finden im Unterricht statt. Du arbeitest allein oder nach Absprache mit deiner Lehrperson zu zweit. Ein Zweierteam bekommt eine gemeinsame Note. Für dieselbe Stufe im Raster erwartet deine Lehrperson mehr Umfang und Komplexität.
 
-Du darfst jedes Framework verwenden, mit dem eine SPA mit clientseitigem Routing entsteht, etwa React, Angular oder Svelte. Dringend empfohlen ist Vue, weil du damit direkt auf dem Kurs aufbaust, und auch mit Blick auf die Diplomprüfung.
+Du darfst jedes Framework verwenden, mit dem eine SPA mit clientseitigem Routing entsteht, etwa React, Angular oder Svelte. Dringend empfohlen ist Vue, weil du damit direkt auf dem Kurs aufbaust. Auch die Diplomprüfung spricht dafür.
 
 KI-Werkzeuge sind erlaubt, auch beim Programmieren. Was zählt, ist dein Projekt und dass du im Screencast erklären kannst, wie es gebaut ist.
 
@@ -22,7 +22,7 @@ Die Idee muss eigenständig sein. Eine nachgebaute Tutorial-App wie eine reine T
 
 ## Ablauf
 
-1. Nach der Prüfung erklärt dir deine Lehrperson den Ablauf, und du reichst eine kurze Projekteingabe ein.
+1. Nach der Prüfung erklärt dir deine Lehrperson den Ablauf und du reichst eine kurze Projekteingabe ein.
 2. Deine Lehrperson gibt die Eingabe frei oder verlangt Anpassungen. Erst danach beginnt die Umsetzung.
 3. Du setzt das Projekt um und committest regelmässig, über die ganze Projektzeit.
 4. Bis zum Termin deiner Lehrperson gibst du den Code mit dem README und den Screencast ab.
@@ -50,7 +50,7 @@ Das Produkt muss nicht öffentlich erreichbar sein. Es genügt, wenn es auf dein
 
 ## README
 
-Das README bleibt kurz. Es erklärt, wie man das Projekt installiert und startet, und nennt, was man sonst dafür braucht, etwa Umgebungsvariablen, einen Schlüssel für eine API oder ein Testkonto. Mehr Dokumentation verlangt der Auftrag nicht, die Zeit steckst du besser ins Projekt. Eine Vorlage steht unter [README-Vorlage](../readme-template/).
+Das README bleibt kurz. Es erklärt, wie man das Projekt installiert und startet. Es nennt auch, was man sonst dafür braucht, etwa Umgebungsvariablen, einen Schlüssel für eine API oder ein Testkonto. Mehr Dokumentation verlangt der Auftrag nicht, die Zeit steckst du besser ins Projekt. Eine Vorlage steht unter [README-Vorlage](../readme-template/).
 
 ## Screencast
 
@@ -60,7 +60,7 @@ Zeig zuerst, wozu dein Produkt dient und für wen. Führ danach seine Funktionen
 
 ## Bewertung
 
-Das Raster hat zehn Kriterien, und jedes bekommt 0 bis 3 Punkte. Die Stufen bedeuten bei allen Kriterien dasselbe.
+Das Raster hat zehn Kriterien und jedes bekommt 0 bis 3 Punkte. Die Stufen bedeuten bei allen Kriterien dasselbe.
 
 | Stufe | Bedeutung |
 |---|---|

@@ -28,7 +28,7 @@ const TEXT = {
       title: 'Ordner nach Art und nach Feature',
       desc:
         'Zwei Ordnerbäume nebeneinander. Links ist die App nach Art der Dateien geordnet, in views, components, stores ' +
-        'und composables, und die vier markierten Dateien der Anfragen liegen in vier verschiedenen Ordnern. ' +
+        'und composables. Die vier markierten Dateien der Anfragen liegen in vier verschiedenen Ordnern. ' +
         'Rechts hat jedes Feature einen Ordner unter features, catalog und reservations mit ihren Seiten, Komponenten, Stores ' +
         'und Routen. Die Dateien der Anfragen liegen dort beisammen im Ordner reservations. ' +
         'Gemeinsame Bausteine stehen in components, die Schicht für die API in api.',
@@ -80,10 +80,10 @@ const TEXT = {
       desc:
         'Ein Ablauf von oben nach unten in zwei Bereichen, GitHub Actions und GitHub Pages. ' +
         'Ein Push auf main startet einen Workflow, der die Pakete mit npm ci installiert, die Tests mit npm test ausführt ' +
-        'und mit npm run build baut. Schlägt ein Test fehl, endet der Workflow, und nichts geht online. ' +
+        'und mit npm run build baut. Schlägt ein Test fehl, endet der Workflow und nichts geht online. ' +
         'Der Ordner dist geht als Artefakt an GitHub Pages, das die App unter name.github.io/lorraine-commons/ ausliefert. ' +
         'Rechts zweigt eine Adresse ab, die GitHub Pages nicht kennt, etwa /lorraine-commons/items/6. ' +
-        'Dafür liefert Pages die Datei 404.html, eine Kopie von index.html, und der Router zeigt die Seite des Beamers.',
+        'Dafür liefert Pages die Datei 404.html, eine Kopie von index.html. Der Router zeigt dann die Seite des Beamers.',
       push: ['Push auf main', 'git push'],
       starts: 'startet',
       actions: 'GitHub Actions',

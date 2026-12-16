@@ -9,7 +9,7 @@ Eine Progressive Web App, kurz PWA, ist eine Webapp, die sich wie eine installie
 
 ## In deinem Projekt
 
-Eine PWA mit Offline-Betrieb bringt im [Projektauftrag](../../project/assignment/) keine eigenen Punkte. Sie lohnt sich für eine App, die unterwegs gebraucht wird, etwa eine Liste, die man im Keller ohne Empfang öffnet. Offline heisst dabei meist, dass die App startet und die zuletzt geladenen Daten zeigt. Neue Daten zu senden, während das Netz fehlt, ist deutlich aufwendiger. Ein Service Worker läuft nur in einem sicheren Kontext, also über HTTPS oder auf `localhost`, und GitHub Pages liefert HTTPS.
+Eine PWA mit Offline-Betrieb bringt im [Projektauftrag](../../project/assignment/) keine eigenen Punkte. Sie lohnt sich für eine App, die unterwegs gebraucht wird, etwa eine Liste, die man im Keller ohne Empfang öffnet. Offline heisst dabei meist, dass die App startet und die zuletzt geladenen Daten zeigt. Neue Daten zu senden, während das Netz fehlt, ist deutlich aufwendiger. Ein Service Worker läuft nur in einem sicheren Kontext, also über HTTPS oder auf `localhost`. GitHub Pages liefert HTTPS.
 
 ## Ein kleines Beispiel
 
@@ -25,13 +25,13 @@ Jede Anfrage der App läuft danach durch den Listener für `fetch`. Seiten, also
 
 ::code{file="optional/pwa/{lang}/public/sw.js" lines="49-61"}
 
-Die App registriert den Service Worker nur im Build. Während der Entwicklung würde er alte Dateien aus dem Cache liefern, und Änderungen wären nicht zu sehen. Probier das Beispiel deshalb mit `npm run build` und `npm run preview`.
+Die App registriert den Service Worker nur im Build. Während der Entwicklung würde er alte Dateien aus dem Cache liefern und Änderungen wären nicht zu sehen. Probier das Beispiel deshalb mit `npm run build` und `npm run preview`.
 
 ::code{file="optional/pwa/{lang}/src/registerServiceWorker.js"}
 
 Die Tests unter `tests/sw.test.js` führen den Service Worker in Node aus, mit kleinen Attrappen für `self`, `caches` und `fetch`. So prüfen sie ohne Browser, dass eine Adresse offline `index.html` bekommt und Dateien nur einmal aus dem Netz kommen.
 
-Chrome und Edge bieten die Installation an, wenn das Manifest einen Namen, Icons mit 192 und 512 Pixeln, `start_url` und `display` enthält und die Seite über HTTPS kommt. Safari legt jede Website auf Wunsch ins Dock des Mac oder auf den Home-Bildschirm des iPhone, und Firefox installiert auf dem Desktop keine PWAs aus einem Manifest.
+Chrome und Edge bieten die Installation an, wenn das Manifest einen Namen, Icons mit 192 und 512 Pixeln, `start_url` und `display` enthält und die Seite über HTTPS kommt. Safari legt jede Website auf Wunsch ins Dock des Mac oder auf den Home-Bildschirm des iPhone. Firefox installiert auf dem Desktop keine PWAs aus einem Manifest.
 
 Alle Apps derselben Origin teilen sich die Caches, etwa alle Projekte unter einem Konto von GitHub Pages. Der Service Worker erkennt seine eigenen Caches deshalb am Präfix `catalog-` und löscht nur diese.
 

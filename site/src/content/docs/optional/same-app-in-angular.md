@@ -5,7 +5,7 @@ sidebar:
   order: 11
 ---
 
-Angular ist ein vollständiges Framework von Google mit Router, Formularen, einem Client für HTTP und einem Werkzeug für die Kommandozeile, wie das Kapitel [Frameworks im Vergleich](../../vue/frameworks/) beschreibt. Komponenten sind Klassen mit dem Decorator `@Component` und einem Template, und Angular arbeitet durchgehend mit TypeScript. Diese Seite zeigt den Katalog mit Suche und Favoriten als zwei Komponenten in Angular.
+Angular ist ein vollständiges Framework von Google mit Router, Formularen, einem Client für HTTP und einem Werkzeug für die Kommandozeile, wie das Kapitel [Frameworks im Vergleich](../../vue/frameworks/) beschreibt. Komponenten sind Klassen mit dem Decorator `@Component` und einem Template. Angular arbeitet durchgehend mit TypeScript. Diese Seite zeigt den Katalog mit Suche und Favoriten als zwei Komponenten in Angular.
 
 ## In deinem Projekt
 
@@ -17,11 +17,11 @@ Das Beispiel unter `optional/angular/de` braucht die CLI nicht. `npm run build` 
 
 Für den Browser legst du mit `ng new` ein Projekt der CLI an und kopierst `catalog.ts`, `item-card.ts` und `item.ts` nach `src/app` und den Ordner `data` in den Projektordner. Den Inhalt von `src/main.ts` ersetzt du durch den des Beispiels, der die App mit `bootstrapApplication(Catalog)` startet. In `src/index.html` ersetzt du `<app-root>` durch `<app-catalog>`, denn Angular hängt die App dort ein, wo der Selektor ihrer Startkomponente steht. Braucht der Compiler für `items.json` die Option `resolveJsonModule`, übernimmst du sie aus der `tsconfig.json` des Beispiels. `ng serve` zeigt den Katalog danach unter `http://localhost:4200`.
 
-Signals halten den Zustand, ähnlich wie `ref` in Vue. `signal('')` erzeugt einen Wert, den das Template mit `query()` liest und der Code mit `set` oder `update` ändert. `computed` leitet die Treffer davon ab. `@for` braucht mit `track` einen Schlüssel, und `@empty` zeigt einen Text, wenn die Liste leer ist.
+Signals halten den Zustand, ähnlich wie `ref` in Vue. `signal('')` erzeugt einen Wert, den das Template mit `query()` liest und der Code mit `set` oder `update` ändert. `computed` leitet die Treffer davon ab. `@for` braucht mit `track` einen Schlüssel. `@empty` zeigt einen Text, wenn die Liste leer ist.
 
 ::code{file="optional/angular/{lang}/src/app/catalog.ts"}
 
-Die Karte bekommt ihre Daten über `input.required()` und `input()`, und `output()` meldet den Klick, so wie `defineProps` und `defineEmits` in Vue. Seit Version 19 sind Komponenten standalone, die Karte steht deshalb im Array `imports` des Katalogs.
+Die Karte bekommt ihre Daten über `input.required()` und `input()` und meldet den Klick über `output()`, so wie mit `defineProps` und `defineEmits` in Vue. Seit Version 19 sind Komponenten standalone, die Karte steht deshalb im Array `imports` des Katalogs.
 
 ::code{file="optional/angular/{lang}/src/app/item-card.ts"}
 

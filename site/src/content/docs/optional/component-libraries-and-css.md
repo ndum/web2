@@ -1,6 +1,6 @@
 ---
 title: Komponentenbibliotheken und CSS
-description: Scoped CSS, CSS-Module und v-bind in Single File Components, und was eine Bibliothek für Komponenten oder Tailwind CSS einem Projekt bringt.
+description: Scoped CSS, CSS-Module und v-bind in Single File Components sowie was eine Bibliothek für Komponenten oder Tailwind CSS einem Projekt bringt.
 sidebar:
   order: 9
 ---
@@ -38,7 +38,7 @@ Die bekannten Bibliotheken für Vue 3 unterscheiden sich vor allem im Aussehen u
 
 Lies vor der Wahl die Lizenz und die Seite zur Barrierefreiheit, nicht jede Bibliothek hat eine.
 
-Tailwind CSS geht einen anderen Weg. Statt fertiger Komponenten schreibst du kleine Klassen wie `flex` oder `p-4` direkt ins Template. Mit Vite bindest du es über das Plugin `@tailwindcss/vite` und die Zeile `@import "tailwindcss";` im CSS ein. Tailwind sucht die Klassen als Text in deinen Dateien, ein Klassenname, den der Code erst zur Laufzeit zusammensetzt, bekommt deshalb kein CSS. Ausserdem entfernt Tailwind die Aufzählungszeichen von Listen, und VoiceOver kündigt solche Listen nicht mehr als Listen an, ausser sie tragen `role="list"`.
+Tailwind CSS geht einen anderen Weg. Statt fertiger Komponenten schreibst du kleine Klassen wie `flex` oder `p-4` direkt ins Template. Mit Vite bindest du es über das Plugin `@tailwindcss/vite` und die Zeile `@import "tailwindcss";` im CSS ein. Tailwind sucht die Klassen als Text in deinen Dateien, ein Klassenname, den der Code erst zur Laufzeit zusammensetzt, bekommt deshalb kein CSS. Ausserdem entfernt Tailwind die Aufzählungszeichen von Listen. VoiceOver kündigt solche Listen nicht mehr als Listen an, ausser sie tragen `role="list"`.
 
 ## Offizielle Links
 

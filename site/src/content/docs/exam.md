@@ -9,7 +9,7 @@ Nach Teil 7 schreibst du eine Prüfung von 90 Minuten. Sie prüft die Kompetenze
 
 Die Prüfung hat zwei Teile.
 
-1. In den Wissensfragen erklärst du Begriffe und Zusammenhänge, sagst voraus, was ein kurzes Stück Code ausgibt oder anzeigt, und begründest Entscheide, etwa ob ein Wert in eine Komponente, in ein Composable oder in einen Store gehört.
+1. In den Wissensfragen erklärst du Begriffe und Zusammenhänge und sagst voraus, was ein kurzes Stück Code ausgibt oder anzeigt. Du begründest auch Entscheide, etwa ob ein Wert in eine Komponente, in ein Composable oder in einen Store gehört.
 2. In den praktischen Aufgaben liest, ergänzt und korrigierst du Code, zum Beispiel eine Komponente mit Props und Events, eine Route mit Parameter, einen Watcher oder einen Store.
 
 Ausser deiner Zusammenfassung sind keine Unterlagen erlaubt, auch kein Internet und keine KI-Werkzeuge. Die gängigen Funktionen solltest du darum auch ohne Nachschlagen schreiben können, etwa `defineProps`, `defineEmits`, `v-model`, `computed`, `watch`, `useRoute` und `defineStore`.
@@ -30,7 +30,7 @@ Die Kompetenzen 8 und 9 zeigst du im Projekt, in dem du eine eigene SPA entwirfs
 
 ## Themengebiete und Lernziele
 
-Die Abschnitte folgen den Teilen des Kurses. Jeder nennt die Kompetenzen, zu denen der Teil gehört, und fasst die Lernziele seiner Kapitel zusammen. Vollständig stehen die Lernziele jeweils am Anfang eines Kapitels.
+Die Abschnitte folgen den Teilen des Kurses. Jeder nennt die Kompetenzen, zu denen der Teil gehört. Dazu fasst er die Lernziele seiner Kapitel zusammen. Vollständig stehen die Lernziele jeweils am Anfang eines Kapitels.
 
 ### Teil 0, Start
 
@@ -44,7 +44,7 @@ Teil 1 gehört zu Kompetenz 1. Das Laden mit `fetch` gehört auch zu Kompetenz 7
 |---|---|
 | [Module und Pakete](../javascript/modules/) | Code mit `export` und `import` aufteilen, ein Projekt mit `package.json` beschreiben, Pakete installieren, Skripte starten und erklären, wozu die Lock-Datei dient |
 | [Werte und Referenzen](../javascript/values-and-references/) | primitive Werte und Objekte beim Zuweisen unterscheiden, Objekte und Arrays flach und tief kopieren und Daten ändern, ohne das Original zu verändern |
-| [Funktionen und Arrays](../javascript/functions-and-arrays/) | Callbacks lesen, Listen mit `map`, `filter`, `find`, `some`, `every` und `reduce` auswerten, sortieren, ohne das Original zu ändern, und Funktionen schreiben, die Funktionen bauen |
+| [Funktionen und Arrays](../javascript/functions-and-arrays/) | Callbacks lesen, Listen mit `map`, `filter`, `find`, `some`, `every` und `reduce` auswerten, Funktionen schreiben, die Funktionen bauen, sowie sortieren, ohne das Original zu ändern |
 | [Asynchrones JavaScript](../javascript/async/) | die Reihenfolge von Timern und Promises vorhersagen, mit `async` und `await` arbeiten, Daten mit `fetch` laden, Fehler des Servers und des Netzes unterscheiden, Lade- und Fehlerzustände zeigen und HTTP-Anfragen abbrechen |
 
 ### Teil 2, SPA-Grundlagen
@@ -113,7 +113,7 @@ Teil 7 gehört zu den Kompetenzen 6 und 7.
 | [Zustand am richtigen Ort](../state/where-state-belongs/) | lokalen, geteilten und globalen Zustand, Daten vom Server und Zustand in der Adresse unterscheiden, Zustand in die Elternkomponente heben oder in ein Modul legen und begründen, wann eine App keinen Store braucht |
 | [Pinia](../state/pinia/) | Pinia einrichten, einen Setup Store mit State, Getters und Actions schreiben, ihn mit `storeToRefs` zerlegen, ihn in anderen Stores und in Guards verwenden und Stores testen |
 | [Daten von einer API](../state/data-from-an-api/) | Daten in einer Action laden, Lade-, Fehler- und leere Zustände zeigen, Daten als JSON senden, die Antworten der API auswerten, HTTP-Anfragen abbrechen und erklären, wann CORS nötig ist |
-| [Persistenz](../state/persistence/) | Werte als JSON in `localStorage` und `sessionStorage` halten, einen Store mit dem Speicher des Browsers verbinden, Tabs abgleichen, begründen, was nie in diesen Speicher gehört, und eine Anmeldung nach dem Neuladen beim Server erfragen |
+| [Persistenz](../state/persistence/) | Werte als JSON in `localStorage` und `sessionStorage` halten, einen Store mit dem Speicher des Browsers verbinden, Tabs abgleichen, eine Anmeldung nach dem Neuladen beim Server erfragen und begründen, was nie in diesen Speicher gehört |
 
 ## Nicht Teil der Prüfung
 
@@ -121,7 +121,7 @@ Nicht zur Prüfung gehören die fünf Exkurse. Das sind die beiden Kapitel [Prox
 
 ## Vorbereitung
 
-Am Ende jedes Teils steht ein Kompetenzraster. Löse seine Prüfaufgaben, ohne nachzuschauen, und arbeite die Zeilen nach, bei denen du unsicher bist. Unter jedem Raster folgen Repetitionsaufgaben mit Lösungen zum Aufklappen. Die Raster der Teile 0 bis 7 findest du auf diesen Seiten.
+Am Ende jedes Teils steht ein Kompetenzraster. Löse seine Prüfaufgaben, ohne nachzuschauen. Arbeite dann die Zeilen nach, bei denen du unsicher bist. Unter jedem Raster folgen Repetitionsaufgaben mit Lösungen zum Aufklappen. Die Raster der Teile 0 bis 7 findest du auf diesen Seiten.
 
 - [Kompetenzraster für Teil 0](../start/competences/)
 - [Kompetenzraster für Teil 1](../javascript/competences/)
@@ -134,7 +134,7 @@ Am Ende jedes Teils steht ein Kompetenzraster. Löse seine Prüfaufgaben, ohne n
 
 Für die Wissensfragen übst du mit den Selbstchecks am Ende jedes Kapitels und mit den Fragen der Abschnitte «Im Code». Beantworte jede Frage zuerst schriftlich und klapp erst dann die Antworten auf. Wo du danebenlagst, liest du den Abschnitt des Kapitels noch einmal.
 
-Für die praktischen Aufgaben löst du die Aufgaben der Kapitel ein zweites Mal, ohne in die Lösungen zu schauen, und prüfst dein Ergebnis mit den Tests der Übungsprojekte. Weil du ausser deiner Zusammenfassung keine Unterlagen hast, schreibst du die häufigsten Bausteine aus dem Kopf, etwa eine Komponente mit Props und einem Event, eine Route mit Parameter, einen Watcher und einen Store. Ohne Editor übst du mit den Repetitionsaufgaben unter den Rastern. Dort sagst du voraus, was Code ausgibt, findest Fehler, ergänzt Lücken und begründest Entscheide.
+Für die praktischen Aufgaben löst du die Aufgaben der Kapitel ein zweites Mal, ohne in die Lösungen zu schauen. Dein Ergebnis prüfst du mit den Tests der Übungsprojekte. Weil du ausser deiner Zusammenfassung keine Unterlagen hast, schreibst du die häufigsten Bausteine aus dem Kopf, etwa eine Komponente mit Props und einem Event, eine Route mit Parameter, einen Watcher und einen Store. Ohne Editor übst du mit den Repetitionsaufgaben unter den Rastern. Dort sagst du voraus, was Code ausgibt, findest Fehler, ergänzt Lücken und begründest Entscheide.
 
 Im Kursrepo liegt im Ordner `case` der Stand der Fallbeispiel-App nach jedem Teil. Dort siehst du, wie die Aufträge von Martina Hostettler als fertiger Code aussehen. Vor der Prüfung bleibt Zeit für deine Fragen, bring sie aus den Rastern mit.
 

@@ -41,7 +41,7 @@ Das Glossar erklärt die Fachbegriffe des Kurses kurz und verweist auf das Kapit
 | Komponententest | Ein Test, der eine Komponente zeigt und prüft, was sie darstellt und meldet, im Kurs mit Vitest und Vue Test Utils. | [8.4](../architecture/testing/) |
 | Lazy Loading | Das Laden des Codes einer Route erst dann, wenn jemand sie öffnet. | [6.5](../routing/lazy-loading-and-404/) |
 | Lebenszyklus | Die Phasen einer Komponente vom Erstellen über das Einhängen bis zum Entfernen. Hooks wie `onMounted` laufen in diesen Phasen. | [5.3](../reactivity/lifecycle/) |
-| Linter | Ein Werkzeug wie ESLint, das den Code liest, ohne ihn auszuführen, und Fehler und verdächtige Stellen meldet. | [3.2](../vue/first-project/) |
+| Linter | Ein Werkzeug wie ESLint, das den Code liest und Fehler und verdächtige Stellen meldet, ohne ihn auszuführen. | [3.2](../vue/first-project/) |
 | Live-Region | Ein Bereich der Seite, etwa mit `role="status"`, dessen neuen Inhalt ein Screenreader vorliest, ohne dass der Fokus dorthin wandert. Der Bereich muss auf der Seite stehen, bevor sich sein Inhalt ändert. | [8.5](../architecture/accessibility/) |
 | `localStorage` | Ein Speicher des Browsers, der Text pro Origin behält, auch nachdem der Browser geschlossen wurde. | [7.4](../state/persistence/) |
 | Lock-Datei | Eine Datei wie `package-lock.json`, die die genauen Versionen aller installierten Pakete festhält. | [1.1](../javascript/modules/) |
@@ -60,7 +60,7 @@ Das Glossar erklärt die Fachbegriffe des Kurses kurz und verweist auf das Kapit
 | Provide und Inject | Ein Weg, Werte an Komponenten weiter unten im Baum zu geben, ohne sie als Props durchzureichen. Eine Komponente stellt sie mit `provide` bereit, die anderen holen sie mit `inject`. | [4.5](../components/provide-and-inject/) |
 | Proxy | Ein Objekt, das Zugriffe auf ein anderes Objekt abfängt, in JavaScript die Grundlage der Reaktivität von Vue. Bei Vite heisst auch der Teil des Entwicklungsservers Proxy, der Anfragen an einen anderen Server weiterleitet. | [1.5](../javascript/proxies/), [2.3](../spa/tools/) |
 | Query | Der Teil der Adresse nach dem Zeichen `?`, etwa `?q=säge`, für Suche und Filter. | [6.2](../routing/params-and-query/) |
-| Reaktivität | Die Fähigkeit von Vue, sich zu merken, welche Werte ein Template oder ein `computed` liest, und die Oberfläche zu aktualisieren, wenn sich diese Werte ändern. | [5.1](../reactivity/in-detail/) |
+| Reaktivität | Die Fähigkeit von Vue, sich die Werte zu merken, die ein Template oder ein `computed` liest. Ändern sich diese Werte, aktualisiert Vue die Oberfläche. | [5.1](../reactivity/in-detail/) |
 | `ref` | Ein reaktiver Behälter für einen Wert. Im Script liest und schreibst du ihn über `.value`. | [3.4](../vue/reactive-state/) |
 | Render-Funktion | Eine Funktion, die aus dem Zustand HTML erzeugt. Im Kurs baust du sie zuerst von Hand. | [2.2](../spa/spa-by-hand/) |
 | Route | Die Zuordnung eines Pfads zu einer Seite der App. | [6.1](../routing/vue-router/) |

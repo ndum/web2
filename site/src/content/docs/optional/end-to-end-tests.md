@@ -1,6 +1,6 @@
 ---
 title: End-to-End-Tests mit Playwright
-description: Wichtige Abläufe der App in einem echten Browser prüfen, mit Locators nach Rolle, einem Server, den Playwright selbst startet, und einem Lauf in CI.
+description: Wichtige Abläufe der App in einem echten Browser prüfen, mit Locators nach Rolle, einem Lauf in CI und einem Server, den Playwright selbst startet.
 sidebar:
   order: 8
 ---
@@ -17,7 +17,7 @@ Das Beispiel unter `optional/end-to-end/de` prüft die Demo der Fallbeispiel-App
 
 ::code{file="optional/end-to-end/{lang}/playwright.config.js"}
 
-Die Tests finden Elemente so, wie ein Screenreader sie kennt, über ihre Rolle und ihren Namen. Playwright wartet bei jeder Aktion, bis das Element bereit ist, und `expect` wiederholt seine Prüfung bis zu fünf Sekunden lang. Deshalb wartet der Test nicht selbst auf das Ende der Suche. Jeder Test bekommt einen frischen Browserkontext, ohne Favoriten und Anmeldung aus anderen Tests.
+Die Tests finden Elemente so, wie ein Screenreader sie kennt, über ihre Rolle und ihren Namen. Playwright wartet bei jeder Aktion, bis das Element bereit ist. `expect` wiederholt seine Prüfung bis zu fünf Sekunden lang. Deshalb wartet der Test nicht selbst auf das Ende der Suche. Jeder Test bekommt einen frischen Browserkontext, ohne Favoriten und Anmeldung aus anderen Tests.
 
 ::code{file="optional/end-to-end/{lang}/tests/catalog.spec.js"}
 

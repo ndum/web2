@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-TypeScript erweitert JavaScript um Typen. Du schreibst dazu, welche Form ein Wert hat, und ein Werkzeug prüft vor dem Start, ob der Code dazu passt. Der Kurs verwendet JavaScript, create-vue fragt aber beim Anlegen eines Projekts, ob du TypeScript willst. In einem Projekt mit TypeScript steht in jeder Single File Component `<script setup lang="ts">`.
+TypeScript erweitert JavaScript um Typen. Du schreibst dazu, welche Form ein Wert hat. Ein Werkzeug prüft vor dem Start, ob der Code dazu passt. Der Kurs verwendet JavaScript, create-vue fragt aber beim Anlegen eines Projekts, ob du TypeScript willst. In einem Projekt mit TypeScript steht in jeder Single File Component `<script setup lang="ts">`.
 
 ## In deinem Projekt
 
@@ -21,7 +21,7 @@ Die Karte legt ihre Props und ihr Event mit Typen fest statt mit Objekten wie `{
 
 ::code{file="optional/typescript/{lang}/src/components/ItemCard.vue" lines="1-13"}
 
-In `App.vue` braucht `ref` einen Typ nur dort, wo er sich nicht aus dem Anfangswert ergibt. Ein leeres Array hätte sonst den Typ `never[]`, und kein Wert dürfte hinein.
+In `App.vue` braucht `ref` einen Typ nur dort, wo er sich nicht aus dem Anfangswert ergibt. Ein leeres Array hätte sonst den Typ `never[]` und kein Wert dürfte hinein.
 
 ::code{file="optional/typescript/{lang}/src/App.vue" lines="1-18"}
 
@@ -31,7 +31,7 @@ In `App.vue` braucht `ref` einen Typ nur dort, wo er sich nicht aus dem Anfangsw
 src/App.vue(28,33): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
 ```
 
-`npm run build` prüft die Typen zuerst und baut erst danach. Achte auf die Version von TypeScript. TypeScript 7 ist eine neue Umsetzung in Go, mit der vue-tsc nicht läuft, und das Team von TypeScript rät Projekten mit Vue, vorerst bei Version 6 zu bleiben. Das Beispiel verwendet deshalb 6.0.3. Installierst du TypeScript ohne Angabe der Version, bekommst du Version 7, und vue-tsc bricht ab.
+`npm run build` prüft die Typen zuerst und baut erst danach. Achte auf die Version von TypeScript. TypeScript 7 ist eine neue Umsetzung in Go, mit der vue-tsc nicht läuft. Das Team von TypeScript rät Projekten mit Vue, vorerst bei Version 6 zu bleiben. Das Beispiel verwendet deshalb 6.0.3. Installierst du TypeScript ohne Angabe der Version, bekommst du Version 7. Dann bricht vue-tsc ab.
 
 ## Offizielle Links
 

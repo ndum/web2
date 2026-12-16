@@ -10,7 +10,7 @@ Martina Hostettler will die App an der Mitgliederversammlung zeigen.
 
 > Als Vorstand möchte ich die App an der Mitgliederversammlung vorführen, auch wenn dort kein Server des Vereins läuft, damit die Mitglieder sie ausprobieren können.
 
-Der Freiwillige möchte ausserdem nach Verfügbarkeit sortieren, und die neue Freiwillige fragt, warum die Karte eines Dings keinen Store kennt. Die Akzeptanzkriterien lauten:
+Der Freiwillige möchte ausserdem nach Verfügbarkeit sortieren und die neue Freiwillige fragt, warum die Karte eines Dings keinen Store kennt. Die Akzeptanzkriterien lauten:
 
 1. Die Stores bekommen die API von aussen und laufen mit der Kurs-API und mit einer Attrappe, ohne dass sich ihr Code ändert.
 2. Eine neue Sortierung braucht keine Änderung der Vorlage.
@@ -33,15 +33,15 @@ Ein Entwurfsmuster beschreibt eine bewährte Lösung für ein Problem, das beim 
 
 ## Der Beobachter in der Reaktivität
 
-Beim Muster Beobachter erfahren alle abhängigen Objekte automatisch, dass sich ein Objekt geändert hat. Die Reaktivität von Vue arbeitet nach diesem Muster. Vue merkt sich, [welche Effekte einen reaktiven Wert lesen](https://vuejs.org/guide/extras/reactivity-in-depth.html), und führt sie nach einer Änderung erneut aus. Jede Komponente zeichnet Vue in einem solchen Effekt, und ein `watch` ist ein Beobachter, den du selbst schreibst. Der [Exkurs 1.5](../../javascript/proxies/) hat ein kleines System dieser Art mit einem Proxy gebaut.
+Beim Muster Beobachter erfahren alle abhängigen Objekte automatisch, dass sich ein Objekt geändert hat. Die Reaktivität von Vue arbeitet nach diesem Muster. Vue merkt sich, [welche Effekte einen reaktiven Wert lesen](https://vuejs.org/guide/extras/reactivity-in-depth.html). Nach einer Änderung führt Vue sie erneut aus. Jede Komponente zeichnet Vue in einem solchen Effekt und ein `watch` ist ein Beobachter, den du selbst schreibst. Der [Exkurs 1.5](../../javascript/proxies/) hat ein kleines System dieser Art mit einem Proxy gebaut.
 
 ## Darstellung und Container
 
-Eine Darstellungskomponente zeigt nur, was sie als Props bekommt, und meldet Klicks als Events. Ein Container kennt Stores und API und reicht die Daten weiter.
+Eine Darstellungskomponente zeigt nur, was sie als Props bekommt. Klicks meldet sie als Events. Ein Container kennt Stores und API und reicht die Daten weiter.
 
 ::playground{dir="examples/08-architecture/presentational-container"}
 
-Dan Abramov hat diese Trennung 2015 im Artikel [Presentational and Container Components](https://medium.com/@dan_abramov/smart-and-dumb-components-7ca2f9a7c7d0) für React beschrieben. 2019 schrieb er dazu, er empfehle sie nicht mehr, weil Hooks die Logik mit Zustand auch ohne diese Aufteilung auslagern. In Vue tun das die Composables. Die Idee bleibt nützlich, wo eine Komponente an mehreren Orten erscheint. In der Fallbeispiel-App zeigen Katalog und Favoriten dieselbe Karte `ItemCard`, die keinen Store kennt, und die Seiten entscheiden, was ein Klick auf «Favorit» bedeutet. Nicht jede Komponente muss eines von beidem sein.
+Dan Abramov hat diese Trennung 2015 im Artikel [Presentational and Container Components](https://medium.com/@dan_abramov/smart-and-dumb-components-7ca2f9a7c7d0) für React beschrieben. 2019 schrieb er dazu, er empfehle sie nicht mehr, weil Hooks die Logik mit Zustand auch ohne diese Aufteilung auslagern. In Vue tun das die Composables. Die Idee bleibt nützlich, wo eine Komponente an mehreren Orten erscheint. In der Fallbeispiel-App zeigen Katalog und Favoriten dieselbe Karte `ItemCard`, die keinen Store kennt. Die Seiten entscheiden, was ein Klick auf «Favorit» bedeutet. Nicht jede Komponente muss eines von beidem sein.
 
 ## Abhängigkeiten mit provide und inject
 
@@ -61,7 +61,7 @@ Der Schlüssel ist ein `Symbol`, das andere Dateien importieren. Ein Symbol kann
 
 ## Ein Adapter für die API
 
-Ein Adapter übersetzt eine Schnittstelle in die, die ein anderer Teil des Codes erwartet. Die Stores erwarten Funktionen wie `loadItems()`, die mit `ok`, `status` und `data` antworten. Für die Kurs-API übersetzt `createHttpApi` dafür Adressen, Methoden, Statuscodes und JSON, wie [Kapitel 8.1](../structure-and-layers/) gezeigt hat. Dieselben Antworten gibt `createMemoryApi` aus dem Speicher des Browsers, ohne Server. Welche der beiden die App bekommt, entscheidet `createApi`, und kein Store merkt den Unterschied. Die Demo für die Mitgliederversammlung in [Kapitel 8.6](../build-and-deployment/) läuft darum mit derselben App und `createMemoryApi`.
+Ein Adapter übersetzt eine Schnittstelle in die, die ein anderer Teil des Codes erwartet. Die Stores erwarten Funktionen wie `loadItems()`, die mit `ok`, `status` und `data` antworten. Für die Kurs-API übersetzt `createHttpApi` dafür Adressen, Methoden, Statuscodes und JSON, wie [Kapitel 8.1](../structure-and-layers/) gezeigt hat. Dieselben Antworten gibt `createMemoryApi` aus dem Speicher des Browsers, ohne Server. Welche der beiden die App bekommt, entscheidet `createApi` und kein Store merkt den Unterschied. Die Demo für die Mitgliederversammlung in [Kapitel 8.6](../build-and-deployment/) läuft darum mit derselben App und `createMemoryApi`.
 
 ## Der Store als Fassade
 
@@ -69,11 +69,11 @@ Eine Fassade gibt einem ganzen Teilsystem einen einfachen Eingang. Der Store des
 
 ::code{file="case/08-architecture/{lang}/src/features/catalog/catalogStore.js" lines="6-25"}
 
-Pinia spricht nicht von Fassaden. Ein Store, der seine Daten selbst lädt und nur fertige Werte und Actions zeigt, erfüllt aber diese Aufgabe. Ändert sich, wie der Katalog lädt, ändert sich nur der Store, und die Seiten bleiben, wie sie sind.
+Pinia spricht nicht von Fassaden. Ein Store, der seine Daten selbst lädt und nur fertige Werte und Actions zeigt, erfüllt aber diese Aufgabe. Ändert sich, wie der Katalog lädt, ändert sich nur der Store und die Seiten bleiben, wie sie sind.
 
 ## Strategien fürs Sortieren
 
-Eine Strategie ist ein austauschbares Verfahren für dieselbe Aufgabe. Jede Sortierung ist eine Funktion, die zwei Dinge vergleicht, und die Seite wählt eine davon, statt jede Sortierung selbst zu kennen.
+Eine Strategie ist ein austauschbares Verfahren für dieselbe Aufgabe. Jede Sortierung ist eine Funktion, die zwei Dinge vergleicht. Die Seite wählt eine davon, statt jede Sortierung selbst zu kennen.
 
 ::playground{dir="examples/08-architecture/sort-strategies"}
 
@@ -87,18 +87,18 @@ Setz ein Muster erst ein, wenn du das Problem hast, das es löst. Hast du eine A
 
 Die ersten drei Fragen gehen von den Beispielen oben aus, die letzten beiden von der Fallbeispiel-App. Schreib auf, was du erwartest, bevor du etwas änderst.
 
-1. Lass im ersten Beispiel jede `ItemCard` mit einem eigenen `ref` festhalten, ob sie Favorit ist, statt das Event zu melden, und nimm die Prop `favorite` weg. Was zeigt die Zahl oben nach drei Klicks auf verschiedene Karten?
-2. Ersetze im Beispiel mit dem Adapter in `main.js` den Aufruf `createMemoryApi()` durch `createBrokenApi()`. Was ändert sich in `App.vue`, und was auf der Seite?
+1. Lass im ersten Beispiel jede `ItemCard` mit einem eigenen `ref` festhalten, ob sie Favorit ist, statt das Event zu melden. Nimm auch die Prop `favorite` weg. Was zeigt die Zahl oben nach drei Klicks auf verschiedene Karten?
+2. Ersetze im Beispiel mit dem Adapter in `main.js` den Aufruf `createMemoryApi()` durch `createBrokenApi()`. Was ändert sich in `App.vue` und was auf der Seite?
 3. Ergänze im Beispiel mit den Strategien eine Sortierung «Pfand absteigend». In welchen Dateien schreibst du?
 4. Die Kurs-API liefert die Dinge in einem anderen Format. Welche Dateien der Fallbeispiel-App ändern sich?
-5. Der Katalog soll später auch Spenden zeigen, die über eine zweite Funktion der API kommen. Wo änderst du die Fallbeispiel-App, und welche Seiten merken etwas davon?
+5. Der Katalog soll später auch Spenden zeigen, die über eine zweite Funktion der API kommen. Wo änderst du die Fallbeispiel-App und welche Seiten merken etwas davon?
 
 :::solution[Antworten]
-1. Oben steht weiter `Favoriten: 0`. Jede Karte kennt nur ihren eigenen Zustand, und weil keine Karte mehr ein Event meldet, erfährt `App.vue` von keinem Klick. Den Zustand hält darum der Container, denn nur er kennt alle Karten.
+1. Oben steht weiter `Favoriten: 0`. Jede Karte kennt nur ihren eigenen Zustand. Weil keine Karte mehr ein Event meldet, erfährt `App.vue` von keinem Klick. Den Zustand hält darum der Container, denn nur er kennt alle Karten.
 2. In `App.vue` ändert sich nichts, du passt nur Import und Aufruf in `main.js` an. Statt der Liste zeigt die Seite die Meldung «Der Server ist nicht erreichbar.» mit `role="alert"`, denn `App.vue` wertet nur aus, was `loadItems` zurückgibt.
 3. Nur in `sorters.js`. Ein neuer Eintrag mit `label: 'Pfand absteigend'` und `compare: (a, b) => b.deposit - a.deposit || byName(a, b)` erscheint von selbst im Menü, weil `App.vue` das Menü aus den Einträgen baut.
 4. Nur `src/api/http.js`. Dort übersetzt `loadItems` das neue Format in das der App, wie `toItem` in der Vertiefung unten. Stores, Seiten und die Attrappe `memory.js` bleiben gleich. Die Attrappe der Kurs-API in `tests/fake-api.js` liefert danach das neue Format, damit die Tests die Übersetzung prüfen.
-5. Die Schicht für die API bekommt eine zweite Funktion, und `load` im Store des Katalogs ruft beide auf und führt die Listen in `items` zusammen. Keine Seite merkt etwas davon. Sie lesen weiter `items`, und `App.vue` zeigt weiter `status` und `error`, denn der Store ist ihre Fassade.
+5. Die Schicht für die API bekommt eine zweite Funktion. `load` im Store des Katalogs ruft beide auf und führt die Listen in `items` zusammen. Keine Seite merkt etwas davon. Sie lesen weiter `items`. `App.vue` zeigt weiter `status` und `error`, denn der Store ist ihre Fassade.
 :::
 
 ## Aufgaben
@@ -121,7 +121,7 @@ Die Seite übergibt mit `:favorite="favorites.isFavorite(item.id)"` den Zustand 
 ::::
 
 ::::exercise[Vertiefung]
-Der Verein prüft eine Ausleihsoftware. Sie liefert ihre Dinge in `public/things.json` in einem eigenen Format, mit `itemId`, `title`, `group`, dem Pfand in Rappen als `depositCents` und dem Tag der Rückgabe als `returnDate`. Schreib in `src/api/adapter.js` eine Funktion `toItem(thing)`, die daraus ein Ding im Format der App macht, und lass `fetchItems()` nur noch solche Dinge liefern. Keine Komponente kennt danach das fremde Format.
+Der Verein prüft eine Ausleihsoftware. Sie liefert ihre Dinge in `public/things.json` in einem eigenen Format, mit `itemId`, `title`, `group`, dem Pfand in Rappen als `depositCents` und dem Tag der Rückgabe als `returnDate`. Schreib in `src/api/adapter.js` eine Funktion `toItem(thing)`, die daraus ein Ding im Format der App macht. Lass dann `fetchItems()` nur noch solche Dinge liefern. Keine Komponente kennt danach das fremde Format.
 
 :::solution[Lösung]
 ::code{file="exercises/08-architecture/patterns/solution/{lang}/src/api/adapter.js"}
@@ -133,7 +133,7 @@ Der Verein prüft eine Ausleihsoftware. Sie liefert ihre Dinge in `public/things
 ::::
 
 ::::exercise[Knobelei]
-Die Seite sortiert mit einem `if` pro Sortierung, und das Menü steht fest in der Vorlage. Leg in `src/sorters.js` die Strategien `name`, `deposit` und `availability` an, jede mit `label` und `compare`, und bau das Menü aus diesen Einträgen. Nach Verfügbarkeit kommt zuerst, was da ist, danach der Rest nach dem Tag der Rückgabe.
+Die Seite sortiert mit einem `if` pro Sortierung und das Menü steht fest in der Vorlage. Leg in `src/sorters.js` die Strategien `name`, `deposit` und `availability` an, jede mit `label` und `compare`. Bau das Menü aus diesen Einträgen. Nach Verfügbarkeit kommt zuerst, was da ist, danach der Rest nach dem Tag der Rückgabe.
 
 :::solution[Lösung]
 ::code{file="exercises/08-architecture/patterns/solution/{lang}/src/sorters.js"}
@@ -158,7 +158,7 @@ Ein Ding, das da ist, hat kein Datum. `?? ''` macht daraus einen leeren Text, de
 ## Selbstcheck
 
 ::::selfcheck
-1. Was beschreibt ein Entwurfsmuster, und wozu dienen seine Namen?
+1. Was beschreibt ein Entwurfsmuster und wozu dienen seine Namen?
 2. Wo steckt der Beobachter in Vue?
 3. Was unterscheidet eine Darstellungskomponente von einem Container?
 4. Warum ändern sich die Stores nicht, wenn die App eine Attrappe der API bekommt?
@@ -167,7 +167,7 @@ Ein Ding, das da ist, hat kein Datum. `?? ''` macht daraus einen leeren Text, de
 1. Eine bewährte Lösung für ein wiederkehrendes Problem. Mit dem Namen lässt sich eine Lösung in einem Wort benennen.
 2. In der Reaktivität. Effekte wie das Zeichnen einer Komponente oder ein `watch` lesen reaktive Werte und laufen nach einer Änderung erneut.
 3. Die Darstellungskomponente bekommt alles über Props und meldet Events. Der Container kennt Stores und API.
-4. Sie rufen nur Funktionen der API auf, die beide Adapter gleich anbieten, und bekommen ihre API über `inject`.
+4. Sie bekommen ihre API über `inject` und rufen nur Funktionen der API auf, die beide Adapter gleich anbieten.
 :::
 ::::
 

@@ -6,9 +6,9 @@ sidebar:
 ---
 
 :::assignment
-Ein Mitglied, das mit einem Screenreader arbeitet, schreibt an den Verein. Die Zahl der Treffer im Katalog bleibe stumm, alle Knöpfe «Favorit» klängen gleich, und nach dem Zurück-Knopf lande der Fokus im Suchfeld statt beim Ding, das es gerade angeschaut hat.
+Ein Mitglied, das mit einem Screenreader arbeitet, schreibt an den Verein. Die Zahl der Treffer im Katalog bleibe stumm, alle Knöpfe «Favorit» klängen gleich und nach dem Zurück-Knopf lande der Fokus im Suchfeld statt beim Ding, das es gerade angeschaut hat.
 
-> Als Mitglied, das mit einem Screenreader arbeitet, möchte ich hören, was sich auf der Seite ändert, und dort weitermachen, wo ich war, damit ich die App ohne Hilfe nutzen kann.
+> Als Mitglied, das mit einem Screenreader arbeitet, möchte ich Änderungen auf der Seite hören und dort weitermachen, wo ich war, damit ich die App ohne Hilfe nutzen kann.
 
 Die Akzeptanzkriterien lauten:
 
@@ -29,7 +29,7 @@ Nach diesem Kapitel kannst du
 
 ## Die Regeln
 
-Die [Web Content Accessibility Guidelines 2.2](https://www.w3.org/TR/WCAG22/), kurz WCAG, sind seit Oktober 2023 eine Empfehlung des W3C, zuletzt aktualisiert im Dezember 2024. Ihre Erfolgskriterien haben die Stufen A, AA und AAA, und Vorgaben verlangen meist die Stufe AA. In der Schweiz empfiehlt der Standard [eCH-0059](https://www.ech.ch/de/ech/ech-0059/3.0) in der Version 3.0 von 2020 für Websites die WCAG 2.1 auf Stufe AA. Das [Behindertengleichstellungsgesetz](https://www.fedlex.admin.ch/eli/cc/2003/667/de#art_14) verlangt in Artikel 14, dass Dienstleistungen des Bundes im Internet für Menschen mit einer Sehbehinderung ohne erschwerende Bedingungen zugänglich sind.
+Die [Web Content Accessibility Guidelines 2.2](https://www.w3.org/TR/WCAG22/), kurz WCAG, sind seit Oktober 2023 eine Empfehlung des W3C, zuletzt aktualisiert im Dezember 2024. Ihre Erfolgskriterien haben die Stufen A, AA und AAA. Vorgaben verlangen meist die Stufe AA. In der Schweiz empfiehlt der Standard [eCH-0059](https://www.ech.ch/de/ech/ech-0059/3.0) in der Version 3.0 von 2020 für Websites die WCAG 2.1 auf Stufe AA. Das [Behindertengleichstellungsgesetz](https://www.fedlex.admin.ch/eli/cc/2003/667/de#art_14) verlangt in Artikel 14, dass Dienstleistungen des Bundes im Internet für Menschen mit einer Sehbehinderung ohne erschwerende Bedingungen zugänglich sind.
 
 Beide Vorgaben richten sich an Behörden. Für die App eines Vereins wie Lorraine Commons ist keine von ihnen verbindlich. Die Fallbeispiel-App folgt trotzdem den WCAG 2.2 auf Stufe AA, denn Mitglieder mit einem Screenreader nutzen sie. Wer die WCAG 2.2 erfüllt, [erfüllt auch die WCAG 2.1](https://www.w3.org/TR/WCAG22/), die eCH-0059 empfiehlt.
 
@@ -41,7 +41,7 @@ Ein `button` lässt sich mit der Tastatur erreichen und auslösen, ein Screenrea
 
 ::code{file="case/08-architecture/{lang}/src/components/PageLayout.vue" lines="1-17"}
 
-Der Link verschiebt nur den Fokus. Die Demo läuft im Hash-Modus, den [Kapitel 8.6](../build-and-deployment/) erklärt. Dort liest der Router alles nach `#` als Pfad, und ein gewöhnlicher Link auf `#main` würde eine Navigation auslösen, statt den Fokus zu verschieben. Darum verhindert `@click.prevent` die Navigation, und `skipToContent` setzt den Fokus selbst auf `main`. Mit `tabindex="-1"` kann `main` den Fokus nehmen, obwohl es kein Bedienelement ist.
+Der Link verschiebt nur den Fokus. Die Demo läuft im Hash-Modus, den [Kapitel 8.6](../build-and-deployment/) erklärt. Dort liest der Router alles nach `#` als Pfad und ein gewöhnlicher Link auf `#main` würde eine Navigation auslösen, statt den Fokus zu verschieben. Darum verhindert `@click.prevent` die Navigation. `skipToContent` setzt den Fokus selbst auf `main`. Mit `tabindex="-1"` kann `main` den Fokus nehmen, obwohl es kein Bedienelement ist.
 
 ## Namen für Knöpfe und Links
 
@@ -57,11 +57,11 @@ Alles muss sich nach WCAG 2.1.1 mit der Tastatur bedienen lassen. Der Fokus wand
 
 ## Der Fokus nach einer Änderung
 
-Nach einer Navigation setzt die Fallbeispiel-App seit [Kapitel 6.5](../../routing/lazy-loading-and-404/) den Fokus auf die Überschrift der neuen Seite. Kommt jemand mit dem Zurück-Knopf vom Ding auf den Katalog, stellt der Router die alte Position wieder her, und der Fokus landete bisher im Suchfeld weit oben. Jetzt setzt der Katalog den Fokus auf die Karte des Dings, ohne dass die Seite springt.
+Nach einer Navigation setzt die Fallbeispiel-App seit [Kapitel 6.5](../../routing/lazy-loading-and-404/) den Fokus auf die Überschrift der neuen Seite. Kommt jemand mit dem Zurück-Knopf vom Ding auf den Katalog, stellt der Router die alte Position wieder her. Der Fokus landete bisher im Suchfeld weit oben. Jetzt setzt der Katalog den Fokus auf die Karte des Dings, ohne dass die Seite springt.
 
 ::code{file="case/08-architecture/{lang}/src/features/catalog/CatalogView.vue" lines="68-76"}
 
-In `history.state` hält Vue Router unter `forward` fest, wohin die Navigation von einem Eintrag des Verlaufs aus weiterging. Kommt jemand vom Ding zurück, nennt `forward` dessen Adresse, und der Katalog sucht den Link auf der passenden Karte. Mit `preventScroll` setzt `focus()` den Fokus, ohne die Seite zu verschieben, und die Position bleibt stehen, die der Router wiederhergestellt hat. Auch wenn ein Element mit dem Fokus verschwindet, etwa nach dem Entfernen eines Eintrags, muss die App den Fokus selbst weitergeben. Sonst liegt er danach auf `body`, und wohin der nächste Tab führt, hängt vom Browser ab.
+In `history.state` hält Vue Router unter `forward` fest, wohin die Navigation von einem Eintrag des Verlaufs aus weiterging. Kommt jemand vom Ding zurück, nennt `forward` dessen Adresse und der Katalog sucht den Link auf der passenden Karte. Mit `preventScroll` setzt `focus()` den Fokus, ohne die Seite zu verschieben. Die Position, die der Router wiederhergestellt hat, bleibt stehen. Auch wenn ein Element mit dem Fokus verschwindet, etwa nach dem Entfernen eines Eintrags, muss die App den Fokus selbst weitergeben. Sonst liegt er danach auf `body`. Wohin der nächste Tab führt, hängt vom Browser ab.
 
 ::playground{dir="examples/08-architecture/focus-after-remove"}
 
@@ -75,7 +75,7 @@ Die Fallbeispiel-App meldet so die Zahl der Treffer im Katalog, gesendete Reserv
 
 ## Formulare
 
-Jedes Feld braucht ein `label`, das mit `for` auf seine `id` zeigt. Ein Platzhalter ersetzt keine Beschriftung, denn er erreicht den nötigen Kontrast meist nicht, und die Vue-Dokumentation rät ganz [von Platzhaltern ab](https://vuejs.org/guide/best-practices/accessibility.html#placeholder). Meldet ein Feld einen Fehler, markiert `aria-invalid` das Feld, und `aria-describedby` verbindet es mit der Meldung, die ein Screenreader dann zusammen mit der Beschriftung vorliest.
+Jedes Feld braucht ein `label`, das mit `for` auf seine `id` zeigt. Ein Platzhalter ersetzt keine Beschriftung, denn er erreicht den nötigen Kontrast meist nicht und die Vue-Dokumentation rät ganz [von Platzhaltern ab](https://vuejs.org/guide/best-practices/accessibility.html#placeholder). Meldet ein Feld einen Fehler, markiert `aria-invalid` das Feld und `aria-describedby` verbindet es mit der Meldung, die ein Screenreader dann zusammen mit der Beschriftung vorliest.
 
 ::code{file="case/08-architecture/{lang}/src/features/reservations/ReservationForm.vue" lines="52-62"}
 
@@ -85,31 +85,31 @@ Text braucht nach WCAG 1.4.3 einen Kontrast von mindestens 4,5:1 zum Hintergrund
 
 ::code{file="case/08-architecture/{lang}/tests/accessibility.test.js" lines="17-26"}
 
-Die Funktion rechnet beide Farben in ihre relative Helligkeit um, in der Grün am stärksten zählt, weil das Auge darauf am empfindlichsten reagiert. Der Kontrast ist die hellere Helligkeit geteilt durch die dunklere, beide plus 0,05, und reicht von 1:1 bis 21:1.
+Die Funktion rechnet beide Farben in ihre relative Helligkeit um, in der Grün am stärksten zählt, weil das Auge darauf am empfindlichsten reagiert. Der Kontrast ist die hellere Helligkeit geteilt durch die dunklere, beide plus 0,05. Er reicht von 1:1 bis 21:1.
 
 ## Prüfen mit dem Browser
 
-Die [Entwicklertools von Chrome](https://developer.chrome.com/docs/devtools/accessibility/reference) zeigen im Bereich «Accessibility» den Baum, den Hilfsmittel lesen, mit Rolle und Namen jedes Elements. Lighthouse bewertet die Barrierefreiheit einer Seite automatisch und listet weitere Punkte, die jemand von Hand prüfen muss. Der Accessibility Inspector von Firefox sucht mit «Check for issues» nach Problemen bei Kontrast, Tastatur und Beschriftungen. Ein Screenreader zeigt am deutlichsten, wie eine Seite klingt. Windows bringt die Sprachausgabe mit, macOS VoiceOver, und NVDA gibt es frei für Windows.
+Die [Entwicklertools von Chrome](https://developer.chrome.com/docs/devtools/accessibility/reference) zeigen im Bereich «Accessibility» den Baum, den Hilfsmittel lesen, mit Rolle und Namen jedes Elements. Lighthouse bewertet die Barrierefreiheit einer Seite automatisch und listet weitere Punkte, die jemand von Hand prüfen muss. Der Accessibility Inspector von Firefox sucht mit «Check for issues» nach Problemen bei Kontrast, Tastatur und Beschriftungen. Ein Screenreader zeigt am deutlichsten, wie eine Seite klingt. Windows bringt die Sprachausgabe mit, macOS VoiceOver. NVDA gibt es frei für Windows.
 
 ## In deinem Projekt
 
-Im Raster des Projekts gehört die Barrierefreiheit zur Qualität. Prüf vor der Abgabe, ob jedes Feld eine Beschriftung und jedes Bedienelement einen Namen hat. Knöpfe sollen handeln und Links navigieren. Nach einer Navigation steht der Fokus an einer sinnvollen Stelle, Meldungen erscheinen in Live-Regionen, und Text erreicht den Kontrast. Bedien die App einmal nur mit der Tastatur und lass Lighthouse laufen.
+Im Raster des Projekts gehört die Barrierefreiheit zur Qualität. Prüf vor der Abgabe, ob jedes Feld eine Beschriftung und jedes Bedienelement einen Namen hat. Knöpfe sollen handeln und Links navigieren. Nach einer Navigation steht der Fokus an einer sinnvollen Stelle, Meldungen erscheinen in Live-Regionen und Text erreicht den Kontrast. Bedien die App einmal nur mit der Tastatur und lass Lighthouse laufen.
 
 ## Im Code
 
 Die ersten drei Fragen gehen von den Beispielen oben aus, die letzten beiden von der Fallbeispiel-App. Schreib auf, was du erwartest, bevor du etwas ausprobierst.
 
 1. Öffne im Beispiel mit den drei Knöpfen die Entwicklertools und den Bereich «Accessibility». Welchen Namen hat jeder Knopf?
-2. Nimm im Beispiel mit der Live-Region `role="status"` weg. Was ändert sich auf dem Bildschirm, und was für einen Screenreader?
-3. Nimm im Beispiel zum Entfernen die Zeilen weg, die den Fokus setzen, und entferne einen Eintrag mit der Tastatur. Wohin führt der nächste Tab?
-4. Öffne in der Fallbeispiel-App die Seite «Verein», lade sie neu und drück Tab. Welches Element bekommt den Fokus zuerst, und was passiert mit Enter?
-5. Rechne mit der Funktion `contrast` aus `tests/accessibility.test.js` nach, etwa in einem kurzen Test. Reicht Grau `#777777` auf Weiss für normalen Text, und reicht es für grossen Text?
+2. Nimm im Beispiel mit der Live-Region `role="status"` weg. Was ändert sich auf dem Bildschirm und was für einen Screenreader?
+3. Nimm im Beispiel zum Entfernen die Zeilen weg, die den Fokus setzen. Entferne dann einen Eintrag mit der Tastatur. Wohin führt der nächste Tab?
+4. Öffne in der Fallbeispiel-App die Seite «Verein», lade sie neu und drück Tab. Welches Element bekommt den Fokus zuerst und was passiert mit Enter?
+5. Rechne mit der Funktion `contrast` aus `tests/accessibility.test.js` nach, etwa in einem kurzen Test. Reicht Grau `#777777` auf Weiss für normalen Text und reicht es für grossen Text?
 
 :::solution[Antworten]
-1. Der Name des ersten Knopfs ist nur sein Zeichen, das Kreuz, und das sagt nichts über seinen Zweck. Der zweite heisst «Bohrmaschine entfernen» aus `aria-label`, der dritte «Beamer entfernen» aus dem visuell versteckten Text, denn `aria-hidden` blendet das Zeichen für Hilfsmittel aus.
+1. Der Name des ersten Knopfs ist nur sein Zeichen, das Kreuz. Das sagt nichts über seinen Zweck. Der zweite heisst «Bohrmaschine entfernen» aus `aria-label`, der dritte «Beamer entfernen» aus dem visuell versteckten Text, denn `aria-hidden` blendet das Zeichen für Hilfsmittel aus.
 2. Auf dem Bildschirm ändert sich nichts, die Zahl folgt weiter jeder Eingabe. Ein Screenreader liest die neue Zahl aber nicht mehr vor, denn ohne `role="status"` ist der Absatz keine Live-Region.
 3. Ohne diese Zeilen liegt der Fokus nach dem Entfernen auf `body`. Im Test führte der nächste Tab in Chromium zum Knopf des Eintrags, der nachgerückt ist, in WebKit, der Engine von Safari, wieder zum ersten Knopf der Seite. Mit den Zeilen steht der Fokus in jedem Browser sofort auf dem nächsten Eintrag.
-4. Der Link «Zum Inhalt springen» erscheint oben links und hat den Fokus, denn er ist das erste Element der Seite, das den Fokus nehmen kann. Enter setzt den Fokus auf `main`, und die Adresse bleibt gleich. Im Katalog steht der Fokus nach dem Laden schon im Suchfeld, von dort erreichst du den Link erst nach mehrmals Shift und Tab.
+4. Der Link «Zum Inhalt springen» erscheint oben links und hat den Fokus, denn er ist das erste Element der Seite, das den Fokus nehmen kann. Enter setzt den Fokus auf `main` und die Adresse bleibt gleich. Im Katalog steht der Fokus nach dem Laden schon im Suchfeld, von dort erreichst du den Link erst nach mehrmals Shift und Tab.
 5. `contrast('#777777', '#ffffff')` ergibt etwa 4,48:1. Für normalen Text fehlt damit wenig auf 4,5:1, für grossen Text reicht es, denn dort genügen 3:1. Das etwas dunklere `#767676` erreicht 4,54:1 und reicht für beides.
 :::
 
@@ -123,12 +123,12 @@ npm test
 ```
 
 ::::exercise[Einstieg]
-Gib dem Suchfeld und der Auswahl der Kategorie je ein `label`. Mach aus dem Stern für Favoriten einen `button` mit `aria-pressed`, dessen Name das Ding nennt, und gib den Knöpfen zum Entfernen einen Namen mit dem Ding.
+Gib dem Suchfeld und der Auswahl der Kategorie je ein `label`. Mach aus dem Stern für Favoriten einen `button` mit `aria-pressed`, dessen Name das Ding nennt. Gib auch den Knöpfen zum Entfernen einen Namen mit dem Ding.
 
 :::solution[Lösung]
 ::code{file="exercises/08-architecture/accessibility/solution/{lang}/src/components/SearchPanel.vue" lines="20-43"}
 
-Der Stern bleibt sichtbar, `aria-hidden` verbirgt ihn vor dem Screenreader, und der versteckte Text liefert den Namen.
+Der Stern bleibt sichtbar, `aria-hidden` verbirgt ihn vor dem Screenreader und der versteckte Text liefert den Namen.
 :::
 ::::
 
@@ -164,7 +164,7 @@ Wer einen Favoriten entfernt, verliert mit dem Knopf den Fokus. Setz ihn auf den
 ## Selbstcheck
 
 ::::selfcheck
-1. Welche Stufe der WCAG verlangen die meisten Vorgaben, und welche Version ist die aktuelle?
+1. Welche Stufe der WCAG verlangen die meisten Vorgaben und welche Version ist die aktuelle?
 2. Woher bekommt ein Knopf seinen Namen?
 3. Warum muss eine SPA nach einer Navigation über den Fokus entscheiden?
 4. Wie meldet eine Seite eine Änderung, ohne den Fokus zu verschieben?
@@ -172,7 +172,7 @@ Wer einen Favoriten entfernt, verliert mit dem Knopf den Fokus. Setz ihn auf den
 :::solution[Antworten]
 1. Die Stufe AA, aktuell ist die WCAG 2.2.
 2. Aus seinem Text, aus `aria-label` oder aus visuell verstecktem Text.
-3. Ohne neue Seite bleibt der Fokus, wo er war, und ein Screenreader merkt den Wechsel nicht.
+3. Ohne neue Seite bleibt der Fokus, wo er war. Ein Screenreader merkt den Wechsel nicht.
 4. Mit einer Live-Region, etwa einem Element mit `role="status"`, das schon auf der Seite steht.
 :::
 ::::

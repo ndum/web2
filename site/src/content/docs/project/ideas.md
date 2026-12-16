@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-Die Idee für dein Projekt wählst du selbst. Am leichtesten fällt das, wenn du Leute kennst, die eine App brauchen könnten, und ihnen eine Frage stellen kannst. Diese Seite gibt Richtungen, keine fertigen Aufträge, und deine Lehrperson gibt die Idee mit der Projekteingabe frei.
+Die Idee für dein Projekt wählst du selbst. Am leichtesten fällt das, wenn du Leute fragen kannst, die eine App brauchen könnten. Diese Seite gibt Richtungen, keine fertigen Aufträge. Deine Lehrperson gibt die Idee mit der Projekteingabe frei.
 
 ## Richtungen
 
@@ -25,9 +25,9 @@ Eine Idee trägt das Projekt, wenn genug Umfang und Komplexität darin stecken, 
 
 1. Hat die App mehrere Bereiche mit eigenen Funktionen, etwa Planen, Verwalten und Auswerten?
 2. Haben die Daten Beziehungen, etwa Teams mit Trainings und Spielern, statt einer einzigen Liste?
-3. Mit welchen Diensten arbeitet die App zusammen, und liest oder schreibt sie dort Daten?
+3. Mit welchen Diensten arbeitet die App zusammen und liest oder schreibt sie dort Daten?
 4. Gibt es Abläufe über mehrere Schritte oder Rollen mit verschiedenen Rechten?
-5. Passt das Ganze in etwa 20 Lektionen? Plane einen Kern, der sicher fertig wird, und Erweiterungen danach.
+5. Passt das Ganze in etwa 20 Lektionen? Plane einen Kern, der sicher fertig wird. Erweiterungen kommen danach.
 
 ## Externe Schnittstellen
 
@@ -37,4 +37,4 @@ Soll deine App Daten speichern, die andere sehen, brauchst du ein Backend. Das k
 
 ## Nachgebaute Tutorial-Apps
 
-Eine App, die ein bekanntes Tutorial nachbaut, gibt deine Lehrperson nicht frei, etwa eine reine ToDo-Liste, ein Zähler oder eine Wetteranzeige ohne eigene Idee. Solche Apps zeigen nicht, dass du eine SPA selbst entwerfen kannst, und ihre Lösungen stehen hundertfach im Netz. Eine bekannte Art von App kann trotzdem passen, wenn sie für eine bestimmte Gruppe eigene Regeln, eigene Daten und eigene Seiten bekommt.
+Eine App, die ein bekanntes Tutorial nachbaut, gibt deine Lehrperson nicht frei, etwa eine reine ToDo-Liste, ein Zähler oder eine Wetteranzeige ohne eigene Idee. Solche Apps zeigen nicht, dass du eine SPA selbst entwerfen kannst. Ihre Lösungen stehen hundertfach im Netz. Eine bekannte Art von App kann trotzdem passen, wenn sie für eine bestimmte Gruppe eigene Regeln, eigene Daten und eigene Seiten bekommt.

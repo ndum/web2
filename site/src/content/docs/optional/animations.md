@@ -9,11 +9,11 @@ Wenn ein Element erscheint, verschwindet oder seinen Platz wechselt, springt die
 
 ## In deinem Projekt
 
-Übergänge lohnen sich dort, wo sonst etwas unbemerkt passiert, etwa wenn eine Meldung erscheint, ein Eintrag aus einer Liste verschwindet oder ein Dialog aufgeht. Halte sie kurz, wenige Zehntelsekunden genügen. Manche Menschen reagieren auf Bewegung mit Schwindel oder Übelkeit und stellen im Betriebssystem ein, dass sie weniger Bewegung wollen. CSS fragt diese Einstellung mit der Media Query `prefers-reduced-motion` ab, und jede Animation in deinem Projekt sollte sie beachten.
+Übergänge lohnen sich dort, wo sonst etwas unbemerkt passiert, etwa wenn eine Meldung erscheint, ein Eintrag aus einer Liste verschwindet oder ein Dialog aufgeht. Halte sie kurz, wenige Zehntelsekunden genügen. Manche Menschen reagieren auf Bewegung mit Schwindel oder Übelkeit und stellen im Betriebssystem ein, dass sie weniger Bewegung wollen. CSS fragt diese Einstellung mit der Media Query `prefers-reduced-motion` ab und jede Animation in deinem Projekt sollte sie beachten.
 
 ## Ein kleines Beispiel
 
-`<Transition>` umschliesst ein Element, das mit `v-if` oder `v-show` erscheint und verschwindet. Beim Erscheinen setzt Vue nacheinander die Klassen `fade-enter-from`, `fade-enter-active` und `fade-enter-to`, beim Verschwinden die entsprechenden Klassen mit `leave`. Der Teil `fade` stammt aus dem Attribut `name`. Vue wartet, bis die Transition im CSS fertig ist, und entfernt das Element erst danach.
+`<Transition>` umschliesst ein Element, das mit `v-if` oder `v-show` erscheint und verschwindet. Beim Erscheinen setzt Vue nacheinander die Klassen `fade-enter-from`, `fade-enter-active` und `fade-enter-to`, beim Verschwinden die entsprechenden Klassen mit `leave`. Der Teil `fade` stammt aus dem Attribut `name`. Vue wartet, bis die Transition im CSS fertig ist. Erst danach entfernt es das Element.
 
 ::playground{dir="examples/optional/transition-fade"}
 
@@ -27,7 +27,7 @@ Zwischen Seiten animiert `<Transition>` die Komponente, die `RouterView` über s
 
 In allen drei Beispielen schaltet eine Media Query die Übergänge ab, wenn das System weniger Bewegung verlangt. Die Änderung selbst bleibt, sie geschieht nur ohne Animation.
 
-Browser bringen inzwischen eine eigene Schnittstelle für solche Übergänge mit. `document.startViewTransition()` hält ein Bild der Seite fest, lässt dich den Zustand ändern und blendet vom alten zum neuen Bild über. Die Methode gibt es in Chrome und Edge ab Version 111, in Safari ab 18 und in Firefox ab 144. Prüf trotzdem, ob es sie gibt, und ändere den Zustand sonst direkt.
+Browser bringen inzwischen eine eigene Schnittstelle für solche Übergänge mit. `document.startViewTransition()` hält ein Bild der Seite fest, lässt dich den Zustand ändern und blendet vom alten zum neuen Bild über. Die Methode gibt es in Chrome und Edge ab Version 111, in Safari ab 18 und in Firefox ab 144. Prüf trotzdem, ob es sie gibt. Fehlt sie, änderst du den Zustand direkt.
 
 ## Offizielle Links
 

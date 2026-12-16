@@ -13,7 +13,7 @@ Im [Projektauftrag](../../project/assignment/) zählt ein eigenes Backend bei de
 
 ## Ein kleines Beispiel
 
-Das Beispiel liegt im Kursrepo unter `optional/backend/de`. Die Funktion `createHandler` beantwortet jede Anfrage. Sie prüft Methode und Pfad, sucht mit `?q=` im Namen der Dinge und nimmt mit `POST` den Wunsch eines Mitglieds für ein neues Ding an. Den Inhalt einer Anfrage liest sie Stück für Stück bis zum Ende, und sie prüft ihn, bevor sie etwas speichert.
+Das Beispiel liegt im Kursrepo unter `optional/backend/de`. Die Funktion `createHandler` beantwortet jede Anfrage. Sie prüft Methode und Pfad, sucht mit `?q=` im Namen der Dinge und nimmt mit `POST` den Wunsch eines Mitglieds für ein neues Ding an. Den Inhalt einer Anfrage liest sie Stück für Stück bis zum Ende und prüft ihn, bevor sie etwas speichert.
 
 ::code{file="optional/backend/{lang}/app.js"}
 
@@ -25,11 +25,11 @@ Die Tests starten die API auf einem freien Port und fragen sie mit `fetch` ab, s
 
 ::code{file="optional/backend/{lang}/app.test.js" lines="8-26"}
 
-Die Wünsche liegen nur im Speicher und sind nach einem Neustart weg. Die Kurs-API schreibt ihre Daten deshalb in Dateien, und ein Projekt mit vielen Daten nimmt eine Datenbank.
+Die Wünsche liegen nur im Speicher und sind nach einem Neustart weg. Die Kurs-API schreibt ihre Daten deshalb in Dateien. Ein Projekt mit vielen Daten nimmt eine Datenbank.
 
-Die SPA spricht mit dem Backend am einfachsten über den Proxy von Vite, wie im Kapitel [Daten von einer API](../../state/data-from-an-api/). Für den Browser haben App und API dann dieselbe Origin, und es braucht kein CORS. Läuft die API unter einer anderen Adresse, muss sie dem Browser mit dem Kopf `Access-Control-Allow-Origin` erlauben, ihre Antworten an die App weiterzugeben. Die Kurs-API zeigt das in `api/src/app.js`. Zugangsdaten für eine Datenbank oder einen anderen Dienst gehören in Umgebungsvariablen des Servers und nie in den Code der SPA, denn alles im Build der SPA kann jede Person im Browser lesen.
+Die SPA spricht mit dem Backend am einfachsten über den Proxy von Vite, wie im Kapitel [Daten von einer API](../../state/data-from-an-api/). Für den Browser haben App und API dann dieselbe Origin und es braucht kein CORS. Läuft die API unter einer anderen Adresse, muss sie dem Browser mit dem Kopf `Access-Control-Allow-Origin` erlauben, ihre Antworten an die App weiterzugeben. Die Kurs-API zeigt das in `api/src/app.js`. Zugangsdaten für eine Datenbank oder einen anderen Dienst gehören in Umgebungsvariablen des Servers und nie in den Code der SPA, denn alles im Build der SPA kann jede Person im Browser lesen.
 
-Bei einer grösseren API nehmen dir Frameworks Routen, das Lesen von JSON und die Fehlerbehandlung ab. Express gibt seit Version 5 abgelehnte Promises von selbst an die Fehlerbehandlung weiter. Fastify prüft Anfragen mit JSON Schema, und Hono baut auf den Web-Standards `Request` und `Response` auf. Geheime Werte liest Node mit `node --env-file=.env` aus einer Datei, die nicht ins Repository gehört.
+Bei einer grösseren API nehmen dir Frameworks Routen, das Lesen von JSON und die Fehlerbehandlung ab. Express gibt seit Version 5 abgelehnte Promises von selbst an die Fehlerbehandlung weiter. Fastify prüft Anfragen mit JSON Schema. Hono baut auf den Web-Standards `Request` und `Response` auf. Geheime Werte liest Node mit `node --env-file=.env` aus einer Datei, die nicht ins Repository gehört.
 
 ## Offizielle Links
 

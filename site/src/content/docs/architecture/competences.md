@@ -6,7 +6,7 @@ sidebar:
   order: 8
 ---
 
-Teil 8 ist freiwillig. Mit diesem Raster schätzt du ein, ob du seine Kapitel in deinem Projekt anwenden kannst. Lies jede Zeile und löse die Prüfaufgabe daneben, ohne nachzuschauen. Deine Lösung vergleichst du danach mit dem Abschnitt, auf den die letzte Spalte verweist, und mit den Aufgaben und Lösungen des Kapitels. Die Repetitionsaufgaben unter dem Raster haben eigene Lösungen zum Aufklappen.
+Teil 8 ist freiwillig. Mit diesem Raster schätzt du ein, ob du seine Kapitel in deinem Projekt anwenden kannst. Lies jede Zeile und löse die Prüfaufgabe daneben, ohne nachzuschauen. Deine Lösung vergleichst du danach mit den Aufgaben und Lösungen des Kapitels und mit dem Abschnitt, auf den die letzte Spalte verweist. Die Repetitionsaufgaben unter dem Raster haben eigene Lösungen zum Aufklappen.
 
 | Ich kann … | Prüfaufgabe | Nachschlagen |
 |---|---|---|
@@ -38,7 +38,7 @@ Diese Zeilen helfen dir, dein Projekt sauber zu strukturieren, zu testen und bar
 Diese Aufgaben wiederholen Teil 8. Löse sie ohne Editor und ohne nachzuschauen, bevor du die Lösung aufklappst.
 
 ::::exercise[Fehler finden]
-Diese Seite liegt in `src/features/catalog/ItemView.vue` der Fallbeispiel-App. Welche zwei Regeln der Struktur bricht sie, und wie korrigierst du sie?
+Diese Seite liegt in `src/features/catalog/ItemView.vue` der Fallbeispiel-App. Welche zwei Regeln der Struktur bricht sie und wie korrigierst du sie?
 
 ```vue
 <script setup>
@@ -78,10 +78,10 @@ Bei gleichem Pfand entscheidet `byName`, darum steht die Bohrmaschine vor der St
 ::::
 
 ::::exercise[Begründen]
-ADR 4 der Fallbeispiel-App hält fest, dass die App die Kurs-API über den Proxy von Vite erreicht. Später liefert ein Server des Vereins App und API unter derselben Adresse aus, und der Proxy fällt weg. Was geschieht mit ADR 4, und was steht im neuen ADR? Begründe beides.
+ADR 4 der Fallbeispiel-App hält fest, dass die App die Kurs-API über den Proxy von Vite erreicht. Später liefert ein Server des Vereins App und API unter derselben Adresse aus und der Proxy fällt weg. Was geschieht mit ADR 4 und was steht im neuen ADR? Begründe beides.
 
 :::solution[Lösung]
-ADR 4 bleibt stehen, sein Status lautet «Ersetzt durch ADR 8» mit einem Link. Wer später fragt, warum die App einmal einen Proxy brauchte, findet dort den Grund, nämlich die zwei Origins in der Entwicklung. Das neue ADR bekommt die nächste freie Nummer, 8, und nennt in seinem Status, dass es ADR 4 ersetzt. Sein Kontext beschreibt den Server, der App und API gemeinsam ausliefert, der Entscheid den neuen Weg in ganzen Sätzen, und die Konsequenzen nennen Vor- und Nachteile.
+ADR 4 bleibt stehen, sein Status lautet «Ersetzt durch ADR 8» mit einem Link. Wer später fragt, warum die App einmal einen Proxy brauchte, findet dort den Grund, nämlich die zwei Origins in der Entwicklung. Das neue ADR bekommt mit der 8 die nächste freie Nummer und nennt in seinem Status, dass es ADR 4 ersetzt. Sein Kontext beschreibt den Server, der App und API gemeinsam ausliefert, der Entscheid den neuen Weg in ganzen Sätzen. Die Konsequenzen nennen Vor- und Nachteile.
 :::
 ::::
 
@@ -98,7 +98,7 @@ MAX_DAYS = 9: alle Tests bestehen
 MAX_DAYS = 10: 1 Test scheitert
 ```
 
-Drei Tage sind bei jeder dieser Grenzen erlaubt, und der Test mit zehn Tagen scheitert erst, wenn die Grenze selbst zehn Tage erlaubt. Die Mutanten 6 und 9 bleiben darum unbemerkt. Ein Test mit genau sieben Tagen, die gelten, fängt die Grenze 6, und ein Test mit acht Tagen, die nicht gelten, fängt die Grenzen 9 und 10. Eine Grenze prüft ein Test darum auf beiden Seiten.
+Drei Tage sind bei jeder dieser Grenzen erlaubt und der Test mit zehn Tagen scheitert erst, wenn die Grenze selbst zehn Tage erlaubt. Die Mutanten 6 und 9 bleiben darum unbemerkt. Ein Test mit genau sieben Tagen, die gelten, fängt die Grenze 6. Ein Test mit acht Tagen, die nicht gelten, fängt die Grenzen 9 und 10. Eine Grenze prüft ein Test darum auf beiden Seiten.
 :::
 ::::
 
@@ -135,7 +135,7 @@ it('gibt useApi die API, die die App bereitstellt', () => {
 
 :::solution[Lösung]
 1. `result = composable()` ruft das Composable in `setup` auf, während Vue die Komponente aufbaut.
-2. `app.mount(document.createElement('div'))` hängt die App ein, und erst dabei läuft `setup`.
+2. `app.mount(document.createElement('div'))` hängt die App ein und erst dabei läuft `setup`.
 3. `{ [apiKey]: api }` gibt der App die Attrappe unter dem Schlüssel, den `useApi` liest.
 
 Die Werte stehen bereit, bevor die App eingehängt wird, denn `inject` liest sie in `setup`. Die ganze Hilfsfunktion steht im Kapitel [Testen](../testing/#composables-testen).
@@ -169,7 +169,7 @@ Das Feld hat nur einen Platzhalter. Er verschwindet beim Tippen und erreicht mei
 Die Demo auf der Kursseite läuft im Hash-Modus. Dein eigenes Projekt kann auf GitHub Pages dagegen im History-Modus laufen, wenn es eine `404.html` mitbringt. Begründe beide Entscheide.
 
 :::solution[Lösung]
-Die Demo liegt in einem Ordner der Kursseite, und deren `404.html` gehört dem Kurs. Eine eigene Rückfallseite kann die Demo dort nicht mitbringen. Den Teil nach `#` schickt der Browser nie an den Server, darum funktioniert jede Adresse der Demo auch beim Neuladen. Dein Projekt liegt in einem eigenen Repository, und die `404.html` seiner Seite auf GitHub Pages bestimmst du selbst. Als Kopie von `index.html` startet sie die App auf jeder Adresse, und die Adressen bleiben ohne `#`.
+Die Demo liegt in einem Ordner der Kursseite. Deren `404.html` gehört dem Kurs. Eine eigene Rückfallseite kann die Demo dort nicht mitbringen. Den Teil nach `#` schickt der Browser nie an den Server, darum funktioniert jede Adresse der Demo auch beim Neuladen. Dein Projekt liegt in einem eigenen Repository und die `404.html` seiner Seite auf GitHub Pages bestimmst du selbst. Als Kopie von `index.html` startet sie die App auf jeder Adresse und die Adressen bleiben ohne `#`.
 :::
 ::::
 
@@ -194,7 +194,7 @@ const overdue = computed(() => loans.filter((loan) => loan.until < '2026-11-18')
 ```
 
 :::solution[Lösung]
-Das direkte Zerlegen holt die Liste, die beim Aufruf im Store steht, und verliert die Verbindung zum Store. Ersetzt der Store die Liste nach dem Laden, zeigt die Seite weiter die alte, leere. `storeToRefs` hält die Verbindung, und der berechnete Wert liest dann `loans.value`. Der Filter `| date` stammt aus Vue 2. In Vue 3 ist `|` ein bitweises Oder, und sobald die Liste Einträge hat, steht statt des Datums eine 0 da. Eine Funktion übernimmt die Arbeit des Filters.
+Das direkte Zerlegen holt die Liste, die beim Aufruf im Store steht. Dabei verliert es die Verbindung zum Store. Ersetzt der Store die Liste nach dem Laden, zeigt die Seite weiter die alte, leere. `storeToRefs` hält die Verbindung und der berechnete Wert liest dann `loans.value`. Der Filter `| date` stammt aus Vue 2. In Vue 3 ist `|` ein bitweises Oder. Sobald die Liste Einträge hat, steht statt des Datums eine 0 da. Eine Funktion übernimmt die Arbeit des Filters.
 
 ```vue
 <script setup>
@@ -219,7 +219,7 @@ const formatDate = (day) => new Date(day).toLocaleDateString('de-CH', { timeZone
 
 ## Die App nach Teil 8
 
-Was die Aufträge von Martina Hostettler in diesem Teil ergeben haben, steht im Kursrepo im Ordner `case/08-architecture/de`. Die Dateien liegen nach Features geordnet, nur `src/api` spricht mit dem Server, und die Stores bekommen die API von `main.js`. Die Entscheide stehen in `docs/adr`. Die App lässt sich mit der Tastatur und einem Screenreader bedienen, und die [Demo](../../demo/de/) läuft ohne Server auf der Kursseite. Die Tests im Ordner `tests` prüfen die Wünsche aus allen Teilen, dazu die Regeln der Struktur und die Barrierefreiheit.
+Was die Aufträge von Martina Hostettler in diesem Teil ergeben haben, steht im Kursrepo im Ordner `case/08-architecture/de`. Die Dateien liegen nach Features geordnet, nur `src/api` spricht mit dem Server und die Stores bekommen die API von `main.js`. Die Entscheide stehen in `docs/adr`. Die App lässt sich mit der Tastatur und einem Screenreader bedienen und die [Demo](../../demo/de/) läuft ohne Server auf der Kursseite. Die Tests im Ordner `tests` prüfen die Wünsche aus allen Teilen, dazu die Regeln der Struktur und die Barrierefreiheit.
 
 ```bash
 npm install
