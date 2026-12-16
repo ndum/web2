@@ -74,7 +74,7 @@ To `===`, two objects with the same content are different, but two equal strings
 
 ## Changing without side effects
 
-Instead of changing a thing in the catalog, a function can return a new list in which only the changed thing is a new object. This takes the method `map`, which the next chapter covers in detail. `map` calls a function for every element of an array and builds a new array of the same length from the return values. The old array stays as it was.
+Instead of changing a thing in the catalog, a function can return a new list in which only the changed thing is a new object. This takes the method `map`, which the [next chapter](../functions-and-arrays/) covers in detail. `map` calls a function for every element of an array and builds a new array of the same length from the return values. The old array stays as it was.
 
 ::code{file="examples/01-javascript/values-and-references/{lang}/update.mjs"}
 

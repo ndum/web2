@@ -24,9 +24,9 @@ Nach diesem Kapitel kannst du
 Für den Kurs brauchst du einen Laptop mit Windows, macOS oder Linux und Internet. Installieren wirst du diese Werkzeuge:
 
 1. Node.js mit npm, um JavaScript ausserhalb des Browsers auszuführen und Pakete zu installieren
-2. einen Editor, empfohlen ist Visual Studio Code mit der Erweiterung «Vue (Official)»
+2. Ein Editor, empfohlen ist Visual Studio Code mit der Erweiterung «Vue (Official)»
 3. Git und ein Konto auf GitHub, spätestens für dein Projekt
-4. einen aktuellen Browser wie Firefox, Chrome oder Edge
+4. Ein aktueller Browser wie Firefox, Chrome oder Edge
 
 ## Node.js und npm
 

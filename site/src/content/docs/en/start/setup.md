@@ -24,9 +24,9 @@ After this chapter you can
 All you need is a laptop with Windows, macOS or Linux and an internet connection. These are the tools you will install:
 
 1. Node.js with npm, which run JavaScript outside the browser and install packages
-2. an editor, ideally Visual Studio Code with the extension "Vue (Official)"
+2. An editor, ideally Visual Studio Code with the extension "Vue (Official)"
 3. Git and a GitHub account, at the latest for your project
-4. a current browser such as Firefox, Chrome or Edge
+4. A current browser such as Firefox, Chrome or Edge
 
 ## Node.js and npm
 

@@ -25,8 +25,8 @@ Der Kurs besteht aus neun Teilen, der Prüfung und einem eigenen Projekt.
 - Teil 5 [Reaktivität und Composables](reactivity/in-detail/)
 - Teil 6 [Routing](routing/vue-router/)
 - Teil 7 [Zustand und Daten](state/where-state-belongs/)
-- die [Prüfung](exam/) nach Teil 7
-- dein Projekt mit dem [Projektauftrag](project/assignment/), der [README-Vorlage](project/readme-template/) und den [Projektideen](project/ideas/)
+- Die [Prüfung](exam/) nach Teil 7
+- Dein Projekt mit dem [Projektauftrag](project/assignment/), der [README-Vorlage](project/readme-template/) und den [Projektideen](project/ideas/)
 - Teil 8 [Architektur, Qualität und Betrieb](architecture/structure-and-layers/), freiwillig im Selbststudium und eine Hilfe im Projekt
 
 Zum Nachschlagen gibt es die [JS-Werkstatt](js/) mit zehn Einheiten und elf [Wahlthemen](optional/overview/) für dein Projekt.

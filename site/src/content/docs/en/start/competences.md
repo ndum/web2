@@ -18,7 +18,7 @@ This grid helps you decide whether you're ready for part 1. Go through the rows 
 | read the message of a failing test | Change the name in `App.vue` of the setup project and explain what the message of the test says. | [Setup](../setup/#exercises-and-tests) |
 | run JavaScript in the DevTools console and read error messages | Open the console on this page and type `typeof null`. | [Setup](../setup/#the-browser-devtools) |
 | predict the output of short JavaScript code | Take the entry test and work through the units it names. | [Entry test](../entry-test/) |
-| use values, functions, objects and arrays in JavaScript with confidence | Solve the exercise "Challenge" of the unit "J3 Functions and scope" without help. | [JS workshop](../../js/) |
+| use values, functions, objects and arrays in JavaScript with confidence | Solve the exercise "Challenge" of the unit [J3 Functions and scope](../../js/functions/) without help. | [JS workshop](../../js/) |
 
 What part 1 needs most is a setup that works and the basics from the entry test. Gaps from the JS workshop can be filled along the way, because the chapters point to the units they rely on.
 

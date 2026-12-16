@@ -74,7 +74,7 @@ Zwei Objekte mit gleichem Inhalt sind für `===` nicht gleich, zwei gleiche Stri
 
 ## Ändern ohne Nebenwirkung
 
-Statt ein Ding im Katalog zu ändern, kann eine Funktion eine neue Liste zurückgeben, in der nur das geänderte Ding ein neues Objekt ist. Dafür braucht es die Methode `map`, die das nächste Kapitel genauer zeigt. `map` ruft eine Funktion für jedes Element eines Arrays auf und baut aus ihren Rückgabewerten ein neues Array, gleich lang wie das alte. Das alte Array bleibt dabei, wie es war.
+Statt ein Ding im Katalog zu ändern, kann eine Funktion eine neue Liste zurückgeben, in der nur das geänderte Ding ein neues Objekt ist. Dafür braucht es die Methode `map`, die das [nächste Kapitel](../functions-and-arrays/) genauer zeigt. `map` ruft eine Funktion für jedes Element eines Arrays auf und baut aus ihren Rückgabewerten ein neues Array, gleich lang wie das alte. Das alte Array bleibt dabei, wie es war.
 
 ::code{file="examples/01-javascript/values-and-references/{lang}/update.mjs"}
 
