@@ -43,7 +43,7 @@ When it is created, a setup store reads what the storage holds and writes every 
 
 ::playground{dir="examples/07-state/local-storage"}
 
-The running case app uses the composable `useLocalStorage` from chapter 5.4 inside the store. A setup store can use composables the same way a component does.
+The running case app uses the composable `useLocalStorage` from chapter 5.4 inside the store. In this part, it also follows changes from other tabs. According to the [Pinia documentation](https://pinia.vuejs.org/cookbook/composables.html), a setup store can use almost any composable.
 
 ::code{file="case/07-state/{lang}/src/stores/favorites.js"}
 
@@ -67,7 +67,7 @@ An empty form deletes the draft, and after sending the form is empty. In the run
 
 Every script of the page can read what's in the browser's storage. The [HTML5 Security Cheat Sheet by OWASP](https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html) warns that a single cross-site scripting hole can steal all the data in these storage areas. It advises against keeping sensitive data or session identifiers there. Passwords, API keys and session identifiers therefore never go in, not into `sessionStorage` either.
 
-That's why the course API keeps the login in a cookie with `HttpOnly`. According to [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie), JavaScript can't read such a cookie, but `fetch` still sends it. Without an expiry date it's a session cookie, which ends when the browser closes. Many browsers restore tabs on the next start, and such cookies along with them. `SameSite=Strict` sends the cookie only with requests from the same site.
+That's why the course API keeps the login in a cookie with `HttpOnly`. According to [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie), JavaScript can't read such a cookie, but `fetch` still sends it. Without an expiry date it's a session cookie, which ends when the browser closes. Many browsers restore tabs on the next start, and such cookies along with them. A real login therefore also expires on the server after a few hours, and the course API skips that. `SameSite=Strict` sends the cookie only with HTTP requests from the same site.
 
 ![How long data stays in the browser. Four bars above a timeline with six numbered events, load page, reload, second tab, close tab, close browser and open browser. A store in memory lasts until the reload. sessionStorage survives the reload, belongs to this tab only and ends when it closes. A cookie without expiry applies to all tabs and ends when the browser closes. localStorage applies to all tabs and is still there after the next start.](../../../../assets/figures/en/p7c4-storage-lifetime.svg)
 
@@ -92,7 +92,7 @@ Work with the examples of this chapter. Read the code and write down what you ex
 
 ## Exercises
 
-The exercises build the three wishes for the favorites and the form. The running case app shows the login. You'll find the project in the course repo in the folder `exercises/07-state/persistence/en`. Copy the folder, install the packages and start the tests.
+The three exercises build the wishes for the favorites and the form. The running case app shows the login. You'll find the project in the course repo in the folder `exercises/07-state/persistence/en`. Copy the folder, install the packages and start the tests.
 
 ```bash
 npm install
@@ -115,7 +115,7 @@ A second tab changes the favorites, and the first one doesn't notice. Let the st
 :::solution[Solution]
 ::code{file="exercises/07-state/persistence/solution/{lang}/src/stores/favorites.js" lines="23-26"}
 
-A store lives as long as the app runs, so it doesn't have to remove the listener again. In a composable for components, `onUnmounted` or `onScopeDispose` belongs with it, as in the composable of the running case app.
+A store lives as long as the app runs, so it doesn't have to remove the listener again. A composable that also runs in components removes it with `onScopeDispose`, like the composable of the running case app. Unlike `onUnmounted`, that works in a component and in a store.
 :::
 ::::
 
@@ -156,5 +156,5 @@ The router keeps the page when only the number changes, as in chapter 6.2. The w
 ::::
 
 :::assignment
-The app keeps what it should keep and forgets what it must not keep. Martina Hostettler wants to show it to the association as soon as it runs publicly, and that comes with part 8. With this chapter the material of the exam is complete, and the [competence grid](../competences/) shows you where you stand. If you want to know how libraries cache data from the server, read the deep dive on server state libraries.
+The favorites stay, the draft stays in its tab, and the login survives a reload but not closing the browser. Martina Hostettler wants to show the app to the association as soon as it runs publicly, and that comes with part 8, which also completes the material of the exam. Before that, the [competence grid](../competences/) shows you where you stand. If you want to know how libraries cache data from the server, read the [deep dive on server state libraries](../server-state/).
 :::

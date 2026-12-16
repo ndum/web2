@@ -59,7 +59,7 @@ const TEXT = {
         'mit FavoritesView, ' +
         '/association mit AssociationView, /login mit LoginView, die Catch-all-Route mit NotFoundView und /team mit TeamLayout. ' +
         'TeamLayout hat eine eigene RouterView mit den Kindrouten für die Ausleihen und die Rückgaben. ' +
-        'Die Karte von /team trägt die Marke nur Team, die drei Karten des Teams sind gestrichelt, weil sie erst bei Bedarf laden, ' +
+        'Die Karte von /team trägt den Hinweis «nur Team», die drei Karten des Teams sind gestrichelt, weil sie erst bei Bedarf laden, ' +
         'und neben der Catch-all-Route steht, dass sie alle anderen Adressen fängt.',
       root: ['App', 'RouterView'],
       routes: [
@@ -85,8 +85,8 @@ const TEXT = {
         'Im Band der Guards laufen onBeforeRouteLeave in der Seite, die man verlässt, beforeEach für jede Navigation, ' +
         'beforeEnter nur beim Betreten einer Route, das Laden der Komponenten und beforeResolve. ' +
         'Im zweiten Band ist die Navigation bestätigt, afterEach läuft, und das DOM zeigt die neue Seite. ' +
-        'Rechts führen Pfeile von einer Klammer um die Guards zu zwei Karten. Jeder Guard bricht die Navigation mit false ab und ' +
-        'leitet mit einer Route auf eine neue Navigation um.',
+        'Rechts führen Pfeile von einer Klammer um die Guards zu zwei Karten. Jeder Guard kann die Navigation mit false abbrechen ' +
+        'oder mit einer Route auf eine neue Navigation umleiten.',
       start: ['Navigation beginnt', 'RouterLink, router.push'],
       guards: 'Guards',
       guardSteps: [
@@ -99,7 +99,7 @@ const TEXT = {
       confirmed: 'Bestätigt',
       confirmedSteps: [
         ['Navigation bestätigt', 'die Adresse ändert sich', 'check'],
-        ['afterEach', 'Titel, Fokus, hält nichts mehr auf', 'flag'],
+        ['afterEach', 'Titel, Fokus, kann nicht mehr abbrechen', 'flag'],
         ['DOM aktualisiert', 'die neue Seite erscheint', 'browser'],
       ],
       cancel: ['Navigation abgebrochen', 'return false'],
@@ -133,13 +133,13 @@ const TEXT = {
       },
     },
     tree: {
-      title: 'The routes of the case app',
+      title: 'The routes of the running case app',
       desc:
         'A tree with App and its RouterView at the top. Below it hang the routes / with CatalogView, /items/:id with ItemView, ' +
         '/favorites with FavoritesView, ' +
         '/association with AssociationView, /login with LoginView, the catch-all route with NotFoundView and /team with TeamLayout. ' +
         'TeamLayout has a RouterView of its own with the child routes for loans and returns. ' +
-        'The card of /team carries the tag team only, the three cards of the team are dashed because they load on demand, ' +
+        'The card of /team carries the tag "team only", the three cards of the team are dashed because they load on demand, ' +
         'and next to the catch-all route it says that it catches every other address.',
       root: ['App', 'RouterView'],
       routes: [
@@ -165,8 +165,8 @@ const TEXT = {
         'In the band of the guards, onBeforeRouteLeave runs in the page being left, beforeEach for every navigation, ' +
         'beforeEnter only when a route is entered, the components are loaded and beforeResolve runs. ' +
         'In the second band the navigation is confirmed, afterEach runs and the DOM shows the new page. ' +
-        'On the right, arrows lead from a bracket around the guards to two cards. Every guard cancels the navigation with false and ' +
-        'redirects to a new navigation with a route.',
+        'On the right, arrows lead from a bracket around the guards to two cards. Every guard can cancel the navigation with false or ' +
+        'redirect it with a route.',
       start: ['Navigation starts', 'RouterLink, router.push'],
       guards: 'Guards',
       guardSteps: [
@@ -179,7 +179,7 @@ const TEXT = {
       confirmed: 'Confirmed',
       confirmedSteps: [
         ['Navigation confirmed', 'the address changes', 'check'],
-        ['afterEach', 'title, focus, stops nothing', 'flag'],
+        ['afterEach', 'title, focus, can no longer cancel', 'flag'],
         ['DOM updated', 'the new page appears', 'browser'],
       ],
       cancel: ['Navigation cancelled', 'return false'],

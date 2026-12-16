@@ -1,6 +1,6 @@
 ---
 title: Daten von einer API
-description: Die Kurs-API, Daten in Actions laden, Lade-, Fehler- und leere Zustände, Anfragen als JSON senden, die Anmeldung bei der API, die vorherige Anfrage abbrechen, die Adresse der API und CORS.
+description: Die Kurs-API, Daten in Actions laden, Lade-, Fehler- und leere Zustände, Anfragen als JSON senden, die Anmeldung bei der API, den vorherigen Aufruf abbrechen, die Adresse der API und CORS.
 sidebar:
   order: 3
 ---
@@ -23,7 +23,7 @@ Nach diesem Kapitel kannst du
 - die Routen der Kurs-API lesen und die API starten,
 - Daten in einer Action laden und Lade-, Fehler- und leere Zustände zeigen,
 - Daten als JSON senden und die Antworten der API auswerten,
-- eine Anfrage mit `AbortController` abbrechen,
+- einen Aufruf von `fetch` mit `AbortController` abbrechen,
 - die Adresse der API einstellen und erklären, wann CORS nötig ist.
 :::
 
@@ -54,7 +54,7 @@ Wie der kleine Server wartet die API mit `?delay=2000` zwei Sekunden und antwort
 
 ## Laden in einer Action
 
-Daten vom Server lädt eine Action des Stores. Der Store hält neben den Daten den Status der Anfrage, und jede Seite zeigt für jeden Status etwas. `fetch` lehnt nur ab, wenn gar keine Antwort kommt, einen Status wie 503 prüft die Action selbst, wie in Kapitel 1.4.
+Daten vom Server lädt eine Action des Stores. Der Store hält neben den Daten den Status des Ladens, und jede Seite zeigt für jeden Status etwas. `fetch` lehnt nur ab, wenn gar keine Antwort kommt, einen Status wie 503 prüft die Action selbst, wie in Kapitel 1.4.
 
 ::playground{dir="examples/07-state/load-in-action"}
 
@@ -62,7 +62,7 @@ Der Playground hat keinen Server. Die Datei `mock-api.js` spielt darum die Kurs-
 
 ## Anfragen senden
 
-Eine Anfrage geht mit `method: 'POST'` an die API. Der Inhalt steht als JSON in `body`, und der Kopf `Content-Type` sagt der API, dass es JSON ist. Die Kurs-API nimmt nur JSON an und antwortet sonst mit 415.
+Eine Anfrage geht mit `method: 'POST'` an die API. Der Inhalt steht als JSON in `body`, und der Header `Content-Type` sagt der API, dass es JSON ist. Die Kurs-API nimmt nur JSON an und antwortet sonst mit 415.
 
 ::playground{dir="examples/07-state/send-request"}
 
@@ -70,29 +70,29 @@ Die Antwort sagt mit ihrem Status, wie es ausging. 201 heisst angelegt, 422 heis
 
 ## Die Anmeldung bei der Kurs-API
 
-Die Kurs-API simuliert die Anmeldung mit der Mitgliedernummer, ein Passwort kennt sie nicht. Nach `POST /session` setzt sie ein Cookie, und der Browser schickt es bei jeder weiteren Anfrage an dieselbe Adresse mit. So weiss die API, wer eine Anfrage sendet. Der Store der Anmeldung sieht dieses Cookie nicht, er merkt sich nur das Mitglied aus der Antwort.
+Die Kurs-API simuliert die Anmeldung mit der Mitgliedernummer, ein Passwort kennt sie nicht. Nach `POST /session` setzt sie ein Cookie, und der Browser schickt es bei jedem weiteren Aufruf an denselben Host mit. So weiss die API, von wem ein Aufruf kommt. Der Store der Anmeldung sieht dieses Cookie nicht, er merkt sich nur das Mitglied aus der Antwort.
 
 ::code{file="case/07-state/{lang}/src/stores/auth.js" lines="21-28"}
 
 Den Bereich des Teams schützt jetzt auch der Server. Eine Rückgabe ohne Konto des Teams lehnt die API mit 403 ab, egal was der Guard im Browser zeigt. Kapitel 7.4 erklärt, warum das Cookie für die Anmeldung besser passt als der Speicher des Browsers.
 
-## Die vorherige Anfrage abbrechen
+## Den vorherigen Aufruf abbrechen
 
-Kapitel 5.2 hat veraltete Antworten mit einer Aufräumfunktion übergangen. Mit einem `AbortController` aus Kapitel 1.4 bricht dieselbe Aufräumfunktion die alte Anfrage ab, statt ihre Antwort nur zu übergehen.
+Kapitel 5.2 hat veraltete Antworten mit einer Aufräumfunktion übergangen. Mit einem `AbortController` aus Kapitel 1.4 bricht dieselbe Aufräumfunktion den alten Aufruf ab, statt seine Antwort nur zu übergehen.
 
 ::playground{dir="examples/07-state/abort-previous"}
 
-Klickst du schnell mehrmals auf «Nächstes Ding», meldet die Konsole die abgebrochenen Anfragen, und nur die letzte Antwort erscheint. Ein abgebrochener Aufruf von `fetch` lehnt mit einem `AbortError` ab, und die Seite übergeht ihn. Wie in Kapitel 1.4 bricht `AbortSignal.timeout` eine Anfrage ab, die zu lange dauert.
+Klickst du schnell mehrmals auf «Nächstes Ding», meldet die Konsole die abgebrochenen Aufrufe, und nur die letzte Antwort erscheint. Ein abgebrochener Aufruf von `fetch` lehnt mit einem `AbortError` ab, und die Seite übergeht ihn. Wie in Kapitel 1.4 bricht `AbortSignal.timeout` einen Aufruf ab, der zu lange dauert.
 
 ## Die Adresse der API und CORS
 
-Die Projekte dieses Teils lesen die Adresse der API aus `VITE_API_URL` und nehmen sonst `/api/de`. Der Proxy von Vite aus Kapitel 6.2 leitet alles unter `/api` an die Kurs-API weiter. Für den Browser liegen App und API damit auf derselben Adresse.
+Die Projekte dieses Teils lesen die Adresse der API aus `VITE_API_URL` und nehmen sonst `/api/de`. Der Proxy von Vite aus Kapitel 6.2 leitet alles unter `/api` an die Kurs-API weiter. Für den Browser liegen App und API damit auf derselben Origin.
 
 ::code{file="exercises/07-state/api/solution/{lang}/.env.example"}
 
-![Der Weg einer Anfrage. Drei Bereiche von oben nach unten zeigen den Browser mit der Seite von localhost\:5173, Vite auf Port 5173 und die Kurs-API auf Port 3000. Im Browser ruft eine Komponente eine Action des Stores auf, und der Store schickt fetch an /api/de/items. Der Proxy von Vite nimmt die Anfrage an und leitet alles unter /api an die Kurs-API weiter. Die API beantwortet GET /de/items mit dem Katalog und hält Rückgaben und Anfragen in storage/state.json fest. Die Antwort nimmt denselben Weg zurück. Rechts führt ein gestrichelter Pfeil vom Store an Vite vorbei direkt an localhost\:3000. Dieser Weg geht an eine andere Adresse und braucht darum CORS.](../../../assets/figures/de/p7c3-request-path.svg)
+![Der Weg eines Aufrufs von fetch. Drei Bereiche von oben nach unten zeigen den Browser mit der Seite von localhost\:5173, Vite auf Port 5173 und die Kurs-API auf Port 3000. Im Browser ruft eine Komponente eine Action des Stores auf, und der Store schickt fetch an /api/de/items. Der Proxy von Vite nimmt den Aufruf an und leitet alles unter /api an die Kurs-API weiter. Die API beantwortet GET /de/items mit dem Katalog und hält Rückgaben und Reservationsanfragen in storage/state.json fest. Die Antwort nimmt denselben Weg zurück. Rechts führt ein gestrichelter Pfeil vom Store an Vite vorbei direkt an localhost\:3000. Dieser Weg geht an eine andere Origin und braucht darum CORS.](../../../assets/figures/de/p7c3-request-path.svg)
 
-Ruft die App die API direkt unter `http://localhost:3000/de` auf, geht die Anfrage an einen anderen Port und damit an eine andere Origin. Laut [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS) schränkt der Browser solche Anfragen aus Skripten ein. Er gibt die Antwort nur heraus, wenn der Server die Origin der Seite mit dem Kopf `Access-Control-Allow-Origin` erlaubt. Für Anfragen mit JSON fragt der Browser vorher mit `OPTIONS` nach, ob Methode und Kopfzeilen erlaubt sind. Bei einer einfachen Anfrage bearbeitet der Server sie trotzdem, der Browser hält nur die Antwort zurück. Die Kurs-API erlaubt die Adressen von Vite auf den Ports 5173 und 4173. Mit Cookies braucht es zusätzlich `credentials: 'include'` in `fetch` und die Erlaubnis des Servers, darum bleiben die Projekte beim Proxy.
+Ruft die App die API direkt unter `http://localhost:3000/de` auf, geht der Aufruf an einen anderen Port und damit an eine andere Origin. Laut [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS) schränkt der Browser solche HTTP-Anfragen aus Skripten ein. Er gibt die Antwort nur heraus, wenn der Server die Origin der Seite mit dem Header `Access-Control-Allow-Origin` erlaubt. Für HTTP-Anfragen, die JSON mit `Content-Type: application/json` senden oder `DELETE` verwenden, fragt der Browser vorher mit `OPTIONS` nach, ob Methode und Header erlaubt sind. Eine einfache HTTP-Anfrage ohne diese Vorabfrage, etwa ein `GET` für den Katalog, bearbeitet der Server trotzdem, der Browser hält nur die Antwort zurück. Die Kurs-API erlaubt die Origins von Vite auf den Ports 5173 und 4173. Mit Cookies braucht es zusätzlich `credentials: 'include'` in `fetch` und die Erlaubnis des Servers, darum bleiben die Projekte beim Proxy.
 
 ## Im Code
 
@@ -100,7 +100,7 @@ Arbeite mit den Beispielen dieses Kapitels. Lies den Code und schreib auf, was d
 
 1. Wähl im ersten Beispiel «langsam» und gleich danach «mit Fehler». Welcher Zustand bleibt am Ende stehen?
 2. Sende im Beispiel mit der Anfrage zweimal dieselben Tage. Was antwortet die Attrappe der API beim zweiten Mal?
-3. Nimm im selben Beispiel den Kopf `Content-Type` weg. Die Attrappe merkt es nicht, was würde die Kurs-API antworten?
+3. Nimm im selben Beispiel den Header `Content-Type` weg. Die Attrappe merkt es nicht, was würde die Kurs-API antworten?
 4. Nimm im Beispiel zum Abbrechen die Zeile mit `onWatcherCleanup` weg und klick schnell mehrmals. Welches Ding steht am Ende als Überschrift?
 
 ## Aufgaben
@@ -149,9 +149,9 @@ Ein Abbruch ist kein Fehler, darum setzt die Action dafür keinen Status. Ohne A
 | Fehler | Was hilft |
 |---|---|
 | Ein Status wie 500 erscheint als Erfolg. | `fetch` lehnt nur ohne Antwort ab. `response.ok` prüfen. |
-| Die Kurs-API antwortet mit 415. | Der Kopf `Content-Type: application/json` fehlt, oder der Inhalt ist kein JSON. |
-| Die Konsole meldet, dass CORS eine Anfrage blockiert. | Die App ruft die API auf einer anderen Origin auf. Den Proxy verwenden oder die Origin auf dem Server erlauben. |
-| Nach dem Verlassen einer Seite setzt eine späte Antwort noch einen Zustand. | Die Anfrage mit einem `AbortController` abbrechen, wenn die Seite verschwindet. |
+| Die Kurs-API antwortet mit 415. | Der Header `Content-Type: application/json` fehlt, oder der Inhalt ist kein JSON. |
+| Die Konsole meldet, dass CORS einen Aufruf blockiert. | Die App ruft die API auf einer anderen Origin auf. Den Proxy verwenden oder die Origin auf dem Server erlauben. |
+| Nach dem Verlassen einer Seite setzt eine späte Antwort noch einen Zustand. | Den Aufruf mit einem `AbortController` abbrechen, wenn die Seite verschwindet. |
 | Ein KI-Assistent verlässt sich nur auf die Prüfung im Formular. | Der Server prüft jede Anfrage noch einmal, die App zeigt seine Meldungen. |
 
 ## Selbstcheck
@@ -163,10 +163,10 @@ Ein Abbruch ist kein Fehler, darum setzt die Action dafür keinen Status. Ohne A
 4. Warum braucht die App mit dem Proxy von Vite kein CORS?
 
 :::solution[Antworten]
-1. `fetch` lehnt nur ab, wenn keine Antwort kommt oder die Anfrage abgebrochen wird. Jeden Status prüft die Action mit `response.ok` selbst.
+1. `fetch` lehnt nur ab, wenn keine Antwort kommt oder der Aufruf abgebrochen wird. Jeden Status prüft die Action mit `response.ok` selbst.
 2. 201 heisst angelegt, 401 fehlende Anmeldung, 409 ein Konflikt mit schon angefragten Tagen und 422 Felder, die nicht stimmen.
 3. Jeder kann Anfragen ohne die App senden, und Konflikte mit Anfragen anderer kennt nur der Server.
-4. Für den Browser gehen alle Anfragen an die Adresse der App. Erst Vite leitet sie an die API weiter, und der Browser sieht keine andere Origin.
+4. Für den Browser gehen alle Aufrufe an die Origin der App. Erst Vite leitet sie an die API weiter, und der Browser sieht keine andere Origin.
 :::
 ::::
 

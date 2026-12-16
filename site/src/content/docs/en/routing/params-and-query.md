@@ -61,11 +61,11 @@ The part after the question mark is the query. It suits values that change a pag
 
 The search field binds a computed value with `get` and `set`. `get` reads the text from the address, and `set` writes every change back with `router.replace`. `replace` replaces the current entry of the history. Otherwise every keystroke would add a new entry, and the back button would go back letter by letter. A value of `undefined` removes the key from the address altogether.
 
-In the running case app, search text, category and sort order move into the query. The search field writes to the address only after the pause of 300 milliseconds from chapter 5.2, while category and sort order go there right away. The three values no longer need the browser storage from part 5. A reload keeps the address, the back button restores it, and a link passes it on.
+In the running case app, search text, category and sort order move into the query. The search field writes to the address only after the pause of 300 milliseconds from chapter 5.2, while category and sort order go there right away. Search text and category no longer need the browser storage from part 5. A reload keeps the address, the back button restores it, and a link passes it on.
 
 ## Navigating in code
 
-Sometimes code leads to the next page instead of a link, for example after a form has been sent. `useRouter` returns the router, and `router.push` takes the same targets as `RouterLink`.
+Sometimes the code itself changes the page, for example after a form has been sent. `useRouter` returns the router, and `router.push` takes the same targets as `RouterLink`.
 
 ::playground{dir="examples/06-routing/navigate-in-code"}
 

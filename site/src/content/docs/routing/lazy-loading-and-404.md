@@ -29,7 +29,7 @@ Nach diesem Kapitel kannst du
 
 ## Eine Seite für unbekannte Adressen
 
-Passt keine Route auf eine Adresse, zeigt `RouterView` nichts, und Vue Router meldet in der Konsole `No match found for location with path`. Die [Dokumentation](https://router.vuejs.org/guide/essentials/dynamic-matching.html) fängt solche Adressen mit einer Route, deren Parameter einen eigenen regulären Ausdruck hat.
+Passt keine Route auf eine Adresse, zeigt `RouterView` nichts, und Vue Router meldet in der Konsole `No match found for location` mit dem Code `VUE_ROUTER_R0004`. Laut [Dokumentation](https://router.vuejs.org/guide/essentials/dynamic-matching.html) fängt eine Route mit einem Parameter, der einen eigenen regulären Ausdruck hat, solche Adressen.
 
 ::playground{dir="examples/06-routing/not-found"}
 
@@ -76,7 +76,7 @@ Im Beispiel beginnt die Seite eines Dings oben, auch wenn du weit unten in der L
 
 Bei einer SPA lädt der Browser keine neue Seite, und ein Screenreader bemerkt den Wechsel nicht von selbst. In einer [Nutzerstudie von Gatsby](https://v2.gatsbyjs.com/blog/2019-07-11-user-testing-accessible-client-routing) mit Menschen mit Behinderungen schnitt der Fokus auf der Überschrift der neuen Seite am besten ab. Die Überschrift bekommt dafür `tabindex="-1"`, damit sie den Fokus annehmen kann, ohne in der Reihenfolge der Tabulatortaste zu erscheinen. Gesetzt wird der Fokus nach `await nextTick()`, denn `afterEach` läuft, bevor Vue die neue Seite rendert. Beim ersten Laden steht `from` auf `START_LOCATION`, dann bleibt der Fokus, wo der Browser ihn hat.
 
-Die Fallbeispiel-App fragt vorher, ob die neue Seite den Fokus schon selbst in `main` gesetzt hat. Der Katalog tut das mit seinem Suchfeld aus Kapitel 5.3 und behält es. Die Seite eines Dings setzt ihren Titel selbst, denn den Namen des Dings kennt erst sie. Kapitel 8.5 kommt auf weitere Techniken zurück, etwa eine Live-Region, die den Titel der neuen Seite ansagt.
+Die Fallbeispiel-App fragt vorher, ob die neue Seite den Fokus schon selbst in `main` gesetzt hat. Der Katalog tut das mit seinem Suchfeld aus Kapitel 5.3 und behält es. Die Seite eines Dings setzt ihren Titel selbst, denn den Namen des Dings kennt erst sie. Kapitel 8.5 kommt auf weitere Techniken zurück, etwa den Link zum Überspringen der Navigation und den Fokus auf der Karte nach dem Zurück-Knopf.
 
 ## Im Code
 
@@ -130,10 +130,10 @@ Setz nach jeder Navigation den Titel des Tabs auf den Titel aus `meta` mit « ·
 
 | Fehler | Was hilft |
 |---|---|
-| Vue Router meldet `Catch all routes ("*") must now be defined using a param with a custom regexp.` | `path: '*'` stammt aus Vue Router 3. Die Route heisst jetzt `/:pathMatch(.*)*`. |
 | Eine Route lädt ihre Komponente mit `defineAsyncComponent`. | Laut Dokumentation gehört in eine Route eine einfache Funktion mit `import()`, keine asynchrone Komponente. |
 | Der Fokus landet nach einem Wechsel nirgends. | Die Überschrift braucht `tabindex="-1"`, und der Fokus wartet mit `nextTick` auf die neue Seite. |
 | Nach dem Zurück-Knopf steht die Liste oben statt an der alten Stelle. | `scrollBehavior` gibt `savedPosition` zurück, wenn es sie gibt. |
+| Ein KI-Assistent schreibt für unbekannte Adressen `path: '*'` aus Vue Router 3, und Vue Router meldet `Catch all routes ("*") must now be defined using a param with a custom regexp.` | Seit Vue Router 4 heisst die Route für alle unbekannten Adressen `/:pathMatch(.*)*`. |
 
 ## Selbstcheck
 

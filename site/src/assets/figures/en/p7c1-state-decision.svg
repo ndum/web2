@@ -60,7 +60,7 @@
 <rect class="d-shadow" x="400" y="225.5" width="248" height="48" rx="10"/>
 <rect class="d-tile" x="400" y="224" width="248" height="48" rx="10"/>
 <g class="d-icon" transform="translate(412 239) scale(0.75)"><rect x="3.5" y="7" width="17" height="13" rx="2"/><path d="M8 7V4h3v3M13 7V4h3v3"/></g>
-<text class="d-title" x="440" y="245" text-anchor="start">Local in the component</text>
+<text class="d-title" x="440" y="245" text-anchor="start">Local to the component</text>
 <text class="d-code" x="440" y="261" text-anchor="start">ref</text>
 <rect class="d-shadow" x="400" y="309.5" width="248" height="48" rx="10"/>
 <rect class="d-tile" x="400" y="308" width="248" height="48" rx="10"/>

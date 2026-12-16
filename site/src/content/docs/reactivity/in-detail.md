@@ -34,7 +34,7 @@ In Teil 3 hast du gesehen, dass Vue eine Komponente neu rendert, sobald sich ein
 
 In einer Komponente gibt es mehrere Effekte. Die Render-Funktion, die der Compiler aus dem Template erzeugt, ist einer. Jeder berechnete Wert ist ein weiterer, und die Watcher aus dem nächsten Kapitel gehören auch dazu.
 
-![Abhängigkeiten verfolgen und auslösen. Vier Karten in einer Reihe, das Ref favorites, der berechnete Wert favoriteCount, die Render-Funktion von AppHeader und die Seite mit dem Text 3 Favoriten. Pfeile über der Reihe zeigen, wer wen liest. Die Render-Funktion liest favoriteCount, favoriteCount liest favorites, und Vue merkt sich jede dieser Abhängigkeiten. Pfeile unter der Reihe zeigen, was die Änderung favorites.value.push(3) auslöst. Vue markiert favoriteCount als veraltet, lässt die Render-Funktion neu laufen, und die Seite zeigt den neuen Wert.](../../../assets/figures/de/p5c1-dependencies.svg)
+![Abhängigkeiten verfolgen, Effekte auslösen. Vier Karten in einer Reihe, das Ref favorites, der berechnete Wert favoriteCount, die Render-Funktion von AppHeader und die Seite mit dem Text 3 Favoriten. Pfeile über der Reihe zeigen, wer wen liest. Die Render-Funktion liest favoriteCount, favoriteCount liest favorites, und Vue merkt sich jede dieser Abhängigkeiten. Pfeile unter der Reihe zeigen, was die Änderung favorites.value.push(3) auslöst. Vue markiert favoriteCount als veraltet, lässt die Render-Funktion neu laufen, und die Seite zeigt den neuen Wert.](../../../assets/figures/de/p5c1-dependencies.svg)
 
 Die Abbildung zeigt den Zähler der Favoriten. Die Render-Funktion von `AppHeader` liest den berechneten Wert `favoriteCount`, und dieser liest das Ref `favorites`. Vue merkt sich beide Abhängigkeiten. Ergänzt `push` einen Favoriten, markiert Vue `favoriteCount` als veraltet und führt die Render-Funktion erneut aus. Sie liest `favoriteCount`, der jetzt neu rechnet, und die Seite zeigt den neuen Wert.
 
@@ -96,7 +96,7 @@ Nach beiden Klicks zeigt die Kopie von `query` weiter einen leeren Text, das Ref
 
 ## Grosse Daten mit shallowRef
 
-Ein Ref mit einem Array von Objekten macht auch die Objekte darin reaktiv, sobald jemand sie liest. Jeder Zugriff auf ein Feld läuft dann durch einen Proxy, der Abhängigkeiten notiert. Die [Dokumentation](https://vuejs.org/guide/best-practices/performance.html#reduce-reactivity-overhead-for-large-immutable-structures) nennt den Aufwand spürbar, wenn ein einziges Rendern mehr als 100'000 Felder in grossen, verschachtelten Arrays liest. Für solche Daten gibt es `shallowRef`. Es verfolgt nur `.value` selbst, und was darin steckt, bleibt ein gewöhnliches Objekt.
+Ein Ref mit einem Array von Objekten macht auch die Objekte darin reaktiv, sobald jemand sie liest. Jeder Zugriff auf ein Feld läuft dann durch einen Proxy, der Abhängigkeiten notiert. Die [Dokumentation](https://vuejs.org/guide/best-practices/performance.html#reduce-reactivity-overhead-for-large-immutable-structures) nennt den Aufwand spürbar, wenn ein einziges Rendern mehr als 100’000 Felder in grossen, verschachtelten Arrays liest. Für solche Daten gibt es `shallowRef`. Es verfolgt nur `.value` selbst, und was darin steckt, bleibt ein gewöhnliches Objekt.
 
 ::playground{dir="examples/05-reactivity/shallow-ref"}
 
@@ -117,7 +117,7 @@ Arbeite mit den Beispielen dieses Kapitels. Lies den Code und schreib auf, was d
 1. Ergänze im Beispiel zur Fehlersuche im Template einen Absatz mit `{{ query }}`. Was meldet die Konsole jetzt beim Klick auf «Suchtext ändern»?
 2. Mach im Beispiel mit der Kopie aus `copiedCount` eine Funktion, die die Länge zurückgibt, und ruf sie im Template auf. Was zeigt die Zeile nach zwei Klicks, und warum?
 3. Ersetze im Beispiel mit `shallowRef` den Aufruf durch `ref`. Was ändert sich beim Knopf «Im Array ergänzen»?
-4. Ruf im Beispiel zu `nextTick` in `add` den Zähler dreimal hintereinander mit `count.value++` auf. Was steht danach im Protokoll?
+4. Erhöhe im Beispiel zu `nextTick` in `add` den Zähler dreimal hintereinander mit `count.value++`. Was steht danach im Protokoll?
 
 ## Aufgaben
 
@@ -193,5 +193,5 @@ Der Katalog ändert sich nur als Ganzes, wenn ein Ding zurückkommt. Lege `catal
 ::::
 
 :::assignment
-Der Zähler stimmt wieder, und die App hält die Verbindung zu ihrem Zustand. Am Tresen ist der Wunsch aus Teil 4 geblieben. «Nach dem Neuladen fängt die Suche immer von vorne an.» Damit sich die App die Suche merkt, muss sie bei jeder Änderung etwas ausserhalb der Komponente tun und in den Speicher des Browsers schreiben. Dafür gibt es Watcher, das nächste Kapitel.
+Der Zähler stimmt wieder, und die App hält die Verbindung zu ihrem Zustand. Am Tresen ist der Wunsch aus Teil 4 geblieben. «Nach dem Neuladen fängt die Suche immer von vorne an.» Damit sich die App die Suche merkt, muss sie bei jeder Änderung etwas ausserhalb der Komponente tun und in den Speicher des Browsers schreiben. Dafür gibt es Watcher, und um sie geht es im nächsten Kapitel.
 :::

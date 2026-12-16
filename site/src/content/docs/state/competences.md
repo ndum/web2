@@ -20,7 +20,7 @@ Mit diesem Raster schätzt du ein, ob du für die Prüfung und das Projekt berei
 | Stores testen | Teste einen Store mit einem frischen Pinia für jeden Test. | [Pinia](../pinia/#stores-testen) |
 | Daten in einer Action laden und jeden Zustand zeigen | Lade den Katalog in einer Action und zeig Laden, Fehler und Liste. | [Daten von einer API](../data-from-an-api/#laden-in-einer-action) |
 | Daten als JSON senden und Antworten auswerten | Schick eine Anfrage mit `POST` und zeig die Meldungen bei 422 und 409. | [Daten von einer API](../data-from-an-api/#anfragen-senden) |
-| eine Anfrage abbrechen | Brich das Laden ab, wenn jemand die Seite vorher verlässt. | [Daten von einer API](../data-from-an-api/#die-vorherige-anfrage-abbrechen) |
+| einen Aufruf von `fetch` abbrechen | Brich das Laden ab, wenn jemand die Seite vorher verlässt. | [Daten von einer API](../data-from-an-api/#den-vorherigen-aufruf-abbrechen) |
 | die Adresse einer API einstellen und CORS erklären | Erkläre, warum die App mit dem Proxy von Vite kein CORS braucht. | [Daten von einer API](../data-from-an-api/#die-adresse-der-api-und-cors) |
 | Werte im Speicher des Browsers halten | Halte die Favoriten im `localStorage` und einen Entwurf im `sessionStorage`. | [Persistenz](../persistence/#favoriten-im-localstorage) |
 | mehrere Tabs abgleichen | Lass einen Store auf das Event `storage` hören. | [Persistenz](../persistence/#mehrere-tabs) |
@@ -39,10 +39,16 @@ npm install
 npm test
 ```
 
-Für die App startest du die Kurs-API in einem Terminal, im Kursrepo im Ordner `api`, und Vite in einem zweiten.
+Für die App startest du die Kurs-API in einem Terminal im Kursrepo.
 
 ```bash
+cd api
 npm start
+```
+
+In einem zweiten Terminal startest du Vite im Ordner der App.
+
+```bash
 npm run dev
 ```
 

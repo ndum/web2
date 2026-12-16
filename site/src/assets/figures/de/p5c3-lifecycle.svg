@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 578" role="img" aria-labelledby="p5c3-lifecycle-de-title p5c3-lifecycle-de-desc">
 <title id="p5c3-lifecycle-de-title">Der Lebenszyklus einer Komponente</title>
-<desc id="p5c3-lifecycle-de-desc">Eine Zeitachse von oben nach unten in drei Bändern. Beim Einhängen läuft zuerst setup, dann onBeforeMount, dann onMounted, ab hier steht die Komponente im DOM. Bei jeder Änderung des Zustands folgen onBeforeUpdate und onUpdated, ein Pfeil führt von onUpdated zurück zu onBeforeUpdate. Wenn die Komponente verschwindet, folgen onBeforeUnmount und onUnmounted. Rechts steht neben setup, dass dort der Zustand entsteht und es noch kein DOM gibt, neben onMounted, dass dort Fokus, Messen und Listener hingehören, neben den beiden Hooks für Updates, dass sie bei jeder Änderung laufen, und neben onUnmounted, dass dort Listener und Timer aufgeräumt werden.</desc>
+<desc id="p5c3-lifecycle-de-desc">Eine Zeitachse von oben nach unten in drei Bändern. Beim Einhängen läuft zuerst setup, dann onBeforeMount, dann onMounted, ab hier steht die Komponente im DOM. Bei jeder Änderung des Zustands folgen onBeforeUpdate und onUpdated, ein Pfeil führt von onUpdated zurück zu onBeforeUpdate. Wenn die Komponente verschwindet, folgen onBeforeUnmount und onUnmounted. Rechts steht neben setup, dass dort der Zustand entsteht und es noch kein DOM gibt, neben onMounted, dass dort der Fokus, das Messen von Grössen und Listener hingehören, neben den beiden Hooks für Updates, dass sie bei jeder Änderung laufen, und neben onUnmounted, dass dort Listener und Timer aufgeräumt werden.</desc>
 <defs><marker id="p5c3-lifecycle-de-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p5c3-lifecycle-de-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-accent" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p5c3-lifecycle-de-head-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-violet" d="M 0 1 L 9 5 L 0 9 z"/></marker></defs>
 <rect class="d-ground" x="0" y="0" width="680" height="578" rx="14"/>
 <rect class="d-band d-band-1" x="16" y="16" width="648" height="210" rx="12"/>
@@ -17,7 +17,7 @@
 <path class="d-arrow" d="M 140 487.5 L 140 504" marker-end="url(#p5c3-lifecycle-de-head)"/>
 <path class="d-arrow" d="M 240 358 L 268 358 L 268 300 L 244 300" marker-end="url(#p5c3-lifecycle-de-head)"/>
 <text class="d-sub" x="304" y="78" text-anchor="start">Zustand anlegen, noch kein DOM</text>
-<text class="d-sub" x="304" y="194" text-anchor="start">DOM ist da, Fokus, Messen, Listener</text>
+<text class="d-sub" x="304" y="194" text-anchor="start">DOM ist da, Fokus, Grösse messen, Listener</text>
 <text class="d-sub" x="304" y="333" text-anchor="start">bei jeder Änderung des Zustands</text>
 <text class="d-sub" x="304" y="530" text-anchor="start">aufräumen, Listener und Timer entfernen</text>
 <rect class="d-shadow" x="40" y="57.5" width="200" height="36" rx="10"/>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 648" role="img" aria-labelledby="p6c4-flow-en-title p6c4-flow-en-desc">
 <title id="p6c4-flow-en-title">The navigation flow</title>
-<desc id="p6c4-flow-en-desc">A sequence from top to bottom in two bands. A navigation starts with a RouterLink or router.push. In the band of the guards, onBeforeRouteLeave runs in the page being left, beforeEach for every navigation, beforeEnter only when a route is entered, the components are loaded and beforeResolve runs. In the second band the navigation is confirmed, afterEach runs and the DOM shows the new page. On the right, arrows lead from a bracket around the guards to two cards. Every guard cancels the navigation with false and redirects to a new navigation with a route.</desc>
+<desc id="p6c4-flow-en-desc">A sequence from top to bottom in two bands. A navigation starts with a RouterLink or router.push. In the band of the guards, onBeforeRouteLeave runs in the page being left, beforeEach for every navigation, beforeEnter only when a route is entered, the components are loaded and beforeResolve runs. In the second band the navigation is confirmed, afterEach runs and the DOM shows the new page. On the right, arrows lead from a bracket around the guards to two cards. Every guard can cancel the navigation with false or redirect it with a route.</desc>
 <defs><marker id="p6c4-flow-en-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p6c4-flow-en-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-accent" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p6c4-flow-en-head-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-violet" d="M 0 1 L 9 5 L 0 9 z"/></marker></defs>
 <rect class="d-ground" x="0" y="0" width="680" height="648" rx="14"/>
 <rect class="d-band d-band-2" x="16" y="82" width="648" height="328" rx="12"/>
@@ -67,7 +67,7 @@
 <rect class="d-tile" x="32" y="516" width="300" height="44" rx="10"/>
 <g class="d-icon" transform="translate(44 529) scale(0.75)"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></g>
 <text class="d-title" x="72" y="535" text-anchor="start">afterEach</text>
-<text class="d-sub" x="72" y="551" text-anchor="start">title, focus, stops nothing</text>
+<text class="d-sub" x="72" y="551" text-anchor="start">title, focus, can no longer cancel</text>
 <rect class="d-shadow" x="32" y="577.5" width="300" height="44" rx="10"/>
 <rect class="d-tile" x="32" y="576" width="300" height="44" rx="10"/>
 <g class="d-icon" transform="translate(44 589) scale(0.75)"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M6.5 6.5h.01M9.5 6.5h.01"/></g>

@@ -85,11 +85,11 @@ watch(
 
 Beim Start erscheint eine Zeile mit zwei leeren Werten, danach eine bei jeder Änderung am Suchfeld oder an der Kategorie. `watchEffect` ist kürzer, wenn der Code viele Werte liest. `watch` macht dagegen sichtbar, worauf der Code reagiert, liefert den alten Wert mit und läuft nur, wenn sich die Quelle wirklich ändert. Die Beispiele des Kurses verwenden meistens `watch`.
 
-Watcher, die du direkt in `<script setup>` anlegst, beendet Vue mit ihrer Komponente. Ein Watcher, der erst nach einem `await` entsteht, gehört zu keiner Komponente und bleibt bestehen. `watch` und `watchEffect` geben eine Funktion zurück, mit der du ihn dann selbst beendest.
+Watcher, die du direkt in `<script setup>` anlegst, beendet Vue mit ihrer Komponente. Ein Watcher, der erst in einem asynchronen Callback entsteht, etwa in `setTimeout`, gehört zu keiner Komponente und bleibt bestehen. `watch` und `watchEffect` geben eine Funktion zurück, mit der du ihn dann selbst beendest.
 
 ## Die Wahl zwischen computed und watch
 
-![computed oder watch. Ein Entscheidungsbaum mit zwei Fragen als Karten. Entsteht ein Wert aus anderen Werten, wie die Zahl der Treffer, dann computed. Soll sonst etwas ausserhalb der Komponente passieren, wie Speichern, der Titel des Tabs oder eine Anfrage an den Server, dann watch oder watchEffect. Reagiert der Code nur auf eine Handlung, wie einen Klick, dann eine Funktion für das Event.](../../../assets/figures/de/p5c2-computed-or-watch.svg)
+![computed oder watch. Ein Entscheidungsbaum mit zwei Fragen als Karten. Entsteht ein Wert aus anderen Werten, wie die Zahl der Treffer, dann computed. Soll eine Änderung sonst etwas ausserhalb der Komponente auslösen, etwa das Speichern, einen neuen Titel für den Tab oder das Laden vom Server, dann watch oder watchEffect. Reagiert der Code nur auf eine Handlung, wie einen Klick, dann eine Funktion für das Event.](../../../assets/figures/de/p5c2-computed-or-watch.svg)
 
 Die Abbildung fasst die Wahl in zwei Fragen. Ein Watcher, der aus anderen Refs einen Wert berechnet und in ein eigenes Ref schreibt, ist fast immer ein versteckter berechneter Wert. Er kann aus dem Takt geraten, etwa wenn er ohne `immediate` den Startwert verpasst. Die Pause bei der Suche ist eine Ausnahme. Das Ref, nach dem die Liste filtert, hängt nicht nur vom Suchtext ab, sondern auch von der Zeit, und Zeit kann `computed` nicht beobachten.
 
@@ -117,7 +117,7 @@ Speichere den Suchtext bei jeder Änderung mit `localStorage.setItem` unter dem 
 :::solution[Lösung]
 ::code{file="exercises/05-reactivity/watch/solution/{lang}/src/App.vue" lines="7-15"}
 
-`getItem` liefert `null`, wenn es den Schlüssel nicht gibt, und `?? ''` macht daraus einen leeren Text. `localStorage` speichert nur Texte, für den Suchtext passt das. Der Speicher gehört zur Adresse der Seite. Alle Projekte, die auf `localhost:5173` laufen, teilen sich darum dieselben Einträge. Du siehst sie in den DevTools des Browsers bei «Application», auf Deutsch «Anwendung», unter «Local Storage».
+`getItem` liefert `null`, wenn es den Schlüssel nicht gibt, und `?? ''` macht daraus einen leeren Text. `localStorage` speichert nur Texte, für den Suchtext passt das. Der Speicher gehört zur Origin der Seite, also zu Protokoll, Host und Port. Alle Projekte, die auf `localhost:5173` laufen, teilen sich darum dieselben Einträge. Du siehst sie in den DevTools des Browsers bei «Application», auf Deutsch «Anwendung», unter «Local Storage».
 :::
 ::::
 
@@ -170,5 +170,5 @@ Im Kasten «Jetzt da?» wählst du ein Ding, und die App fragt mit `checkAvailab
 ::::
 
 :::assignment
-Die App merkt sich die Suche, und die Liste wartet, bis jemand fertig getippt hat. Die Freiwilligen am Tresen stört etwas anderes, und Martina Hostettler gibt es weiter. «Wer den Katalog öffnet, muss zuerst ins Suchfeld klicken. Und der Dialog geht mit Escape nicht zu.» Dafür braucht die App Zugriff auf Elemente im DOM und den richtigen Moment im Leben einer Komponente, das nächste Kapitel.
+Die App merkt sich die Suche, und die Liste wartet, bis jemand fertig getippt hat. Die Freiwilligen am Tresen stört etwas anderes, und Martina Hostettler gibt es weiter. «Wer den Katalog öffnet, muss zuerst ins Suchfeld klicken. Und der Dialog geht mit Escape nicht zu.» Dafür braucht die App Zugriff auf Elemente im DOM und den richtigen Moment im Leben einer Komponente. Beides zeigt das nächste Kapitel.
 :::

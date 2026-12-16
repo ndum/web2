@@ -57,7 +57,7 @@ Ein JavaScript-Modul läuft nur einmal, und jede Komponente, die es importiert, 
 
 ::playground{dir="examples/07-state/reactive-module"}
 
-Die Vue-Dokumentation nennt den Haken. Jede Komponente, die das Modul importiert, kann den Zustand beliebig ändern, und in einer grossen App weiss bald niemand mehr, wer was geändert hat. Das Modul im Beispiel gibt die Anfragen darum mit `readonly` heraus und ändert sie nur in seinen Funktionen `add` und `remove`. Für Apps, die auf einem Server gerendert werden, taugt ein solches Modul nicht, weil sich dort alle Anfragen an den Server denselben Zustand teilen würden. Eine SPA wie die des Kurses betrifft das nicht.
+Die Vue-Dokumentation nennt den Haken. Jede Komponente, die das Modul importiert, kann den Zustand beliebig ändern, und in einer grossen App weiss bald niemand mehr, wer was geändert hat. Das Modul im Beispiel gibt die Anfragen darum mit `readonly` heraus und ändert sie nur in seinen Funktionen `add` und `remove`. Für Apps, die auf einem Server gerendert werden, taugt ein solches Modul nicht, weil sich dort alle Besucherinnen und Besucher denselben Zustand teilen würden. Eine SPA wie die des Kurses betrifft das nicht.
 
 ## Ohne Store auskommen
 
@@ -66,7 +66,7 @@ Ein Store lohnt sich, wenn viele Komponenten an verschiedenen Stellen denselben 
 Für die Fallbeispiel-App ergibt das diese Zuordnung.
 
 1. Die Favoriten brauchen Kopf, Katalog und die Seite der Favoriten. Sie kommen in einen Store und bleiben im Speicher des Browsers, wie Kapitel 7.4 zeigt.
-2. Das angemeldete Mitglied brauchen Kopf, Guard und Formular. Es kommt in einen Store, ob die Anmeldung gilt, entscheidet aber der Server.
+2. Das angemeldete Mitglied brauchen Kopf, Guard und Formular. Es kommt in einen Store. Ob die Anmeldung gilt, entscheidet aber der Server.
 3. Suche, Kategorie und Sortierung bleiben in der Adresse.
 4. Die Anfragen liegen auf dem Server des Vereins. Ein Store hält die eigenen Anfragen als Kopie für den Kopf, die Seite eines Dings und die Übersicht.
 

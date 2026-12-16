@@ -87,7 +87,7 @@ import { routes } from 'vue-router/auto-routes'
 const router = createRouter({ history: createWebHistory(import.meta.env.BASE_URL), routes })
 ```
 
-The names of the files determine the paths. `index.vue` stands for the empty path, `[id].vue` for a param and `[...path].vue` for all remaining addresses, and a file next to a folder with the same name becomes the parent route of the pages inside it ([documentation](https://router.vuejs.org/file-based-routing/file-based-routing.html)). This course writes the routes by hand. That way all routes sit in one file, and you see what the router makes of each one.
+The names of the files determine the paths. `index.vue` stands for the empty path, `[id].vue` for a param and `[...path].vue` for all remaining addresses, and a file `_parent.vue` inside a folder becomes the parent route of the pages in it ([documentation](https://router.vuejs.org/file-based-routing/file-based-routing.html)). This course writes the routes by hand. That way all routes sit in one file, and you see what the router makes of each one.
 :::
 
 ## In code
@@ -149,7 +149,7 @@ From the name, the router builds the same address `/` that was in the link befor
 | Mistake | What helps |
 |---|---|
 | The console reports `injection "Symbol(router)" not found`. | `app.use(router)` is missing in `main.js`. |
-| A page stays empty, and the console reports `No match found for location with path`. | There is no route for the address. Check the path in the list. A route for all unknown addresses comes in chapter 6.5. |
+| A page stays empty, and the console reports `No match found for location` with the code `VUE_ROUTER_R0004`. | There is no route for the address. Check the path in the list. A route for all unknown addresses comes in chapter 6.5. |
 | A link with `<a href="/favorites">` reloads the whole page. | Use `RouterLink`. It intercepts the click and changes the page without a reload. |
 | After a reload of a page, the server reports 404. | The server has to deliver `index.html` for unknown paths. On GitHub Pages, a copy named `404.html` helps. |
 | At an address like `/items/6`, the styles and the script of the app are missing. | The base path is relative. In history mode, set `base` to an absolute path. |

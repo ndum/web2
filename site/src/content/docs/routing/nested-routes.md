@@ -37,9 +37,9 @@ Die Kindroute mit dem leeren Pfad `''` gehört zur Adresse `/team` selbst und is
 
 ## Layouts
 
-Die Elternkomponente eines Bereichs ist sein Layout. `TeamLayout` hat die Überschrift und die Navigation, die alle Seiten des Teams teilen, und eine `RouterView` für die Seite, die gerade dran ist. Wechselt jemand von den Ausleihen zu den Rückgaben, bleibt das Layout stehen, und nur der Inhalt darin wechselt.
+Die Elternkomponente eines Bereichs ist sein Layout. `TeamLayout` hat die Überschrift und die Navigation, die alle Seiten des Teams teilen, und eine `RouterView` für die Seite, die gerade offen ist. Wechselt jemand von den Ausleihen zu den Rückgaben, bleibt das Layout stehen, und nur der Inhalt darin wechselt.
 
-![Die Routen der Fallbeispiel-App. Ein Baum mit App und ihrer RouterView oben. Darunter hängen die Routen / mit CatalogView, /items/\:id mit ItemView, /favorites mit FavoritesView, /association mit AssociationView, /login mit LoginView, die Catch-all-Route mit NotFoundView und /team mit TeamLayout. TeamLayout hat eine eigene RouterView mit den Kindrouten für die Ausleihen und die Rückgaben. Die Karte von /team trägt die Marke nur Team, die drei Karten des Teams sind gestrichelt, weil sie erst bei Bedarf laden, und neben der Catch-all-Route steht, dass sie alle anderen Adressen fängt.](../../../assets/figures/de/p6c3-route-tree.svg)
+![Die Routen der Fallbeispiel-App. Ein Baum mit App und ihrer RouterView oben. Darunter hängen die Routen / mit CatalogView, /items/\:id mit ItemView, /favorites mit FavoritesView, /association mit AssociationView, /login mit LoginView, die Catch-all-Route mit NotFoundView und /team mit TeamLayout. TeamLayout hat eine eigene RouterView mit den Kindrouten für die Ausleihen und die Rückgaben. Die Karte von /team trägt den Hinweis «nur Team», die drei Karten des Teams sind gestrichelt, weil sie erst bei Bedarf laden, und neben der Catch-all-Route steht, dass sie alle anderen Adressen fängt.](../../../assets/figures/de/p6c3-route-tree.svg)
 
 Die Abbildung zeigt alle Routen der Fallbeispiel-App nach diesem Teil. Die gestrichelten Karten laden erst bei Bedarf, und für den Bereich des Teams braucht es eine Anmeldung. Beides kommt in den nächsten zwei Kapiteln.
 
@@ -57,7 +57,7 @@ Im Katalog bleibt die Spalte leer, denn seine Route hat nichts für sie. Benannt
 
 ## Daten für die Seiten des Routers
 
-Bis Teil 5 gab `App` den Seiten ihre Daten als Props. Jetzt zeigt der Router die Seiten, und `App` steht nicht mehr im Template vor ihnen. In der Fallbeispiel-App stellt `App` darum den Katalog, die Favoriten und das angemeldete Mitglied mit `provide` bereit, wie das Mitglied in Kapitel 4.5, und jede Seite holt sich mit `inject`, was sie braucht. Zum Katalog gehört die Funktion `markReturned`, mit der die Seite für Rückgaben ein Ding als verfügbar markiert. Bis Teil 7 gilt das nur im eigenen Browser, dann geht jede Rückgabe an den Server des Vereins, und Pinia hält den gemeinsamen Zustand.
+Bis Teil 5 gab `App` den Seiten ihre Daten als Props. Jetzt rendert `RouterView` die Seiten, und `App` reicht ihnen keine Props mehr weiter. In der Fallbeispiel-App stellt `App` darum den Katalog, die Favoriten und das angemeldete Mitglied mit `provide` bereit, wie das Mitglied in Kapitel 4.5, und jede Seite holt sich mit `inject`, was sie braucht. Zum Katalog gehört die Funktion `markReturned`, mit der die Seite für Rückgaben ein Ding als verfügbar markiert. Bis Teil 7 gilt das nur im eigenen Browser, dann geht jede Rückgabe an den Server des Vereins, und Pinia hält den gemeinsamen Zustand.
 
 ## Im Code
 
@@ -134,5 +134,5 @@ In der Route ersetzt `components: { default: TeamLayout, aside: TeamHints }` die
 ::::
 
 :::assignment
-Der Bereich des Teams steht. Martina Hostettler meldet sich trotzdem. «Den Bereich kann im Moment jedes Mitglied öffnen. Und gestern hat ein Mitglied ein halb ausgefülltes Formular verloren, weil es auf einen Link geklickt hat.» Für beides gibt es Navigation Guards, das nächste Kapitel.
+Der Bereich des Teams steht. Martina Hostettler meldet sich trotzdem. «Den Bereich kann im Moment jedes Mitglied öffnen. Und gestern hat ein Mitglied ein halb ausgefülltes Formular verloren, weil es auf einen Link geklickt hat.» Für beides gibt es Navigation Guards, die das nächste Kapitel zeigt.
 :::

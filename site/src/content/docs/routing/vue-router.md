@@ -87,7 +87,7 @@ import { routes } from 'vue-router/auto-routes'
 const router = createRouter({ history: createWebHistory(import.meta.env.BASE_URL), routes })
 ```
 
-Die Namen der Dateien bestimmen die Pfade. `index.vue` steht für den leeren Pfad, `[id].vue` für einen Parameter, `[...path].vue` für alle übrigen Adressen, und eine Datei neben einem Ordner mit demselben Namen wird zur Elternroute der Seiten darin ([Dokumentation](https://router.vuejs.org/file-based-routing/file-based-routing.html)). Der Kurs schreibt die Routen von Hand. So stehen alle Routen in einer Datei, und du siehst, was der Router aus jeder macht.
+Die Namen der Dateien bestimmen die Pfade. `index.vue` steht für den leeren Pfad, `[id].vue` für einen Parameter, `[...path].vue` für alle übrigen Adressen, und eine Datei `_parent.vue` im Ordner wird zur Elternroute der Seiten darin ([Dokumentation](https://router.vuejs.org/file-based-routing/file-based-routing.html)). Der Kurs schreibt die Routen von Hand. So stehen alle Routen in einer Datei, und du siehst, was der Router aus jeder macht.
 :::
 
 ## Im Code
@@ -149,7 +149,7 @@ Der Router baut aus dem Namen dieselbe Adresse `/`, die vorher im Link stand. Ei
 | Fehler | Was hilft |
 |---|---|
 | Die Konsole meldet `injection "Symbol(router)" not found`. | In `main.js` fehlt `app.use(router)`. |
-| Eine Seite bleibt leer, und die Konsole meldet `No match found for location with path`. | Für die Adresse gibt es keine Route. Den Pfad in der Liste prüfen, eine Route für alle unbekannten Adressen kommt in Kapitel 6.5. |
+| Eine Seite bleibt leer, und die Konsole meldet `No match found for location` mit dem Code `VUE_ROUTER_R0004`. | Für die Adresse gibt es keine Route. Den Pfad in der Liste prüfen, eine Route für alle unbekannten Adressen kommt in Kapitel 6.5. |
 | Ein Link mit `<a href="/favorites">` lädt die ganze Seite neu. | `RouterLink` verwenden. Es fängt den Klick ab und wechselt die Seite ohne neues Laden. |
 | Nach dem Neuladen einer Seite meldet der Server 404. | Der Server muss für unbekannte Pfade `index.html` liefern, auf GitHub Pages hilft eine Kopie als `404.html`. |
 | Unter einer Adresse wie `/items/6` fehlen Styles und Script der App. | Der Basispfad ist relativ. Im History-Modus `base` absolut setzen. |
@@ -172,5 +172,5 @@ Der Router baut aus dem Namen dieselbe Adresse `/`, die vorher im Link stand. Ei
 ::::
 
 :::assignment
-Die App hat jetzt Seiten mit eigenen Adressen. Beim Ausprobieren hat Martina Hostettler gleich die nächste Frage. «Kann ich einem Mitglied einen Link auf die Bohrmaschine schicken? Und einen auf alle Sägen im Werkzeug?» Dafür braucht die Adresse Parameter und eine Query, das nächste Kapitel.
+Die App hat jetzt Seiten mit eigenen Adressen. Beim Ausprobieren hat Martina Hostettler gleich die nächste Frage. «Kann ich einem Mitglied einen Link auf die Bohrmaschine schicken? Und einen auf alle Sägen im Werkzeug?» Dafür braucht die Adresse Parameter und eine Query, die das nächste Kapitel einführt.
 :::

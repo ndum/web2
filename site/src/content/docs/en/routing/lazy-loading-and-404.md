@@ -29,7 +29,7 @@ After this chapter you can
 
 ## A page for unknown addresses
 
-If no route matches an address, `RouterView` shows nothing, and Vue Router reports `No match found for location with path` in the console. The [documentation](https://router.vuejs.org/guide/essentials/dynamic-matching.html) catches such addresses with a route whose param has a regular expression of its own.
+If no route matches an address, `RouterView` shows nothing, and Vue Router reports `No match found for location` with the code `VUE_ROUTER_R0004` in the console. According to the [documentation](https://router.vuejs.org/guide/essentials/dynamic-matching.html), a route whose param has a regular expression of its own catches such addresses.
 
 ::playground{dir="examples/06-routing/not-found"}
 
@@ -76,7 +76,7 @@ In the example, the page of a thing starts at the top, even if you clicked far d
 
 In an SPA, the browser doesn't load a new page, and a screen reader doesn't notice the change by itself. In a [user study by Gatsby](https://v2.gatsbyjs.com/blog/2019-07-11-user-testing-accessible-client-routing) with people with disabilities, the focus on the heading of the new page did best. For this, the heading gets `tabindex="-1"`, so that it can take the focus without showing up in the order of the Tab key. The focus is set after `await nextTick()`, because `afterEach` runs before Vue renders the new page. On the first load, `from` is `START_LOCATION`, and the focus stays where the browser has it.
 
-The running case app first checks whether the new page has already put the focus into `main` itself. The catalog does that with its search field from chapter 5.3 and keeps it. The page of a thing sets its own title, because only that page knows the name of the thing. Chapter 8.5 comes back to further techniques, such as a live region that announces the title of the new page.
+The running case app first checks whether the new page has already put the focus into `main` itself. The catalog does that with its search field from chapter 5.3 and keeps it. The page of a thing sets its own title, because only that page knows the name of the thing. Chapter 8.5 comes back to further techniques, such as the link that skips the navigation and the focus on the card after the back button.
 
 ## In code
 
@@ -130,10 +130,10 @@ After every navigation, set the title of the tab to the title from `meta` follow
 
 | Mistake | What helps |
 |---|---|
-| Vue Router reports `Catch all routes ("*") must now be defined using a param with a custom regexp.` | `path: '*'` comes from Vue Router 3. The route is now `/:pathMatch(.*)*`. |
 | A route loads its component with `defineAsyncComponent`. | According to the documentation, a route takes a plain function with `import()`, not an async component. |
 | After a change of page, the focus lands nowhere. | The heading needs `tabindex="-1"`, and the focus waits for the new page with `nextTick`. |
 | After the back button, the list is at the top instead of its old spot. | `scrollBehavior` returns `savedPosition` when there is one. |
+| An AI assistant writes `path: '*'` from Vue Router 3 for unknown addresses, and Vue Router reports `Catch all routes ("*") must now be defined using a param with a custom regexp.` | Since Vue Router 4, the route for all unknown addresses is `/:pathMatch(.*)*`. |
 
 ## Self-check
 

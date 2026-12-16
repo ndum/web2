@@ -43,7 +43,7 @@ Ein Setup Store liest beim Anlegen, was im Speicher steht, und schreibt jede Än
 
 ::playground{dir="examples/07-state/local-storage"}
 
-Die Fallbeispiel-App verwendet im Store das Composable `useLocalStorage` aus Kapitel 5.4. Ein Setup Store kann Composables nutzen wie eine Komponente.
+Die Fallbeispiel-App verwendet im Store das Composable `useLocalStorage` aus Kapitel 5.4. In diesem Teil folgt es auch Änderungen aus anderen Tabs. Laut [Pinia-Dokumentation](https://pinia.vuejs.org/cookbook/composables.html) kann ein Setup Store fast jedes Composable nutzen.
 
 ::code{file="case/07-state/{lang}/src/stores/favorites.js"}
 
@@ -67,7 +67,7 @@ Ein leeres Formular löscht den Entwurf, und nach dem Senden ist das Formular le
 
 Was im Speicher des Browsers steht, kann jedes Skript der Seite lesen. Das [HTML5 Security Cheat Sheet von OWASP](https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html) warnt, dass eine einzige Lücke für Cross-Site Scripting alle Daten dieser Speicher stehlen kann. Es rät, keine sensiblen Daten und keine Kennungen von Sitzungen darin abzulegen. Passwörter, Schlüssel für APIs und Kennungen von Sitzungen gehören darum nie hinein, auch nicht in den `sessionStorage`.
 
-Die Kurs-API hält die Anmeldung deshalb in einem Cookie mit `HttpOnly`. Laut [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie) kann JavaScript ein solches Cookie nicht lesen, `fetch` schickt es aber mit. Ohne Ablaufdatum ist es ein Cookie für eine Sitzung, das endet, wenn der Browser schliesst. Viele Browser stellen Tabs beim nächsten Start wieder her und solche Cookies mit ihnen. `SameSite=Strict` schickt das Cookie nur bei Anfragen von derselben Website mit.
+Die Kurs-API hält die Anmeldung deshalb in einem Cookie mit `HttpOnly`. Laut [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie) kann JavaScript ein solches Cookie nicht lesen, `fetch` schickt es aber mit. Ohne Ablaufdatum ist es ein Cookie für eine Sitzung, das endet, wenn der Browser schliesst. Viele Browser stellen Tabs beim nächsten Start wieder her und solche Cookies mit ihnen. Eine echte Anmeldung läuft darum zusätzlich auf dem Server nach einigen Stunden ab, die Kurs-API verzichtet darauf. `SameSite=Strict` schickt das Cookie nur bei HTTP-Anfragen von derselben Website mit.
 
 ![Wie lange Daten im Browser bleiben. Vier Balken über einem Zeitstrahl mit sechs nummerierten Ereignissen, Seite laden, neu laden, zweiter Tab, Tab schliessen, Browser schliessen und Browser öffnen. Ein Store im Speicher reicht bis zum Neuladen. sessionStorage bleibt beim Neuladen, gehört nur zu diesem Tab und endet, wenn er sich schliesst. Ein Cookie ohne Ablauf gilt für alle Tabs und endet, wenn der Browser schliesst. localStorage gilt für alle Tabs und ist nach dem nächsten Öffnen noch da.](../../../assets/figures/de/p7c4-storage-lifetime.svg)
 
@@ -92,7 +92,7 @@ Arbeite mit den Beispielen dieses Kapitels. Lies den Code und schreib auf, was d
 
 ## Aufgaben
 
-Die Aufgaben bauen die drei Wünsche für Favoriten und Formular. Die Anmeldung zeigt die Fallbeispiel-App. Du findest das Projekt im Kursrepo im Ordner `exercises/07-state/persistence/de`. Kopiere den Ordner, installiere die Pakete und starte die Tests.
+Die drei Aufgaben bauen die Wünsche zu Favoriten und Formular. Die Anmeldung zeigt die Fallbeispiel-App. Du findest das Projekt im Kursrepo im Ordner `exercises/07-state/persistence/de`. Kopiere den Ordner, installiere die Pakete und starte die Tests.
 
 ```bash
 npm install
@@ -115,7 +115,7 @@ Ein zweiter Tab ändert die Favoriten, und der erste merkt es nicht. Lass den St
 :::solution[Lösung]
 ::code{file="exercises/07-state/persistence/solution/{lang}/src/stores/favorites.js" lines="23-26"}
 
-Ein Store lebt, solange die App läuft, darum muss er den Listener nicht wieder entfernen. In einem Composable für Komponenten gehört dazu `onUnmounted` oder `onScopeDispose`, wie im Composable der Fallbeispiel-App.
+Ein Store lebt, solange die App läuft, darum muss er den Listener nicht wieder entfernen. Ein Composable, das auch in Komponenten läuft, entfernt ihn mit `onScopeDispose`, wie das Composable der Fallbeispiel-App. Anders als `onUnmounted` funktioniert das in einer Komponente und in einem Store.
 :::
 ::::
 
@@ -156,5 +156,5 @@ Der Router behält die Seite, wenn nur die Nummer wechselt, wie in Kapitel 6.2. 
 ::::
 
 :::assignment
-Die App hält, was sie halten soll, und vergisst, was sie nicht behalten darf. Martina Hostettler will sie im Verein zeigen, sobald sie öffentlich läuft, und das kommt mit Teil 8. Mit diesem Kapitel ist der Stoff der Prüfung komplett, und mit dem [Kompetenzraster](../competences/) prüfst du, wo du stehst. Wer wissen will, wie Bibliotheken Daten vom Server zwischenspeichern, liest den Exkurs zu Server-State-Bibliotheken.
+Die Favoriten bleiben, der Entwurf bleibt in seinem Tab, und die Anmeldung übersteht ein Neuladen, aber nicht das Schliessen des Browsers. Martina Hostettler will die App im Verein zeigen, sobald sie öffentlich läuft, und das kommt mit Teil 8, der auch den Stoff der Prüfung abschliesst. Mit dem [Kompetenzraster](../competences/) prüfst du vorher, wo du stehst. Wer wissen will, wie Bibliotheken Daten vom Server zwischenspeichern, liest den [Exkurs zu Server-State-Bibliotheken](../server-state/).
 :::

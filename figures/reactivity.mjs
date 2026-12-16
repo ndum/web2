@@ -9,7 +9,7 @@ import { arrow, band, figure, fitted, label, note, save, tile, WIDTH } from './d
 const TEXT = {
   de: {
     dependencies: {
-      title: 'Abhängigkeiten verfolgen und auslösen',
+      title: 'Abhängigkeiten verfolgen, Effekte auslösen',
       desc:
         'Vier Karten in einer Reihe, das Ref favorites, der berechnete Wert favoriteCount, die Render-Funktion von AppHeader und die ' +
         'Seite mit dem Text 3 Favoriten. ' +
@@ -25,7 +25,7 @@ const TEXT = {
         ['Seite', '3 Favoriten'],
       ],
       track: 'Lesen, Vue merkt es sich (track)',
-      trigger: 'Ändern, Vue löst neu aus (trigger)',
+      trigger: 'Ändern, Vue führt die Effekte neu aus (trigger)',
       reads: 'liest',
       steps: ['veraltet', 'läuft neu', 'neuer Wert'],
       change: 'favorites.value.push(3)',
@@ -35,14 +35,14 @@ const TEXT = {
       desc:
         'Ein Entscheidungsbaum mit zwei Fragen als Karten. Entsteht ein Wert aus anderen Werten, wie die Zahl der Treffer, dann ' +
         'computed. ' +
-        'Soll sonst etwas ausserhalb der Komponente passieren, wie Speichern, der Titel des Tabs oder eine Anfrage an den Server, dann ' +
-        'watch oder watchEffect. ' +
+        'Soll eine Änderung sonst etwas ausserhalb der Komponente auslösen, etwa das Speichern, einen neuen Titel für den Tab oder das ' +
+        'Laden vom Server, dann watch oder watchEffect. ' +
         'Reagiert der Code nur auf eine Handlung, wie einen Klick, dann eine Funktion für das Event.',
-      questions: ['Entsteht ein Wert aus anderen Werten?', 'Soll ausserhalb der Komponente etwas passieren?'],
+      questions: ['Entsteht ein Wert aus anderen Werten?', 'Soll eine Änderung etwas ausserhalb auslösen?'],
       yes: 'ja',
       no: 'nein',
       computed: ['computed', 'Zahl der Treffer'],
-      watch: ['watch, watchEffect', 'Speichern, Titel, Server'],
+      watch: ['watch, watchEffect', 'Speichern, Tab-Titel, Laden'],
       handler: ['Funktion für ein Event', 'Klick auf Reservieren'],
     },
     lifecycle: {
@@ -52,15 +52,15 @@ const TEXT = {
         'hier steht die Komponente im DOM. ' +
         'Bei jeder Änderung des Zustands folgen onBeforeUpdate und onUpdated, ein Pfeil führt von onUpdated zurück zu onBeforeUpdate. ' +
         'Wenn die Komponente verschwindet, folgen onBeforeUnmount und onUnmounted. ' +
-        'Rechts steht neben setup, dass dort der Zustand entsteht und es noch kein DOM gibt, neben onMounted, dass dort Fokus, Messen ' +
-        'und Listener hingehören, ' +
+        'Rechts steht neben setup, dass dort der Zustand entsteht und es noch kein DOM gibt, neben onMounted, dass dort der Fokus, ' +
+        'das Messen von Grössen und Listener hingehören, ' +
         'neben den beiden Hooks für Updates, dass sie bei jeder Änderung laufen, und neben onUnmounted, dass dort Listener und Timer ' +
         'aufgeräumt werden.',
       bands: ['Einhängen', 'Aktualisieren', 'Aushängen'],
       hooks: [['setup', 'onBeforeMount', 'onMounted'], ['onBeforeUpdate', 'onUpdated'], ['onBeforeUnmount', 'onUnmounted']],
       notes: {
         setup: 'Zustand anlegen, noch kein DOM',
-        onMounted: 'DOM ist da, Fokus, Messen, Listener',
+        onMounted: 'DOM ist da, Fokus, Grösse messen, Listener',
         update: 'bei jeder Änderung des Zustands',
         onUnmounted: 'aufräumen, Listener und Timer entfernen',
       },
@@ -68,7 +68,7 @@ const TEXT = {
   },
   en: {
     dependencies: {
-      title: 'Tracking and triggering dependencies',
+      title: 'Tracking dependencies and triggering effects',
       desc:
         'Four cards in a row, the ref favorites, the computed value favoriteCount, the render function of AppHeader and the page with ' +
         'the text 3 favorites. ' +
@@ -84,7 +84,7 @@ const TEXT = {
         ['Page', '3 favorites'],
       ],
       track: 'Reading, Vue remembers it (track)',
-      trigger: 'Changing, Vue triggers again (trigger)',
+      trigger: 'Changing, Vue reruns the effects (trigger)',
       reads: 'reads',
       steps: ['stale', 'runs again', 'new value'],
       change: 'favorites.value.push(3)',
@@ -94,15 +94,15 @@ const TEXT = {
       desc:
         'A decision tree with two questions as cards. If a value is derived from other values, such as the number of hits, then ' +
         'computed. ' +
-        'Otherwise, if something should happen outside the component, such as storing, the title of the tab or a request to the ' +
-        'server, then watch or watchEffect. ' +
-        'If the code only reacts to an action, such as a click, then a function for the event.',
-      questions: ['Is a value derived from other values?', 'Should something happen outside the component?'],
+        'Otherwise, if a change should trigger something outside the component, such as saving, a new title for the tab or fetching ' +
+        'from the server, then watch or watchEffect. ' +
+        'If the code only reacts to an action, such as a click, then an event handler.',
+      questions: ['Is a value derived from other values?', 'Should a change trigger something outside?'],
       yes: 'yes',
       no: 'no',
       computed: ['computed', 'number of hits'],
-      watch: ['watch, watchEffect', 'storing, title, server'],
-      handler: ['Function for an event', 'click on Reserve'],
+      watch: ['watch, watchEffect', 'saving, tab title, fetching'],
+      handler: ['Event handler', 'click on Reserve'],
     },
     lifecycle: {
       title: 'The lifecycle of a component',
@@ -112,14 +112,14 @@ const TEXT = {
         'Every change of the state is followed by onBeforeUpdate and onUpdated, an arrow leads from onUpdated back to onBeforeUpdate. ' +
         'When the component disappears, onBeforeUnmount and onUnmounted follow. ' +
         'On the right, next to setup it says that the state is created there and there is no DOM yet, next to onMounted that focus, ' +
-        'measuring and listeners belong there, ' +
+        'measuring sizes and listeners belong there, ' +
         'next to the two update hooks that they run on every change, and next to onUnmounted that listeners and timers are cleaned up ' +
         'there.',
       bands: ['Mounting', 'Updating', 'Unmounting'],
       hooks: [['setup', 'onBeforeMount', 'onMounted'], ['onBeforeUpdate', 'onUpdated'], ['onBeforeUnmount', 'onUnmounted']],
       notes: {
         setup: 'create state, no DOM yet',
-        onMounted: 'DOM is there, focus, measuring, listeners',
+        onMounted: 'DOM is there, focus, measuring sizes, listeners',
         update: 'on every change of the state',
         onUnmounted: 'clean up, remove listeners and timers',
       },

@@ -57,7 +57,7 @@ A JavaScript module runs only once, and every component that imports it gets the
 
 ::playground{dir="examples/07-state/reactive-module"}
 
-The Vue documentation names the catch. Every component that imports the module can change the state any way it likes, and in a large app nobody knows who changed what after a while. The module in the example therefore hands out the requests through `readonly` and only changes them in its functions `add` and `remove`. For apps that are rendered on a server, such a module doesn't work, because all requests to the server would share the same state there. An SPA like the one in this course isn't affected.
+The Vue documentation names the catch. Every component that imports the module can change the state any way it likes, and in a large app nobody knows who changed what after a while. The module in the example therefore hands out the requests through `readonly` and only changes them in its functions `add` and `remove`. For apps that are rendered on a server, such a module doesn't work, because all visitors would share the same state there. An SPA like the one in this course isn't affected.
 
 ## Getting by without a store
 

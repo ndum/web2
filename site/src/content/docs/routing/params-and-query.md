@@ -61,11 +61,11 @@ Was nach dem Fragezeichen steht, ist die Query. Sie passt zu Werten, die eine Se
 
 Das Suchfeld bindet einen berechneten Wert mit `get` und `set`. `get` liest den Text aus der Adresse, `set` schreibt jede Änderung mit `router.replace` zurück. `replace` ersetzt den aktuellen Eintrag der History, sonst legte jeder Tastendruck einen neuen an, und der Zurück-Knopf ginge Buchstabe für Buchstabe zurück. Ein Wert `undefined` nimmt den Schlüssel ganz aus der Adresse.
 
-In der Fallbeispiel-App wandern Suchtext, Kategorie und Sortierung in die Query. Das Suchfeld schreibt erst nach der Pause von 300 Millisekunden aus Kapitel 5.2 in die Adresse, Kategorie und Sortierung sofort. Den Speicher des Browsers aus Teil 5 brauchen die drei Werte nicht mehr. Ein Neuladen behält die Adresse, der Zurück-Knopf stellt sie wieder her, und ein Link gibt sie weiter.
+In der Fallbeispiel-App wandern Suchtext, Kategorie und Sortierung in die Query. Das Suchfeld schreibt erst nach der Pause von 300 Millisekunden aus Kapitel 5.2 in die Adresse, Kategorie und Sortierung sofort. Suchtext und Kategorie brauchen den Speicher des Browsers aus Teil 5 nicht mehr. Ein Neuladen behält die Adresse, der Zurück-Knopf stellt sie wieder her, und ein Link gibt sie weiter.
 
 ## Navigieren im Code
 
-Manchmal führt keine Verlinkung, sondern Code zur nächsten Seite, etwa nach dem Senden eines Formulars. `useRouter` liefert den Router, und `router.push` nimmt dieselben Ziele wie `RouterLink`.
+Manchmal wechselt der Code selbst die Seite, etwa nach dem Senden eines Formulars. `useRouter` liefert den Router, und `router.push` nimmt dieselben Ziele wie `RouterLink`.
 
 ::playground{dir="examples/06-routing/navigate-in-code"}
 
@@ -153,5 +153,5 @@ Ergänze eine Auswahl `<select id="sort">` mit «Name» und dem Wert `''` und «
 ::::
 
 :::assignment
-Mitglieder können sich jetzt Links schicken. Am Tresen fragt das Team nach einem eigenen Bereich. «Wir brauchen eine Übersicht, was ausgeliehen ist, und einen Ort, an dem wir Rückgaben erfassen.» Für mehrere Seiten unter einer gemeinsamen Adresse gibt es verschachtelte Routen, das nächste Kapitel.
+Mitglieder können sich jetzt Links schicken. Am Tresen fragt das Team nach einem eigenen Bereich. «Wir brauchen eine Übersicht, was ausgeliehen ist, und einen Ort, an dem wir Rückgaben erfassen.» Für mehrere Seiten unter einer gemeinsamen Adresse gibt es verschachtelte Routen, um die es im nächsten Kapitel geht.
 :::

@@ -20,7 +20,7 @@ Use this grid to judge whether you are ready for the exam and the project. Read 
 | test stores | Test a store with a fresh Pinia for every test. | [Pinia](../pinia/#testing-stores) |
 | load data in an action and show every state | Load the catalog in an action and show loading, error and the list. | [Data from an API](../data-from-an-api/#loading-in-an-action) |
 | send data as JSON and evaluate the answers | Send a request with `POST` and show the messages for 422 and 409. | [Data from an API](../data-from-an-api/#sending-requests) |
-| abort a request | Abort the loading when someone leaves the page before it is done. | [Data from an API](../data-from-an-api/#aborting-the-previous-request) |
+| abort a fetch call | Abort the loading when someone leaves the page before it is done. | [Data from an API](../data-from-an-api/#aborting-the-previous-call) |
 | set the address of an API and explain CORS | Explain why the app needs no CORS with the Vite proxy. | [Data from an API](../data-from-an-api/#the-address-of-the-api-and-cors) |
 | keep values in the browser's storage | Keep the favorites in `localStorage` and a draft in `sessionStorage`. | [Persistence](../persistence/#favorites-in-localstorage) |
 | keep several tabs in step | Let a store listen to the `storage` event. | [Persistence](../persistence/#several-tabs) |
@@ -39,10 +39,16 @@ npm install
 npm test
 ```
 
-For the app, start the course API in one terminal, in the folder `api` of the course repo, and Vite in a second one.
+For the app, start the course API in one terminal in the course repo.
 
 ```bash
+cd api
 npm start
+```
+
+In a second terminal, start Vite in the folder of the app.
+
+```bash
 npm run dev
 ```
 

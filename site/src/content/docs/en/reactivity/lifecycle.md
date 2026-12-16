@@ -35,7 +35,7 @@ A component is created, appears in the DOM, changes and disappears again. At eac
 
 On load, the console shows `setup`, `onBeforeMount` and `onMounted`. A click on the counter changes the state, and Vue reports `onBeforeUpdate` and `onUpdated`. "Remove the card" makes the component disappear with `v-if`, followed by `onBeforeUnmount` and `onUnmounted`.
 
-![The lifecycle of a component. A timeline from top to bottom in three bands. On mounting, setup runs first, then onBeforeMount, then onMounted, from here on the component is in the DOM. Every change of the state is followed by onBeforeUpdate and onUpdated, an arrow leads from onUpdated back to onBeforeUpdate. When the component disappears, onBeforeUnmount and onUnmounted follow. On the right, next to setup it says that the state is created there and there is no DOM yet, next to onMounted that focus, measuring and listeners belong there, next to the two update hooks that they run on every change, and next to onUnmounted that listeners and timers are cleaned up there.](../../../../assets/figures/en/p5c3-lifecycle.svg)
+![The lifecycle of a component. A timeline from top to bottom in three bands. On mounting, setup runs first, then onBeforeMount, then onMounted, from here on the component is in the DOM. Every change of the state is followed by onBeforeUpdate and onUpdated, an arrow leads from onUpdated back to onBeforeUpdate. When the component disappears, onBeforeUnmount and onUnmounted follow. On the right, next to setup it says that the state is created there and there is no DOM yet, next to onMounted that focus, measuring sizes and listeners belong there, next to the two update hooks that they run on every change, and next to onUnmounted that listeners and timers are cleaned up there.](../../../../assets/figures/en/p5c3-lifecycle.svg)
 
 The code directly in `<script setup>` runs before the DOM of the component exists. State, computed values and watchers belong there. Anything that needs the DOM, such as the focus or the size of an element, belongs in `onMounted`. According to the [documentation](https://vuejs.org/api/composition-api-lifecycle.html#onmounted), a component counts as mounted once its DOM has been created and inserted and its child components have been mounted. `onUnmounted` is the place to clean up timers, DOM listeners and connections to servers. Don't change the state in `onUpdated`, because according to the documentation that easily leads to an endless series of updates.
 
@@ -69,7 +69,7 @@ Dialogs follow rules from the [dialog pattern of the WAI-ARIA Authoring Practice
 
 For the way back, the dialog has to remember where the focus was before. `document.activeElement` is the element that currently has the focus. In `onMounted`, that's still the element in front of the dialog, because the focus only moves inside when you call `focus`. A template ref also works inside `Teleport`, even though the element sits at the end of `body` in the DOM.
 
-The running case has a situation where the opening element disappears. After a request is confirmed, the form starts over with a new `key`, and the button "Send request" that opened the dialog is gone. So `ItemView` puts the focus on the heading of the form. The heading gets `tabindex="-1"`, so it can take the focus without showing up in the order of the Tab key. The dialog and the old form are only gone after the next render, which is why `ItemView` first waits with `await nextTick()`.
+In the running case, the opening element can disappear. After a request is confirmed, the form starts over with a new `key`, and the button "Send request" that opened the dialog is gone. So `ItemView` puts the focus on the heading of the form. The heading gets `tabindex="-1"`, so it can take the focus without showing up in the order of the Tab key. The dialog and the old form are only gone after the next render, which is why `ItemView` first waits with `await nextTick()`.
 
 ::code{file="case/05-reactivity/{lang}/src/views/ItemView.vue" lines="17-29"}
 
@@ -150,5 +150,5 @@ The template ref `dialog` points to the element with `role="dialog"`, and `query
 ::::
 
 :::assignment
-Everything works with the keyboard now. The second half of the wish from part 4 is still open, the favorites after a reload. The volunteer doesn't want to copy the code from the chapter on watchers for that. "Storing and reading should be handled by a function that any component can use." In Vue, functions like that are called composables, the topic of the next chapter.
+Everything works with the keyboard now. The second half of the wish from part 4 is still open, the favorites after a reload. The volunteer doesn't want to copy the code from the chapter on watchers for that. "Storing and reading should be handled by a function that any component can use." In Vue, functions like that are called composables, and the next chapter shows how to build them.
 :::

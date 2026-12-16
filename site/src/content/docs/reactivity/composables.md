@@ -13,7 +13,7 @@ Martina Hostettler schliesst den Wunsch aus Teil 4 ab.
 Der Freiwillige möchte dafür nicht dreimal denselben Code schreiben. Die Akzeptanzkriterien lauten:
 
 1. Favoriten, Suchtext und Kategorie überstehen ein Neuladen der Seite.
-2. Ein kaputter Eintrag im Speicher des Browsers stört die App nicht. Sie beginnt dann ohne Filter und ohne Favoriten.
+2. Ein beschädigter Eintrag im Speicher des Browsers stört die App nicht. Sie beginnt dann ohne Filter und ohne Favoriten.
 3. Speichern und Lesen stecken in einer Funktion, die jede Komponente verwenden kann.
 :::
 
@@ -35,15 +35,15 @@ Eine gewöhnliche Funktion wie `formatDate` aus Teil 3 nimmt Werte und gibt eine
 
 `useLocalStorage` gibt ein Ref zurück, das sich wie jedes andere verwenden lässt, hier mit `v-model`. Ändert sich sein Wert, schreibt ein Watcher ihn in den Speicher. Beim nächsten Start liest das Composable den Wert zurück. Tipp eine Notiz und ändere danach etwas am Code, etwa ein Leerzeichen. Die Vorschau startet neu, und die Notiz ist noch da.
 
-`localStorage` kennt nur Texte. `JSON.stringify` macht aus jedem Wert einen Text, `JSON.parse` holt ihn zurück, so passen auch Listen wie die Favoriten hinein. Einen kaputten Eintrag und einen Wert von einem anderen Typ als der Anfangswert behandelt `read` wie einen fehlenden Eintrag. Der Suchtext aus dem Kapitel «Watcher» liegt zum Beispiel als reiner Text unter demselben Schlüssel. `JSON.parse` scheitert an «zelt» und würde aus «123» eine Zahl machen, an der `trim` beim Suchen scheitert.
+`localStorage` kennt nur Texte. `JSON.stringify` macht aus jedem Wert einen Text, `JSON.parse` holt ihn zurück, so passen auch Listen wie die Favoriten hinein. Einen beschädigten Eintrag und einen Wert von einem anderen Typ als der Anfangswert behandelt `read` wie einen fehlenden Eintrag. Der Suchtext aus dem Kapitel «Watcher» liegt zum Beispiel als reiner Text unter dem Schlüssel `lorraine-commons-search`, den auch das Composable verwendet. `JSON.parse` scheitert an «zelt» und würde aus «123» eine Zahl machen, an der `trim` beim Suchen scheitert.
 
 ## Regeln für Composables
 
 Die Dokumentation nennt einige Regeln, und die Composables des Kurses halten sich daran.
 
 1. Der Name beginnt mit `use` und ist in camelCase geschrieben, etwa `useFavorites`.
-2. Ein Composable wird nur in `<script setup>` aufgerufen, zuoberst und vor dem ersten `await`. Nur dort weiss Vue, zu welcher Komponente seine Hooks und Watcher gehören.
-3. Es gibt ein gewöhnliches Objekt mit Refs zurück, damit die Komponente das Ergebnis destrukturieren kann, ohne die Verbindung zu verlieren.
+2. Ein Composable wird synchron in `<script setup>` aufgerufen, nicht in einer Funktion für ein Event oder in einem Callback wie `setTimeout`. Nur dort weiss Vue, zu welcher Komponente seine Hooks und Watcher gehören.
+3. Mehrere Werte gibt es als gewöhnliches Objekt mit Refs zurück, damit die Komponente das Ergebnis destrukturieren kann, ohne die Verbindung zu verlieren. Ein einzelner Wert darf ein Ref allein sein, wie bei `useLocalStorage`.
 4. Was es in `onMounted` anlegt, räumt es in `onUnmounted` wieder auf, wie eine Komponente.
 
 Im Kurs liegt jedes Composable in einer eigenen Datei im Ordner `src/composables`. Jeder Aufruf legt eigenen Zustand an. Rufen zwei Komponenten `useFavorites()` auf, hat jede ihre eigenen Favoriten, und nur beim Start lesen beide denselben Eintrag im Speicher. Darum ruft `App` im Fallbeispiel `useFavorites` einmal auf und gibt die Favoriten weiter, wie in Teil 4. Für Zustand, den viele Komponenten teilen, gibt es in Teil 7 Pinia.
@@ -87,7 +87,7 @@ npm test
 ```
 
 ::::exercise[Einstieg]
-Lege `src/composables/useLocalStorage.js` an. `useLocalStorage(key, initialValue)` gibt ein Ref zurück, das mit dem gespeicherten Wert oder dem Anfangswert beginnt und jede Änderung als JSON speichert, auch eine im Innern eines Arrays. Ein kaputter Eintrag und ein Wert von einem anderen Typ als der Anfangswert zählen nicht. Verwende das Composable in `App` für den Suchtext unter dem Schlüssel `lorraine-commons-search`.
+Lege `src/composables/useLocalStorage.js` an. `useLocalStorage(key, initialValue)` gibt ein Ref zurück, das mit dem gespeicherten Wert oder dem Anfangswert beginnt und jede Änderung als JSON speichert, auch eine im Innern eines Arrays. Ein beschädigter Eintrag und ein Wert von einem anderen Typ als der Anfangswert zählen nicht. Verwende das Composable in `App` für den Suchtext unter dem Schlüssel `lorraine-commons-search`.
 
 :::solution[Lösung]
 ::code{file="exercises/05-reactivity/composables/solution/{lang}/src/composables/useLocalStorage.js"}
@@ -122,7 +122,7 @@ Lege `src/composables/useSearch.js` an. `useSearch(items, query)` gibt `visibleI
 
 | Fehler | Was hilft |
 |---|---|
-| Vue warnt, dass ein Hook ohne aktive Komponente aufgerufen wird. | Das Composable zuoberst in `<script setup>` aufrufen, nicht in einer Funktion für ein Event und nicht nach einem `await`. |
+| Vue warnt, dass ein Hook ohne aktive Komponente aufgerufen wird. | Das Composable synchron in `<script setup>` aufrufen, nicht in einer Funktion für ein Event und nicht in einem Callback wie `setTimeout`. |
 | Nach dem Destrukturieren des Ergebnisses folgen die Werte nicht mehr. | Ein gewöhnliches Objekt mit Refs zurückgeben, kein `reactive`. |
 | Zwei Komponenten rufen dasselbe Composable auf und sehen verschiedene Stände. | Jeder Aufruf hat eigenen Zustand. Das Composable einmal aufrufen und das Ergebnis weitergeben, ab Teil 7 mit Pinia teilen. |
 | Ein Composable bekommt `props.query` und reagiert nicht auf Änderungen. | Eine Funktion `() => props.query` übergeben und sie im Composable mit `toValue` in einem berechneten Wert lesen. |
@@ -133,7 +133,7 @@ Lege `src/composables/useSearch.js` an. `useSearch(items, query)` gibt `visibleI
 
 ::::selfcheck
 1. Worin unterscheidet sich ein Composable von einer gewöhnlichen Funktion wie `formatDate`?
-2. Warum gibt ein Composable ein gewöhnliches Objekt mit Refs zurück?
+2. Warum gibt ein Composable mehrere Werte als gewöhnliches Objekt mit Refs zurück?
 3. Was tut `toValue` mit einem Ref, einer Funktion und einem gewöhnlichen Wert?
 4. Warum ruft `App` im Fallbeispiel `useFavorites` nur einmal auf?
 

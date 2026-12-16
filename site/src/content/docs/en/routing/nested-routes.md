@@ -37,9 +37,9 @@ The child route with the empty path `''` belongs to the address `/team` itself a
 
 ## Layouts
 
-The parent component of an area is its layout. `TeamLayout` has the heading and the navigation that all pages of the team share, plus a `RouterView` for the page that's currently showing. When someone switches from the loans to the returns, the layout stays in place, and only the content inside it changes.
+The parent component of an area is its layout. `TeamLayout` has the heading and the navigation that all pages of the team share, plus a `RouterView` for the page that's currently open. When someone switches from the loans to the returns, the layout stays in place, and only the content inside it changes.
 
-![The routes of the case app. A tree with App and its RouterView at the top. Below it hang the routes / with CatalogView, /items/\:id with ItemView, /favorites with FavoritesView, /association with AssociationView, /login with LoginView, the catch-all route with NotFoundView and /team with TeamLayout. TeamLayout has a RouterView of its own with the child routes for loans and returns. The card of /team carries the tag team only, the three cards of the team are dashed because they load on demand, and next to the catch-all route it says that it catches every other address.](../../../../assets/figures/en/p6c3-route-tree.svg)
+![The routes of the running case app. A tree with App and its RouterView at the top. Below it hang the routes / with CatalogView, /items/\:id with ItemView, /favorites with FavoritesView, /association with AssociationView, /login with LoginView, the catch-all route with NotFoundView and /team with TeamLayout. TeamLayout has a RouterView of its own with the child routes for loans and returns. The card of /team carries the tag "team only", the three cards of the team are dashed because they load on demand, and next to the catch-all route it says that it catches every other address.](../../../../assets/figures/en/p6c3-route-tree.svg)
 
 The figure shows all routes of the running case app after this part. The dashed cards only load on demand, and the team area needs a login. Both come in the next two chapters.
 
@@ -57,7 +57,7 @@ In the catalog, the column stays empty, because its route has nothing for it. Na
 
 ## Data for the pages of the router
 
-Up to part 5, `App` passed the pages their data as props. Now the router shows the pages, and `App` no longer has them in its template. In the running case app, `App` therefore provides the catalog, the favorites and the signed-in member with `provide`, like the member in chapter 4.5, and every page takes what it needs with `inject`. The catalog comes with the function `markReturned`, with which the page for returns marks a thing as available. Until part 7 this only holds in your own browser. Then every return goes to the server of the association, and Pinia holds the shared state.
+Up to part 5, `App` passed the pages their data as props. Now `RouterView` renders the pages, and `App` no longer passes them any props. In the running case app, `App` therefore provides the catalog, the favorites and the signed-in member with `provide`, like the member in chapter 4.5, and every page takes what it needs with `inject`. The catalog comes with the function `markReturned`, with which the page for returns marks a thing as available. Until part 7 this only holds in your own browser. Then every return goes to the server of the association, and Pinia holds the shared state.
 
 ## In code
 

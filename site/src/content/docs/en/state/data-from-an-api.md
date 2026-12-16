@@ -1,6 +1,6 @@
 ---
 title: Data from an API
-description: The course API, loading data in actions, loading, error and empty states, sending requests as JSON, signing in at the API, aborting the previous request, the address of the API and CORS.
+description: The course API, loading data in actions, loading, error and empty states, sending requests as JSON, signing in at the API, aborting the previous call, the address of the API and CORS.
 sidebar:
   order: 3
 ---
@@ -23,7 +23,7 @@ After this chapter you can
 - read the routes of the course API and start the API,
 - load data in an action and show loading, error and empty states,
 - send data as JSON and evaluate the answers of the API,
-- abort a request with `AbortController`,
+- abort a fetch call with `AbortController`,
 - set the address of the API and explain when CORS is needed.
 :::
 
@@ -54,7 +54,7 @@ Like the small server, the API waits two seconds with `?delay=2000` and answers 
 
 ## Loading in an action
 
-An action of the store loads the data from the server. Next to the data, the store keeps the status of the request, and every page shows something for every status. `fetch` only rejects when no answer arrives at all, and the action checks a status like 503 itself, as in chapter 1.4.
+An action of the store loads the data from the server. Next to the data, the store keeps the loading status, and every page shows something for every status. `fetch` only rejects when no answer arrives at all, and the action checks a status like 503 itself, as in chapter 1.4.
 
 ::playground{dir="examples/07-state/load-in-action"}
 
@@ -70,29 +70,29 @@ The status of the answer tells how things turned out. 201 means created, 422 mea
 
 ## Signing in at the course API
 
-The course API simulates the login with the member number and knows no password. After `POST /session` it sets a cookie, and the browser sends it along with every further request to the same address. That's how the API knows who sends a request. The store of the login doesn't see this cookie, it only keeps the member from the answer.
+The course API simulates the login with the member number and knows no password. After `POST /session` it sets a cookie, and the browser sends it along with every further call to the same host. That's how the API knows who a call comes from. The store of the login doesn't see this cookie, it only keeps the member from the answer.
 
 ::code{file="case/07-state/{lang}/src/stores/auth.js" lines="21-28"}
 
 Now the server protects the team area as well. The API refuses a return without a team account with 403, no matter what the guard in the browser shows. Chapter 7.4 explains why a cookie suits the login better than the browser's storage.
 
-## Aborting the previous request
+## Aborting the previous call
 
-Chapter 5.2 skipped outdated answers with a cleanup function. With an `AbortController` from chapter 1.4, the same cleanup function aborts the old request instead of only skipping its answer.
+Chapter 5.2 skipped outdated answers with a cleanup function. With an `AbortController` from chapter 1.4, the same cleanup function aborts the old call instead of only skipping its answer.
 
 ::playground{dir="examples/07-state/abort-previous"}
 
-When you click "Next thing" quickly several times, the console reports the cancelled requests, and only the last answer appears. A call of `fetch` that was aborted rejects with an `AbortError`, and the page skips it. As in chapter 1.4, `AbortSignal.timeout` aborts a request that takes too long.
+When you click "Next thing" quickly several times, the console reports the cancelled calls, and only the last answer appears. A call of `fetch` that was aborted rejects with an `AbortError`, and the page skips it. As in chapter 1.4, `AbortSignal.timeout` aborts a call that takes too long.
 
 ## The address of the API and CORS
 
-The projects of this part read the address of the API from `VITE_API_URL` and otherwise use `/api/en`. The Vite proxy from chapter 6.2 forwards everything below `/api` to the course API. For the browser, the app and the API share one address that way.
+The projects of this part read the address of the API from `VITE_API_URL` and otherwise use `/api/en`. The Vite proxy from chapter 6.2 forwards everything below `/api` to the course API. For the browser, the app and the API share one origin that way.
 
 ::code{file="exercises/07-state/api/solution/{lang}/.env.example"}
 
-![The path of a request. Three areas from top to bottom show the browser with the page from localhost\:5173, Vite on port 5173 and the course API on port 3000. In the browser, a component calls an action of the store, and the store sends fetch to /api/en/items. The proxy of Vite takes the request and forwards everything below /api to the course API. The API answers GET /en/items with the catalog and keeps returns and requests in storage/state.json. The answer takes the same way back. On the right, a dashed arrow leads from the store past Vite directly to localhost\:3000. That path goes to another origin and therefore needs CORS.](../../../../assets/figures/en/p7c3-request-path.svg)
+![The path of a fetch call. Three areas from top to bottom show the browser with the page from localhost\:5173, Vite on port 5173 and the course API on port 3000. In the browser, a component calls an action of the store, and the store sends fetch to /api/en/items. The proxy of Vite takes the call and forwards everything below /api to the course API. The API answers GET /en/items with the catalog and keeps returns and reservation requests in storage/state.json. The answer takes the same way back. On the right, a dashed arrow leads from the store past Vite directly to localhost\:3000. That path goes to another origin and therefore needs CORS.](../../../../assets/figures/en/p7c3-request-path.svg)
 
-If the app calls the API directly at `http://localhost:3000/en`, the request goes to another port and thus to another origin. According to [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS), the browser restricts such requests from scripts. It only hands out the answer when the server allows the origin of the page with the `Access-Control-Allow-Origin` header. For requests with JSON, the browser first asks with `OPTIONS` whether the method and the headers are allowed. A simple request still gets processed by the server, and the browser only withholds the answer. The course API allows the addresses of Vite on the ports 5173 and 4173. With cookies, it also takes `credentials: 'include'` in `fetch` and the server's permission, which is why the projects stick with the proxy.
+If the app calls the API directly at `http://localhost:3000/en`, the call goes to another port and thus to another origin. According to [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS), the browser restricts such HTTP requests from scripts. It only hands out the answer when the server allows the origin of the page with the `Access-Control-Allow-Origin` header. For HTTP requests that send JSON with `Content-Type: application/json` or use `DELETE`, the browser first asks with `OPTIONS` whether the method and the headers are allowed. A simple request without this preflight, such as a `GET` for the catalog, still gets processed by the server, and the browser only withholds the answer. The course API allows the origins of Vite on the ports 5173 and 4173. With cookies, it also takes `credentials: 'include'` in `fetch` and the server's permission, which is why the projects stick with the proxy.
 
 ## In code
 
@@ -150,8 +150,8 @@ An abort is no error, so the action sets no status for it. Without a login, the 
 |---|---|
 | A status like 500 shows up as a success. | `fetch` only rejects without an answer. Check `response.ok`. |
 | The course API answers with 415. | The header `Content-Type: application/json` is missing, or the content isn't JSON. |
-| The console reports that CORS blocked a request. | The app calls the API at another origin. Use the proxy, or allow the origin on the server. |
-| After leaving a page, a late answer still sets some state. | Abort the request with an `AbortController` when the page goes away. |
+| The console reports that CORS blocked a fetch call. | The app calls the API at another origin. Use the proxy, or allow the origin on the server. |
+| After leaving a page, a late answer still sets some state. | Abort the call with an `AbortController` when the page goes away. |
 | An AI assistant relies on the checks in the form alone. | The server checks every request once more, and the app shows its messages. |
 
 ## Self-check
@@ -163,10 +163,10 @@ An abort is no error, so the action sets no status for it. Without a login, the 
 4. Why doesn't the app need CORS with the Vite proxy?
 
 :::solution[Answers]
-1. `fetch` only rejects when no answer arrives or the request gets aborted. The action checks every status itself with `response.ok`.
+1. `fetch` only rejects when no answer arrives or the call gets aborted. The action checks every status itself with `response.ok`.
 2. 201 means created, 401 a missing login, 409 a conflict with days already requested and 422 fields that are wrong.
 3. Anyone can send requests without the app, and only the server knows about conflicts with other people's requests.
-4. For the browser, all requests go to the address of the app. Only Vite forwards them to the API, and the browser never sees another origin.
+4. For the browser, all calls go to the origin of the app. Only Vite forwards them to the API, and the browser never sees another origin.
 :::
 ::::
 

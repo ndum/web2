@@ -7,7 +7,7 @@ sidebar:
     text: Deep dive
 ---
 
-This chapter is a deep dive. You don't need it for the exam, and the running case app gets by without the library. It shows how larger apps manage data from the server, though, and in a project with a lot of data from the server it saves a good deal of code.
+This chapter is a deep dive. You don't need it for the exam, and the running case app gets by without the library. It shows how larger apps manage data from the server, though, and in a project with a lot of data from the server such a library saves a good deal of code.
 
 :::goals
 After this chapter you can
@@ -23,7 +23,7 @@ After this chapter you can
 
 The data from the server is only a copy in the browser. The documentation of [TanStack Query](https://tanstack.com/query/latest/docs/framework/vue/overview) describes such server state with four properties. It lives in a place the app doesn't own, the app only reaches it through asynchronous calls, others can change it without the app knowing, and the app's copy can go out of date.
 
-A store like the one in chapter 7.3 handles all of that itself. It loads, keeps the status, loads again after a change and doesn't know whether another page is loading the same data right now. Libraries for server state take over this work and keep the answers in a cache.
+With a store like the one in chapter 7.3, you handle all of that yourself. It loads, keeps the status, loads again after a change and doesn't know whether another page is loading the same data right now. Libraries for server state take over this work and keep the answers in a cache.
 
 ## Setting up Pinia Colada
 
@@ -33,11 +33,11 @@ A store like the one in chapter 7.3 handles all of that itself. It loads, keeps 
 
 ## Queries with useQuery
 
-`useQuery` gets a key and a function that fetches the data. Pinia Colada puts the answer into the cache under the key. According to the [documentation](https://pinia-colada.esm.dev/guide/queries.html), all queries with the same key share the same entry, and simultaneous requests only reach the server once.
+`useQuery` gets a key and a function that fetches the data. Pinia Colada puts the answer into the cache under the key. According to the [documentation](https://pinia-colada.esm.dev/guide/queries.html), all queries with the same key share the same entry, and when they run at the same time, only one call goes to the server.
 
 ::code{file="exercises/07-state/server-state/solution/{lang}/src/views/CatalogView.vue" lines="7-11"}
 
-Among other things, `useQuery` returns `data`, `error` and `isPending`. According to the [source code](https://github.com/posva/pinia-colada/blob/main/src/query-options.ts), data counts as fresh for five seconds. After that it is stale, and Pinia Colada loads it again when a component needs it again, when the window gets the focus back or when the network comes back. Entries that no component needs anymore are cleared after five minutes. `staleTime` and `gcTime` change both. The function gets a `signal`, with which Pinia Colada aborts a request that has been overtaken.
+Among other things, `useQuery` returns `data`, `error` and `isPending`. According to the [source code](https://github.com/posva/pinia-colada/blob/main/src/query-options.ts), data counts as fresh for five seconds. After that it is stale, and Pinia Colada loads it again when a component needs it again, when the window gets the focus back or when the network comes back. Entries that no component needs anymore are cleared after five minutes. `staleTime` and `gcTime` change both. The function gets a `signal`, with which Pinia Colada aborts a call that has been overtaken.
 
 ## A key per thing
 
@@ -53,7 +53,7 @@ Whatever changes data on the server goes through `useMutation`. Afterwards the a
 
 ## TanStack Query
 
-The other widely used library for server state is [TanStack Query](https://tanstack.com/query/latest/docs/framework/vue/overview), formerly Vue Query, with packages for Vue, React and other frameworks. For Vue the package is called `@tanstack/vue-query`. The ideas are the same, and `useQuery` takes `queryKey` and `queryFn` there.
+The other widely used library for server state is [TanStack Query](https://tanstack.com/query/latest/docs/framework/vue/overview) with packages for Vue, React and other frameworks. For Vue the package is called `@tanstack/vue-query`, and it used to be called Vue Query. The ideas are the same, and `useQuery` takes `queryKey` and `queryFn` there.
 
 ```js
 const { data, error, isPending } = useQuery({
@@ -79,7 +79,7 @@ npm test
 :::solution[Solution]
 ::code{file="exercises/07-state/server-state/solution/{lang}/src/views/CatalogView.vue"}
 
-When someone comes back to the catalog within five seconds, Pinia Colada doesn't ask the API again. The test counts the requests to `/items`.
+When someone comes back to the catalog within five seconds, Pinia Colada doesn't ask the API again. The test counts the calls to `/items`.
 :::
 ::::
 
@@ -103,6 +103,14 @@ Send the request with `useMutation` and then load the own requests under the key
 :::
 ::::
 
+## Common mistakes
+
+| Mistake | What helps |
+|---|---|
+| After a change to another thing, the page still shows the old one. | Write the key as a function, such as `() => ['items', props.id]`, so that it follows the number. |
+| After sending, the new request is missing from the list. | After the change, mark the query of the list as stale with `invalidateQueries`, for example in `onSettled`. |
+| An AI assistant catches errors of `await queryCache.invalidateQueries()` with `try`. | Since Pinia Colada 2, the promise resolves even when the reload fails. The query shows the error in its `error`. |
+
 ## Self-check
 
 ::::selfcheck
@@ -113,7 +121,7 @@ Send the request with `useMutation` and then load the own requests under the key
 
 :::solution[Answers]
 1. It belongs to the server, others change it without the app knowing, and the copy in the browser can go out of date.
-2. The answer sits in the cache under the key. Queries with the same key share the entry and a running request.
+2. The answer sits in the cache under the key. Queries with the same key share the entry and a running call.
 3. When the data is stale and a component needs it again, when the window gets the focus back or when the network comes back.
 4. It marks the queries with the key as stale and loads the ones again that a component is showing right now.
 :::

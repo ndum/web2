@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::assignment
-Martina Hostettler meldet sich aus dem Tresen.
+Martina Hostettler meldet sich vom Tresen.
 
 > Als Freiwillige oder Freiwilliger am Tresen möchte ich, dass nach dem Abmelden nichts mehr von den Anfragen des vorigen Mitglieds zu sehen ist, damit das nächste Mitglied am selben Gerät nur seine eigenen sieht.
 
@@ -14,7 +14,7 @@ Der Freiwillige schlägt vor, Anmeldung und Anfragen in Stores mit Pinia zu lege
 
 1. Anmeldung und Anfragen liegen in je einem Store.
 2. Kopf, Seite eines Dings und Guard lesen die Anmeldung aus dem Store.
-3. Nach dem Abmelden steht keine Anfrage des vorigen Mitglieds mehr im Speicher.
+3. Nach dem Abmelden steht keine Anfrage des vorigen Mitglieds mehr im Store.
 :::
 
 :::goals
@@ -84,7 +84,7 @@ Ein Store lässt sich ohne Komponente testen. Laut [Pinia-Dokumentation](https:/
 
 ::code{file="exercises/07-state/pinia/solution/{lang}/tests/level-2.test.js" lines="13-19"}
 
-Für Komponenten gibt es `createTestingPinia` aus dem Paket `@pinia/testing`. Es ersetzt alle Actions durch Spione, die nur ihre Aufrufe notieren, und nimmt den State, mit dem ein Test beginnen soll. Mit Vitest ohne globale Funktionen braucht es dazu `createSpy: vi.fn`.
+Für Komponenten gibt es `createTestingPinia` aus dem Paket `@pinia/testing`. Es ersetzt alle Actions durch Funktionen von `vi.fn`, die nur ihre Aufrufe notieren, und nimmt den State, mit dem ein Test beginnen soll. Mit Vitest ohne globale Funktionen braucht es dazu `createSpy: vi.fn`. Sollen die echten Actions laufen, gibt der Test `stubActions: false` mit.
 
 ::code{file="exercises/07-state/pinia/solution/{lang}/tests/level-2.test.js" lines="55-66"}
 
@@ -162,10 +162,10 @@ Ein Option Store hat `$reset` von Pinia, ein Setup Store braucht laut Dokumentat
 1. Refs werden zu State, berechnete Werte zu Getters und Funktionen zu Actions.
 2. Der Store ist ein reaktives Objekt. Beim Zerlegen entstehen Kopien der Werte. `storeToRefs` macht Refs, die mit dem Store verbunden bleiben.
 3. In seiner Funktion. Dann ist Pinia sicher angemeldet, oben im Modul vielleicht noch nicht.
-4. Es ersetzt sie durch Spione, die nur ihre Aufrufe notieren, ausser mit `stubActions: false`.
+4. Es ersetzt sie durch Funktionen von `vi.fn`, die nur ihre Aufrufe notieren, ausser mit `stubActions: false`.
 :::
 ::::
 
 :::assignment
-Anmeldung und Anfragen haben ihre Stores, und am Tresen bleibt nach dem Abmelden nichts zurück. Noch liegen die Anfragen aber nur im Speicher des Browsers, und die Anmeldung kennt zwei Mitglieder aus dem Code. Das Team will die Anfragen sehen, und der Katalog soll vom Server des Vereins kommen. Darum geht es im nächsten Kapitel.
+Anmeldung und Anfragen haben ihre Stores, und am Tresen bleibt nach dem Abmelden nichts zurück. Noch liegen die Anfragen aber nur im Arbeitsspeicher der App, und die Anmeldung kennt zwei Mitglieder aus dem Code. Das Team will die Anfragen sehen, und der Katalog soll vom Server des Vereins kommen. Darum geht es im nächsten Kapitel.
 :::

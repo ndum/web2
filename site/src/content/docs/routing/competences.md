@@ -34,7 +34,7 @@ Für Teil 7 brauchst du vor allem `provide` und `inject`, Composables und asynch
 
 ## Die App nach Teil 6
 
-Was die Aufträge von Martina Hostettler in diesem Teil ergeben haben, steht im Kursrepo im Ordner `case/06-routing/de`. Vue Router zeigt die Seiten für Katalog, Dinge, Favoriten und Verein, und Suche, Kategorie und Sortierung stehen in der Adresse. Das Team am Tresen meldet sich mit der Mitgliedernummer an und erfasst in seinem eigenen Bereich Rückgaben, der erst bei Bedarf lädt. Unbekannte Adressen bekommen eine eigene Seite, und nach jedem Wechsel stimmen Titel und Fokus. Die Tests im Ordner `tests` prüfen die Wünsche aus diesem Teil.
+Was die Aufträge von Martina Hostettler in diesem Teil ergeben haben, steht im Kursrepo im Ordner `case/06-routing/de`. Vue Router zeigt die Seiten für Katalog, Dinge, Favoriten und Verein, und Suche, Kategorie und Sortierung stehen in der Adresse. Das Team am Tresen meldet sich mit der Mitgliedernummer an und erfasst Rückgaben in seinem eigenen Bereich, der erst bei Bedarf lädt. Unbekannte Adressen bekommen eine eigene Seite, und nach jedem Wechsel stimmen Titel und Fokus. Die Tests im Ordner `tests` prüfen die Wünsche aus diesem Teil.
 
 ```bash
 npm install

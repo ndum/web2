@@ -36,15 +36,15 @@ const TEXT = {
       ],
     },
     path: {
-      title: 'Der Weg einer Anfrage',
+      title: 'Der Weg eines Aufrufs von fetch',
       desc:
         'Drei Bereiche von oben nach unten zeigen den Browser mit der Seite von localhost:5173, Vite auf Port 5173 ' +
         'und die Kurs-API auf Port 3000. Im Browser ruft eine Komponente eine Action des Stores auf, und der Store schickt fetch ' +
-        'an /api/de/items. Der Proxy von Vite nimmt die Anfrage an und leitet alles unter /api an die Kurs-API weiter. ' +
-        'Die API beantwortet GET /de/items mit dem Katalog und hält Rückgaben und Anfragen in storage/state.json fest. ' +
+        'an /api/de/items. Der Proxy von Vite nimmt den Aufruf an und leitet alles unter /api an die Kurs-API weiter. ' +
+        'Die API beantwortet GET /de/items mit dem Katalog und hält Rückgaben und Reservationsanfragen in storage/state.json fest. ' +
         'Die Antwort nimmt denselben Weg zurück. ' +
         'Rechts führt ein gestrichelter Pfeil vom Store an Vite vorbei direkt an localhost:3000. ' +
-        'Dieser Weg geht an eine andere Adresse und braucht darum CORS.',
+        'Dieser Weg geht an eine andere Origin und braucht darum CORS.',
       browser: 'Im Browser',
       page: 'Seite von localhost:5173',
       vite: 'Vite auf Port 5173',
@@ -105,18 +105,18 @@ const TEXT = {
       answers: [
         ['Into the address', 'route.params, route.query', true],
         ['A store asks the server', 'fetch in an action', false],
-        ['Local in the component', 'ref', true],
+        ['Local to the component', 'ref', true],
         ['Into the parent', 'props and events', false],
         ['Into a store', 'Pinia', false],
       ],
     },
     path: {
-      title: 'The path of a request',
+      title: 'The path of a fetch call',
       desc:
         'Three areas from top to bottom show the browser with the page from localhost:5173, Vite on port 5173 ' +
         'and the course API on port 3000. In the browser, a component calls an action of the store, and the store sends fetch ' +
-        'to /api/en/items. The proxy of Vite takes the request and forwards everything below /api to the course API. ' +
-        'The API answers GET /en/items with the catalog and keeps returns and requests in storage/state.json. ' +
+        'to /api/en/items. The proxy of Vite takes the call and forwards everything below /api to the course API. ' +
+        'The API answers GET /en/items with the catalog and keeps returns and reservation requests in storage/state.json. ' +
         'The answer takes the same way back. On the right, a dashed arrow leads from the store past Vite directly to localhost:3000. ' +
         'That path goes to another origin and therefore needs CORS.',
       browser: 'In the browser',

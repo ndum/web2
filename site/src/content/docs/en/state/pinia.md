@@ -14,7 +14,7 @@ The volunteer suggests putting the login and the requests into stores with Pinia
 
 1. The login and the requests each live in a store.
 2. The header, the page of a thing and the guard read the login from the store.
-3. After signing out, no request of the previous member is left in memory.
+3. After signing out, no request of the previous member is left in the store.
 :::
 
 :::goals
@@ -84,7 +84,7 @@ A store can be tested without a component. According to the [Pinia documentation
 
 ::code{file="exercises/07-state/pinia/solution/{lang}/tests/level-2.test.js" lines="13-19"}
 
-For components there's `createTestingPinia` from the package `@pinia/testing`. It replaces every action with a spy that only records its calls, and it takes the state a test should start from. With Vitest without global functions, it needs `createSpy: vi.fn` for that.
+For components there's `createTestingPinia` from the package `@pinia/testing`. It replaces every action with a spy from `vi.fn` that only records its calls, and it takes the state a test should start from. With Vitest without global functions, it needs `createSpy: vi.fn` for that. If the real actions should run, the test passes `stubActions: false`.
 
 ::code{file="exercises/07-state/pinia/solution/{lang}/tests/level-2.test.js" lines="55-66"}
 
@@ -167,5 +167,5 @@ An option store gets `$reset` from Pinia, while a setup store needs an action of
 ::::
 
 :::assignment
-The login and the requests have their stores, and at the counter nothing is left behind after signing out. For now, though, the requests only live in the browser's memory, and the login knows two members from the code. The team wants to see the requests, and the catalog should come from the association's server. That's what the next chapter is about.
+The login and the requests have their stores, and at the counter nothing is left behind after signing out. For now, though, the requests only live in the memory of the app, and the login knows two members from the code. The team wants to see the requests, and the catalog should come from the association's server. That's what the next chapter is about.
 :::

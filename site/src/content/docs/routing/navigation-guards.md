@@ -34,9 +34,9 @@ Nach diesem Kapitel kannst du
 
 Zwischen dem Klick auf einen Link und der neuen Seite fragt der Router eine Reihe von Funktionen, ob die Navigation weitergehen darf. Diese Funktionen heissen Navigation Guards. Die [Dokumentation](https://router.vuejs.org/guide/advanced/navigation-guards.html) beschreibt die genaue Reihenfolge, die Abbildung zeigt die Schritte, die der Kurs braucht.
 
-![Der Ablauf einer Navigation. Eine Folge von oben nach unten in zwei Bändern. Eine Navigation beginnt mit einem RouterLink oder router.push. Im Band der Guards laufen onBeforeRouteLeave in der Seite, die man verlässt, beforeEach für jede Navigation, beforeEnter nur beim Betreten einer Route, das Laden der Komponenten und beforeResolve. Im zweiten Band ist die Navigation bestätigt, afterEach läuft, und das DOM zeigt die neue Seite. Rechts führen Pfeile von einer Klammer um die Guards zu zwei Karten. Jeder Guard bricht die Navigation mit false ab und leitet mit einer Route auf eine neue Navigation um.](../../../assets/figures/de/p6c4-guard-flow.svg)
+![Der Ablauf einer Navigation. Eine Folge von oben nach unten in zwei Bändern. Eine Navigation beginnt mit einem RouterLink oder router.push. Im Band der Guards laufen onBeforeRouteLeave in der Seite, die man verlässt, beforeEach für jede Navigation, beforeEnter nur beim Betreten einer Route, das Laden der Komponenten und beforeResolve. Im zweiten Band ist die Navigation bestätigt, afterEach läuft, und das DOM zeigt die neue Seite. Rechts führen Pfeile von einer Klammer um die Guards zu zwei Karten. Jeder Guard kann die Navigation mit false abbrechen oder mit einer Route auf eine neue Navigation umleiten.](../../../assets/figures/de/p6c4-guard-flow.svg)
 
-Ein Guard bekommt das Ziel `to` und die bisherige Route `from`. Gibt er nichts zurück, geht es weiter. `false` bricht die Navigation ab, und eine Route leitet auf eine neue Navigation um. Ältere Beispiele verwenden ein drittes Argument `next`. Die Dokumentation unterstützt es noch, rät aber davon ab, weil es eine häufige Quelle von Fehlern ist.
+Ein Guard bekommt das Ziel `to` und die bisherige Route `from`. Gibt er nichts zurück, geht es weiter. `false` bricht die Navigation ab, und eine Route leitet auf eine neue Navigation um. Ältere Beispiele verwenden ein drittes Argument `next`. Seit Vue Router 5.0.3 warnt die Konsole, dass `next` veraltet ist, und eine spätere Version entfernt es. Gib stattdessen `false`, eine Route, `true` oder nichts zurück.
 
 ## Globale Guards mit beforeEach
 
@@ -50,7 +50,7 @@ Ein Klick auf «Team» führt ohne Anmeldung zu `/login?redirect=/team`. Der Gua
 
 Eine Anmeldung muss ein Server prüfen, und der kommt in Teil 7. Bis dahin steht in der Fallbeispiel-App ein Platzhalter in `src/auth.js`. Er kennt zwei Mitglieder, Martina Hostettler mit der Nummer M-117 und einem Konto des Teams und das Mitglied M-204 ohne. Angemeldet wird nur mit der Mitgliedernummer, Passwörter stehen keine im Code. Den Zustand hält das Modul selbst, und nach dem Neuladen ist die Anmeldung weg.
 
-Ein Guard im Browser schützt keine Daten. Er sorgt dafür, dass Mitglieder nicht aus Versehen auf Seiten landen, die nicht für sie sind. Wer den Code im Browser ändert, kommt an ihm vorbei. Laut [OWASP Top 10:2025](https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/) wirkt eine Zugriffskontrolle nur in Code auf einem Server, den ein Angreifer nicht verändern kann. Die Daten des Teams muss darum der Server schützen.
+Ein Guard im Browser schützt keine Daten. Er sorgt dafür, dass Mitglieder nicht aus Versehen auf Seiten landen, die nicht für sie sind. Wer den Code im Browser ändert, kommt an ihm vorbei. Laut [OWASP Top 10:2025](https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/) wirkt eine Zugriffskontrolle nur in Code auf einem Server, den ein Angreifer nicht verändern kann. Die Daten des Teams muss darum der Server schützen.
 
 ## Zurück zum Ziel
 
@@ -70,7 +70,7 @@ Wer angemeldet ist, kommt mit «Anmelden» gleich in den Bereich des Teams. Für
 
 ::playground{dir="examples/06-routing/leave-guard"}
 
-Steht etwas im Feld, fragt `window.confirm`, ob die Seite wirklich verlassen werden soll, und bei «Abbrechen» bleibt der Guard mit `false` stehen. Neuladen und Schliessen des Tabs sind keine Wechsel der Route. Für sie gibt es das Event `beforeunload` des Browsers, das der Kurs nicht weiter verwendet.
+Steht etwas im Feld, fragt `window.confirm`, ob die Seite wirklich verlassen werden soll. Bei «Abbrechen» bricht der Guard die Navigation mit `false` ab, und die Seite bleibt offen. Neuladen und Schliessen des Tabs sind keine Wechsel der Route. Für sie gibt es das Event `beforeunload` des Browsers, das der Kurs nicht weiter verwendet.
 
 ## Im Code
 
@@ -78,8 +78,8 @@ Arbeite mit den Beispielen dieses Kapitels. Lies den Code und schreib auf, was d
 
 1. Klick im ersten Beispiel ohne Anmeldung auf «Team». Welche Adresse zeigt der Absatz, und was steht auf der Anmeldung?
 2. Lass den Guard statt der Route `false` zurückgeben. Was passiert jetzt beim Klick auf «Team»?
-3. Melde dich im Beispiel mit `beforeEnter` an, geh zurück zum Katalog und klick auf «Anmelden».
-4. Schreib im Beispiel mit dem Formular eine Notiz und klick auf «Katalog». Antworte einmal mit «Abbrechen» und einmal mit «OK».
+3. Melde dich im Beispiel mit `beforeEnter` an, geh zurück zum Katalog und klick auf «Anmelden». Welche Seite erscheint, und warum?
+4. Schreib im Beispiel mit dem Formular eine Notiz und klick auf «Katalog». Antworte einmal mit «Abbrechen» und einmal mit «OK». Welche Adresse zeigt der Absatz nach jeder Antwort?
 
 ## Aufgaben
 

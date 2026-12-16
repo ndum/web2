@@ -85,11 +85,11 @@ watch(
 
 On start, the console shows a line with two empty values, and after that one line for every change to the search field or the category. `watchEffect` is shorter when the code reads many values. `watch`, on the other hand, makes visible what the code reacts to, hands you the old value and only runs when the source really changes. The examples in this course mostly use `watch`.
 
-Watchers that you create directly in `<script setup>` are stopped by Vue together with their component. A watcher created only after an `await` doesn't belong to any component and stays alive. `watch` and `watchEffect` return a function that you then call to stop it yourself.
+Watchers that you create directly in `<script setup>` are stopped by Vue together with their component. A watcher that is only created in an asynchronous callback, such as in `setTimeout`, doesn't belong to any component and stays alive. `watch` and `watchEffect` return a function that you then call to stop it yourself.
 
 ## Choosing between computed and watch
 
-![computed or watch. A decision tree with two questions as cards. If a value is derived from other values, such as the number of hits, then computed. Otherwise, if something should happen outside the component, such as storing, the title of the tab or a request to the server, then watch or watchEffect. If the code only reacts to an action, such as a click, then a function for the event.](../../../../assets/figures/en/p5c2-computed-or-watch.svg)
+![computed or watch. A decision tree with two questions as cards. If a value is derived from other values, such as the number of hits, then computed. Otherwise, if a change should trigger something outside the component, such as saving, a new title for the tab or fetching from the server, then watch or watchEffect. If the code only reacts to an action, such as a click, then an event handler.](../../../../assets/figures/en/p5c2-computed-or-watch.svg)
 
 The figure boils the choice down to two questions. A watcher that derives a value from other refs and writes it into a ref of its own is almost always a computed value in disguise. It can get out of step, for example when it misses the initial value because `immediate` is missing. The pause in the search is an exception. The ref that the list filters by depends not only on the search text but also on time, and `computed` can't observe time.
 
@@ -117,7 +117,7 @@ Store the search text on every change with `localStorage.setItem` under the key 
 :::solution[Solution]
 ::code{file="exercises/05-reactivity/watch/solution/{lang}/src/App.vue" lines="7-15"}
 
-`getItem` returns `null` when the key doesn't exist, and `?? ''` turns that into an empty string. `localStorage` only stores strings, which suits the search text. The storage belongs to the address of the page. All projects running on `localhost:5173` therefore share the same entries. You can see them in the browser's DevTools under "Application" and "Local Storage".
+`getItem` returns `null` when the key doesn't exist, and `?? ''` turns that into an empty string. `localStorage` only stores strings, which suits the search text. The storage belongs to the origin of the page, which consists of protocol, host and port. All projects running on `localhost:5173` therefore share the same entries. You can see them in the browser's DevTools under "Application" and "Local Storage".
 :::
 ::::
 
@@ -170,5 +170,5 @@ In the box "In right now?", you pick a thing, and the app asks `checkAvailabilit
 ::::
 
 :::assignment
-The app remembers the search, and the list waits until someone has finished typing. Something else bothers the volunteers at the counter, and Martina Hostettler passes it on. "When you open the catalog, you have to click into the search field first. And the dialog doesn't close with Escape." For that, the app needs access to elements in the DOM and the right moment in the life of a component, the topic of the next chapter.
+The app remembers the search, and the list waits until someone has finished typing. Something else bothers the volunteers at the counter, and Martina Hostettler passes it on. "When you open the catalog, you have to click into the search field first. And the dialog doesn't close with Escape." For that, the app needs access to elements in the DOM and the right moment in the life of a component. The next chapter covers both.
 :::

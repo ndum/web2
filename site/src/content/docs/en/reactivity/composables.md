@@ -35,15 +35,15 @@ An ordinary function like `formatDate` from part 3 takes values and returns a va
 
 `useLocalStorage` returns a ref that you can use like any other, here with `v-model`. When its value changes, a watcher writes it to the storage. On the next start, the composable reads the value back. Type a note and then change something in the code, such as adding a space. The preview restarts, and the note is still there.
 
-`localStorage` only knows strings. `JSON.stringify` turns any value into a string and `JSON.parse` brings it back, so lists like the favorites fit in as well. `read` treats a broken entry, and a value of a different type than the initial value, like a missing entry. The search text from the chapter on watchers, for example, sits under the same key as plain text. `JSON.parse` fails on "tent" and would turn "123" into a number, and `trim` fails on that number during the search.
+`localStorage` only knows strings. `JSON.stringify` turns any value into a string and `JSON.parse` brings it back, so lists like the favorites fit in as well. `read` treats a broken entry, and a value of a different type than the initial value, like a missing entry. The search text from the chapter on watchers, for example, sits as plain text under the key `lorraine-commons-search`, which the composable uses as well. `JSON.parse` fails on "tent" and would turn "123" into a number, and `trim` fails on that number during the search.
 
 ## Rules for composables
 
 The documentation names a few rules, and the composables of this course follow them.
 
 1. The name starts with `use` and is written in camelCase, such as `useFavorites`.
-2. A composable is only called in `<script setup>`, at the top and before the first `await`. Only there does Vue know which component its hooks and watchers belong to.
-3. It returns a plain object of refs, so that the component can destructure the result without losing the connection.
+2. A composable is called synchronously in `<script setup>`, not in an event handler or in a callback such as `setTimeout`. Only there does Vue know which component its hooks and watchers belong to.
+3. If it returns several values, it returns them as a plain object of refs, so that the component can destructure the result without losing the connection. A single value may be a ref on its own, as with `useLocalStorage`.
 4. Whatever it sets up in `onMounted`, it cleans up in `onUnmounted`, just like a component.
 
 In this course, each composable lives in a file of its own in the folder `src/composables`. Every call creates state of its own. If two components call `useFavorites()`, each one gets its own favorites, and both read the same storage entry only at the start. That's why `App` in the running case calls `useFavorites` once and passes the favorites on, as in part 4. For state that many components share, part 7 brings Pinia.
@@ -122,7 +122,7 @@ Create `src/composables/useSearch.js`. `useSearch(items, query)` returns `visibl
 
 | Mistake | What helps |
 |---|---|
-| Vue warns that a hook is called without an active component. | Call the composable at the top of `<script setup>`, not in an event handler and not after an `await`. |
+| Vue warns that a hook is called without an active component. | Call the composable synchronously in `<script setup>`, not in an event handler and not in a callback such as `setTimeout`. |
 | After destructuring the result, the values stop following. | Return a plain object of refs, not a `reactive` object. |
 | Two components call the same composable and see different states. | Every call has its own state. Call the composable once and pass the result on, or share it with Pinia from part 7. |
 | A composable receives `props.query` and doesn't react to changes. | Pass a function `() => props.query` and read it in the composable with `toValue` inside a computed value. |
@@ -133,7 +133,7 @@ Create `src/composables/useSearch.js`. `useSearch(items, query)` returns `visibl
 
 ::::selfcheck
 1. How does a composable differ from an ordinary function like `formatDate`?
-2. Why does a composable return a plain object of refs?
+2. Why does a composable return several values as a plain object of refs?
 3. What does `toValue` do with a ref, a function and a plain value?
 4. Why does `App` in the running case call `useFavorites` only once?
 

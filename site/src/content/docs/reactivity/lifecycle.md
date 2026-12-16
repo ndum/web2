@@ -35,7 +35,7 @@ Eine Komponente entsteht, erscheint im DOM, ändert sich und verschwindet wieder
 
 Beim Laden erscheinen `setup`, `onBeforeMount` und `onMounted`. Ein Klick auf den Zähler ändert den Zustand, und Vue meldet `onBeforeUpdate` und `onUpdated`. «Karte entfernen» lässt die Komponente mit `v-if` verschwinden, und es folgen `onBeforeUnmount` und `onUnmounted`.
 
-![Der Lebenszyklus einer Komponente. Eine Zeitachse von oben nach unten in drei Bändern. Beim Einhängen läuft zuerst setup, dann onBeforeMount, dann onMounted, ab hier steht die Komponente im DOM. Bei jeder Änderung des Zustands folgen onBeforeUpdate und onUpdated, ein Pfeil führt von onUpdated zurück zu onBeforeUpdate. Wenn die Komponente verschwindet, folgen onBeforeUnmount und onUnmounted. Rechts steht neben setup, dass dort der Zustand entsteht und es noch kein DOM gibt, neben onMounted, dass dort Fokus, Messen und Listener hingehören, neben den beiden Hooks für Updates, dass sie bei jeder Änderung laufen, und neben onUnmounted, dass dort Listener und Timer aufgeräumt werden.](../../../assets/figures/de/p5c3-lifecycle.svg)
+![Der Lebenszyklus einer Komponente. Eine Zeitachse von oben nach unten in drei Bändern. Beim Einhängen läuft zuerst setup, dann onBeforeMount, dann onMounted, ab hier steht die Komponente im DOM. Bei jeder Änderung des Zustands folgen onBeforeUpdate und onUpdated, ein Pfeil führt von onUpdated zurück zu onBeforeUpdate. Wenn die Komponente verschwindet, folgen onBeforeUnmount und onUnmounted. Rechts steht neben setup, dass dort der Zustand entsteht und es noch kein DOM gibt, neben onMounted, dass dort der Fokus, das Messen von Grössen und Listener hingehören, neben den beiden Hooks für Updates, dass sie bei jeder Änderung laufen, und neben onUnmounted, dass dort Listener und Timer aufgeräumt werden.](../../../assets/figures/de/p5c3-lifecycle.svg)
 
 Der Code direkt in `<script setup>` läuft, bevor es das DOM der Komponente gibt. Zustand, berechnete Werte und Watcher gehören dorthin. Alles, was das DOM braucht, etwa der Fokus oder die Grösse eines Elements, gehört in `onMounted`. Laut [Dokumentation](https://vuejs.org/api/composition-api-lifecycle.html#onmounted) gilt eine Komponente als eingehängt, wenn ihr DOM erzeugt und eingefügt ist und ihre Kindkomponenten eingehängt sind. `onUnmounted` ist der Ort, um Timer, Listener im DOM und Verbindungen zu Servern aufzuräumen. In `onUpdated` solltest du den Zustand nicht ändern, denn das führt laut Dokumentation leicht zu einer endlosen Folge von Updates.
 
@@ -45,7 +45,7 @@ Manchmal braucht der Code ein bestimmtes Element, etwa um ihm den Fokus zu geben
 
 ::playground{dir="examples/05-reactivity/template-ref-focus"}
 
-Nach dem Laden der Vorschau steht der Fokus im Suchfeld, und du kannst sofort tippen. Vor `onMounted` ist `search.value` noch `null`, denn das Element gibt es noch nicht. Verschwindet das Element später mit `v-if`, wird der Wert wieder `null`. Code, der zu einem anderen Zeitpunkt läuft, prüft darum zuerst, ob das Element da ist. Steht `ref` an einer Komponente statt an einem Element, zeigt der Template-Ref auf die Komponente. Die Elternkomponente sieht davon nur, was die Kindkomponente mit `defineExpose` freigibt.
+Nach dem Laden der Vorschau steht der Fokus im Suchfeld, und du kannst sofort tippen. Vor `onMounted` ist `search.value` noch `null`, denn das Element gibt es noch nicht. Verschwindet das Element später mit `v-if`, wird der Wert wieder `null`. Code, der zu einem anderen Zeitpunkt läuft, prüft darum zuerst, ob das Element da ist. Steht `ref` an einer Komponente statt an einem Element, zeigt das Template-Ref auf die Komponente. Die Elternkomponente sieht davon nur, was die Kindkomponente mit `defineExpose` freigibt.
 
 In älteren Beispielen findest du `const search = ref(null)` mit demselben Namen wie im Attribut. Das funktioniert weiterhin, `useTemplateRef` macht die Verbindung aber ausdrücklich.
 
@@ -69,7 +69,7 @@ Für Dialoge gibt es Regeln im [Dialog-Muster der WAI-ARIA Authoring Practices](
 
 Für den Rückweg muss sich der Dialog merken, wo der Fokus vorher war. `document.activeElement` nennt das Element, das gerade den Fokus hat. In `onMounted` ist das noch das Element vor dem Dialog, denn der Fokus wandert erst durch den Aufruf von `focus` hinein. Ein Template-Ref funktioniert auch innerhalb von `Teleport`, obwohl das Element im DOM am Ende von `body` steht.
 
-Im Fallbeispiel gibt es den Fall, dass das öffnende Element verschwindet. Nach dem Bestätigen einer Anfrage entsteht das Formular mit einem neuen `key` neu, und der Knopf «Anfrage senden», der den Dialog geöffnet hat, ist weg. `ItemView` setzt den Fokus darum auf die Überschrift des Formulars. Sie bekommt `tabindex="-1"`, damit sie den Fokus annehmen kann, ohne in der Reihenfolge der Tabulatortaste aufzutauchen. Erst nach dem nächsten Rendern sind Dialog und altes Formular weg, deshalb wartet `ItemView` vorher mit `await nextTick()`.
+Im Fallbeispiel kann das öffnende Element verschwinden. Nach dem Bestätigen einer Anfrage entsteht das Formular mit einem neuen `key` neu, und der Knopf «Anfrage senden», der den Dialog geöffnet hat, ist weg. `ItemView` setzt den Fokus darum auf die Überschrift des Formulars. Sie bekommt `tabindex="-1"`, damit sie den Fokus annehmen kann, ohne in der Reihenfolge der Tabulatortaste aufzutauchen. Erst nach dem nächsten Rendern sind Dialog und altes Formular weg, deshalb wartet `ItemView` vorher mit `await nextTick()`.
 
 ::code{file="case/05-reactivity/{lang}/src/views/ItemView.vue" lines="17-29"}
 
@@ -117,7 +117,7 @@ In `onMounted` meldet `window.addEventListener('keydown', onKeydown)` die Funkti
 :::solution[Lösung]
 ::code{file="exercises/05-reactivity/lifecycle/solution/{lang}/src/components/BaseDialog.vue" lines="1-30"}
 
-Der Template-Ref `dialog` zeigt auf das Element mit `role="dialog"`, und `querySelector('button')` findet darin den ersten Knopf. Ohne eigene Aktionen ist das «Schliessen». `opener` merkt sich das Element, das vorher den Fokus hatte, und `onUnmounted` gibt ihm den Fokus zurück. Hätte ein Dialog Felder vor seinen Knöpfen, käme der Fokus auf das erste Feld, dann sucht `querySelector` besser nach Feldern und Knöpfen zusammen.
+Das Template-Ref `dialog` zeigt auf das Element mit `role="dialog"`, und `querySelector('button')` findet darin den ersten Knopf. Ohne eigene Aktionen ist das «Schliessen». `opener` merkt sich das Element, das vorher den Fokus hatte, und `onUnmounted` gibt ihm den Fokus zurück. Hätte ein Dialog Felder vor seinen Knöpfen, käme der Fokus auf das erste Feld, dann sucht `querySelector` besser nach Feldern und Knöpfen zusammen.
 :::
 ::::
 
@@ -125,8 +125,8 @@ Der Template-Ref `dialog` zeigt auf das Element mit `role="dialog"`, und `queryS
 
 | Fehler | Was hilft |
 |---|---|
-| Die Konsole meldet `Cannot read properties of null (reading 'focus')`. | Das Element erst in `onMounted` oder später ansprechen. Vorher ist der Template-Ref `null`. |
-| Der Template-Ref bleibt auch nach dem Einhängen `null`. | Den Namen in `useTemplateRef` und im Attribut `ref` gleich schreiben. |
+| Die Konsole meldet `Cannot read properties of null (reading 'focus')`. | Das Element erst in `onMounted` oder später ansprechen. Vorher ist das Template-Ref `null`. |
+| Das Template-Ref bleibt auch nach dem Einhängen `null`. | Den Namen in `useTemplateRef` und im Attribut `ref` gleich schreiben. |
 | Nach dem Verlassen einer Seite laufen Timer oder Listener weiter. | Was `onMounted` anlegt, in `onUnmounted` mit `clearInterval` oder `removeEventListener` abbauen. |
 | `removeEventListener` entfernt den Listener nicht. | Dieselbe Funktion übergeben wie bei `addEventListener`, keine neue Pfeilfunktion. |
 | Nach dem Schliessen eines Dialogs landet der Fokus am Anfang der Seite. | Das Element mit dem Fokus beim Öffnen merken und ihm den Fokus beim Schliessen zurückgeben. |
@@ -143,12 +143,12 @@ Der Template-Ref `dialog` zeigt auf das Element mit `role="dialog"`, und `queryS
 
 :::solution[Antworten]
 1. `setup`, `onBeforeMount`, `onMounted`, bei jeder Änderung `onBeforeUpdate` und `onUpdated`, am Ende `onBeforeUnmount` und `onUnmounted`.
-2. Das DOM der Komponente entsteht erst beim Einhängen. Vorher gibt es kein Element, auf das der Ref zeigen kann.
+2. Das DOM der Komponente entsteht erst beim Einhängen. Vorher gibt es kein Element, auf welches das Ref zeigen könnte.
 3. `window` lebt länger als die Komponente. Ohne `removeEventListener` reagiert der Listener weiter und hält den Zustand der Komponente im Speicher.
 4. Beim Öffnen auf ein Element im Dialog, meistens das erste, das den Fokus annehmen kann. Beim Schliessen zurück zum Element, das den Dialog geöffnet hat, oder auf ein passendes anderes, wenn es dieses nicht mehr gibt.
 :::
 ::::
 
 :::assignment
-Mit der Tastatur geht jetzt alles. Offen ist noch der zweite Teil des Wunsches aus Teil 4, die Favoriten nach dem Neuladen. Der Freiwillige möchte den Code aus dem Kapitel «Watcher» dafür nicht kopieren. «Speichern und Lesen sollte eine Funktion übernehmen, die jede Komponente verwenden kann.» Solche Funktionen heissen in Vue Composables, das nächste Kapitel.
+Mit der Tastatur geht jetzt alles. Offen ist noch der zweite Teil des Wunsches aus Teil 4, die Favoriten nach dem Neuladen. Der Freiwillige möchte den Code aus dem Kapitel «Watcher» dafür nicht kopieren. «Speichern und Lesen sollte eine Funktion übernehmen, die jede Komponente verwenden kann.» Solche Funktionen heissen in Vue Composables, und das nächste Kapitel zeigt, wie du sie baust.
 :::

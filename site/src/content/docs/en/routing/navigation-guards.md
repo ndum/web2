@@ -34,9 +34,9 @@ After this chapter you can
 
 Between the click on a link and the new page, the router asks a series of functions whether the navigation may go on. These functions are called navigation guards. The [documentation](https://router.vuejs.org/guide/advanced/navigation-guards.html) describes the exact order, and the figure shows the steps that this course needs.
 
-![The navigation flow. A sequence from top to bottom in two bands. A navigation starts with a RouterLink or router.push. In the band of the guards, onBeforeRouteLeave runs in the page being left, beforeEach for every navigation, beforeEnter only when a route is entered, the components are loaded and beforeResolve runs. In the second band the navigation is confirmed, afterEach runs and the DOM shows the new page. On the right, arrows lead from a bracket around the guards to two cards. Every guard cancels the navigation with false and redirects to a new navigation with a route.](../../../../assets/figures/en/p6c4-guard-flow.svg)
+![The navigation flow. A sequence from top to bottom in two bands. A navigation starts with a RouterLink or router.push. In the band of the guards, onBeforeRouteLeave runs in the page being left, beforeEach for every navigation, beforeEnter only when a route is entered, the components are loaded and beforeResolve runs. In the second band the navigation is confirmed, afterEach runs and the DOM shows the new page. On the right, arrows lead from a bracket around the guards to two cards. Every guard can cancel the navigation with false or redirect it with a route.](../../../../assets/figures/en/p6c4-guard-flow.svg)
 
-A guard gets the target `to` and the previous route `from`. If it returns nothing, the navigation goes on. `false` cancels the navigation, and a route redirects to a new navigation. Older examples use a third argument, `next`. The documentation still supports it but advises against it, because it's a common source of bugs.
+A guard gets the target `to` and the previous route `from`. If it returns nothing, the navigation goes on. `false` cancels the navigation, and a route redirects to a new navigation. Older examples use a third argument, `next`. Since Vue Router 5.0.3, the console warns that `next` is deprecated, and a later version removes it. Return `false`, a route, `true` or nothing instead.
 
 ## Global guards with beforeEach
 
@@ -50,7 +50,7 @@ Without a login, a click on "Team" leads to `/login?redirect=/team`. The guard p
 
 A server has to check a login, and that comes in part 7. Until then, the running case app has a stand-in in `src/auth.js`. It knows two members, Martina Hostettler with the number M-117 and a team account, and member M-204 without one. Signing in only takes the member number, and the code contains no passwords. The module keeps the state itself, and the login is gone after a reload.
 
-A guard in the browser protects no data. It makes sure that members don't end up on pages that aren't meant for them by accident. Anyone who changes the code in the browser gets past it. According to the [OWASP Top 10:2025](https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/), access control only works in code on a server that an attacker can't modify. The server therefore has to protect the data of the team.
+A guard in the browser protects no data. It makes sure that members don't end up on pages that aren't meant for them by accident. Anyone who changes the code in the browser gets past it. According to the [OWASP Top 10:2025](https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/), access control only works in code on a server that an attacker can't modify. The server therefore has to protect the data of the team.
 
 ## Back to the target
 
@@ -70,7 +70,7 @@ Once you're signed in, "Sign in" takes you straight to the team area. For a guar
 
 ::playground{dir="examples/06-routing/leave-guard"}
 
-If the field contains something, `window.confirm` asks whether to really leave the page, and on "Cancel" the guard stops the navigation with `false`. Reloading and closing the tab aren't changes of route. For those, the browser has the `beforeunload` event, which this course doesn't use any further.
+If the field contains something, `window.confirm` asks whether to really leave the page. On "Cancel", the guard cancels the navigation with `false`, and the page stays open. Reloading and closing the tab aren't changes of route. For those, the browser has the `beforeunload` event, which this course doesn't use any further.
 
 ## In code
 
@@ -78,8 +78,8 @@ Work with the examples of this chapter. Read the code and write down what you ex
 
 1. In the first example, click "Team" without signing in. Which address does the paragraph show, and what does the login page say?
 2. Let the guard return `false` instead of the route. What happens now when you click "Team"?
-3. In the example with `beforeEnter`, sign in, go back to the catalog and click "Sign in".
-4. In the example with the form, write a note and click "Catalog". Answer once with "Cancel" and once with "OK".
+3. In the example with `beforeEnter`, sign in, go back to the catalog and click "Sign in". Which page appears, and why?
+4. In the example with the form, write a note and click "Catalog". Answer once with "Cancel" and once with "OK". Which address does the paragraph show after each answer?
 
 ## Exercises
 

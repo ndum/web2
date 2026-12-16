@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 264" role="img" aria-labelledby="p5c1-deps-de-title p5c1-deps-de-desc">
-<title id="p5c1-deps-de-title">Abhängigkeiten verfolgen und auslösen</title>
+<title id="p5c1-deps-de-title">Abhängigkeiten verfolgen, Effekte auslösen</title>
 <desc id="p5c1-deps-de-desc">Vier Karten in einer Reihe, das Ref favorites, der berechnete Wert favoriteCount, die Render-Funktion von AppHeader und die Seite mit dem Text 3 Favoriten. Pfeile über der Reihe zeigen, wer wen liest. Die Render-Funktion liest favoriteCount, favoriteCount liest favorites, und Vue merkt sich jede dieser Abhängigkeiten. Pfeile unter der Reihe zeigen, was die Änderung favorites.value.push(3) auslöst. Vue markiert favoriteCount als veraltet, lässt die Render-Funktion neu laufen, und die Seite zeigt den neuen Wert.</desc>
 <defs><marker id="p5c1-deps-de-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p5c1-deps-de-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-accent" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p5c1-deps-de-head-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-violet" d="M 0 1 L 9 5 L 0 9 z"/></marker></defs>
 <rect class="d-ground" x="0" y="0" width="680" height="264" rx="14"/>
@@ -16,7 +16,7 @@
 <text class="d-sub" x="508" y="180" text-anchor="middle">neuer Wert</text>
 <path class="d-arrow d-arrow-accent" d="M 60 200 L 60 157.5" marker-end="url(#p5c1-deps-de-head-accent)"/>
 <text class="d-code" x="16" y="214" text-anchor="start">favorites.value.push(3)</text>
-<text class="d-label d-label-blue" x="16" y="246" text-anchor="start">ÄNDERN, VUE LÖST NEU AUS (TRIGGER)</text>
+<text class="d-label d-label-blue" x="16" y="246" text-anchor="start">ÄNDERN, VUE FÜHRT DIE EFFEKTE NEU AUS (TRIGGER)</text>
 <rect class="d-shadow" x="16" y="101.5" width="144" height="52" rx="10"/>
 <rect class="d-tile" x="16" y="100" width="144" height="52" rx="10"/>
 <g class="d-icon" transform="translate(28 117) scale(0.75)"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13"/><path d="M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/></g>
