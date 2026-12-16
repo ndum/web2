@@ -3447,6 +3447,124 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(@types/node@24.19.2)(happy-dom@21.0.4)(vite@8.4.4(@types/node@24.19.2)(yaml@2.9.1))
 
+  exercises/08-architecture/agents/de:
+    dependencies:
+      dayjs:
+        specifier: 1.11.23
+        version: 1.11.23
+      pinia:
+        specifier: 4.1.0
+        version: 4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3))
+      vue:
+        specifier: 3.5.47
+        version: 3.5.47(typescript@6.0.3)
+    devDependencies:
+      '@vitejs/plugin-vue':
+        specifier: 6.1.1
+        version: 6.1.1(vite@8.4.4(@types/node@24.19.2)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))
+      '@vue/test-utils':
+        specifier: 2.6.0
+        version: 2.6.0(@vue/compiler-dom@3.5.47)(@vue/server-renderer@3.5.47)(vue@3.5.47(typescript@6.0.3))
+      happy-dom:
+        specifier: 21.0.4
+        version: 21.0.4
+      vite:
+        specifier: 8.4.4
+        version: 8.4.4(@types/node@24.19.2)(yaml@2.9.1)
+      vite-plugin-vue-devtools:
+        specifier: 8.2.1
+        version: 8.2.1(vite@8.4.4(@types/node@24.19.2)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@24.19.2)(happy-dom@21.0.4)(vite@8.4.4(@types/node@24.19.2)(yaml@2.9.1))
+
+  exercises/08-architecture/agents/en:
+    dependencies:
+      dayjs:
+        specifier: 1.11.23
+        version: 1.11.23
+      pinia:
+        specifier: 4.1.0
+        version: 4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3))
+      vue:
+        specifier: 3.5.47
+        version: 3.5.47(typescript@6.0.3)
+    devDependencies:
+      '@vitejs/plugin-vue':
+        specifier: 6.1.1
+        version: 6.1.1(vite@8.4.4(@types/node@24.19.2)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))
+      '@vue/test-utils':
+        specifier: 2.6.0
+        version: 2.6.0(@vue/compiler-dom@3.5.47)(@vue/server-renderer@3.5.47)(vue@3.5.47(typescript@6.0.3))
+      happy-dom:
+        specifier: 21.0.4
+        version: 21.0.4
+      vite:
+        specifier: 8.4.4
+        version: 8.4.4(@types/node@24.19.2)(yaml@2.9.1)
+      vite-plugin-vue-devtools:
+        specifier: 8.2.1
+        version: 8.2.1(vite@8.4.4(@types/node@24.19.2)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@24.19.2)(happy-dom@21.0.4)(vite@8.4.4(@types/node@24.19.2)(yaml@2.9.1))
+
+  exercises/08-architecture/agents/solution/de:
+    dependencies:
+      pinia:
+        specifier: 4.1.0
+        version: 4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3))
+      vue:
+        specifier: 3.5.47
+        version: 3.5.47(typescript@6.0.3)
+    devDependencies:
+      '@vitejs/plugin-vue':
+        specifier: 6.1.1
+        version: 6.1.1(vite@8.4.4(@types/node@24.19.2)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))
+      '@vue/test-utils':
+        specifier: 2.6.0
+        version: 2.6.0(@vue/compiler-dom@3.5.47)(@vue/server-renderer@3.5.47)(vue@3.5.47(typescript@6.0.3))
+      happy-dom:
+        specifier: 21.0.4
+        version: 21.0.4
+      vite:
+        specifier: 8.4.4
+        version: 8.4.4(@types/node@24.19.2)(yaml@2.9.1)
+      vite-plugin-vue-devtools:
+        specifier: 8.2.1
+        version: 8.2.1(vite@8.4.4(@types/node@24.19.2)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@24.19.2)(happy-dom@21.0.4)(vite@8.4.4(@types/node@24.19.2)(yaml@2.9.1))
+
+  exercises/08-architecture/agents/solution/en:
+    dependencies:
+      pinia:
+        specifier: 4.1.0
+        version: 4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3))
+      vue:
+        specifier: 3.5.47
+        version: 3.5.47(typescript@6.0.3)
+    devDependencies:
+      '@vitejs/plugin-vue':
+        specifier: 6.1.1
+        version: 6.1.1(vite@8.4.4(@types/node@24.19.2)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))
+      '@vue/test-utils':
+        specifier: 2.6.0
+        version: 2.6.0(@vue/compiler-dom@3.5.47)(@vue/server-renderer@3.5.47)(vue@3.5.47(typescript@6.0.3))
+      happy-dom:
+        specifier: 21.0.4
+        version: 21.0.4
+      vite:
+        specifier: 8.4.4
+        version: 8.4.4(@types/node@24.19.2)(yaml@2.9.1)
+      vite-plugin-vue-devtools:
+        specifier: 8.2.1
+        version: 8.2.1(vite@8.4.4(@types/node@24.19.2)(yaml@2.9.1))(vue@3.5.47(typescript@6.0.3))
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@24.19.2)(happy-dom@21.0.4)(vite@8.4.4(@types/node@24.19.2)(yaml@2.9.1))
+
   exercises/08-architecture/ai-review/de:
     dependencies:
       pinia:
@@ -5936,6 +6054,9 @@ packages:
 
   csstype@3.2.4:
     resolution: {integrity: sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ==}
+
+  dayjs@1.11.23:
+    resolution: {integrity: sha512-QDTCU0M0MxR3hQfnlDJfwekQiaanm1ubOD231u73WBckQ/fsamwRLiE2GBz6D3a/xF1NgfiDLJjXBa1hYOYTtQ==}
 
   debug@4.4.3:
     resolution: {integrity: sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA==}
@@ -9247,6 +9368,8 @@ snapshots:
       css-tree: 2.2.1
 
   csstype@3.2.4: {}
+
+  dayjs@1.11.23: {}
 
   debug@4.4.3:
     dependencies:
