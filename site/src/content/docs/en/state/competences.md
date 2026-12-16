@@ -6,7 +6,7 @@ sidebar:
   order: 6
 ---
 
-Use this grid to judge whether you are ready for the exam and the project. Read each row and solve the check task next to it without looking anything up. If it feels easy, you have reached the goal. If not, the link in the last column takes you to the right place.
+Use this grid to judge whether you are ready for part 8. Read each row and solve the check task next to it without looking anything up. If it feels easy, you have reached the goal. If not, the link in the last column takes you to the right place.
 
 | I can … | Check task | Look it up |
 |---|---|---|
@@ -28,7 +28,7 @@ Use this grid to judge whether you are ready for the exam and the project. Read 
 | ask about a login after a reload | Explain why the guard waits for the course API after a reload. | [Persistence](../persistence/#the-login-after-a-reload) |
 | load data with a server state library (deep dive) | Load the catalog with `useQuery` and explain what the key is for. | [Server state libraries](../server-state/#queries-with-usequery) |
 
-With part 7, the material of the [exam](../../exam/) is complete. For the project and for part 8 you mainly need components, the router, stores and data from an API. The last row belongs to the deep dive and is optional.
+Part 8 comes next and completes the material of the [exam](../../exam/). For part 8 and your project you mainly need components, the router, stores and data from an API. The last row belongs to the deep dive and is optional.
 
 ## The app after part 7
 

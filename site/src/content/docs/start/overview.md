@@ -22,9 +22,9 @@ Nach diesem Kapitel kannst du
 
 ## Der Kurs im Überblick
 
-In den Teilen 0 bis 7 lernst du, was eine Single Page Application ausmacht und wie du eine mit Vue baust. Danach folgt eine [Prüfung](../../exam/), und zum Schluss setzt du ein eigenes Projekt um. Teil 8 begleitet dich dabei mit Kapiteln zu Architektur, Tests, Barrierefreiheit und Deployment, jeweils dann, wenn dein Projekt sie braucht. Wie Prüfung und Projekt bewertet werden, steht unter [Leistungsbeurteilung](../../assessment/).
+In den Teilen 0 bis 7 lernst du, was eine Single Page Application ausmacht und wie du eine mit Vue baust. Teil 8 zeigt, wie du eine App strukturierst, testest, barrierefrei machst und veröffentlichst. Danach folgt eine [Prüfung](../../exam/) über alle Teile, und zum Schluss setzt du ein eigenes Projekt um. Wie Prüfung und Projekt bewertet werden, steht unter [Leistungsbeurteilung](../../assessment/).
 
-![Der Kurs im Überblick. Eine Reihe von Karten zeigt die Reihenfolge des Moduls von links nach rechts. Auf die Teile 0 bis 7 folgen die Prüfung und das Projekt mit Teil 8. Darunter stehen die Namen der Teile.](../../../assets/figures/de/p0c1-course-map.svg)
+![Der Kurs im Überblick. Eine Reihe von Karten zeigt die Reihenfolge des Moduls von links nach rechts. Auf die Teile 0 bis 8 folgen die Prüfung und das Projekt. Darunter stehen die Namen der Teile.](../../../assets/figures/de/p0c1-course-map.svg)
 
 Neben den Teilen gibt es die [JS-Werkstatt](../../js/) mit zehn Einheiten zu den Grundlagen von JavaScript. Der [Einstiegstest](../entry-test/) zeigt dir, welche davon du auffrischen solltest. [Wahlthemen](../../optional/overview/) wie TypeScript, ein eigenes Backend oder End-to-End-Tests bearbeitest du selbständig, wenn dein Projekt sie braucht. Fachbegriffe schlägst du im [Glossar](../../glossary/) nach.
 

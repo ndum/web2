@@ -6,7 +6,7 @@ sidebar:
   order: 8
 ---
 
-Use this grid to judge whether you can apply the chapters of part 8 in your project. Read each row and solve the check next to it without looking anything up. If it comes easily, you've reached the goal. If not, the link in the last column takes you to the right place.
+Use this grid to judge whether you are ready for the exam and your project. Read each row and solve the check next to it without looking anything up. If it comes easily, you've reached the goal. If not, the link in the last column takes you to the right place.
 
 | I can … | Check | Look it up |
 |---|---|---|
@@ -31,7 +31,7 @@ Use this grid to judge whether you can apply the chapters of part 8 in your proj
 | fix lost reactivity and changed props | Find a store that was taken apart directly and a changed prop in suggested code. | [Reviewing AI-generated code](../reviewing-ai-code/#lost-reactivity) |
 | check suggested code with a checklist | Check a piece of Vue code with the checklist and name the source of every finding. | [Reviewing AI-generated code](../reviewing-ai-code/#a-checklist) |
 
-These rows describe what your project should show. You design your own SPA, document it, test it, make it accessible and publish it, and you use AI tools responsibly. The exam doesn't cover part 8.
+These rows belong to the [exam](../../exam/), and your project shows them at full scale. You design your own SPA, document it, test it, make it accessible and publish it, and you use AI tools responsibly.
 
 ## The app after part 8
 

@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 204" role="img" aria-labelledby="p0c1-map-de-title p0c1-map-de-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 230" role="img" aria-labelledby="p0c1-map-de-title p0c1-map-de-desc">
 <title id="p0c1-map-de-title">Der Kurs im Überblick</title>
-<desc id="p0c1-map-de-desc">Eine Reihe von Karten zeigt die Reihenfolge des Moduls von links nach rechts. Auf die Teile 0 bis 7 folgen die Prüfung und das Projekt mit Teil 8. Darunter stehen die Namen der Teile.</desc>
+<desc id="p0c1-map-de-desc">Eine Reihe von Karten zeigt die Reihenfolge des Moduls von links nach rechts. Auf die Teile 0 bis 8 folgen die Prüfung und das Projekt. Darunter stehen die Namen der Teile.</desc>
 <defs><marker id="p0c1-map-de-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p0c1-map-de-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-accent" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p0c1-map-de-head-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-violet" d="M 0 1 L 9 5 L 0 9 z"/></marker></defs>
-<rect class="d-ground" x="0" y="0" width="680" height="204" rx="14"/>
+<rect class="d-ground" x="0" y="0" width="680" height="230" rx="14"/>
 <rect class="d-shadow" x="16" y="21.5" width="40" height="48" rx="10"/>
 <rect class="d-tile" x="16" y="20" width="40" height="48" rx="10"/>
 <text class="d-title" x="36" y="48.5" text-anchor="middle">0</text>
@@ -27,13 +27,15 @@
 <rect class="d-shadow" x="352" y="21.5" width="40" height="48" rx="10"/>
 <rect class="d-tile" x="352" y="20" width="40" height="48" rx="10"/>
 <text class="d-title" x="372" y="48.5" text-anchor="middle">7</text>
-<rect class="d-shadow" x="404" y="21.5" width="96" height="48" rx="10"/>
-<rect class="d-tile d-tile-accent" x="404" y="20" width="96" height="48" rx="10"/>
-<text class="d-title" x="452" y="48.5" text-anchor="middle">Prüfung</text>
-<rect class="d-shadow" x="512" y="21.5" width="152" height="48" rx="10"/>
-<rect class="d-tile" x="512" y="20" width="152" height="48" rx="10"/>
-<text class="d-title" x="588" y="41" text-anchor="middle">Projekt</text>
-<text class="d-sub" x="588" y="57" text-anchor="middle">mit Teil 8</text>
+<rect class="d-shadow" x="400" y="21.5" width="40" height="48" rx="10"/>
+<rect class="d-tile" x="400" y="20" width="40" height="48" rx="10"/>
+<text class="d-title" x="420" y="48.5" text-anchor="middle">8</text>
+<rect class="d-shadow" x="452" y="21.5" width="96" height="48" rx="10"/>
+<rect class="d-tile d-tile-accent" x="452" y="20" width="96" height="48" rx="10"/>
+<text class="d-title" x="500" y="48.5" text-anchor="middle">Prüfung</text>
+<rect class="d-shadow" x="560" y="21.5" width="104" height="48" rx="10"/>
+<rect class="d-tile" x="560" y="20" width="104" height="48" rx="10"/>
+<text class="d-title" x="612" y="48.5" text-anchor="middle">Projekt</text>
 <circle class="d-badge" cx="26" cy="100" r="10"/>
 <text class="d-badge-text" x="26" y="104" text-anchor="middle">0</text>
 <text class="d-title-small" x="44" y="104" text-anchor="start">Start</text>
@@ -46,16 +48,19 @@
 <circle class="d-badge" cx="26" cy="178" r="10"/>
 <text class="d-badge-text" x="26" y="182" text-anchor="middle">3</text>
 <text class="d-title-small" x="44" y="182" text-anchor="start">Einstieg in Vue</text>
+<circle class="d-badge" cx="26" cy="204" r="10"/>
+<text class="d-badge-text" x="26" y="208" text-anchor="middle">4</text>
+<text class="d-title-small" x="44" y="208" text-anchor="start">Komponenten</text>
 <circle class="d-badge" cx="358" cy="100" r="10"/>
-<text class="d-badge-text" x="358" y="104" text-anchor="middle">4</text>
-<text class="d-title-small" x="376" y="104" text-anchor="start">Komponenten</text>
+<text class="d-badge-text" x="358" y="104" text-anchor="middle">5</text>
+<text class="d-title-small" x="376" y="104" text-anchor="start">Reaktivität und Composables</text>
 <circle class="d-badge" cx="358" cy="126" r="10"/>
-<text class="d-badge-text" x="358" y="130" text-anchor="middle">5</text>
-<text class="d-title-small" x="376" y="130" text-anchor="start">Reaktivität und Composables</text>
+<text class="d-badge-text" x="358" y="130" text-anchor="middle">6</text>
+<text class="d-title-small" x="376" y="130" text-anchor="start">Routing</text>
 <circle class="d-badge" cx="358" cy="152" r="10"/>
-<text class="d-badge-text" x="358" y="156" text-anchor="middle">6</text>
-<text class="d-title-small" x="376" y="156" text-anchor="start">Routing</text>
+<text class="d-badge-text" x="358" y="156" text-anchor="middle">7</text>
+<text class="d-title-small" x="376" y="156" text-anchor="start">Zustand und Daten</text>
 <circle class="d-badge" cx="358" cy="178" r="10"/>
-<text class="d-badge-text" x="358" y="182" text-anchor="middle">7</text>
-<text class="d-title-small" x="376" y="182" text-anchor="start">Zustand und Daten</text>
+<text class="d-badge-text" x="358" y="182" text-anchor="middle">8</text>
+<text class="d-title-small" x="376" y="182" text-anchor="start">Architektur, Qualität und Betrieb</text>
 </svg>
