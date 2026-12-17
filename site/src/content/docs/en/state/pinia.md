@@ -116,7 +116,7 @@ npm test
 ```
 
 ::::exercise[Getting started]
-Turn `src/auth.js` into the store `useAuthStore` with the id `auth` in `src/stores/auth.js`. It has the state `member`, the getter `isTeam` and the actions `signIn(number)` and `signOut()`, and `signIn` returns `true` when it knows the number. The header, the login page and the guard switch to the store, and then you delete `src/auth.js`.
+Turn `src/auth.js` into the store `useAuthStore` with the id `auth` in `src/stores/auth.js`. It has the state `member`, the getter `isTeam` and the actions `signIn(number)` and `signOut()`, and `signIn` returns `true` when it knows the number. The header, the login page, the guard and the page of a thing switch to the store, and then you delete `src/auth.js`.
 
 :::solution[Solution]
 ::code{file="exercises/07-state/pinia/solution/{lang}/src/stores/auth.js" lines="6-19"}

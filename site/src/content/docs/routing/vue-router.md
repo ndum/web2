@@ -163,7 +163,7 @@ Der Router baut aus dem Namen dieselbe Adresse `/`, die vorher im Link stand. Ei
 
 | Fehler | Was hilft |
 |---|---|
-| Die Konsole meldet `injection "Symbol(router)" not found`. | In `main.js` fehlt `app.use(router)`. |
+| Die Konsole meldet `injection "Symbol(router)" not found` oder `injection "Symbol(route location)" not found`. | In `main.js` fehlt `app.use(router)`. |
 | Eine Seite bleibt leer und die Konsole meldet `No match found for location` mit dem Code `VUE_ROUTER_R0004`. | Für die Adresse gibt es keine Route. Den Pfad in der Liste prüfen, eine Route für alle unbekannten Adressen kommt in [Kapitel 6.5](../lazy-loading-and-404/). |
 | Ein Link mit `<a href="/favorites">` lädt die ganze Seite neu. | `RouterLink` verwenden. Es fängt den Klick ab und wechselt die Seite ohne neues Laden. |
 | Nach dem Neuladen einer Seite meldet der Server 404. | Der Server muss für unbekannte Pfade `index.html` liefern, auf GitHub Pages hilft eine Kopie als `404.html`. |

@@ -31,9 +31,9 @@ An idea carries the project when it holds enough scope and complexity to get bey
 
 ## External interfaces
 
-A public API delivers data you don't have to enter yourself. You find open data of the Confederation, the cantons and the municipalities on [opendata.swiss](https://opendata.swiss/), public transport timetables through [transport.opendata.ch](https://transport.opendata.ch/) and weather data at [Open-Meteo](https://open-meteo.com/). Before you choose one, check whether the API works without a key. A key in the code in the browser is readable by everyone, so it may only live on a server.
+A public API delivers data you don't have to enter yourself. You find open data of the Confederation, the cantons and the municipalities on [opendata.swiss](https://opendata.swiss/), public transport timetables through [transport.opendata.ch](https://transport.opendata.ch/) and weather data at [Open-Meteo](https://open-meteo.com/). Before you choose one, check whether the API works without a key. A key in the code in the browser is readable by everyone. A secret key that lets someone use an API in your name therefore belongs on a server.
 
-If your app should store data that others see, you need a backend. That can be a server of your own, as in the optional topic [Backend of your own](../../optional/backend/), or a service with a database and sign-in such as Supabase or Firebase. Without a fitting interface, you simulate the data with a stand-in in the browser, like the demo of the running case app. Your project then stays low in the criterion "External interfaces", though.
+If your app should store data that others see, you need a backend. That can be a server of your own, as in the optional topic [Backend of your own](../../optional/backend/), or a service with a database and sign-in such as Supabase or Firebase. Their public key may be known to the browser. The data are protected by rules on the service that you set yourself, row level security at [Supabase](https://supabase.com/docs/guides/api/api-keys) and security rules at [Firebase](https://firebase.google.com/docs/projects/api-keys). Without a fitting interface, you simulate the data with a stand-in in the browser, like the demo of the running case app. Your project then stays low in the criterion "External interfaces", though.
 
 ## Rebuilt tutorial apps
 

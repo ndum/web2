@@ -117,7 +117,7 @@ Part 7 serves competences 6 and 7.
 
 ## Not part of the exam
 
-The five deep dives are not part of the exam. They consist of the two chapters [Proxies and getters](../javascript/proxies/) and [Server state libraries](../state/server-state/) and the three boxes [Destructuring props](../components/props/#deep-dive-destructuring-props), [Dynamic components and KeepAlive](../components/provide-and-inject/#deep-dive-dynamic-components-and-keepalive) and [File-based routing](../routing/vue-router/#deep-dive-file-based-routing). The [optional topics](../optional/overview/) and the optional part 8 aren't part of it either. The [JS workshop](../js/) is no subject area of its own, but every task relies on its basics.
+The five deep dives are not part of the exam. They consist of the two chapters [Proxies and getters](../javascript/proxies/) and [Server state libraries](../state/server-state/) and the three boxes [Destructuring props](../components/props/#deep-dive-destructuring-props), [Dynamic components and KeepAlive](../components/provide-and-inject/#deep-dive-dynamic-components-and-keepalive) and [File-based routing](../routing/vue-router/#deep-dive-file-based-routing). The [optional topics](../optional/overview/), the optional part 8 and [chapter 0.3](../start/tools-and-ai/) on tools and AI aren't part of it either. The [JS workshop](../js/) is no subject area of its own, but every task relies on its basics.
 
 ## Preparation
 
@@ -136,6 +136,6 @@ To prepare for the knowledge questions, use the self-checks at the end of every 
 
 To prepare for the practical tasks, solve the exercises of the chapters a second time without peeking at the solutions, and check your result with the tests of the exercise projects. Your summary will be your only material, so practice writing the most common building blocks from memory, such as a component with props and an event, a route with a parameter, a watcher and a store. For practice without an editor, turn to the review exercises below the grids, where you predict what code prints, find mistakes, fill in gaps and justify decisions.
 
-The folder `case` in the course repo holds the running case app as it stands after each part, so you can see Martina Hostettler's assignments as finished code. Before the exam there is time for your questions, so bring along the ones the grids raised.
+The folder `case` in the course repo holds the running case app as it stands after each part, so you can see Martina Hostettler's assignments as finished code. Bring the questions the grids raised to class before the exam, because the exam itself starts without a round of questions.
 
 Your summary should hold whatever you find hard to remember. Choosing what goes into it is good revision in itself.

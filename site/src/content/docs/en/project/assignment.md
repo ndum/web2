@@ -54,7 +54,7 @@ The README stays short. It explains how to install and start the project and nam
 
 ## Screencast
 
-The screencast lasts at most ten minutes, for a pair as well. Anything longer isn't graded. Voice is required, the camera is optional. You may cut, but the code has to be easy to read. Upload the screencast only through the channel your teacher names, never to a public platform.
+The screencast lasts five to ten minutes, for a pair as well. Anything longer isn't graded. Voice is required, the camera is optional. You may cut, but the code has to be easy to read. Upload the screencast only through the channel your teacher names, never to a public platform.
 
 First show what your product is for and who it serves. Then demonstrate its functions, including what happens when an interface reports an error or there's no data. Finally, explain particular features of your code, each with the file, what the code does and why you built it that way. In a pair, you both speak.
 

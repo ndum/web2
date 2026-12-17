@@ -117,7 +117,7 @@ Teil 7 gehört zu den Kompetenzen 6 und 7.
 
 ## Nicht Teil der Prüfung
 
-Nicht zur Prüfung gehören die fünf Exkurse. Das sind die beiden Kapitel [Proxy und Getter](../javascript/proxies/) und [Server-State-Bibliotheken](../state/server-state/) und die drei Kästen [Props destrukturieren](../components/props/#exkurs-props-destrukturieren), [Dynamische Komponenten und KeepAlive](../components/provide-and-inject/#exkurs-dynamische-komponenten-und-keepalive) und [Dateibasiertes Routing](../routing/vue-router/#exkurs-dateibasiertes-routing). Auch die [Wahlthemen](../optional/overview/) und der freiwillige Teil 8 gehören nicht dazu. Die [JS-Werkstatt](../js/) ist kein eigenes Themengebiet, ihre Grundlagen brauchst du aber in jeder Aufgabe.
+Nicht zur Prüfung gehören die fünf Exkurse. Das sind die beiden Kapitel [Proxy und Getter](../javascript/proxies/) und [Server-State-Bibliotheken](../state/server-state/) und die drei Kästen [Props destrukturieren](../components/props/#exkurs-props-destrukturieren), [Dynamische Komponenten und KeepAlive](../components/provide-and-inject/#exkurs-dynamische-komponenten-und-keepalive) und [Dateibasiertes Routing](../routing/vue-router/#exkurs-dateibasiertes-routing). Auch die [Wahlthemen](../optional/overview/), der freiwillige Teil 8 und das [Kapitel 0.3](../start/tools-and-ai/) über Werkzeuge und KI gehören nicht dazu. Die [JS-Werkstatt](../js/) ist kein eigenes Themengebiet, ihre Grundlagen brauchst du aber in jeder Aufgabe.
 
 ## Vorbereitung
 
@@ -136,6 +136,6 @@ Für die Wissensfragen übst du mit den Selbstchecks am Ende jedes Kapitels und 
 
 Für die praktischen Aufgaben löst du die Aufgaben der Kapitel ein zweites Mal, ohne in die Lösungen zu schauen. Dein Ergebnis prüfst du mit den Tests der Übungsprojekte. Weil du ausser deiner Zusammenfassung keine Unterlagen hast, schreibst du die häufigsten Bausteine aus dem Kopf, etwa eine Komponente mit Props und einem Event, eine Route mit Parameter, einen Watcher und einen Store. Ohne Editor übst du mit den Repetitionsaufgaben unter den Rastern. Dort sagst du voraus, was Code ausgibt, findest Fehler, ergänzt Lücken und begründest Entscheide.
 
-Im Kursrepo liegt im Ordner `case` der Stand der Fallbeispiel-App nach jedem Teil. Dort siehst du, wie die Aufträge von Martina Hostettler als fertiger Code aussehen. Vor der Prüfung bleibt Zeit für deine Fragen, bring sie aus den Rastern mit.
+Im Kursrepo liegt im Ordner `case` der Stand der Fallbeispiel-App nach jedem Teil. Dort siehst du, wie die Aufträge von Martina Hostettler als fertiger Code aussehen. Bring deine Fragen aus den Rastern in den Unterricht vor der Prüfung mit, denn die Prüfung selbst beginnt ohne Fragerunde.
 
 In die Zusammenfassung gehört, was du dir schlecht merken kannst. Schon das Auswählen ist eine gute Repetition.

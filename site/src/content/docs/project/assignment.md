@@ -54,7 +54,7 @@ Das README bleibt kurz. Es erklärt, wie man das Projekt installiert und startet
 
 ## Screencast
 
-Der Screencast dauert höchstens zehn Minuten, auch im Zweierteam. Was länger ist, wird nicht bewertet. Ton ist Pflicht, die Kamera freiwillig. Du darfst schneiden, der Code muss aber gut lesbar sein. Lade den Screencast nur über den Kanal hoch, den deine Lehrperson nennt, nie auf eine öffentliche Plattform.
+Der Screencast dauert fünf bis zehn Minuten, auch im Zweierteam. Was länger ist, wird nicht bewertet. Ton ist Pflicht, die Kamera freiwillig. Du darfst schneiden, der Code muss aber gut lesbar sein. Lade den Screencast nur über den Kanal hoch, den deine Lehrperson nennt, nie auf eine öffentliche Plattform.
 
 Zeig zuerst, wozu dein Produkt dient und für wen. Führ danach seine Funktionen vor, auch was passiert, wenn eine Schnittstelle einen Fehler meldet oder keine Daten da sind. Zum Schluss erklärst du Eigenheiten deines Codes, jeweils mit der Datei, was die Stelle tut und warum du sie so gebaut hast. Im Zweierteam sprecht ihr beide.
 

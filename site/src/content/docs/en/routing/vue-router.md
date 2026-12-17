@@ -163,7 +163,7 @@ From the name, the router builds the same address `/` that the link held before,
 
 | Mistake | What helps |
 |---|---|
-| The console reports `injection "Symbol(router)" not found`. | `main.js` lacks `app.use(router)`. |
+| The console reports `injection "Symbol(router)" not found` or `injection "Symbol(route location)" not found`. | `main.js` lacks `app.use(router)`. |
 | A page stays empty, and the console reports `No match found for location` with the code `VUE_ROUTER_R0004`. | No route matches the address. Check the path in the list, and expect a route for all unknown addresses in [chapter 6.5](../lazy-loading-and-404/). |
 | A link written as `<a href="/favorites">` reloads the whole page. | Use `RouterLink`, which catches the click and changes the page without a reload. |
 | After a reload, the server answers with 404. | The server has to deliver `index.html` for unknown paths. On GitHub Pages, a copy named `404.html` does the job. |

@@ -31,9 +31,9 @@ Eine Idee trägt das Projekt, wenn genug Umfang und Komplexität darin stecken, 
 
 ## Externe Schnittstellen
 
-Eine öffentliche API liefert Daten, die du nicht selbst erfassen musst. Offene Daten von Bund, Kantonen und Gemeinden findest du auf [opendata.swiss](https://opendata.swiss/), Fahrpläne des öffentlichen Verkehrs über [transport.opendata.ch](https://transport.opendata.ch/) und Wetterdaten bei [Open-Meteo](https://open-meteo.com/). Prüf vor der Wahl, ob die API ohne Schlüssel funktioniert. Ein Schlüssel im Code des Browsers ist für alle lesbar und darf darum nur auf einem Server liegen.
+Eine öffentliche API liefert Daten, die du nicht selbst erfassen musst. Offene Daten von Bund, Kantonen und Gemeinden findest du auf [opendata.swiss](https://opendata.swiss/), Fahrpläne des öffentlichen Verkehrs über [transport.opendata.ch](https://transport.opendata.ch/) und Wetterdaten bei [Open-Meteo](https://open-meteo.com/). Prüf vor der Wahl, ob die API ohne Schlüssel funktioniert. Ein Schlüssel im Code des Browsers ist für alle lesbar. Ein geheimer Schlüssel, mit dem jemand in deinem Namen eine API nutzt, gehört darum auf einen Server.
 
-Soll deine App Daten speichern, die andere sehen, brauchst du ein Backend. Das kann ein eigener Server sein, wie im Wahlthema [Eigenes Backend](../../optional/backend/), oder ein Dienst mit Datenbank und Anmeldung wie Supabase oder Firebase. Ohne passende Schnittstelle simulierst du die Daten mit einer Attrappe im Browser, wie die Demo der Fallbeispiel-App. Beim Kriterium «Externe Schnittstellen» bleibt das Projekt dann aber tief.
+Soll deine App Daten speichern, die andere sehen, brauchst du ein Backend. Das kann ein eigener Server sein, wie im Wahlthema [Eigenes Backend](../../optional/backend/), oder ein Dienst mit Datenbank und Anmeldung wie Supabase oder Firebase. Deren öffentlichen Schlüssel darf der Browser kennen. Die Daten schützen Regeln auf dem Dienst, die du selbst festlegst, bei [Supabase](https://supabase.com/docs/guides/api/api-keys) die Row Level Security und bei [Firebase](https://firebase.google.com/docs/projects/api-keys) die Security Rules. Ohne passende Schnittstelle simulierst du die Daten mit einer Attrappe im Browser, wie die Demo der Fallbeispiel-App. Beim Kriterium «Externe Schnittstellen» bleibt das Projekt dann aber tief.
 
 ## Nachgebaute Tutorial-Apps
 
